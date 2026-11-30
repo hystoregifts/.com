@@ -353,6 +353,30 @@
     @media(max-width:640px){.hy-hero{min-height:0}.hy-hero-inner{padding-top:42px;padding-bottom:40px}.hy-gift-art-card{min-height:285px}.hy-gift-box{transform:scale(.82) rotate(-7deg)}.hy-gift-caption{bottom:20px}}
   </style>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+<script>
+const HY_FIREBASE_CONFIG = {apiKey:"AIzaSyA2Mp9koYefjfYb6TMhy6SmTWS2VA1xji0",authDomain:"hy-gifts.firebaseapp.com",projectId:"hy-gifts",storageBucket:"hy-gifts.firebasestorage.app",messagingSenderId:"688040104124",appId:"1:688040104124:web:258600872353c6f7ca00b9",measurementId:"G-M31N1N6HW6"};
+const HY_FCM_VAPID_PUBLIC_KEY = "BB2sWGpE9hsCWK55FaLpwidmu9cFf9RmPuusfbDU1cftEIF0Ph6EIMH8xF_-K6uBZs2TlJvNkmvI3ybiSIoDbuA";
+let hyFirebaseMessaging = null;
+function hyInitFirebaseMessaging(){try{if(!window.firebase||!firebase.messaging.isSupported())return false;if(!firebase.apps.length)firebase.initializeApp(HY_FIREBASE_CONFIG);hyFirebaseMessaging=firebase.messaging();hyFirebaseMessaging.onMessage(payload=>{const n=payload.notification||{};if(typeof hyNotice==='function')hyNotice((n.title||'HY GIFTS')+': '+(n.body||'You have an order update.'));});return true;}catch(e){console.warn('Firebase messaging unavailable',e);return false;}}
+async function hyEnablePushNotifications(){
+ const status=document.getElementById('hyPushStatus'),btn=document.getElementById('hyEnablePushBtn');
+ if(!currentUser||!currentUser.customerId){if(status)status.textContent='Please sign in first.';return;}
+ if(!('Notification' in window)||!('serviceWorker' in navigator)){if(status)status.textContent='This browser does not support web notifications.';return;}
+ if(location.protocol!=='https:'&&location.hostname!=='localhost'){if(status)status.textContent='Notifications require a secure HTTPS website.';return;}
+ try{if(btn){btn.disabled=true;btn.textContent='Enabling…';}if(!hyInitFirebaseMessaging())throw new Error('Firebase messaging is not supported in this browser.');
+ const permission=await Notification.requestPermission();if(permission!=='granted')throw new Error('Notification permission was not granted.');
+ const sw=await navigator.serviceWorker.register('/Ai-/firebase-messaging-sw.js');
+ const token=await hyFirebaseMessaging.getToken({vapidKey:HY_FCM_VAPID_PUBLIC_KEY,serviceWorkerRegistration:sw});
+ if(!token)throw new Error('Could not create a notification token.');
+ await hyApi('savePushToken',{email:currentUser.email,customerId:currentUser.customerId,token,userAgent:navigator.userAgent});
+ if(status)status.textContent='Notifications are enabled on this device.';if(btn)btn.textContent='Notifications Enabled';
+ }catch(e){if(status)status.textContent=e.message||'Could not enable notifications.';if(btn)btn.textContent='Try Again';if(typeof hyNotice==='function')hyNotice(e.message||'Could not enable notifications.');}
+ finally{if(btn)btn.disabled=false;}
+}
+document.addEventListener('DOMContentLoaded',()=>{hyInitFirebaseMessaging();});
+</script>
 </head>
 <body class="bg-white text-charcoal antialiased selection:bg-pureRed selection:text-white">
 
@@ -1238,6 +1262,12 @@
             <p id="profileDisplayPhone" class="text-xs text-gray-500"></p>
             <p id="profileDisplayCustomerId" class="text-[10px] font-bold text-pureRed mt-1">Customer ID: —</p>
           </div>
+        </div>
+        <div class="rounded-2xl border border-gray-200 bg-gray-50 p-4 space-y-2">
+          <div class="font-extrabold text-sm text-charcoal"><i class="fa-solid fa-bell text-pureRed mr-2"></i>Order Notifications</div>
+          <p class="text-xs text-gray-500">Enable notifications to receive order confirmation, dispatch and delivery updates on this device.</p>
+          <button id="hyEnablePushBtn" onclick="hyEnablePushNotifications()" class="w-full bg-pureRed hover:bg-darkRed text-white font-bold py-2.5 rounded-xl text-xs transition-colors">Enable Notifications</button>
+          <p id="hyPushStatus" class="text-[11px] text-gray-500" aria-live="polite">Notifications are optional and require your permission.</p>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <button onclick="closeAuthModal(); switchPage('myorders');" class="bg-charcoal hover:bg-slateDark text-white font-bold py-2.5 rounded-xl text-xs">
