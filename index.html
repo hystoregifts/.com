@@ -2387,95 +2387,106 @@
           badgeEl.classList.add('hidden');
         }
       }
-
       if (!container) return;
 
       if (!userOrders.length) {
         container.innerHTML = `
-          <div class="bg-white border-2 border-dashed border-gray-200 rounded-3xl p-8 sm:p-14 text-center max-w-2xl mx-auto">
-            <div class="w-16 h-16 rounded-2xl bg-red-50 text-pureRed flex items-center justify-center text-2xl mx-auto mb-4 shadow-xs">
+          <div class="bg-white border border-gray-200 rounded-3xl p-8 sm:p-14 text-center max-w-2xl mx-auto shadow-sm">
+            <div class="w-16 h-16 rounded-2xl bg-red-50 text-pureRed flex items-center justify-center text-2xl mx-auto mb-4">
               <i class="fa-solid fa-box-open"></i>
             </div>
             <h2 class="font-black text-xl sm:text-2xl text-charcoal">No Orders Placed Yet</h2>
-            <p class="text-gray-600 text-xs sm:text-sm max-w-md mx-auto mt-2 leading-relaxed">
-              You haven't placed any orders with HY Gifts yet. Explore our luxury gift collections and place your first order.
-            </p>
-            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <button onclick="switchPage('catalog')" class="bg-pureRed hover:bg-darkRed text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-xl shadow-md shadow-red-600/25 transition-all active:scale-95">
-                <i class="fa-solid fa-gift mr-1.5"></i> Browse Gift Collections
-              </button>
-              <button onclick="switchPage('home')" class="bg-white hover:bg-gray-100 text-charcoal border border-gray-300 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all">
-                Back to Home
-              </button>
-            </div>
-          </div>
-        `;
+            <p class="text-gray-600 text-xs sm:text-sm max-w-md mx-auto mt-2 leading-relaxed">Your HY GIFTS order history will appear here after checkout.</p>
+            <button onclick="switchPage('catalog')" class="mt-6 bg-pureRed hover:bg-darkRed text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-xl shadow-md transition-all">
+              <i class="fa-solid fa-gift mr-1.5"></i> Explore Gifts
+            </button>
+          </div>`;
         return;
       }
 
+      const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      const money = value => Number(value || 0).toLocaleString('en-PK');
+      const fallback = 'https://placehold.co/240x240/171717/FFFFFF?text=HY+GIFTS';
+
       container.innerHTML = `
-        <div class="space-y-4">
-          ${userOrders
-            .map(
-              (ord) => `
-              <div class="bg-white border-2 border-gray-200 hover:border-pureRed rounded-2xl overflow-hidden shadow-xs transition-all">
-                <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div class="flex items-start sm:items-center gap-3.5 sm:gap-4">
-                    <img
-                      src="${ord.image}"
-                      onerror="this.src='https://placehold.co/200x200/141414/FFFFFF?text=HY+GIFTS'"
-                      alt="${ord.title}"
-                      class="w-18 h-18 sm:w-20 sm:h-20 rounded-xl object-cover border border-gray-200 shrink-0"
-                    />
-                    <div class="space-y-1">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <span class="bg-charcoal text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-md">${ord.orderId}</span>
-                        <span class="bg-red-50 text-pureRed text-[10px] font-extrabold px-2.5 py-0.5 rounded-md">${ord.category}</span>
-                        <span class="text-[11px] text-gray-400 font-semibold">${ord.placedAt}</span>
-                      </div>
-                      <h3 class="font-black text-sm sm:text-lg text-charcoal leading-snug">${ord.title}</h3>
-                      <div class="flex flex-wrap items-center gap-3 text-xs text-gray-600 font-semibold">
-                        <span>Qty: <strong class="text-charcoal">${ord.qty}</strong></span>
-                        <span>•</span>
-                        <span>Unit Price: <strong class="text-charcoal">Rs ${Number(ord.unitPrice).toLocaleString("en-PK")}</strong></span>
-                        <span>•</span>
-                        <span>Total Paid: <strong class="text-pureRed font-black">Rs ${Number(ord.totalPrice).toLocaleString("en-PK")}</strong></span>
-                      </div>
-                    </div>
+        <div class="space-y-5">
+          ${userOrders.map(ord => {
+            const items = Array.isArray(ord.items) ? ord.items : [];
+            const mainImage = ord.image || (items[0] && (items[0].image || items[0].imageUrl)) || fallback;
+            const status = safe(ord.statusText || ord.status || 'Order received');
+            const statusLower = String(ord.status || ord.statusText || '').toLowerCase();
+            const delivered = statusLower.includes('deliver');
+            const progress = Math.max(5, Math.min(100, Number(ord.truckPercent || (delivered ? 100 : 20))));
+            const itemMarkup = items.length ? items.map(item => {
+              const image = item.image || item.imageUrl || fallback;
+              const title = safe(item.name || item.title || 'HY GIFTS Product');
+              const qty = Number(item.quantity || item.qty || 1);
+              const price = Number(item.price || item.unitPrice || 0);
+              return `
+                <div class="flex items-center gap-3 min-w-0 bg-gray-50 border border-gray-100 rounded-xl p-2.5">
+                  <img src="${safe(image)}" onerror="this.onerror=null;this.src='${fallback}'" alt="${title}" class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover border border-gray-200 bg-white shrink-0">
+                  <div class="min-w-0 flex-1">
+                    <p class="text-xs sm:text-sm font-extrabold text-charcoal leading-snug">${title}</p>
+                    <p class="text-[11px] text-gray-500 mt-1">Qty: ${qty}</p>
                   </div>
-                </div>
+                  <div class="text-right shrink-0">
+                    <p class="text-xs font-black text-charcoal">Rs ${money(price * qty)}</p>
+                    <p class="text-[10px] text-gray-400">Rs ${money(price)} each</p>
+                  </div>
+                </div>`;
+            }).join('') : `
+              <div class="flex items-center gap-3 bg-gray-50 border border-gray-100 rounded-xl p-2.5">
+                <img src="${safe(mainImage)}" onerror="this.onerror=null;this.src='${fallback}'" alt="${safe(ord.title)}" class="w-16 h-16 rounded-lg object-cover border border-gray-200 bg-white shrink-0">
+                <div class="min-w-0"><p class="text-sm font-extrabold text-charcoal">${safe(ord.title || 'HY GIFTS Order')}</p><p class="text-xs text-gray-500 mt-1">Total quantity: ${Number(ord.qty || 1)}</p></div>
+              </div>`;
 
-                <div class="bg-white border-t border-gray-200 px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="relative flex h-2.5 w-2.5 shrink-0">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pureRed opacity-75"></span>
-                      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-pureRed"></span>
+            return `
+              <article class="bg-white border border-gray-200 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-md hover:border-red-200 transition-all">
+                <div class="p-4 sm:p-5">
+                  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="inline-flex items-center gap-1.5 bg-charcoal text-white text-[10px] sm:text-xs font-extrabold px-3 py-1.5 rounded-lg"><i class="fa-solid fa-receipt text-red-300"></i>${safe(ord.orderId)}</span>
+                      <span class="text-[10px] sm:text-xs text-gray-500 font-semibold"><i class="fa-regular fa-calendar mr-1"></i>${safe(ord.placedAt || '')}</span>
+                    </div>
+                    <span class="inline-flex items-center gap-2 text-[10px] sm:text-xs font-extrabold px-3 py-1.5 rounded-full ${delivered ? 'bg-green-50 text-green-700' : 'bg-red-50 text-pureRed'}">
+                      <span class="w-1.5 h-1.5 rounded-full ${delivered ? 'bg-green-500' : 'bg-pureRed'}"></span>${status}
                     </span>
-                    <div class="min-w-0">
-                      <span class="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 mr-1.5">Current Status:</span>
-                      <span class="text-xs font-extrabold text-charcoal">${ord.statusText}</span>
-                    </div>
                   </div>
 
-                  <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                    <div class="w-24 sm:w-28 h-2 bg-gray-200 rounded-full overflow-hidden">
-                      <div class="h-full bg-pureRed rounded-full" style="width: ${ord.truckPercent || 45}%;"></div>
+                  <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
+                    <div class="lg:col-span-7 min-w-0">
+                      <div class="flex items-center justify-between gap-2 mb-3">
+                        <h3 class="text-xs font-black uppercase tracking-wider text-gray-500">Items in this order</h3>
+                        <span class="text-[10px] font-bold text-gray-400">${items.length || 1} item type${(items.length || 1) === 1 ? '' : 's'}</span>
+                      </div>
+                      <div class="space-y-2.5">${itemMarkup}</div>
                     </div>
-                    <button
-                      onclick="openOrderInLiveTracker('${ord.orderId}')"
-                      class="bg-charcoal hover:bg-pureRed text-white font-bold text-[11px] px-3.5 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
-                    >
-                      <i class="fa-solid fa-truck-fast text-[10px]"></i>
-                      <span>Live Track</span>
-                    </button>
+
+                    <div class="lg:col-span-5 bg-gray-50 border border-gray-100 rounded-2xl p-4 sm:p-5">
+                      <h3 class="text-xs font-black uppercase tracking-wider text-gray-500 mb-3">Order Summary</h3>
+                      <div class="flex justify-between gap-3 text-xs text-gray-600 mb-2"><span>Total quantity</span><strong class="text-charcoal">${Number(ord.qty || items.reduce((n,it)=>n+Number(it.quantity||it.qty||1),0))}</strong></div>
+                      <div class="flex justify-between gap-3 text-xs text-gray-600 mb-3"><span>Order subtotal &amp; charges</span><strong class="text-charcoal">Rs ${money(ord.unitPrice)}</strong></div>
+                      <div class="border-t border-gray-200 pt-3 flex items-end justify-between gap-3">
+                        <span class="text-xs font-extrabold text-charcoal">Grand Total</span>
+                        <strong class="text-xl sm:text-2xl font-black text-pureRed">Rs ${money(ord.totalPrice)}</strong>
+                      </div>
+                      <div class="mt-4">
+                        <div class="flex justify-between text-[10px] font-bold text-gray-500 mb-1.5"><span>DELIVERY PROGRESS</span><span>${progress}%</span></div>
+                        <div class="h-2.5 rounded-full bg-gray-200 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-red-700 to-pureRed" style="width:${progress}%"></div></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            `
-            )
-            .join('')}
-        </div>
-      `;
+
+                <div class="bg-charcoal text-white px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-center gap-2 text-xs text-gray-300"><i class="fa-solid fa-shield-halved text-red-300"></i><span>Your order details are securely linked to your account.</span></div>
+                  <button onclick="openOrderInLiveTracker('${safe(ord.orderId)}')" class="w-full sm:w-auto bg-pureRed hover:bg-red-700 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-truck-fast"></i> Track This Order <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                  </button>
+                </div>
+              </article>`;
+          }).join('')}
+        </div>`;
     }
 
     // 17. AUTHENTICATION MODAL (SIGN IN, SIGN UP, FORGOT PASSWORD OTP)
@@ -2765,7 +2776,7 @@ async function handleSendOtpDemo(e){e.preventDefault();otpTargetEmail=document.g
 async function handleVerifyOtpDemo(e){e.preventDefault();const otp=document.getElementById('otpVerifyInput').value.trim();try{await hyApi('verifyResetOtp',{email:otpTargetEmail,otp});document.getElementById('forgotStep2Otp').classList.add('hidden');document.getElementById('forgotStep3Reset').classList.remove('hidden')}catch(err){hyNotice(err.message)}}
 async function handleResetPasswordDemo(e){e.preventDefault();const a=document.getElementById('resetNewPass').value,b=document.getElementById('resetConfirmPass').value;if(a!==b){hyNotice('Passwords do not match.');return}try{await hyApi('resetPassword',{email:otpTargetEmail,password:a});switchAuthTab('signin');hyNotice('Password updated. Please sign in.')}catch(err){hyNotice(err.message)}}
 function handleLogout(){currentUser=null;userOrders=[];cartItems=[];localStorage.removeItem('hystore_user');localStorage.removeItem('hystore_user_orders');syncCartUI();syncAuthHeaderUI();renderMyOrdersPage();closeAuthModal();hyNotice('You have been signed out. Your order history is private until you sign in again.')}
-async function hyLoadOrders(){if(!currentUser||!currentUser.customerId){userOrders=[];renderMyOrdersPage();return}try{const r=await hyApi('getOrders',{email:currentUser.email,customerId:currentUser.customerId});userOrders=r.orders.map(o=>({orderId:o.orderId,parentOrderId:o.parentOrderId,productId:0,title:o.itemSummary,category:'Order',image:'',qty:Number(o.totalQuantity),unitPrice:Number(o.subtotal),totalPrice:Number(o.grandTotal),placedAt:o.placedAt,customer:o.customerName,stageIndex:Number(o.stageIndex||1),truckPercent:Number(o.truckPercent||20),status:o.status,statusText:o.status||o.statusText,eta:o.eta,items:o.items,tracking:o.tracking}));renderMyOrdersPage()}catch(e){hyNotice('Could not load order history: '+e.message)}}
+async function hyLoadOrders(){if(!currentUser||!currentUser.customerId){userOrders=[];renderMyOrdersPage();return}try{const r=await hyApi('getOrders',{email:currentUser.email,customerId:currentUser.customerId});userOrders=r.orders.map(o=>({orderId:o.orderId,parentOrderId:o.parentOrderId,productId:0,title:o.itemSummary,category:'Order',image:(Array.isArray(o.items)&&o.items.length?(o.items[0].image||o.items[0].imageUrl||''):(o.image||o.imageUrl||'')),qty:Number(o.totalQuantity),unitPrice:Number(o.subtotal),totalPrice:Number(o.grandTotal),placedAt:o.placedAt,customer:o.customerName,stageIndex:Number(o.stageIndex||1),truckPercent:Number(o.truckPercent||20),status:o.status,statusText:o.status||o.statusText,eta:o.eta,items:o.items,tracking:o.tracking}));renderMyOrdersPage()}catch(e){hyNotice('Could not load order history: '+e.message)}}
 let hyQueuedCartAction=null;
 function addItemToCart(productId){if(!currentUser){hyQueuedCartAction=()=>addItemToCart(productId);openAuthModal('signin',false);hyNotice('Please sign in to add products to your cart.');return}const item=cartItems.find(i=>String(i.id)===String(productId));if(item)item.qty++;else cartItems.push({id:productId,qty:1});syncCartUI();const prod=STORE_PRODUCTS.find(p=>String(p.id)===String(productId));hyNotice((prod?prod.name:'Product')+' added to your cart.')}
 function addSingleProductConfiguredToCart(productId){if(!currentUser){hyQueuedCartAction=()=>addSingleProductConfiguredToCart(productId);openAuthModal('signin',false);hyNotice('Please sign in to add products to your cart.');return}const q=Number(singleProductQty||1),item=cartItems.find(i=>String(i.id)===String(productId));if(item)item.qty+=q;else cartItems.push({id:productId,qty:q});syncCartUI();hyNotice('Product added to your cart.')}
