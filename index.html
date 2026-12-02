@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>HY Gifts — Pakistan's Favourite Gift &amp; Toy Store</title>
 
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <!-- Google Fonts: Plus Jakarta Sans & Fredoka for brand wordmark -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -600,6 +601,7 @@
       activeTopCategory: 'All Trending',
       productsFilterCategory: 'All',
       productsSortBy: 'featured',
+      searchQuery: '',
       trackOrderQuery: '',
       cart: [
         { productId: 'hy-101', qty: 1 }
@@ -611,6 +613,7 @@
       promoDiscountPercent: 0,
       user: {
         isLoggedIn: false,
+        customerId: '',
         email: '',
         pendingEmail: '',
         name: '',
@@ -655,7 +658,12 @@
         image: String(row.ImageURL ?? row.image ?? row.Image ?? ''),
         features,
         description: String(row.Description ?? row.description ?? row.Desc ?? ''),
-        reviews: []
+        reviews: Array.isArray(row.Reviews) ? row.Reviews.map(r => ({
+          user: String(r.CustomerName || 'Customer'),
+          rating: Number(r.Rating || 5),
+          date: r.ReviewDate ? new Date(r.ReviewDate).toLocaleDateString('en-PK') : '',
+          comment: String(r.Comment || '')
+        })) : []
       };
     }
 
@@ -1011,6 +1019,26 @@
     // =========================================================================
     // 6. GLOBAL SEARCH OVERLAY LOGIC
     // =========================================================================
+    function toggleMobileHomeSearch() {
+      if (window.innerWidth >= 768 || state.route !== 'home') { openSearchOverlay(); return; }
+      const wrap = document.getElementById('mobile-home-search-wrap');
+      const spacer = document.getElementById('mobile-home-search-spacer');
+      const input = document.getElementById('mobile-home-search-input');
+      const btn = document.getElementById('mobile-home-search-btn');
+      if (!wrap) return;
+      const opening = wrap.classList.contains('hidden');
+      wrap.classList.toggle('hidden', !opening);
+      if (spacer) spacer.classList.toggle('hidden', opening);
+      if (btn) btn.classList.toggle('hidden', opening);
+      if (opening && input) { input.focus(); input.value = state.searchQuery || ''; }
+    }
+    function submitMobileHomeSearch() {
+      const input = document.getElementById('mobile-home-search-input');
+      state.searchQuery = String(input?.value || '').trim();
+      state.productsFilterCategory = 'All';
+      navigateTo('products');
+    }
+
     function openSearchOverlay() {
       const overlay = document.getElementById('search-overlay');
       const input = document.getElementById('global-search-input');
@@ -1170,12 +1198,15 @@
           <!-- MOBILE HEADER BAR (Visible on < 768px, exact app screenshot match) -->
           <div class="md:hidden">
             ${state.route === 'home' ? `
-              <div class="flex items-center gap-2.5">
+              <div class="flex items-center gap-2">
                 <button onclick="navigateTo('home')" aria-label="HY Gifts Home" class="shrink-0 active:scale-95 transition">
                   ${renderHYCircularLogo()}
                 </button>
-                <div class="flex-1"></div>
-                <button onclick="openSearchOverlay()" aria-label="Search gifts" class="w-10 h-10 rounded-full bg-white border border-gray-200/90 shadow-sm flex items-center justify-center text-hyblack-900 hover:border-hyred-600/40 active:scale-95 transition shrink-0">
+                <div id="mobile-home-search-wrap" class="hidden flex-1 min-w-0">
+                  <input id="mobile-home-search-input" type="search" autocomplete="off" placeholder="Search gifts..." onkeydown="if(event.key==='Enter') submitMobileHomeSearch()" class="w-full h-10 rounded-full bg-white border border-gray-200 px-4 text-xs font-semibold outline-none focus:border-hyred-600" />
+                </div>
+                <div class="flex-1" id="mobile-home-search-spacer"></div>
+                <button id="mobile-home-search-btn" onclick="toggleMobileHomeSearch()" aria-label="Search gifts" class="w-10 h-10 rounded-full bg-white border border-gray-200/90 shadow-sm flex items-center justify-center text-hyblack-900 hover:border-hyred-600/40 active:scale-95 transition shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
                   </svg>
@@ -1433,6 +1464,10 @@
           p.menuTags.includes(state.productsFilterCategory)
         );
       }
+      if (state.searchQuery) {
+        const q = state.searchQuery.toLowerCase();
+        filtered = filtered.filter(p => [p.title,p.category,p.description,...(p.menuTags||[])].join(' ').toLowerCase().includes(q));
+      }
 
       if (state.productsSortBy === 'price-asc') {
         filtered.sort((a, b) => a.price - b.price);
@@ -1655,16 +1690,25 @@
       if (form) form.classList.toggle('hidden');
     }
 
-    function submitProductReview(e, productId) {
+    async function submitProductReview(e, productId) {
       e.preventDefault();
       const name = document.getElementById('rev-name').value.trim();
       const comment = document.getElementById('rev-comment').value.trim();
       const product = PRODUCTS.find(p => p.id === productId);
       if (product && name && comment) {
-        product.reviews.unshift({ user: name, rating: 5, date: 'Just now', comment });
-        product.reviewsCount += 1;
-        showToast('Thank you! Review published');
-        renderMain();
+        const form = document.getElementById('review-form');
+        const submit = form?.querySelector('button[type="submit"]');
+        if (submit) { submit.disabled = true; submit.textContent = 'Submitting...'; }
+        try {
+          await postToGoogleSheets({action:'submitReview',productId:product.id,productTitle:product.title,customerName:name,rating:5,comment});
+          product.reviews.unshift({ user:name, rating:5, date:'Just now', comment });
+          product.reviewsCount += 1;
+          showToast('Thank you! Your review has been saved.');
+          renderMain();
+        } catch(err) {
+          showToast(err.message || 'Review could not be saved. Please try again.');
+          if (submit) { submit.disabled=false; submit.textContent='Submit Review'; }
+        }
       }
     }
 
@@ -2318,64 +2362,70 @@
     }
 
     // --- SCREEN 7A: SIGN IN SCREEN ---
+    const HY_GOOGLE_CLIENT_ID = '21998030518-8t3hlj709qfv273nd9124eebl1uudi7r.apps.googleusercontent.com';
+    let googleSignInInitialized = false;
+    function setupGoogleSignInButton() {
+      const target = document.getElementById('google-signin-button');
+      if (!target || !window.google?.accounts?.id) { setTimeout(setupGoogleSignInButton, 250); return; }
+      if (!googleSignInInitialized) {
+        google.accounts.id.initialize({client_id: HY_GOOGLE_CLIENT_ID, callback: handleGoogleCredential});
+        googleSignInInitialized = true;
+      }
+      target.innerHTML = '';
+      google.accounts.id.renderButton(target, {theme:'outline',size:'large',shape:'pill',width:320,text:'continue_with'});
+    }
+    async function handleGoogleCredential(response) {
+      try {
+        const result = await postToGoogleSheets({action:'googleLogin',credential:response.credential});
+        state.user.isLoggedIn = true;
+        state.user.customerId = result.user.customerId || '';
+        state.user.email = result.user.email || '';
+        state.user.name = result.user.name || '';
+        state.user.phone = result.user.phone || '';
+        saveState(); showToast('Google sign-in successful.');
+        if (returnToCheckoutAfterLogin) { returnToCheckoutAfterLogin=false; navigateTo('checkout'); }
+        else navigateTo('account');
+      } catch(err) { showToast(err.message || 'Google sign-in failed.'); }
+    }
+
     function renderSignInScreen() {
+      setTimeout(setupGoogleSignInButton, 80);
       return `
         <div class="screen-animate min-h-[82vh] bg-white px-6 py-8 max-w-[460px] mx-auto my-4 md:rounded-3xl md:shadow-card md:border md:border-gray-100 flex flex-col justify-between">
           <div>
-            <div class="flex justify-start mb-6">
-              <button onclick="navigateTo('home')" aria-label="Close sign in" class="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center text-hyblack-900">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-              </button>
-            </div>
-
-            <div class="text-center mb-14">
-              ${renderHYWordmarkSVG()}
-            </div>
-
+            <div class="flex justify-start mb-6"><button onclick="navigateTo('home')" aria-label="Close sign in" class="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center text-hyblack-900">✕</button></div>
+            <div class="text-center mb-10">${renderHYWordmarkSVG()}</div>
             <div class="space-y-4">
-              <div>
-                <h1 class="text-[22px] font-extrabold text-hyblack-900">Sign in</h1>
-                <p class="text-xs text-gray-500 mt-1 leading-relaxed">Enter your email and we'll send you a verification code</p>
-              </div>
-
-              <form onsubmit="submitSignInEmail(event)" class="space-y-4">
-                <div class="relative flex items-center bg-[#EEF3FB] rounded-xl border border-gray-200 px-3.5 py-2 focus-within:border-hyred-600 focus-within:bg-white transition">
-                  <div class="flex-1">
-                    <label class="block text-[10px] font-semibold text-gray-500">Email</label>
-                    <input id="signin-email-input" type="email" required value="${state.user.pendingEmail}" class="w-full bg-transparent text-xs font-bold text-hyblack-900 focus:outline-none" />
-                  </div>
-                  <button type="submit" aria-label="Send verification code" class="w-9 h-9 rounded-xl bg-hyred-600 hover:bg-hyred-700 text-white flex items-center justify-center shrink-0 shadow-sm transition active:scale-95">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
-                  </button>
+              <div><h1 class="text-[22px] font-extrabold text-hyblack-900">Sign in to HY Gifts</h1><p class="text-xs text-gray-500 mt-1">Continue with email verification or Google.</p></div>
+              <form onsubmit="submitSignInEmail(event)" class="space-y-3">
+                <div class="bg-[#EEF3FB] rounded-xl border border-gray-200 px-3.5 py-3">
+                  <label class="block text-[10px] font-semibold text-gray-500">Email address</label>
+                  <input id="signin-email-input" type="email" required autocomplete="email" placeholder="you@example.com" value="${state.user.pendingEmail}" class="w-full bg-transparent text-sm font-bold text-hyblack-900 focus:outline-none" />
                 </div>
-
-                <label class="flex items-center gap-2.5 cursor-pointer select-none">
-                  <input type="checkbox" checked class="w-4 h-4 rounded accent-hyred-600" />
-                  <span class="text-xs font-medium text-hyblack-800">Email me with news and offers</span>
-                </label>
+                <button id="send-login-otp-btn" type="submit" class="w-full py-3.5 rounded-xl bg-hyred-600 hover:bg-hyred-700 text-white font-extrabold text-sm">Send sign-in code</button>
               </form>
-
-              <p class="text-[11px] text-gray-400 text-center pt-2">
-                By continuing, you agree to our <span class="underline text-gray-600">Terms of service</span>
-              </p>
+              <div class="flex items-center gap-3 text-[10px] text-gray-400"><span class="h-px bg-gray-200 flex-1"></span>OR<span class="h-px bg-gray-200 flex-1"></span></div>
+              <div id="google-signin-button" class="flex justify-center min-h-[44px]"></div>
+              <p class="text-[11px] text-gray-400 text-center">Your email is verified securely. OTP expires after 10 minutes.</p>
             </div>
           </div>
-
-          <div class="text-center pt-10">
-            <span class="text-xs font-bold text-hyred-600">Privacy policy</span>
-          </div>
-        </div>
-      `;
+        </div>`;
     }
 
-    function submitSignInEmail(e) {
+    async function submitSignInEmail(e) {
       e.preventDefault();
       const email = document.getElementById('signin-email-input').value.trim();
-      if (email) {
-        state.user.pendingEmail = email;
-        saveState();
-        showToast('6-digit verification code sent!');
+      const btn = document.getElementById('send-login-otp-btn');
+      if (!email) return;
+      state.user.pendingEmail = email; saveState();
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending code...'; }
+      try {
+        await postToGoogleSheets({action:'sendLoginOtp',email});
+        showToast('Verification code sent to your email.');
         navigateTo('otp');
+      } catch(err) {
+        showToast(err.message || 'Could not send OTP.');
+        if (btn) { btn.disabled = false; btn.textContent = 'Send sign-in code'; }
       }
     }
 
@@ -2414,9 +2464,7 @@
               <button onclick="verifyOtpCode()" class="w-full py-3.5 rounded-xl bg-hyred-600 hover:bg-hyred-700 text-white font-extrabold text-sm shadow-md shadow-hyred-600/20 transition">
                 Verify &amp; Sign In
               </button>
-              <button onclick="autoFillDemoOtp()" class="w-full py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-hyblack-900 font-bold text-xs transition">
-                Auto-fill Demo Code (123456)
-              </button>
+              <button onclick="resendLoginOtp()" class="w-full py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-hyblack-900 font-bold text-xs transition">Resend code</button>
             </div>
           </div>
         </div>
@@ -2442,29 +2490,36 @@
       }
     }
 
-    function autoFillDemoOtp() {
-      const code = '123456';
-      document.querySelectorAll('.otp-input').forEach((inp, i) => {
-        inp.value = code[i];
-      });
-      setTimeout(verifyOtpCode, 250);
+    async function resendLoginOtp() {
+      try { await postToGoogleSheets({action:'sendLoginOtp',email:state.user.pendingEmail}); showToast('A new code has been sent.'); }
+      catch(err) { showToast(err.message || 'Could not resend code.'); }
     }
 
-    function verifyOtpCode() {
-      state.user.isLoggedIn = true;
-      state.user.email = state.user.pendingEmail;
-      saveState();
-      showToast('Welcome to HY Gifts Member Club!');
-      if (returnToCheckoutAfterLogin) {
-        returnToCheckoutAfterLogin = false;
-        navigateTo('checkout');
-      } else {
-        navigateTo('account');
+    async function verifyOtpCode() {
+      const code = Array.from(document.querySelectorAll('.otp-input')).map(i=>i.value).join('');
+      if (code.length !== 6) return;
+      const btn = document.querySelector('button[onclick="verifyOtpCode()"]');
+      if (btn) { btn.disabled=true; btn.textContent='Verifying...'; }
+      try {
+        const result = await postToGoogleSheets({action:'verifyLoginOtp',email:state.user.pendingEmail,otp:code});
+        state.user.isLoggedIn = true;
+        state.user.customerId = result.user.customerId || '';
+        state.user.email = result.user.email || state.user.pendingEmail;
+        state.user.name = result.user.name || '';
+        state.user.phone = result.user.phone || '';
+        saveState(); showToast('Welcome to HY Gifts!');
+        if (returnToCheckoutAfterLogin) { returnToCheckoutAfterLogin=false; navigateTo('checkout'); }
+        else navigateTo('account');
+      } catch(err) {
+        showToast(err.message || 'OTP verification failed.');
+        if (btn) { btn.disabled=false; btn.textContent='Verify & Sign In'; }
       }
     }
 
     function signOutUser() {
       state.user.isLoggedIn = false;
+      state.user.customerId = '';
+      state.user.email = ''; state.user.name = ''; state.user.phone = '';
       saveState();
       renderMain();
     }
