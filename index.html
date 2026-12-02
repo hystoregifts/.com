@@ -243,7 +243,7 @@
       .hy-brand-tagline { font-size: 7px; letter-spacing: 0.18em; }
     }
 
-    /* Simple back arrow on every sub-page: white background, black icon */
+    /* Minimalist Circular Sub-page Back Button (<) */
     .hy-subpage-back-btn {
       position: fixed;
       top: 16px;
@@ -251,30 +251,25 @@
       z-index: 1050;
       width: 44px;
       height: 44px;
-      border-radius: 10px;
-      background: #FFFFFF !important;
-      background-image: none !important;
-      color: #111111 !important;
-      border: 0 !important;
-      outline: 0;
+      border-radius: 9999px;
+      background-color: #141414;
+      color: #FFFFFF;
+      border: 2px solid #D90B0B;
       display: none;
       align-items: center;
       justify-content: center;
-      box-shadow: none !important;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
       cursor: pointer;
-      transition: opacity 0.2s ease;
-    }
-    .hy-subpage-back-btn i {
-      color: #111111 !important;
-      font-size: 20px;
-      line-height: 1;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
     .hy-subpage-back-btn:hover {
-      background: #FFFFFF !important;
-      color: #000000 !important;
-      opacity: 0.75;
+      background-color: #D90B0B;
+      color: #FFFFFF;
+      transform: scale(1.06);
     }
-    .hy-subpage-back-btn:active { opacity: 0.6; }
+    .hy-subpage-back-btn:active {
+      transform: scale(0.95);
+    }
     .hy-subpage-back-btn.is-visible {
       display: inline-flex;
     }
@@ -520,32 +515,17 @@
     /* Updated page branding: larger logo, centered stylish page title, red underline */
     .hy-page-logo-header {
       display:flex !important; flex-direction:column !important; align-items:center !important;
-      justify-content:center !important; text-align:left !important; margin-bottom:24px !important;
+      justify-content:center !important; text-align:center !important; margin-bottom:24px !important;
       padding-bottom:12px !important;
     }
     .hy-page-logo-img { height:56px !important; width:auto !important; margin:0 auto 12px !important; }
     @media (min-width:640px) { .hy-page-logo-img { height:64px !important; margin-bottom:14px !important; } }
-    .hy-page-title-left {
-      display:block !important; width:100% !important; text-align:left !important;
-      font-family:Inter,sans-serif !important; font-weight:900 !important;
-      letter-spacing:.02em !important; color:#202020 !important;
-      border:0 !important; padding:0 !important; margin:12px 0 0 !important;
-      font-size:clamp(22px,3vw,30px) !important; line-height:1.2 !important;
+    .hy-page-title-left { text-align:center !important; width:auto !important; font-family:Inter,sans-serif !important;
+      font-weight:900 !important; letter-spacing:.04em !important; color:#202020 !important;
+      border-bottom:3px solid #E60000 !important; padding:0 8px 9px !important; margin:0 auto !important;
     }
-    .hy-page-red-rule { width:100% !important; height:3px !important;
-      background:#E60000 !important; border-radius:999px !important;
-      margin:10px 0 0 !important; flex:none !important; }
 
-  
-    /* Logo size correction: larger navbar and subpage logos */
-    header .hy-png-logo:not(.hy-page-logo-img) { height:76px !important; width:auto !important; max-height:none !important; }
-    .hy-page-logo-img { height:112px !important; width:auto !important; max-height:none !important; margin:0 auto 12px !important; }
-    @media (min-width:640px) {
-      header .hy-png-logo:not(.hy-page-logo-img) { height:92px !important; }
-      .hy-page-logo-img { height:136px !important; margin-bottom:14px !important; }
-    }
-    @media (max-width:420px) { header .hy-png-logo:not(.hy-page-logo-img) { height:68px !important; } .hy-page-logo-img { height:100px !important; } }
-</style>
+  </style>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
@@ -1024,13 +1004,16 @@
         <a href="#/home" onclick="navigateBackToHome(); return false;" aria-label="Home">
           <img src="logo1.PNG" onerror="this.onerror=null;this.src='logo1.png';" alt="Logo PNG" class="hy-png-logo hy-page-logo-img" />
         </a>
-        <div class="hy-page-red-rule" aria-hidden="true"></div>
         <div class="hy-page-title-left font-black text-2xl sm:text-3xl text-charcoal">All Products</div>
       </div>
 <div class="max-w-7xl mx-auto px-3 sm:px-6">
         <div id="fullCatalogGridSection" class="pt-2">
           <div class="pb-4 border-b border-gray-200 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center justify-between sm:justify-start gap-3 w-full sm:w-auto">
+              <div>
+                <span class="hy-brand-arial-red text-xs uppercase">HY GIFTS CATALOG</span>
+                <h2 class="font-black text-xl sm:text-3xl text-charcoal">All Products</h2>
+              </div>
               <button
                 type="button"
                 id="catalogSearchToggleBtn"
@@ -1089,7 +1072,6 @@
         <a href="#/home" onclick="navigateBackToHome(); return false;" aria-label="Home">
           <img src="logo1.PNG" onerror="this.onerror=null;this.src='logo1.png';" alt="Logo PNG" class="hy-png-logo hy-page-logo-img" />
         </a>
-        <div class="hy-page-red-rule" aria-hidden="true"></div>
         <div class="hy-page-title-left font-black text-2xl sm:text-3xl text-charcoal">Product Details</div>
       </div>
 <div class="max-w-7xl mx-auto px-3 sm:px-6">
@@ -1113,7 +1095,6 @@
         <a href="#/home" onclick="navigateBackToHome(); return false;" aria-label="Home">
           <img src="logo1.PNG" onerror="this.onerror=null;this.src='logo1.png';" alt="Logo PNG" class="hy-png-logo hy-page-logo-img" />
         </a>
-        <div class="hy-page-red-rule" aria-hidden="true"></div>
         <div class="hy-page-title-left font-black text-2xl sm:text-3xl text-charcoal">My Orders</div>
       </div>
 <div class="max-w-5xl mx-auto px-3 sm:px-6">
@@ -1122,7 +1103,7 @@
             <span class="inline-block bg-red-50 text-crimsonBrand text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2">
               Order History &amp; Live Status
             </span>
-            
+            <h1 class="font-black text-2xl sm:text-4xl text-charcoal">My Orders</h1>
             <p class="text-gray-600 text-xs sm:text-sm mt-1">
               View your confirmed HY Gifts purchases and monitor their live delivery progress.
             </p>
@@ -1145,7 +1126,6 @@
         <a href="#/home" onclick="navigateBackToHome(); return false;" aria-label="Home">
           <img src="logo1.PNG" onerror="this.onerror=null;this.src='logo1.png';" alt="Logo PNG" class="hy-png-logo hy-page-logo-img" />
         </a>
-        <div class="hy-page-red-rule" aria-hidden="true"></div>
         <div class="hy-page-title-left font-black text-2xl sm:text-3xl text-charcoal">Track Your Order</div>
       </div>
 <div class="max-w-4xl mx-auto px-3 sm:px-6">
@@ -1153,7 +1133,7 @@
           <span class="inline-block bg-red-50 text-crimsonBrand text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2">
             Order Status &amp; Delivery Updates
           </span>
-          
+          <h1 class="font-black text-2xl sm:text-4xl text-charcoal">Track Your Order</h1>
           <p class="text-gray-600 text-xs sm:text-base mt-1.5">
             Enter your Order ID to view the latest status and complete delivery journey.
           </p>
@@ -1195,7 +1175,6 @@
         <a href="#/home" onclick="navigateBackToHome(); return false;" aria-label="Home">
           <img src="logo1.PNG" onerror="this.onerror=null;this.src='logo1.png';" alt="Logo PNG" class="hy-png-logo hy-page-logo-img" />
         </a>
-        <div class="hy-page-red-rule" aria-hidden="true"></div>
         <div class="hy-page-title-left font-black text-2xl sm:text-3xl text-charcoal">Contact HY Gifts</div>
       </div>
 <div class="max-w-7xl mx-auto px-3 sm:px-6">
@@ -1203,7 +1182,7 @@
           <span class="inline-block bg-red-50 text-crimsonBrand text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2">
             24/7 VIP Concierge
           </span>
-          
+          <h1 class="font-black text-2xl sm:text-4xl text-charcoal">Contact HY Gifts</h1>
           <p class="text-gray-600 text-xs sm:text-base mt-2">
             Questions about custom luxury gift hampers, corporate bulk orders, or fast shipping? Reach out anytime.
           </p>
@@ -1285,12 +1264,11 @@
         <a href="#/home" onclick="navigateBackToHome(); return false;" aria-label="Home">
           <img src="logo1.PNG" onerror="this.onerror=null;this.src='logo1.png';" alt="Logo PNG" class="hy-png-logo hy-page-logo-img" />
         </a>
-        <div class="hy-page-red-rule" aria-hidden="true"></div>
         <div class="hy-page-title-left font-black text-2xl sm:text-3xl text-charcoal">Sign In</div>
       </div>
 <div class="max-w-md mx-auto">
         <div class="text-left mb-6">
-          
+          <h1 class="font-black text-2xl sm:text-3xl text-charcoal mt-2">Sign In</h1>
           <p class="text-xs sm:text-sm text-gray-500 mt-1">Access your HY GIFTS account and order history</p>
         </div>
 
@@ -1362,12 +1340,11 @@
         <a href="#/home" onclick="navigateBackToHome(); return false;" aria-label="Home">
           <img src="logo1.PNG" onerror="this.onerror=null;this.src='logo1.png';" alt="Logo PNG" class="hy-png-logo hy-page-logo-img" />
         </a>
-        <div class="hy-page-red-rule" aria-hidden="true"></div>
         <div class="hy-page-title-left font-black text-2xl sm:text-3xl text-charcoal">Create Account</div>
       </div>
 <div class="max-w-md mx-auto">
         <div class="text-left mb-6">
-          
+          <h1 class="font-black text-2xl sm:text-3xl text-charcoal mt-2">Create Account</h1>
           <p class="text-xs sm:text-sm text-gray-500 mt-1">Join HY GIFTS with email OTP verification</p>
         </div>
 
@@ -1454,12 +1431,11 @@
         <a href="#/home" onclick="navigateBackToHome(); return false;" aria-label="Home">
           <img src="logo1.PNG" onerror="this.onerror=null;this.src='logo1.png';" alt="Logo PNG" class="hy-png-logo hy-page-logo-img" />
         </a>
-        <div class="hy-page-red-rule" aria-hidden="true"></div>
         <div class="hy-page-title-left font-black text-2xl sm:text-3xl text-charcoal">Verify Email Code</div>
       </div>
 <div class="max-w-md mx-auto">
         <div class="text-left mb-6">
-          
+          <h1 class="font-black text-2xl sm:text-3xl text-charcoal mt-2">Verify Email Code</h1>
           <p class="text-xs sm:text-sm text-gray-500 mt-1">
             6-digit code sent to <span id="signupOtpSentEmail" class="font-bold text-charcoal"></span>
           </p>
@@ -1498,12 +1474,11 @@
         <a href="#/home" onclick="navigateBackToHome(); return false;" aria-label="Home">
           <img src="logo1.PNG" onerror="this.onerror=null;this.src='logo1.png';" alt="Logo PNG" class="hy-png-logo hy-page-logo-img" />
         </a>
-        <div class="hy-page-red-rule" aria-hidden="true"></div>
         <div class="hy-page-title-left font-black text-2xl sm:text-3xl text-charcoal">Forgot Password</div>
       </div>
 <div class="max-w-md mx-auto">
         <div class="text-left mb-6">
-          
+          <h1 class="font-black text-2xl sm:text-3xl text-charcoal mt-2">Forgot Password</h1>
           <p class="text-xs sm:text-sm text-gray-500 mt-1">Enter your registered email to receive a 6-digit OTP</p>
         </div>
 
@@ -1535,12 +1510,11 @@
         <a href="#/home" onclick="navigateBackToHome(); return false;" aria-label="Home">
           <img src="logo1.PNG" onerror="this.onerror=null;this.src='logo1.png';" alt="Logo PNG" class="hy-png-logo hy-page-logo-img" />
         </a>
-        <div class="hy-page-red-rule" aria-hidden="true"></div>
         <div class="hy-page-title-left font-black text-2xl sm:text-3xl text-charcoal">Enter Code</div>
       </div>
 <div class="max-w-md mx-auto">
         <div class="text-left mb-6">
-          
+          <h1 class="font-black text-2xl sm:text-3xl text-charcoal mt-2">Enter code</h1>
           <p class="text-xs sm:text-sm text-gray-500 mt-1">
             Sent to <span id="otpTargetEmailDisplay" class="font-bold text-charcoal"></span>
           </p>
@@ -1576,12 +1550,11 @@
         <a href="#/home" onclick="navigateBackToHome(); return false;" aria-label="Home">
           <img src="logo1.PNG" onerror="this.onerror=null;this.src='logo1.png';" alt="Logo PNG" class="hy-png-logo hy-page-logo-img" />
         </a>
-        <div class="hy-page-red-rule" aria-hidden="true"></div>
         <div class="hy-page-title-left font-black text-2xl sm:text-3xl text-charcoal">Create New Password</div>
       </div>
 <div class="max-w-md mx-auto">
         <div class="text-left mb-6">
-          
+          <h1 class="font-black text-2xl sm:text-3xl text-charcoal mt-2">Create New Password</h1>
           <p class="text-xs sm:text-sm text-gray-500 mt-1">Set a new password for your account</p>
         </div>
 
@@ -1636,12 +1609,11 @@
         <a href="#/home" onclick="navigateBackToHome(); return false;" aria-label="Home">
           <img src="logo1.PNG" onerror="this.onerror=null;this.src='logo1.png';" alt="Logo PNG" class="hy-png-logo hy-page-logo-img" />
         </a>
-        <div class="hy-page-red-rule" aria-hidden="true"></div>
         <div class="hy-page-title-left font-black text-2xl sm:text-3xl text-charcoal">Member Profile</div>
       </div>
 <div class="max-w-lg mx-auto">
         <div class="text-left mb-6">
-          
+          <h1 class="font-black text-2xl sm:text-3xl text-charcoal mt-2">Member Profile</h1>
           <p class="text-xs sm:text-sm text-gray-500 mt-1">Manage your account, push alerts &amp; orders</p>
         </div>
 
