@@ -81,7 +81,8 @@
       }
     }
     .marquee-wrapper {
-      overflow: hidden;
+      overflow-x: auto;
+      overflow-y: hidden;
       width: 100%;
       position: relative;
     }
@@ -89,8 +90,8 @@
       display: flex;
       width: max-content;
       gap: 0.75rem;
-      animation: productMarqueeScroll 34s linear infinite;
-      will-change: transform;
+      animation: none;
+      will-change: auto;
     }
     .marquee-wrapper:hover .marquee-track,
     .marquee-wrapper:active .marquee-track {
@@ -599,7 +600,7 @@
       activeTopCategory: 'All Trending',
       productsFilterCategory: 'All',
       productsSortBy: 'featured',
-      trackOrderQuery: 'HY-84920',
+      trackOrderQuery: '',
       cart: [
         { productId: 'hy-101', qty: 1 }
       ],
@@ -609,41 +610,16 @@
       promoCode: '',
       promoDiscountPercent: 0,
       user: {
-        isLoggedIn: true,
-        email: 'hystoresupport@gmail.com',
-        pendingEmail: 'hystoresupport@gmail.com',
-        name: 'HY Member',
-        phone: '0300-6382143',
-        address: 'House 14, Block B, Johar Town',
-        city: 'Lahore'
+        isLoggedIn: false,
+        email: '',
+        pendingEmail: '',
+        name: '',
+        phone: '',
+        address: '',
+        city: ''
       },
       alerts: [],
-      orders: [
-        {
-          id: 'HY-84920',
-          date: 'Dec 01, 2026',
-          status: 'Out for Delivery',
-          step: 3,
-          total: 14995,
-          itemsCount: 1,
-          title: 'Electric Double Barreled Gatling Gel Blaster Gun',
-          courier: 'Leopards Express COD',
-          city: 'Lahore',
-          payment: 'Bank Deposit (5% OFF Applied)'
-        },
-        {
-          id: 'HY-84815',
-          date: 'Nov 26, 2026',
-          status: 'Delivered',
-          step: 4,
-          total: 3499,
-          itemsCount: 1,
-          title: '3D Levitating Crystal Moon Night Lamp Gift Edition',
-          courier: 'TCS Priority Parcel',
-          city: 'Islamabad',
-          payment: 'Cash on Delivery (COD)'
-        }
-      ],
+      orders: [],
       lastOrder: null
     };
 
@@ -657,14 +633,16 @@
       const tags = Array.isArray(tagsRaw) ? tagsRaw : String(tagsRaw).split(/[,;|]/).map(x => x.trim()).filter(Boolean);
       const rawSection = String(row.Section ?? row.section ?? '').trim();
       const sectionSlug = rawSection.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-      const section = sectionSlug === 'new arrival' ? 'newArrival'
-        : sectionSlug === 'girls' || sectionSlug === 'girl' ? 'girls'
-        : sectionSlug.replace(/\s+(.)/g, (_, c) => c.toUpperCase()).replace(/\s/g, '');
+      const hasNewArrivalTag = tags.some(t => String(t).trim().toLowerCase() === 'new arrival');
+      const hasGirlsTag = tags.some(t => ['girl', 'girls'].includes(String(t).trim().toLowerCase()));
+      const section = ['new arrival','newarrival'].includes(sectionSlug) || (!rawSection && hasNewArrivalTag) ? 'newArrival'
+        : sectionSlug === 'girls' || sectionSlug === 'girl' || (!rawSection && hasGirlsTag) ? 'girls'
+        : rawSection;
       const featuresRaw = row.Features ?? row.features ?? '';
       const features = Array.isArray(featuresRaw) ? featuresRaw
         : String(featuresRaw).split(/\s*\|\s*|\s*;\s*/).map(x => x.trim()).filter(Boolean);
       return {
-        id: String(row.ProductID ?? row.id ?? ('sheet-product-' + index)),
+        id: String(row.ProductID ?? row.id ?? ('sheet-' + String(row.Title ?? row.title ?? row.Name ?? row.name ?? ('product-' + index)).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-'))),
         title: String(row.Title ?? row.title ?? row.Name ?? row.name ?? 'Untitled Product'),
         price: Number(row.Price ?? row.price ?? 0) || 0,
         oldPrice: Number(row.OldPrice ?? row.oldPrice ?? 0) || 0,
@@ -687,9 +665,16 @@
         if (!response.ok) throw new Error('Google Sheets API HTTP ' + response.status);
         const payload = await response.json();
         if (payload && payload.ok && Array.isArray(payload.products) && payload.products.length) {
-          PRODUCTS = payload.products.map(normalizeSheetProduct).filter(p => p.title && p.price >= 0);
+          const seen = new Set();
+          PRODUCTS = payload.products.map(normalizeSheetProduct).filter(p => {
+            if (!p.title || p.price < 0) return false;
+            const key = String(p.id || '').trim().toLowerCase() || String(p.title).trim().toLowerCase();
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          });
           renderApp();
-          console.info('HY Gifts: loaded ' + PRODUCTS.length + ' live products from Google Sheets.');
+          console.info('HY Gifts: loaded ' + PRODUCTS.length + ' unique live products from Google Sheets.');
         } else if (payload && payload.ok) {
           console.info('HY Gifts: Products sheet is currently empty; showing the built-in catalog until products are added.');
         } else {
@@ -700,6 +685,55 @@
       }
     }
 
+    async function postToGoogleSheets(data) {
+      const response = await fetch(HY_GIFTS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data)
+      });
+      if (!response.ok) throw new Error('Google Sheets API HTTP ' + response.status);
+      const result = await response.json();
+      if (!result || result.ok !== true) throw new Error(result?.error || 'Google Sheets request failed');
+      return result;
+    }
+
+    function mapSheetOrder(order, items = []) {
+      if (!order) return null;
+      const rawDate = order.OrderDate || order.date || '';
+      const date = rawDate ? new Date(rawDate).toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+      const first = items[0] || {};
+      const statusText = String(order.Status ?? order.status ?? 'Order Confirmed');
+      const statusLower = statusText.toLowerCase();
+      const storedStep = Number(order.Step ?? order.step ?? 0);
+      const statusStep = statusLower.includes('deliver') && !statusLower.includes('out for') ? 4
+        : statusLower.includes('out for delivery') ? 3
+        : statusLower.includes('packed') || statusLower.includes('dispatch') ? 2 : 1;
+      const stepValue = storedStep > 1 ? storedStep : statusStep;
+      return {
+        id: String(order.OrderID ?? order.id ?? ''),
+        date,
+        status: statusText,
+        step: Math.min(4, Math.max(1, stepValue)),
+        total: Number(order.Total ?? order.total ?? 0) || 0,
+        itemsCount: Number(order.ItemsCount ?? order.itemsCount ?? items.length) || items.length,
+        title: String(first.ProductTitle ?? first.title ?? order.OrderNote ?? 'HY Gifts Order'),
+        courier: String(order.Courier ?? order.courier ?? 'Courier not assigned yet'),
+        city: String(order.City ?? order.city ?? ''),
+        payment: String(order.PaymentMethod ?? order.payment ?? 'Cash on Delivery'),
+        items
+      };
+    }
+
+    async function fetchOrderFromGoogleSheets(orderId) {
+      const url = HY_GIFTS_API_URL + '?action=getOrder&orderId=' + encodeURIComponent(orderId) + '&ts=' + Date.now();
+      const response = await fetch(url, { method: 'GET', cache: 'no-store' });
+      if (!response.ok) throw new Error('Tracking service HTTP ' + response.status);
+      const payload = await response.json();
+      if (!payload?.ok) throw new Error(payload?.error || 'Tracking request failed');
+      if (!payload.order) return null;
+      return mapSheetOrder(payload.order, Array.isArray(payload.items) ? payload.items : []);
+    }
+
     let state = loadState();
 
     function loadState() {
@@ -707,7 +741,10 @@
         const saved = localStorage.getItem('hy_gifts_app_state_v2');
         if (saved) {
           const parsed = JSON.parse(saved);
-          return { ...defaultState, ...parsed };
+          const merged = { ...defaultState, ...parsed };
+          merged.orders = Array.isArray(merged.orders) ? merged.orders.filter(o => !['HY-84920','HY-84815'].includes(String(o.id || '').toUpperCase())) : [];
+          if (!merged.trackOrderQuery || ['HY-84920','HY-84815'].includes(String(merged.trackOrderQuery).toUpperCase())) merged.trackOrderQuery = '';
+          return merged;
         }
       } catch (e) {
         console.warn('State load fallback:', e);
@@ -887,8 +924,14 @@
     // 4. NAVIGATION & ROUTING
     // =========================================================================
     const routeHistory = ['home'];
+    let returnToCheckoutAfterLogin = false;
 
     function navigateTo(route, params = {}) {
+      if (route === 'checkout' && !state.user.isLoggedIn) {
+        returnToCheckoutAfterLogin = true;
+        showToast('Order place karne ke liye pehle login karein.');
+        route = 'signin';
+      }
       if (params.productId) state.selectedProductId = params.productId;
       if (params.category) state.productsFilterCategory = params.category;
       if (params.orderId) state.trackOrderQuery = params.orderId;
@@ -1068,10 +1111,10 @@
 
       // Desktop Header (Full Professional Commercial Header on >= 768px) + Mobile Header (< 768px)
       header.innerHTML = `
-        <div class="max-w-[1280px] mx-auto">
+        <div class="max-w-[1280px] mx-auto relative">
           <!-- DESKTOP HEADER BAR (Hidden on mobile, visible on md+) -->
           <div class="hidden md:flex items-center justify-between gap-6">
-            <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2.5 shrink-0">
               <button onclick="navigateTo('home')" class="flex items-center gap-2.5 group">
                 ${renderHYCircularLogo()}
                 <div class="text-left">
@@ -1081,7 +1124,7 @@
               </button>
 
               <!-- Desktop Navigation Links -->
-              <nav class="flex items-center gap-1">
+              <nav class="absolute left-1/2 -translate-x-1/2 flex items-center gap-1">
                 ${[
                   { id: 'home', label: 'Home' },
                   { id: 'products', label: 'All Products' },
@@ -1107,12 +1150,11 @@
               </nav>
             </div>
 
-            <div class="flex items-center gap-3 flex-1 max-w-md justify-end">
-              <button onclick="openSearchOverlay()" class="flex-1 flex items-center gap-2.5 bg-gray-100 hover:bg-white border border-gray-200/90 hover:border-hyred-600/50 rounded-full px-4 py-2 text-left transition">
-                <svg class="w-4 h-4 text-gray-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="openSearchOverlay()" aria-label="Search gifts" title="Search" class="w-10 h-10 rounded-full bg-white border border-gray-200 shadow-sm flex items-center justify-center text-hyblack-900 hover:border-hyred-600 hover:text-hyred-600 transition shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
                 </svg>
-                <span class="text-xs font-medium text-gray-500 truncate">Birthday gift in mind?</span>
               </button>
 
               <button onclick="navigateTo('cart')" aria-label="Shopping Bag" class="relative w-10 h-10 rounded-full bg-white border border-gray-200 shadow-sm flex items-center justify-center text-hyblack-900 hover:border-hyred-600 hover:text-hyred-600 transition shrink-0">
@@ -1132,11 +1174,11 @@
                 <button onclick="navigateTo('home')" aria-label="HY Gifts Home" class="shrink-0 active:scale-95 transition">
                   ${renderHYCircularLogo()}
                 </button>
-                <button onclick="openSearchOverlay()" class="flex-1 flex items-center gap-2.5 bg-white border border-gray-200/90 hover:border-hyred-600/40 rounded-full px-4 py-2.5 shadow-sm text-left transition">
-                  <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <div class="flex-1"></div>
+                <button onclick="openSearchOverlay()" aria-label="Search gifts" class="w-10 h-10 rounded-full bg-white border border-gray-200/90 shadow-sm flex items-center justify-center text-hyblack-900 hover:border-hyred-600/40 active:scale-95 transition shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
                   </svg>
-                  <span class="text-[13px] font-medium text-gray-400 truncate">Birthday gift in mind?</span>
                 </button>
                 <button onclick="navigateTo('cart')" aria-label="Shopping Bag" class="relative w-10 h-10 rounded-full bg-white border border-gray-200/90 shadow-sm flex items-center justify-center text-hyblack-900 hover:border-hyred-600/40 active:scale-95 transition shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
@@ -1225,11 +1267,12 @@
         ? PRODUCTS
         : PRODUCTS.filter(p => p.category === state.activeTopCategory);
       const tickerItems = filteredTicker.length > 0 ? filteredTicker : PRODUCTS;
-      // Duplicate list seamlessly for continuous infinite loop
-      const marqueeLoopItems = [...tickerItems, ...tickerItems];
+      // Keep each product visible only once; users can swipe the ticker horizontally.
+      const marqueeLoopItems = tickerItems;
 
       const newArrivals = PRODUCTS.filter(p => p.section === 'newArrival');
       const girlsGifts = PRODUCTS.filter(p => p.section === 'girls');
+      const extraSections = [...new Set(PRODUCTS.map(p => String(p.section || '').trim()).filter(section => section && !['top','newArrival','girls','Unassigned'].includes(section)))];
 
       return `
         <div class="screen-animate px-4 md:px-8 pt-3 md:pt-6 pb-8 space-y-6 md:space-y-9">
@@ -1355,6 +1398,20 @@
             </div>
           </section>
 
+          ${extraSections.map(sectionName => {
+            const sectionProducts = PRODUCTS.filter(p => p.section === sectionName);
+            return `
+              <section>
+                <div class="flex items-center justify-between mb-3.5">
+                  <h2 class="text-[17px] md:text-[20px] font-extrabold text-hyblack-900 tracking-tight">${sectionName}</h2>
+                  <button onclick="navigateTo('products', { category: '${sectionName.replace(/'/g, "\\'")}' })" class="text-[12px] md:text-[13px] font-bold text-hyred-600 hover:text-hyred-700 flex items-center gap-0.5">See All</button>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+                  ${sectionProducts.map(p => renderProductCard(p)).join('')}
+                </div>
+              </section>`;
+          }).join('')}
+
         </div>
       `;
     }
@@ -1367,7 +1424,7 @@
 
     // --- SCREEN 2: ALL PRODUCTS PAGE ---
     function renderAllProductsScreen() {
-      const filterCats = ['All', 'New Arrival', 'Sale', 'Guns & Shooters', 'Education & Learning', 'Girl', 'Boy', '999', 'TC Tech'];
+      const filterCats = ['All', ...new Set(PRODUCTS.flatMap(p => [p.category, ...(p.menuTags || [])]).filter(Boolean))];
       let filtered = [...PRODUCTS];
 
       if (state.productsFilterCategory !== 'All') {
@@ -1768,16 +1825,16 @@
                 </select>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                <input type="text" required placeholder="First name" value="${state.user.isLoggedIn ? 'HY' : ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
-                <input type="text" required placeholder="Last name" value="${state.user.isLoggedIn ? 'Customer' : ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
+                <input id="checkout-first-name" type="text" required placeholder="First name" value="${state.user.isLoggedIn ? 'HY' : ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
+                <input id="checkout-last-name" type="text" required placeholder="Last name" value="${state.user.isLoggedIn ? 'Customer' : ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
               </div>
               <input id="checkout-address" type="text" required placeholder="Address" value="${state.user.isLoggedIn ? state.user.address : ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
               <input type="text" placeholder="Apartment, suite, etc. (optional)" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
               <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                 <input id="checkout-city" type="text" required placeholder="City" value="${state.user.isLoggedIn ? state.user.city : ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
-                <input type="text" placeholder="Postal code (optional)" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
+                <input id="checkout-postal" type="text" placeholder="Postal code (optional)" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
               </div>
-              <input type="tel" required placeholder="Phone (e.g. 0300-1234567)" value="${state.user.isLoggedIn ? state.user.phone : ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
+              <input id="checkout-phone" type="tel" required placeholder="Phone (e.g. 0300-1234567)" value="${state.user.isLoggedIn ? state.user.phone : ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
             </div>
 
             <div class="space-y-2">
@@ -1926,50 +1983,80 @@
       renderMain();
     }
 
-    function completeOrder(e) {
+    async function completeOrder(e) {
       e.preventDefault();
-      const subtotal = getCartSubtotal();
-      const bankDiscount = state.paymentMethod === 'bank' ? subtotal * 0.05 : 0;
-      const promoDiscount = state.promoDiscountPercent > 0 ? subtotal * (state.promoDiscountPercent / 100) : 0;
-      const finalTotal = Math.max(0, subtotal - bankDiscount - promoDiscount);
-      const firstItem = PRODUCTS.find(p => p.id === state.cart[0]?.productId) || PRODUCTS[0];
-      const orderId = 'HY-' + Math.floor(10000 + Math.random() * 90000);
-      const cityVal = document.getElementById('checkout-city')?.value || 'Lahore';
-
-      const newOrder = {
-        id: orderId,
-        date: 'Dec 02, 2026',
-        status: 'Packed & Ready for Dispatch',
-        step: 2,
-        total: finalTotal,
-        itemsCount: getCartCount(),
-        title: firstItem.title,
-        courier: 'Leopards Express COD',
-        city: cityVal,
-        payment: state.paymentMethod === 'bank' ? 'Bank Deposit (5% OFF)' : state.paymentMethod === 'cod' ? 'Cash on Delivery' : 'PAYFAST Online'
-      };
-
-      state.orders.unshift(newOrder);
-      state.lastOrder = newOrder;
-      state.trackOrderQuery = orderId;
-      state.alerts.unshift({
-        id: Date.now(),
-        title: `Order #${orderId} Confirmed!`,
-        message: `Your HY Gifts parcel (${newOrder.itemsCount} item) is being packed for dispatch.`,
-        time: 'Just now'
-      });
-      state.cart = [];
-      state.promoCode = '';
-      state.promoDiscountPercent = 0;
-      saveState();
-      navigateTo('track-order', { orderId });
-      showToast(`Order #${orderId} confirmed!`);
+      if (!state.user.isLoggedIn || !state.user.email) {
+        returnToCheckoutAfterLogin = true;
+        showToast('Order place karne ke liye login zaroori hai.');
+        navigateTo('signin');
+        return;
+      }
+      if (!state.cart.length) { showToast('Your cart is empty.'); return; }
+      const submitButton = document.querySelector('#checkout-form button[type="submit"]');
+      if (submitButton) { submitButton.disabled = true; submitButton.textContent = 'Placing order...'; }
+      try {
+        const subtotal = getCartSubtotal();
+        const bankDiscount = state.paymentMethod === 'bank' ? subtotal * 0.05 : 0;
+        const promoDiscount = state.promoDiscountPercent > 0 ? subtotal * (state.promoDiscountPercent / 100) : 0;
+        const finalTotal = Math.max(0, subtotal - bankDiscount - promoDiscount);
+        const firstName = document.getElementById('checkout-first-name')?.value.trim() || '';
+        const lastName = document.getElementById('checkout-last-name')?.value.trim() || '';
+        const customerName = (firstName + ' ' + lastName).trim();
+        const address = document.getElementById('checkout-address')?.value.trim() || '';
+        const city = document.getElementById('checkout-city')?.value.trim() || '';
+        const phone = document.getElementById('checkout-phone')?.value.trim() || '';
+        const postalCode = document.getElementById('checkout-postal')?.value.trim() || '';
+        const items = state.cart.map(item => {
+          const product = PRODUCTS.find(p => p.id === item.productId);
+          return product ? { productId: product.id, title: product.title, price: Number(product.price) || 0, qty: Number(item.qty) || 1, image: product.image || '' } : null;
+        }).filter(Boolean);
+        if (!items.length) throw new Error('Cart products could not be found. Please refresh the page.');
+        const result = await postToGoogleSheets({
+          action: 'createOrder', customerName, email: state.user.email || '', phone, address, city, postalCode,
+          subtotal, discount: bankDiscount + promoDiscount, shipping: 0, total: finalTotal,
+          paymentMethod: state.paymentMethod === 'bank' ? 'Bank Deposit (5% OFF)' : state.paymentMethod === 'cod' ? 'Cash on Delivery (COD)' : 'PAYFAST Online',
+          paymentStatus: state.paymentMethod === 'cod' ? 'Pending - COD' : 'Pending Verification',
+          status: 'Order Confirmed', step: 1, courier: 'Not assigned yet', items
+        });
+        const orderId = String(result.orderId || '');
+        if (!orderId) throw new Error('Order was saved but no Order ID was returned.');
+        let savedOrder = null;
+        try { savedOrder = await fetchOrderFromGoogleSheets(orderId); } catch (readError) { console.warn('Order saved; initial tracking refresh pending:', readError); }
+        if (!savedOrder) savedOrder = {
+          id: orderId, date: new Date().toLocaleDateString('en-PK'), status: result.status || 'Order Confirmed', step: 1,
+          total: finalTotal, itemsCount: items.reduce((n, x) => n + x.qty, 0), title: items[0].title,
+          courier: 'Not assigned yet', city, payment: state.paymentMethod === 'bank' ? 'Bank Deposit (5% OFF)' : state.paymentMethod === 'cod' ? 'Cash on Delivery (COD)' : 'PAYFAST Online'
+        };
+        state.orders = [savedOrder, ...state.orders.filter(o => o.id !== orderId)];
+        state.lastOrder = savedOrder;
+        state.trackOrderQuery = orderId;
+        state.alerts.unshift({ id: Date.now(), title: `Order #${orderId} Confirmed!`, message: 'Your order has been saved to HY Gifts database.', time: 'Just now' });
+        state.cart = []; state.promoCode = ''; state.promoDiscountPercent = 0;
+        saveState();
+        navigateTo('track-order', { orderId });
+        showToast(`Order #${orderId} saved successfully!`);
+      } catch (error) {
+        console.error('HY Gifts order submission failed:', error);
+        showToast('Order save failed: ' + (error.message || 'Please try again.'));
+        if (submitButton) { submitButton.disabled = false; submitButton.textContent = 'Complete order'; }
+      }
     }
 
     // --- SCREEN 6: DEDICATED TRACK ORDER PAGE (Linked inside Profile/Account + Desktop Header) ---
     function renderTrackOrderScreen() {
       const normalizedQuery = (state.trackOrderQuery || '').trim().toUpperCase().replace(/^#/, '');
-      const activeOrder = state.orders.find(o => o.id.toUpperCase() === normalizedQuery) || state.orders[0];
+      const activeOrder = state.orders.find(o => String(o.id || '').toUpperCase() === normalizedQuery) || state.orders[0];
+      if (!activeOrder) return `
+        <div class="screen-animate px-4 md:px-8 pt-6 pb-12 max-w-[680px] mx-auto">
+          <div class="bg-white rounded-2xl p-5 shadow-card border border-gray-100 space-y-3">
+            <h2 class="text-base font-extrabold text-hyblack-900">Track Your HY Gifts Parcel</h2>
+            <p class="text-xs text-gray-500">Enter the Order ID you received after checkout. Tracking details will be fetched from the Google Sheets database.</p>
+            <form onsubmit="submitTrackOrderLookup(event)" class="flex items-center gap-2">
+              <input id="track-order-input" type="text" placeholder="Enter Order ID (e.g. HY-12345678)" class="min-w-0 flex-1 bg-gray-100 rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-extrabold uppercase text-hyblack-900 focus:outline-none focus:border-hyred-600" />
+              <button type="submit" class="px-4 py-3 rounded-xl bg-hyred-600 text-white text-xs font-extrabold">Track</button>
+            </form>
+          </div>
+        </div>`;
 
       const steps = [
         { num: 1, title: 'Order Confirmed', sub: 'Verified by HY Gifts Pakistan' },
@@ -2097,22 +2184,36 @@
       `;
     }
 
-    function submitTrackOrderLookup(e) {
+    async function submitTrackOrderLookup(e) {
       e.preventDefault();
       const val = (document.getElementById('track-order-input').value || '').trim().toUpperCase().replace(/^#/, '');
-      const found = state.orders.find(o => o.id.toUpperCase() === val);
-      if (found) {
-        state.trackOrderQuery = found.id;
-        saveState();
-        renderMain();
-        showToast(`Showing live status for #${found.id}`);
-      } else {
-        showToast('Order ID not found. Try HY-84920 or HY-84815');
+      if (!val) { showToast('Please enter your Order ID.'); return; }
+      try {
+        const order = await fetchOrderFromGoogleSheets(val);
+        if (!order) { showToast('Order ID not found in HY Gifts records.'); return; }
+        state.orders = [order, ...state.orders.filter(o => o.id !== order.id)];
+        state.trackOrderQuery = order.id;
+        saveState(); renderMain();
+        showToast('Live order status loaded from database.');
+      } catch (error) {
+        console.error('Tracking lookup failed:', error);
+        showToast('Tracking service error. Please try again.');
       }
     }
 
-    function selectTrackedOrder(orderId) {
-      state.trackOrderQuery = orderId;
+    async function selectTrackedOrder(orderId) {
+      try {
+        const freshOrder = await fetchOrderFromGoogleSheets(orderId);
+        if (freshOrder) {
+          state.orders = [freshOrder, ...state.orders.filter(o => o.id !== freshOrder.id)];
+          state.trackOrderQuery = freshOrder.id;
+        } else {
+          state.trackOrderQuery = orderId;
+        }
+      } catch (error) {
+        console.warn('Could not refresh selected order:', error);
+        state.trackOrderQuery = orderId;
+      }
       saveState();
       renderMain();
     }
@@ -2354,7 +2455,12 @@
       state.user.email = state.user.pendingEmail;
       saveState();
       showToast('Welcome to HY Gifts Member Club!');
-      navigateTo('account');
+      if (returnToCheckoutAfterLogin) {
+        returnToCheckoutAfterLogin = false;
+        navigateTo('checkout');
+      } else {
+        navigateTo('account');
+      }
     }
 
     function signOutUser() {
