@@ -140,6 +140,11 @@
       box-shadow: 0 0 14px rgba(230, 0, 0, 0.65);
     }
 
+    @keyframes floatGiftSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
     .ambient-gift {
       pointer-events: none;
       animation: floatGiftSlow 5.5s ease-in-out infinite;
@@ -271,6 +276,112 @@
     .hy-loader-ring{width:30px;height:30px;border:3px solid #fbcfe8;border-top-color:#be123c;border-radius:50%;animation:hySpin .8s linear infinite;margin:0 auto}
     @keyframes hyShimmer{0%{background-position:100% 0}100%{background-position:0 0}}
     @keyframes hySpin{to{transform:rotate(360deg)}}
+
+    /* Checkout, Success & Notice Styles */
+    #hyCheckoutOverlay, #hyOrderSuccess {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    #hyCheckoutBox, #hySuccessBox {
+      background: #ffffff;
+      color: #141414;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+    .hy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 520px) {
+      .hy-grid { grid-template-columns: 1fr; }
+      #hyCheckoutBox, #hySuccessBox { padding: 18px; border-radius: 20px; }
+    }
+    .hy-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #141414;
+      margin-bottom: 5px;
+    }
+    .hy-field {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #141414;
+      background: #f9fafb;
+    }
+    .hy-field:focus {
+      outline: none;
+      border-color: #E60000;
+      background: #ffffff;
+    }
+    .hy-tick {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto;
+      border-radius: 9999px;
+      background: #fef2f2;
+      border: 2px solid #E60000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #E60000;
+    }
+    .hy-tick svg {
+      width: 34px;
+      height: 34px;
+      stroke: currentColor;
+      stroke-width: 4;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #hyNoticeStack {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 1300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(380px, 90vw);
+      pointer-events: none;
+    }
+    .hy-notice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #141414;
+      color: #ffffff;
+      border-left: 4px solid #E60000;
+      padding: 12px 14px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      font-size: 12px;
+      font-weight: 700;
+      transition: opacity 0.25s ease;
+    }
+    .hy-notice svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
   </style>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -562,6 +673,7 @@
                 </p>
                 <div class="mt-4 sm:mt-6 flex flex-wrap items-center gap-2.5">
                   <button
+                    type="button"
                     onclick="selectCategoryAndOpenCatalog('Watches')"
                     class="bg-[#D90404] hover:bg-[#B30000] text-white text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-5 sm:px-7 py-2.5 sm:py-3 rounded-full shadow-lg shadow-red-700/30 transition-all active:scale-95"
                   >
@@ -595,6 +707,7 @@
                 </p>
                 <div class="mt-4 sm:mt-6 flex flex-wrap items-center gap-2.5">
                   <button
+                    type="button"
                     onclick="selectCategoryAndOpenCatalog('Gift Hampers')"
                     class="bg-[#D90404] hover:bg-[#B30000] text-white text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-5 sm:px-7 py-2.5 sm:py-3 rounded-full shadow-lg shadow-red-700/30 transition-all active:scale-95"
                   >
@@ -606,9 +719,9 @@
 
             <!-- Indicators -->
             <div class="absolute bottom-3.5 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
-              <button onclick="setHeroSlide(0)" aria-label="Slide 1" class="hero-indicator w-6 h-2 rounded-full bg-pureRed transition-all duration-300"></button>
-              <button onclick="setHeroSlide(1)" aria-label="Slide 2" class="hero-indicator w-2 h-2 rounded-full bg-[#D99BA2] hover:bg-pureRed transition-all duration-300"></button>
-              <button onclick="setHeroSlide(2)" aria-label="Slide 3" class="hero-indicator w-2 h-2 rounded-full bg-[#D99BA2] hover:bg-pureRed transition-all duration-300"></button>
+              <button type="button" onclick="setHeroSlide(0)" aria-label="Slide 1" class="hero-indicator w-6 h-2 rounded-full bg-pureRed transition-all duration-300"></button>
+              <button type="button" onclick="setHeroSlide(1)" aria-label="Slide 2" class="hero-indicator w-2 h-2 rounded-full bg-[#D99BA2] hover:bg-pureRed transition-all duration-300"></button>
+              <button type="button" onclick="setHeroSlide(2)" aria-label="Slide 3" class="hero-indicator w-2 h-2 rounded-full bg-[#D99BA2] hover:bg-pureRed transition-all duration-300"></button>
             </div>
 
           </div>
@@ -953,11 +1066,11 @@
             Collections
           </h4>
           <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300">
-            <li><button onclick="selectCategoryAndOpenCatalog('Gift Hampers')" class="hover:text-pureRed transition-colors">Luxury Gift Hampers</button></li>
-            <li><button onclick="selectCategoryAndOpenCatalog('Watches')" class="hover:text-pureRed transition-colors">Chronograph Watches</button></li>
-            <li><button onclick="selectCategoryAndOpenCatalog('Perfumes')" class="hover:text-pureRed transition-colors">Signature Perfumes</button></li>
-            <li><button onclick="selectCategoryAndOpenCatalog('Gadgets')" class="hover:text-pureRed transition-colors">Smart Gadgets</button></li>
-            <li><button onclick="selectCategoryAndOpenCatalog('Leather')" class="hover:text-pureRed transition-colors">Executive Leather</button></li>
+            <li><button type="button" onclick="selectCategoryAndOpenCatalog('Gift Hampers')" class="hover:text-pureRed transition-colors">Luxury Gift Hampers</button></li>
+            <li><button type="button" onclick="selectCategoryAndOpenCatalog('Watches')" class="hover:text-pureRed transition-colors">Chronograph Watches</button></li>
+            <li><button type="button" onclick="selectCategoryAndOpenCatalog('Perfumes')" class="hover:text-pureRed transition-colors">Signature Perfumes</button></li>
+            <li><button type="button" onclick="selectCategoryAndOpenCatalog('Gadgets')" class="hover:text-pureRed transition-colors">Smart Gadgets</button></li>
+            <li><button type="button" onclick="selectCategoryAndOpenCatalog('Leather')" class="hover:text-pureRed transition-colors">Executive Leather</button></li>
           </ul>
         </div>
 
@@ -1001,7 +1114,7 @@
         <i class="fa-solid fa-cart-shopping text-pureRed text-lg"></i>
         <h3 class="font-black text-lg">Your Gift Cart</h3>
       </div>
-      <button onclick="closeCartModalByHash()" aria-label="Close Cart" class="w-9 h-9 rounded-xl bg-slateDark hover:bg-pureRed text-white flex items-center justify-center transition-colors shadow-sm">
+      <button type="button" onclick="closeCartModalByHash()" aria-label="Close Cart" class="w-9 h-9 rounded-xl bg-slateDark hover:bg-pureRed text-white flex items-center justify-center transition-colors shadow-sm">
         <i class="fa-solid fa-xmark text-base"></i>
       </button>
     </div>
@@ -1019,7 +1132,7 @@
         <span>Total Amount</span>
         <span id="cartDrawerTotal">Rs 0</span>
       </div>
-      <button onclick="initiateOrderPlacement()" class="w-full bg-pureRed hover:bg-darkRed text-white font-bold py-3.5 rounded-xl text-sm shadow-lg shadow-red-600/25 transition-all active:scale-95">
+      <button type="button" onclick="initiateOrderPlacement()" class="w-full bg-pureRed hover:bg-darkRed text-white font-bold py-3.5 rounded-xl text-sm shadow-lg shadow-red-600/25 transition-all active:scale-95">
         Place Order Now <i class="fa-solid fa-arrow-right ml-1.5"></i>
       </button>
     </div>
@@ -1034,7 +1147,7 @@
           <h3 class="font-black text-base sm:text-lg">HY <span class="text-pureRed">GIFTS</span> Member Portal</h3>
           <p id="authModalSubtitle" class="text-[11px] sm:text-xs text-gray-400">Sign in or create an account to place orders</p>
         </div>
-        <button onclick="closeAuthModalByHash()" aria-label="Close Member Portal" class="w-9 h-9 rounded-xl bg-slateDark hover:bg-pureRed text-white flex items-center justify-center transition-colors shrink-0 shadow-sm">
+        <button type="button" onclick="closeAuthModalByHash()" aria-label="Close Member Portal" class="w-9 h-9 rounded-xl bg-slateDark hover:bg-pureRed text-white flex items-center justify-center transition-colors shrink-0 shadow-sm">
           <i class="fa-solid fa-xmark text-base"></i>
         </button>
       </div>
@@ -1189,14 +1302,14 @@
         <div class="rounded-2xl border border-gray-200 bg-gray-50 p-4 space-y-2">
           <div class="font-extrabold text-sm text-charcoal"><i class="fa-solid fa-bell text-pureRed mr-2"></i>Order Notifications</div>
           <p class="text-xs text-gray-500">Enable notifications to receive order confirmation, dispatch and delivery updates on this device.</p>
-          <button id="hyEnablePushBtn" onclick="hyEnablePushNotifications()" class="w-full bg-pureRed hover:bg-darkRed text-white font-bold py-2.5 rounded-xl text-xs transition-colors">Enable Notifications</button>
+          <button type="button" id="hyEnablePushBtn" onclick="hyEnablePushNotifications()" class="w-full bg-pureRed hover:bg-darkRed text-white font-bold py-2.5 rounded-xl text-xs transition-colors">Enable Notifications</button>
           <p id="hyPushStatus" class="text-[11px] text-gray-500" aria-live="polite">Notifications are optional and require your permission.</p>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <a href="#/myorders" class="bg-charcoal hover:bg-slateDark text-white font-bold py-2.5 rounded-xl text-xs text-center flex items-center justify-center">
             My Orders
           </a>
-          <button onclick="handleLogout()" class="bg-red-50 hover:bg-pureRed text-pureRed hover:text-white border border-red-200 font-bold py-2.5 rounded-xl text-xs transition-colors">
+          <button type="button" onclick="handleLogout()" class="bg-red-50 hover:bg-pureRed text-pureRed hover:text-white border border-red-200 font-bold py-2.5 rounded-xl text-xs transition-colors">
             Sign Out
           </button>
         </div>
@@ -1213,7 +1326,7 @@
           <h3 class="font-black text-base">Write a Product Review</h3>
           <p id="reviewModalProductName" class="text-xs text-gray-400 truncate max-w-[240px]">Product</p>
         </div>
-        <button onclick="closeReviewModalByHash()" aria-label="Close Review Modal" class="w-9 h-9 rounded-xl bg-slateDark hover:bg-pureRed text-white flex items-center justify-center transition-colors shrink-0 shadow-sm">
+        <button type="button" onclick="closeReviewModalByHash()" aria-label="Close Review Modal" class="w-9 h-9 rounded-xl bg-slateDark hover:bg-pureRed text-white flex items-center justify-center transition-colors shrink-0 shadow-sm">
           <i class="fa-solid fa-xmark text-base"></i>
         </button>
       </div>
@@ -1251,7 +1364,7 @@
           <h3 class="font-black text-base">Customer Reviews</h3>
           <p id="viewReviewsProductTitle" class="text-xs text-gray-400 truncate max-w-[260px]">Product</p>
         </div>
-        <button onclick="closeViewReviewsModalByHash()" aria-label="Close Reviews Modal" class="w-9 h-9 rounded-xl bg-slateDark hover:bg-pureRed text-white flex items-center justify-center transition-colors shrink-0 shadow-sm">
+        <button type="button" onclick="closeViewReviewsModalByHash()" aria-label="Close Reviews Modal" class="w-9 h-9 rounded-xl bg-slateDark hover:bg-pureRed text-white flex items-center justify-center transition-colors shrink-0 shadow-sm">
           <i class="fa-solid fa-xmark text-base"></i>
         </button>
       </div>
@@ -1266,7 +1379,7 @@
     <div id="hyCheckoutBox">
       <div class="flex justify-between items-center border-b pb-3 mb-4">
         <div><p class="text-[10px] font-black tracking-widest text-pureRed">HY GIFTS CHECKOUT</p><h2 class="text-2xl font-black text-charcoal">Delivery Details</h2></div>
-        <button onclick="closeHYCheckoutByHash()" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center font-bold text-gray-500 hover:bg-pureRed hover:text-white transition-colors">✕</button>
+        <button type="button" onclick="closeHYCheckoutByHash()" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center font-bold text-gray-500 hover:bg-pureRed hover:text-white transition-colors">✕</button>
       </div>
       <form id="hyCheckoutForm" onsubmit="submitHYOrder(event)" class="space-y-3">
        <div class="hy-grid"><div><label class="hy-label">Full Name *</label><input class="hy-field" id="hyShipName" required></div><div><label class="hy-label">Phone Number *</label><input class="hy-field" id="hyShipPhone" required type="tel" pattern="03[0-9]{9}" placeholder="03XXXXXXXXX"></div></div>
@@ -1294,9 +1407,9 @@
       <p class="text-xs font-bold text-gray-500 mt-5">YOUR ORDER ID</p>
       <div id="hySuccessOrderId" class="text-2xl font-black text-pureRed my-2"></div>
       <div class="flex justify-center gap-2">
-        <button onclick="copyHYOrderId()" class="border border-pureRed text-pureRed rounded-lg px-4 py-2 text-xs font-bold hover:bg-pureRed hover:text-white transition-colors">Copy Order ID</button>
+        <button type="button" onclick="copyHYOrderId()" class="border border-pureRed text-pureRed rounded-lg px-4 py-2 text-xs font-bold hover:bg-pureRed hover:text-white transition-colors">Copy Order ID</button>
       </div>
-      <button onclick="finishHYOrderSuccess()" class="block w-full bg-pureRed text-white rounded-xl py-3 mt-5 font-bold shadow-md hover:bg-darkRed transition-colors">View My Orders</button>
+      <button type="button" onclick="finishHYOrderSuccess()" class="block w-full bg-pureRed text-white rounded-xl py-3 mt-5 font-bold shadow-md hover:bg-darkRed transition-colors">View My Orders</button>
     </div>
   </div>
 
@@ -1716,6 +1829,7 @@
               </div>
               <div class="grid grid-cols-2 gap-1.5">
                 <button
+                  type="button"
                   onclick="addItemToCart(${product.id})"
                   class="bg-charcoal hover:bg-slateDark text-white font-bold text-[11px] py-2 rounded-xl transition-colors active:scale-95"
                 >
@@ -1742,6 +1856,7 @@
         .map(
           (c) => `
           <button
+            type="button"
             onclick="currentHomeCategory='${c}'; renderHomeFilterPills(); renderHomeProductsGrid();"
             class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
               currentHomeCategory === c
@@ -1783,6 +1898,7 @@
         .map(
           (cat) => `
           <button
+            type="button"
             onclick="currentCatalogCategory='${cat}'; renderCatalogCategoryTabs(); renderCatalogGrid();"
             class="px-4 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border transition-all ${
               currentCatalogCategory === cat
@@ -1912,10 +2028,10 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-3">
-              <button onclick="addSingleProductConfiguredToCart(${product.id})" class="bg-charcoal hover:bg-slateDark text-white font-bold px-6 py-3.5 rounded-xl text-sm">
+              <button type="button" onclick="addSingleProductConfiguredToCart(${product.id})" class="bg-charcoal hover:bg-slateDark text-white font-bold px-6 py-3.5 rounded-xl text-sm">
                 <i class="fa-solid fa-cart-plus mr-1.5"></i> Add to Cart
               </button>
-              <button onclick="buySingleProductConfiguredNow(${product.id})" class="bg-pureRed hover:bg-darkRed text-white font-bold px-7 py-3.5 rounded-xl text-sm shadow-lg shadow-red-600/25">
+              <button type="button" onclick="buySingleProductConfiguredNow(${product.id})" class="bg-pureRed hover:bg-darkRed text-white font-bold px-7 py-3.5 rounded-xl text-sm shadow-lg shadow-red-600/25">
                 Buy Now
               </button>
               <a href="#/product/${product.id}/add-review" aria-label="Add a review" title="Add a review" class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-red-100 bg-red-50 text-pureRed hover:bg-pureRed hover:text-white hover:border-pureRed transition-all shadow-sm active:scale-95">
@@ -2267,12 +2383,12 @@
                 <h4 class="font-bold text-xs sm:text-sm text-charcoal truncate">${p.name}</h4>
                 <div class="text-xs font-black text-pureRed mt-0.5">Rs ${Number(p.price * item.qty).toLocaleString("en-PK")}</div>
                 <div class="flex items-center gap-2 mt-1.5">
-                  <button onclick="changeCartItemQty(${p.id}, -1)" class="w-6 h-6 rounded-md bg-gray-100 border border-gray-300 text-xs font-bold">-</button>
+                  <button type="button" onclick="changeCartItemQty(${p.id}, -1)" class="w-6 h-6 rounded-md bg-gray-100 border border-gray-300 text-xs font-bold">-</button>
                   <span class="text-xs font-extrabold">${item.qty}</span>
-                  <button onclick="changeCartItemQty(${p.id}, 1)" class="w-6 h-6 rounded-md bg-gray-100 border border-gray-300 text-xs font-bold">+</button>
+                  <button type="button" onclick="changeCartItemQty(${p.id}, 1)" class="w-6 h-6 rounded-md bg-gray-100 border border-gray-300 text-xs font-bold">+</button>
                 </div>
               </div>
-              <button onclick="changeCartItemQty(${p.id}, -${item.qty})" class="text-gray-400 hover:text-pureRed p-1">
+              <button type="button" onclick="changeCartItemQty(${p.id}, -${item.qty})" class="text-gray-400 hover:text-pureRed p-1">
                 <i class="fa-solid fa-trash text-xs"></i>
               </button>
             </div>
@@ -2808,6 +2924,3 @@
 
 </body>
 </html>
-```
-
-File ready hai! Aap isse download/use kar sakte hain. Sub-pages aur Auth Steps URL ke zariye dynamically switch honge.
