@@ -303,266 +303,8 @@
     // =========================================================================
     // 1. PRODUCT CATALOG DATA
     // =========================================================================
-    let PRODUCTS = [
-      {
-        id: 'hy-101',
-        title: 'Electric Double Barreled Gatling Gel Blaster Gun',
-        price: 14995,
-        oldPrice: 17500,
-        category: 'Guns & Shooters',
-        menuTags: ['Sale', 'New Arrival', 'Boy', 'Hobby', 'TC Tech', 'Trending Gifts'],
-        section: 'top',
-        rating: 4.9,
-        reviewsCount: 24,
-        badge: 'BESTSELLER',
-        image: 'https://images.unsplash.com/photo-1595590424283-b8f17842773f?auto=format&fit=crop&w=700&q=80',
-        features: [
-          'Ages 14+ High-Speed Motorized Action',
-          'Electric-Powered Rechargeable Battery Pack',
-          'Double Rotating Barrels with LED Muzzle Glow',
-          'Dual High-Capacity Water Gel Bullet Hoppers',
-          'Ergonomic Tactical Grip for Precision Control'
-        ],
-        description: 'Dominate outdoor battles with the HY Gifts Electric Double Barreled Gatling Gel Blaster Gun. Engineered with twin motorized rotating barrels, luminous night-light effects, and dual translucent hoppers for non-stop excitement.',
-        reviews: [
-          { user: 'Hamza Tariq', rating: 5, date: '2 days ago', comment: 'Heavy build quality and super fast firing rate! My younger brother loved this gift.' },
-          { user: 'Usman Sheikh', rating: 5, date: '1 week ago', comment: 'Delivered in Lahore within 24 hours. Exact same as shown in photos.' }
-        ]
-      },
-      {
-        id: 'hy-102',
-        title: 'Electric Tornado Double Barreled Gel Blaster Red Edition',
-        price: 14995,
-        oldPrice: 16999,
-        category: 'Guns & Shooters',
-        menuTags: ['Sale', 'Boy', 'Hobby', 'TC Tech'],
-        section: 'top',
-        rating: 4.8,
-        reviewsCount: 18,
-        badge: 'LIMITED',
-        image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=80',
-        features: [
-          'Ages 14+ Crimson & Jet Black Collector Finish',
-          'High-Torque Dual Motor Gearbox',
-          'Includes Protective Goggles & 10,000 Gel Beads',
-          'USB Fast Charging Cable Included'
-        ],
-        description: 'Signature HY Gifts Red & Black Tornado Edition Gatling Blaster. Features rapid continuous fire, detachable shoulder strap, and eco-friendly biodegradable gel ammo.',
-        reviews: [
-          { user: 'Bilal Ahmed', rating: 5, date: '4 days ago', comment: 'The red and black finish looks insane in person.' }
-        ]
-      },
-      {
-        id: 'hy-103',
-        title: '2.4G Electric Mini Remote & Gesture Induction Drift Car',
-        price: 3999,
-        oldPrice: 4999,
-        category: 'Flying & RC',
-        menuTags: ['New Arrival', 'Boy', 'TC Tech', 'Type Of Toy'],
-        section: 'top',
-        rating: 4.7,
-        reviewsCount: 41,
-        badge: 'HOT',
-        image: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&w=700&q=80',
-        features: [
-          'Dual Mode: 2.4GHz Wireless Remote + Hand Gesture Sensor',
-          '360-Degree Spin & Lateral Stunt Tires',
-          'Rechargeable Lithium Battery Included',
-          'Shock-Absorbing All-Terrain Wheels'
-        ],
-        description: 'Control every drift with either the precision 2.4G controller or a wave of your hand. Built for high-speed indoor and outdoor stunts.',
-        reviews: [
-          { user: 'Ayesha Khan', rating: 5, date: '5 days ago', comment: 'Bought for my nephew’s birthday, works smoothly on carpet and tiles.' }
-        ]
-      },
-      {
-        id: 'hy-104',
-        title: 'Kids Card Reader Early Learning Talking Machine',
-        price: 4995,
-        oldPrice: 5800,
-        category: 'Education & Learning',
-        menuTags: ['New Arrival', 'Baby', 'Education & Learning', 'Type Of Toy'],
-        section: 'newArrival',
-        rating: 4.9,
-        reviewsCount: 33,
-        badge: 'NEW',
-        image: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=700&q=80',
-        features: [
-          '112 Double-Sided Interactive Flash Cards (224 Words)',
-          'Screen-Free Montessori Pronunciation & Sound Effects',
-          'Built-in Rechargeable Battery (4 Hours Playtime)',
-          'Includes Animals, Vehicles, Foods, Colors & Shapes'
-        ],
-        description: 'Boost early vocabulary and speech development without screen time. Simply insert any illustrated card and hear clear pronunciation plus realistic sound effects.',
-        reviews: [
-          { user: 'Dr. Sana Mir', rating: 5, date: '1 week ago', comment: 'Best educational gift for toddlers. Zero screen time and super engaging.' }
-        ]
-      },
-      {
-        id: 'hy-105',
-        title: 'Wooden 0-9 Thick Numbers & Math Symbols Board',
-        price: 699,
-        oldPrice: 950,
-        category: 'Education & Learning',
-        menuTags: ['New Arrival', 'Baby', 'Education & Learning', '999', 'Essentials'],
-        section: 'newArrival',
-        rating: 4.8,
-        reviewsCount: 52,
-        badge: 'UNDER 999',
-        image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=700&q=80',
-        features: [
-          'Non-Toxic Water-Based Vibrant Paint',
-          'Extra-Thick Chunky Wooden Pieces Easy for Small Hands',
-          'Includes 0-9 Digits Plus +, -, ×, ÷, = Symbols',
-          'Smooth Rounded Splinter-Free Edges'
-        ],
-        description: 'Classic Montessori wooden number puzzle board designed to teach counting, color recognition, and basic arithmetic.',
-        reviews: []
-      },
-      {
-        id: 'hy-106',
-        title: 'Wooden ABC Thick Alphabets 3D Puzzle Board',
-        price: 699,
-        oldPrice: 950,
-        category: 'Education & Learning',
-        menuTags: ['New Arrival', 'Baby', 'Education & Learning', '999', 'Essentials'],
-        section: 'newArrival',
-        rating: 4.9,
-        reviewsCount: 47,
-        badge: 'UNDER 999',
-        image: 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=700&q=80',
-        features: [
-          '26 Raised 3D Uppercase Wooden Letters',
-          'Develops Fine Motor Skills & Letter Recognition',
-          'Durable Natural Basswood Construction'
-        ],
-        description: 'Bright, tactile 3D alphabet board that helps kids master A-Z letters through hands-on play.',
-        reviews: []
-      },
-      {
-        id: 'hy-107',
-        title: 'Wooden A-Z Illustrated Animals & Alphabets Board',
-        price: 550,
-        oldPrice: 799,
-        category: 'Education & Learning',
-        menuTags: ['New Arrival', 'Baby', 'Education & Learning', '999', 'Stock Clearance'],
-        section: 'newArrival',
-        rating: 4.6,
-        reviewsCount: 19,
-        badge: 'VALUE PICK',
-        image: 'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=700&q=80',
-        features: [
-          'Illustrated Object Under Every Letter Slot',
-          'Lightweight & Travel-Friendly Learning Board',
-          'Safe Non-Toxic Finish for Ages 2+'
-        ],
-        description: 'Every letter reveals a matching illustrated word underneath, reinforcing phonetic association for early learners.',
-        reviews: []
-      },
-      {
-        id: 'hy-108',
-        title: '1Pc Kids Pro Inflatable Sports Soccer Ball',
-        price: 899,
-        oldPrice: 1200,
-        category: 'Sports & Outdoor',
-        menuTags: ['New Arrival', 'Boy', 'Girl', 'TC Sports Arena', '999'],
-        section: 'newArrival',
-        rating: 4.7,
-        reviewsCount: 29,
-        badge: 'SPORTS',
-        image: 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=700&q=80',
-        features: [
-          'Soft-Touch Cushioned Synthetic Leather',
-          'High-Bounce All-Weather Bladder',
-          'Lightweight Design Ideal for Indoor & Park Play'
-        ],
-        description: 'Durable lightweight sports ball built for energetic backyard matches and safe indoor play.',
-        reviews: []
-      },
-      {
-        id: 'hy-109',
-        title: '7Pcs Kitty Sunglasses & Hair Accessories Gift Box',
-        price: 899,
-        oldPrice: 1299,
-        category: 'Gifts For Girls',
-        menuTags: ['New Arrival', 'Girl', '999', 'Essentials'],
-        section: 'girls',
-        rating: 4.9,
-        reviewsCount: 64,
-        badge: 'GIFT SET',
-        image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80',
-        features: [
-          'UV400 Protective Cute Kitty Frame Sunglasses',
-          'Includes 6 Matching Clips, Hair Ties & Mini Case',
-          'Ready-to-Gift Presentation Packaging'
-        ],
-        description: 'A complete 7-piece fashion accessory bundle packaged as an adorable birthday or Eid gift for girls.',
-        reviews: []
-      },
-      {
-        id: 'hy-110',
-        title: '7Pcs Melody Sunglasses & Hair Clip Collector Set',
-        price: 899,
-        oldPrice: 1299,
-        category: 'Gifts For Girls',
-        menuTags: ['New Arrival', 'Girl', '999', 'Sale'],
-        section: 'girls',
-        rating: 4.8,
-        reviewsCount: 38,
-        badge: 'TRENDING',
-        image: 'https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=700&q=80',
-        features: [
-          'Shatter-Resistant Polycarbonate Lenses',
-          'Includes Matching Ribbon Clips & Elastic Bands',
-          'Ultra-Lightweight Comfort Fit for Kids'
-        ],
-        description: 'Stylish sunglasses paired with 6 coordinating hair accessories—an instant favorite birthday return gift.',
-        reviews: []
-      },
-      {
-        id: 'hy-111',
-        title: '7Pcs Kuromi Edition Sunglasses & Accessories Kit',
-        price: 899,
-        oldPrice: 1299,
-        category: 'Gifts For Girls',
-        menuTags: ['Girl', '999', 'Hobby'],
-        section: 'girls',
-        rating: 4.9,
-        reviewsCount: 44,
-        badge: 'POPULAR',
-        image: 'https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&w=700&q=80',
-        features: [
-          'Iconic Character Styling with UV Protection',
-          'Complete 7-Piece Styling Set',
-          'Durable Hinge & Soft Nose Pads'
-        ],
-        description: 'Trendy character sunglasses and matching accessories set curated by HY Gifts.',
-        reviews: []
-      },
-      {
-        id: 'hy-112',
-        title: '3D Levitating Crystal Moon Night Lamp Gift Edition',
-        price: 3499,
-        oldPrice: 4500,
-        category: 'Luxury Gifts',
-        menuTags: ['Sale', 'New Arrival', 'Girl', 'Hobby', 'TC Tech', 'Brands'],
-        section: 'girls',
-        rating: 5.0,
-        reviewsCount: 71,
-        badge: 'PREMIUM GIFT',
-        image: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=80',
-        features: [
-          '16 RGB Touch & Remote-Controlled Ambient Colors',
-          'Solid Wooden Display Stand Included',
-          'USB Rechargeable Long-Lasting Battery',
-          'Luxury HY Gifts Ribbon Box Packaging'
-        ],
-        description: 'A mesmerizing 3D-printed lunar lamp that adds warm celestial glow to any bedroom or desk. Ideal anniversary, birthday, or wedding gift.',
-        reviews: [
-          { user: 'Zainab Raza', rating: 5, date: '3 days ago', comment: 'Packaging was 10/10! Gifted this to my best friend and she was blown away.' }
-        ]
-      }
-    ];
+    let PRODUCTS = [];
+    let PRODUCTS_LOADING = true;
 
     const MENU_CATEGORIES = [
       'Sale',
@@ -628,19 +370,16 @@
 
     // LIVE GOOGLE SHEETS DATABASE CONNECTION
     // Products are read from the Apps Script Web App. If the sheet is empty or
-    // temporarily unavailable, the built-in catalog remains as a safe fallback.
-    const HY_GIFTS_API_URL = 'https://script.google.com/macros/s/AKfycbyTPk8p8vYETxZalJ_M6jdXh0tIQ_Tz74r3zfp-2QLO3rroMnxLx1z3OTTsRAMPf16QCA/exec';
+    // temporarily unavailable, no demo catalog is shown.
+    const HY_GIFTS_API_URL = 'https://script.google.com/macros/s/AKfycbzFLVxKRSS0kGjE2YN4Q7azxXz-bBne1nfyxzGq3nemNmZ7WvynM0G5EBvXDvkI7DP1TQ/exec';
 
     function normalizeSheetProduct(row, index) {
       const tagsRaw = row.MenuTags ?? row.menuTags ?? row.Tags ?? '';
       const tags = Array.isArray(tagsRaw) ? tagsRaw : String(tagsRaw).split(/[,;|]/).map(x => x.trim()).filter(Boolean);
       const rawSection = String(row.Section ?? row.section ?? '').trim();
-      const sectionSlug = rawSection.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-      const hasNewArrivalTag = tags.some(t => String(t).trim().toLowerCase() === 'new arrival');
-      const hasGirlsTag = tags.some(t => ['girl', 'girls'].includes(String(t).trim().toLowerCase()));
-      const section = ['new arrival','newarrival'].includes(sectionSlug) || (!rawSection && hasNewArrivalTag) ? 'newArrival'
-        : sectionSlug === 'girls' || sectionSlug === 'girl' || (!rawSection && hasGirlsTag) ? 'girls'
-        : rawSection;
+      // Home sections are named only by the Section column in Google Sheets.
+      // MenuTags such as 'New Arrival' or 'Girl' never create hardcoded sections.
+      const section = rawSection;
       const featuresRaw = row.Features ?? row.features ?? '';
       const features = Array.isArray(featuresRaw) ? featuresRaw
         : String(featuresRaw).split(/\s*\|\s*|\s*;\s*/).map(x => x.trim()).filter(Boolean);
@@ -668,28 +407,32 @@
     }
 
     async function loadProductsFromGoogleSheets() {
+      PRODUCTS_LOADING = true;
+      renderApp();
       try {
         const response = await fetch(HY_GIFTS_API_URL + '?action=getProducts&ts=' + Date.now(), { method: 'GET', cache: 'no-store' });
         if (!response.ok) throw new Error('Google Sheets API HTTP ' + response.status);
         const payload = await response.json();
-        if (payload && payload.ok && Array.isArray(payload.products) && payload.products.length) {
-          const seen = new Set();
-          PRODUCTS = payload.products.map(normalizeSheetProduct).filter(p => {
-            if (!p.title || p.price < 0) return false;
-            const key = String(p.id || '').trim().toLowerCase() || String(p.title).trim().toLowerCase();
-            if (seen.has(key)) return false;
-            seen.add(key);
-            return true;
-          });
-          renderApp();
-          console.info('HY Gifts: loaded ' + PRODUCTS.length + ' unique live products from Google Sheets.');
-        } else if (payload && payload.ok) {
-          console.info('HY Gifts: Products sheet is currently empty; showing the built-in catalog until products are added.');
-        } else {
-          throw new Error((payload && payload.error) || 'Invalid API response');
+        if (!payload || payload.ok !== true || !Array.isArray(payload.products)) {
+          throw new Error((payload && payload.error) || 'Invalid Google Sheets response');
         }
+        const seen = new Set();
+        PRODUCTS = payload.products.map(normalizeSheetProduct).filter(p => {
+          if (!p.title || !p.id || p.price < 0) return false;
+          const key = String(p.id).trim().toLowerCase();
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+        console.info('HY Gifts: loaded ' + PRODUCTS.length + ' live products from Google Sheets.');
       } catch (error) {
-        console.warn('HY Gifts live products could not be loaded; using built-in catalog.', error);
+        // Fail closed: do not show the old embedded/demo catalog if the API fails.
+        PRODUCTS = [];
+        console.error('HY Gifts live products could not be loaded:', error);
+        showToast('Products load nahi ho sake. Please refresh karein.');
+      } finally {
+        PRODUCTS_LOADING = false;
+        renderApp();
       }
     }
 
@@ -1029,7 +772,7 @@
       const opening = wrap.classList.contains('hidden');
       wrap.classList.toggle('hidden', !opening);
       if (spacer) spacer.classList.toggle('hidden', opening);
-      if (btn) btn.classList.toggle('hidden', opening);
+      if (btn) btn.classList.remove('hidden');
       if (opening && input) { input.focus(); input.value = state.searchQuery || ''; }
     }
     function submitMobileHomeSearch() {
@@ -1301,9 +1044,7 @@
       // Keep each product visible only once; users can swipe the ticker horizontally.
       const marqueeLoopItems = tickerItems;
 
-      const newArrivals = PRODUCTS.filter(p => p.section === 'newArrival');
-      const girlsGifts = PRODUCTS.filter(p => p.section === 'girls');
-      const extraSections = [...new Set(PRODUCTS.map(p => String(p.section || '').trim()).filter(section => section && !['top','newArrival','girls','Unassigned'].includes(section)))];
+      const extraSections = [...new Set(PRODUCTS.map(p => String(p.section || '').trim()).filter(Boolean))];
 
       return `
         <div class="screen-animate px-4 md:px-8 pt-3 md:pt-6 pb-8 space-y-6 md:space-y-9">
@@ -1401,33 +1142,11 @@
             </div>
           </section>
 
-          <!-- NEW ARRIVAL SECTION -->
-          <section>
-            <div class="flex items-center justify-between mb-3.5">
-              <h2 class="text-[17px] md:text-[20px] font-extrabold text-hyblack-900 tracking-tight">New Arrival</h2>
-              <button onclick="navigateTo('products', { category: 'New Arrival' })" class="text-[12px] md:text-[13px] font-bold text-hyred-600 hover:text-hyred-700 flex items-center gap-0.5">
-                See All
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
-              ${newArrivals.map(p => renderProductCard(p)).join('')}
-            </div>
-          </section>
-
-          <!-- GIFTS & TOYS FOR GIRLS SECTION -->
-          <section>
-            <div class="flex items-center justify-between mb-3.5">
-              <h2 class="text-[17px] md:text-[20px] font-extrabold text-hyblack-900 tracking-tight">Gifts &amp; Toys For Girls</h2>
-              <button onclick="navigateTo('products', { category: 'Girl' })" class="text-[12px] md:text-[13px] font-bold text-hyred-600 hover:text-hyred-700 flex items-center gap-0.5">
-                See All
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
-              ${girlsGifts.map(p => renderProductCard(p)).join('')}
-            </div>
-          </section>
+          ${PRODUCTS_LOADING ? `
+            <section class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5" aria-label="Loading products">
+              ${Array.from({length:4},()=>`<div class="rounded-2xl bg-white border border-gray-100 overflow-hidden shadow-sm animate-pulse"><div class="aspect-square bg-gray-100"></div><div class="p-3 space-y-2"><div class="h-3 bg-gray-100 rounded w-4/5"></div><div class="h-3 bg-gray-100 rounded w-2/5"></div><div class="h-8 bg-gray-100 rounded mt-3"></div></div></div>`).join('')}
+            </section>
+          ` : ''}
 
           ${extraSections.map(sectionName => {
             const sectionProducts = PRODUCTS.filter(p => p.section === sectionName);
