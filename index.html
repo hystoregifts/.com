@@ -345,11 +345,9 @@
       productsSortBy: 'featured',
       searchQuery: '',
       trackOrderQuery: '',
-      cart: [
-        { productId: 'hy-101', qty: 1 }
-      ],
+      cart: [],
       orderNote: '',
-      paymentMethod: 'bank',
+      paymentMethod: 'cod',
       billingSame: true,
       promoCode: '',
       promoDiscountPercent: 0,
@@ -361,7 +359,11 @@
         name: '',
         phone: '',
         address: '',
-        city: ''
+        city: '',
+        district: '',
+        province: '',
+        postalCode: '',
+        addresses: []
       },
       alerts: [],
       orders: [],
@@ -424,6 +426,10 @@
           seen.add(key);
           return true;
         });
+        // Drop any stale demo-product cart rows left in browser storage.
+        const liveProductIds = new Set(PRODUCTS.map(p => p.id));
+        state.cart = (Array.isArray(state.cart) ? state.cart : []).filter(item => liveProductIds.has(item.productId) && Number(item.qty) > 0);
+        saveState();
         console.info('HY Gifts: loaded ' + PRODUCTS.length + ' live products from Google Sheets.');
       } catch (error) {
         // Fail closed: do not show the old embedded/demo catalog if the API fails.
@@ -493,6 +499,7 @@
         if (saved) {
           const parsed = JSON.parse(saved);
           const merged = { ...defaultState, ...parsed };
+          if (!['cod','online'].includes(merged.paymentMethod)) merged.paymentMethod = 'cod';
           merged.orders = Array.isArray(merged.orders) ? merged.orders.filter(o => !['HY-84920','HY-84815'].includes(String(o.id || '').toUpperCase())) : [];
           if (!merged.trackOrderQuery || ['HY-84920','HY-84815'].includes(String(merged.trackOrderQuery).toUpperCase())) merged.trackOrderQuery = '';
           return merged;
@@ -514,6 +521,8 @@
     // =========================================================================
     // 3. HELPER UTILITIES (Formatting, Circular Brand Logo, Product Visuals, Toasts)
     // =========================================================================
+    function escapeHtml(value) { return String(value ?? '').replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch])); }
+
     function formatRs(amount) {
       return 'Rs. ' + Number(amount).toLocaleString('en-PK', {
         minimumFractionDigits: 2,
@@ -731,12 +740,10 @@
     }
 
     function buyNow(productId, qty = 1) {
-      const existing = state.cart.find(item => item.productId === productId);
-      if (!existing) {
-        state.cart.push({ productId, qty });
-      } else {
-        existing.qty = qty;
-      }
+      const product = PRODUCTS.find(p => String(p.id) === String(productId));
+      if (!product) { showToast('This product is not available right now. Please refresh.'); return; }
+      // Buy Now should check out only the selected live product.
+      state.cart = [{ productId: product.id, qty: Math.max(1, Number(qty) || 1) }];
       saveState();
       navigateTo('checkout');
     }
@@ -1419,10 +1426,12 @@
         const submit = form?.querySelector('button[type="submit"]');
         if (submit) { submit.disabled = true; submit.textContent = 'Submitting...'; }
         try {
-          await postToGoogleSheets({action:'submitReview',productId:product.id,productTitle:product.title,customerName:name,rating:5,comment});
-          product.reviews.unshift({ user:name, rating:5, date:'Just now', comment });
-          product.reviewsCount += 1;
-          showToast('Thank you! Your review has been saved.');
+          const savedReview = await postToGoogleSheets({action:'submitReview',productId:product.id,productTitle:product.title,customerName:name,rating:5,comment});
+          if (!savedReview || !savedReview.reviewId) throw new Error('Review save confirmation was not received.');
+          showToast('Thank you! Your review has been saved to Google Sheets.');
+          // Re-fetch from the database so the visible review is the persisted record.
+          await loadProductsFromGoogleSheets();
+          state.selectedProductId = productId;
           renderMain();
         } catch(err) {
           showToast(err.message || 'Review could not be saved. Please try again.');
@@ -1559,6 +1568,14 @@
       `;
     }
 
+    // Pakistan city/district directory (GPO-level postal codes; customer can still enter another locality).
+    const HY_PAK_CITIES = [
+      ['Lahore','Lahore','Punjab','54000'],['Faisalabad','Faisalabad','Punjab','38000'],['Rawalpindi','Rawalpindi','Punjab','46000'],['Multan','Multan','Punjab','60000'],['Gujranwala','Gujranwala','Punjab','52250'],['Sialkot','Sialkot','Punjab','51310'],['Gujrat','Gujrat','Punjab','50700'],['Mandi Bahauddin','Mandi Bahauddin','Punjab','50400'],['Phalia','Mandi Bahauddin','Punjab','50430'],['Malakwal','Mandi Bahauddin','Punjab','50530'],['Hafizabad','Hafizabad','Punjab','52110'],['Sheikhupura','Sheikhupura','Punjab','39350'],['Kasur','Kasur','Punjab','55050'],['Okara','Okara','Punjab','56300'],['Sahiwal','Sahiwal','Punjab','57000'],['Chiniot','Chiniot','Punjab','35400'],['Jhang','Jhang','Punjab','35200'],['Toba Tek Singh','Toba Tek Singh','Punjab','36050'],['Sargodha','Sargodha','Punjab','40100'],['Khushab','Khushab','Punjab','41000'],['Mianwali','Mianwali','Punjab','42200'],['Bhakkar','Bhakkar','Punjab','30000'],['Attock','Attock','Punjab','43600'],['Jhelum','Jhelum','Punjab','49600'],['Chakwal','Chakwal','Punjab','48800'],['Murree','Rawalpindi','Punjab','47150'],['Bahawalpur','Bahawalpur','Punjab','63100'],['Rahim Yar Khan','Rahim Yar Khan','Punjab','64200'],['Dera Ghazi Khan','Dera Ghazi Khan','Punjab','32200'],['Muzaffargarh','Muzaffargarh','Punjab','34200'],['Khanewal','Khanewal','Punjab','58150'],['Vehari','Vehari','Punjab','61100'],['Layyah','Layyah','Punjab','31200'],['Lodhran','Lodhran','Punjab','59320'],['Pakpattan','Pakpattan','Punjab','57400'],['Rajanpur','Rajanpur','Punjab','33500'],['Karachi','Karachi','Sindh','74000'],['Hyderabad','Hyderabad','Sindh','71000'],['Sukkur','Sukkur','Sindh','65200'],['Larkana','Larkana','Sindh','77150'],['Nawabshah','Shaheed Benazirabad','Sindh','67450'],['Mirpur Khas','Mirpur Khas','Sindh','69000'],['Jacobabad','Jacobabad','Sindh','79000'],['Shikarpur','Shikarpur','Sindh','78100'],['Khairpur','Khairpur','Sindh','66020'],['Dadu','Dadu','Sindh','76200'],['Thatta','Thatta','Sindh','73130'],['Badin','Badin','Sindh','72200'],['Peshawar','Peshawar','Khyber Pakhtunkhwa','25000'],['Mardan','Mardan','Khyber Pakhtunkhwa','23200'],['Abbottabad','Abbottabad','Khyber Pakhtunkhwa','22010'],['Swat','Swat','Khyber Pakhtunkhwa','19200'],['Mingora','Swat','Khyber Pakhtunkhwa','19130'],['Kohat','Kohat','Khyber Pakhtunkhwa','26000'],['Bannu','Bannu','Khyber Pakhtunkhwa','28100'],['Dera Ismail Khan','Dera Ismail Khan','Khyber Pakhtunkhwa','29050'],['Nowshera','Nowshera','Khyber Pakhtunkhwa','24100'],['Charsadda','Charsadda','Khyber Pakhtunkhwa','24420'],['Mansehra','Mansehra','Khyber Pakhtunkhwa','21300'],['Haripur','Haripur','Khyber Pakhtunkhwa','22620'],['Quetta','Quetta','Balochistan','87300'],['Gwadar','Gwadar','Balochistan','91200'],['Turbat','Kech','Balochistan','92600'],['Khuzdar','Khuzdar','Balochistan','89100'],['Sibi','Sibi','Balochistan','82000'],['Zhob','Zhob','Balochistan','85200'],['Islamabad','Islamabad','Federal Capital','44000'],['Muzaffarabad','Muzaffarabad','Azad Jammu & Kashmir','13100'],['Mirpur AJK','Mirpur','Azad Jammu & Kashmir','10250'],['Kotli','Kotli','Azad Jammu & Kashmir','11100'],['Gilgit','Gilgit','Gilgit-Baltistan','15100'],['Skardu','Skardu','Gilgit-Baltistan','16100']
+    ];
+    function hyCityOptions(selected='') { return '<option value="">Select city / town</option>'+HY_PAK_CITIES.map(c=>`<option value="${c[0]}" ${selected===c[0]?'selected':''} data-district="${c[1]}" data-province="${c[2]}" data-postal="${c[3]}">${c[0]} — ${c[1]} District, ${c[2]}</option>`).join('')+'<option value="Other">Other city / town (enter manually)</option>'; }
+    function hyCityChanged(){const sel=document.getElementById('checkout-city');const opt=sel?.selectedOptions?.[0];if(!opt)return;const district=document.getElementById('checkout-district');const postal=document.getElementById('checkout-postal');const province=document.getElementById('checkout-province');const other=document.getElementById('checkout-other-city');if(other){other.style.display=opt.value==='Other'?'block':'none';other.required=opt.value==='Other';}if(district&&opt.value!=='Other')district.value=opt.dataset.district||'';if(postal&&opt.dataset.postal)postal.value=opt.dataset.postal;if(province&&opt.value!=='Other')province.value=opt.dataset.province||'';const provinceValue=(province?.value||opt.dataset.province||'').trim();const isPunjab=provinceValue.toLowerCase()==='punjab';const fee=state.paymentMethod==='cod'?(isPunjab?250:500):0;const shipping=document.getElementById('checkout-shipping-rate');if(shipping)shipping.textContent=state.paymentMethod==='cod'?(isPunjab?'Rs. 250':'Rs. 500'):'No COD fee';const total=document.getElementById('checkout-total-value');if(total){const sub=getCartSubtotal();const promo=state.promoDiscountPercent>0?sub*(state.promoDiscountPercent/100):0;total.textContent=formatRs(Math.max(0,sub-promo+fee));}}
+    function hyReceiptToBase64(file){return new Promise((resolve,reject)=>{if(!file)return resolve(null);if(file.size>4*1024*1024)return reject(new Error('Receipt must be 4MB or smaller.'));const r=new FileReader();r.onload=()=>resolve({name:file.name,mimeType:file.type||'image/jpeg',base64:String(r.result).split(',')[1]||''});r.onerror=()=>reject(new Error('Could not read receipt file.'));r.readAsDataURL(file);});}
+
     // --- SCREEN 5: CHECKOUT SCREEN ---
     function renderCheckoutScreen() {
       const subtotal = getCartSubtotal();
@@ -1567,7 +1584,9 @@
 
       const bankDiscount = state.paymentMethod === 'bank' ? subtotal * 0.05 : 0;
       const promoDiscount = state.promoDiscountPercent > 0 ? subtotal * (state.promoDiscountPercent / 100) : 0;
-      const finalTotal = Math.max(0, subtotal - bankDiscount - promoDiscount);
+      const selectedCity = HY_PAK_CITIES.find(c => c[0] === (state.user.city || '')) || null;
+      const estimatedShipping = state.paymentMethod === 'cod' ? (selectedCity && selectedCity[2] === 'Punjab' ? 250 : 500) : 0;
+      const finalTotal = Math.max(0, subtotal - bankDiscount - promoDiscount + estimatedShipping);
 
       return `
         <div class="screen-animate px-4 md:px-8 pt-3 md:pt-6 pb-12 max-w-[680px] mx-auto space-y-5">
@@ -1588,14 +1607,17 @@
                 </select>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                <input id="checkout-first-name" type="text" required placeholder="First name" value="${state.user.isLoggedIn ? 'HY' : ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
-                <input id="checkout-last-name" type="text" required placeholder="Last name" value="${state.user.isLoggedIn ? 'Customer' : ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
+                <input id="checkout-first-name" type="text" required placeholder="First name" value="${state.user.isLoggedIn ? escapeHtml((state.user.name || '').trim().split(/\s+/)[0] || '') : ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
+                <input id="checkout-last-name" type="text" required placeholder="Last name" value="${state.user.isLoggedIn ? escapeHtml((state.user.name || '').trim().split(/\s+/).slice(1).join(' ')) : ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
               </div>
-              <input id="checkout-address" type="text" required placeholder="Address" value="${state.user.isLoggedIn ? state.user.address : ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
+              <input id="checkout-address" type="text" required placeholder="Address" value="${state.user.isLoggedIn ? escapeHtml(state.user.address || '') : ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
               <input type="text" placeholder="Apartment, suite, etc. (optional)" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
               <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                <input id="checkout-city" type="text" required placeholder="City" value="${state.user.isLoggedIn ? state.user.city : ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
-                <input id="checkout-postal" type="text" placeholder="Postal code (optional)" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
+                <select id="checkout-city" required onchange="hyCityChanged()" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900">${hyCityOptions(state.user.city || '')}</select>
+                <input id="checkout-other-city" type="text" placeholder="Enter your city / town" style="display:none" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900" />
+                <input id="checkout-district" type="text" required placeholder="District" value="${state.user.district || ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900" />
+                <input id="checkout-province" type="text" required onchange="hyCityChanged()" placeholder="Province / Region" value="${state.user.province || ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900" />
+                <input id="checkout-postal" type="text" required placeholder="Postal code" value="${state.user.postalCode || ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900" />
               </div>
               <input id="checkout-phone" type="tel" required placeholder="Phone (e.g. 0300-1234567)" value="${state.user.isLoggedIn ? state.user.phone : ''}" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold text-hyblack-900 focus:outline-none focus:border-hyred-600" />
             </div>
@@ -1603,11 +1625,8 @@
             <div class="space-y-2">
               <h2 class="text-[15px] font-extrabold text-hyblack-900">Shipping method</h2>
               <div class="bg-hyred-50/40 border-2 border-hyred-600 rounded-xl px-3.5 py-3 flex items-center justify-between">
-                <span class="text-xs font-bold text-hyblack-900">Flat Rate</span>
-                <div class="text-right">
-                  <span class="block text-[10px] text-gray-400 line-through">Rs 195.00</span>
-                  <span class="text-xs font-extrabold text-hyblack-900">FREE</span>
-                </div>
+                <span class="text-xs font-bold text-hyblack-900">${state.paymentMethod==='cod'?'Cash on Delivery shipping':'Online payment shipping'}</span>
+                <span id="checkout-shipping-rate" class="text-xs font-extrabold text-hyblack-900">${state.paymentMethod==='cod'?'Select city':'No COD fee'}</span>
               </div>
             </div>
 
@@ -1619,58 +1638,21 @@
 
               <div class="bg-white rounded-xl border border-gray-200 overflow-hidden divide-y divide-gray-200">
                 <label onclick="setCheckoutPayment('cod')" class="flex items-center gap-3 px-3.5 py-3.5 cursor-pointer ${state.paymentMethod === 'cod' ? 'bg-hyred-50/30' : ''}">
-                  <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center ${state.paymentMethod === 'cod' ? 'border-hyred-600' : 'border-gray-300'}">
-                    ${state.paymentMethod === 'cod' ? '<span class="w-2 h-2 rounded-full bg-hyred-600"></span>' : ''}
-                  </span>
+                  <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center ${state.paymentMethod === 'cod' ? 'border-hyred-600' : 'border-gray-300'}">${state.paymentMethod === 'cod' ? '<span class="w-2 h-2 rounded-full bg-hyred-600"></span>' : ''}</span>
                   <span class="text-xs font-bold text-hyblack-900">Cash on Delivery (COD)</span>
                 </label>
-
-                <label onclick="setCheckoutPayment('payfast')" class="flex items-center justify-between gap-2 px-3.5 py-3.5 cursor-pointer ${state.paymentMethod === 'payfast' ? 'bg-hyred-50/30' : ''}">
-                  <div class="flex items-center gap-3">
-                    <span class="w-4 h-4 rounded-full border-2 shrink-0 flex items-center justify-center ${state.paymentMethod === 'payfast' ? 'border-hyred-600' : 'border-gray-300'}">
-                      ${state.paymentMethod === 'payfast' ? '<span class="w-2 h-2 rounded-full bg-hyred-600"></span>' : ''}
-                    </span>
-                    <span class="text-xs font-bold text-hyblack-900">PAYFAST (Debit/Credit/Wallet)</span>
-                  </div>
-                  <div class="flex items-center gap-1 shrink-0">
-                    <span class="px-1.5 py-0.5 rounded bg-hyblack-900 text-white text-[9px] font-extrabold">VISA</span>
-                    <span class="px-1.5 py-0.5 rounded bg-hyred-600 text-white text-[9px] font-extrabold">MC</span>
-                  </div>
+                <label onclick="setCheckoutPayment('online')" class="flex items-center gap-3 px-3.5 py-3.5 cursor-pointer ${state.paymentMethod === 'online' ? 'bg-hyred-50/30' : ''}">
+                  <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center ${state.paymentMethod === 'online' ? 'border-hyred-600' : 'border-gray-300'}">${state.paymentMethod === 'online' ? '<span class="w-2 h-2 rounded-full bg-hyred-600"></span>' : ''}</span>
+                  <span class="text-xs font-bold text-hyblack-900">Online Payment — EasyPaisa</span>
                 </label>
-
-                <div>
-                  <label onclick="setCheckoutPayment('bank')" class="flex items-center gap-3 px-3.5 py-3.5 cursor-pointer ${state.paymentMethod === 'bank' ? 'bg-hyred-50/40 border-b border-hyred-600/20' : ''}">
-                    <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center ${state.paymentMethod === 'bank' ? 'border-hyred-600' : 'border-gray-300'}">
-                      ${state.paymentMethod === 'bank' ? '<span class="w-2 h-2 rounded-full bg-hyred-600"></span>' : ''}
-                    </span>
-                    <span class="text-xs font-bold text-hyblack-900">Bank Deposit</span>
-                    <span class="ml-auto px-2 py-0.5 rounded-full bg-hyred-600 text-white text-[10px] font-extrabold">5% OFF</span>
-                  </label>
-
-                  ${state.paymentMethod === 'bank' ? `
-                    <div class="bg-gray-50 px-4 py-3.5 text-[11px] text-gray-700 space-y-2.5 leading-relaxed">
-                      <p class="font-extrabold text-hyred-600">Get 5% OFF when you pay in advance</p>
-                      <div class="border-b border-gray-200 pb-2">
-                        <p class="font-bold text-hyblack-900">Bank: Faysal Bank</p>
-                        <p>Acc Title: HY Gifts Pakistan</p>
-                        <p>Acc Number: 3022301000004812</p>
-                        <p>IBAN: PK16FAYS3022301000004812</p>
-                      </div>
-                      <div class="border-b border-gray-200 pb-2">
-                        <p class="font-bold text-hyblack-900">Bank: Meezan Bank</p>
-                        <p>Acc Title: HY Gifts Official</p>
-                        <p>Acc Number: 05170104119315</p>
-                        <p>IBAN: PK06MEZN0005170104119315</p>
-                      </div>
-                      <div class="border-b border-gray-200 pb-2">
-                        <p class="font-bold text-hyblack-900">Wallet: JazzCash / EasyPaisa</p>
-                        <p>Acc Title: HY Gifts Store</p>
-                        <p>Acc Number: 0300-6382143</p>
-                      </div>
-                      <p class="font-semibold text-hyblack-800">Please share the receipt of payment on WhatsApp 0303-4574444</p>
-                    </div>
-                  ` : ''}
-                </div>
+                ${state.paymentMethod === 'online' ? `
+                  <div class="bg-gray-50 px-4 py-4 text-[12px] text-gray-700 space-y-3">
+                    <div class="rounded-xl bg-white border border-gray-200 p-3"><p class="font-extrabold text-hyblack-900">EasyPaisa Payment Details</p><p class="mt-1">Account Title: <b>HY store official</b></p><p>EasyPaisa Number: <b class="text-hyred-600">03478306672</b></p><button type="button" onclick="navigator.clipboard?.writeText('03478306672');showToast('EasyPaisa number copied')" class="mt-2 text-hyred-600 font-bold">Copy Number</button></div>
+                    <input id="checkout-transaction-id" type="text" required placeholder="Transaction ID" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold" />
+                    <input id="checkout-account-holder" type="text" required placeholder="Account Holder Name" class="w-full bg-white rounded-xl border border-gray-200 px-3.5 py-3 text-xs font-semibold" />
+                    <label class="block font-bold">Attach payment receipt / screenshot (required)<input id="checkout-receipt" type="file" accept="image/*,.pdf" required class="block w-full mt-2 text-xs" /></label>
+                    <p class="text-[10px] text-gray-500">Receipt maximum size: 4MB. Order will be pending until payment is verified.</p>
+                  </div>` : ''}
               </div>
             </div>
 
@@ -1711,7 +1693,7 @@
                 ${(bankDiscount > 0 || promoDiscount > 0) ? `<p class="text-[11px] text-gray-400 line-through">${formatRs(subtotal)}</p>` : ''}
                 <div class="flex items-center gap-1.5">
                   <span class="px-1.5 py-0.5 rounded bg-gray-100 text-[9px] font-bold text-gray-500">PKR</span>
-                  <span class="text-[16px] font-extrabold text-hyblack-900">${formatRs(finalTotal)}</span>
+                  <span id="checkout-total-value" class="text-[16px] font-extrabold text-hyblack-900">${formatRs(finalTotal)}</span>
                 </div>
               </div>
             </div>
@@ -1759,26 +1741,44 @@
       if (submitButton) { submitButton.disabled = true; submitButton.textContent = 'Placing order...'; }
       try {
         const subtotal = getCartSubtotal();
-        const bankDiscount = state.paymentMethod === 'bank' ? subtotal * 0.05 : 0;
+        const bankDiscount = 0;
         const promoDiscount = state.promoDiscountPercent > 0 ? subtotal * (state.promoDiscountPercent / 100) : 0;
-        const finalTotal = Math.max(0, subtotal - bankDiscount - promoDiscount);
+        const citySelect = document.getElementById('checkout-city');
+        const cityOption = citySelect?.selectedOptions?.[0];
+        const district = document.getElementById('checkout-district')?.value.trim() || '';
+        const province = document.getElementById('checkout-province')?.value.trim() || '';
+        const shipping = state.paymentMethod === 'cod' ? (province.toLowerCase() === 'punjab' ? 250 : 500) : 0;
+        const finalTotal = Math.max(0, subtotal - promoDiscount + shipping);
         const firstName = document.getElementById('checkout-first-name')?.value.trim() || '';
         const lastName = document.getElementById('checkout-last-name')?.value.trim() || '';
         const customerName = (firstName + ' ' + lastName).trim();
         const address = document.getElementById('checkout-address')?.value.trim() || '';
-        const city = document.getElementById('checkout-city')?.value.trim() || '';
+        const cityChoice = document.getElementById('checkout-city')?.value.trim() || '';
+        const city = cityChoice === 'Other' ? (document.getElementById('checkout-other-city')?.value.trim() || '') : cityChoice;
+        const transactionId = document.getElementById('checkout-transaction-id')?.value.trim() || '';
+        const accountHolderName = document.getElementById('checkout-account-holder')?.value.trim() || '';
+        const receiptFile = document.getElementById('checkout-receipt')?.files?.[0] || null;
+        let receipt = null;
+        if (state.paymentMethod === 'online') {
+          if (!transactionId || !accountHolderName || !receiptFile) throw new Error('Online payment ke liye Transaction ID, Account Holder Name aur receipt zaroori hain.');
+          receipt = await hyReceiptToBase64(receiptFile);
+          if (!receipt || !receipt.base64) throw new Error('Receipt file read nahi ho saki. Dobara upload karein.');
+        }
         const phone = document.getElementById('checkout-phone')?.value.trim() || '';
         const postalCode = document.getElementById('checkout-postal')?.value.trim() || '';
+        state.user.name = customerName; state.user.phone = phone; state.user.address = address; state.user.city = city; state.user.district = district; state.user.province = province; state.user.postalCode = postalCode; saveState();
+        try { await postToGoogleSheets({action:'saveCustomerProfile', customerId:state.user.customerId, email:state.user.email, name:customerName, phone, address, city, district, province, postalCode}); } catch(profileErr) { console.warn('Profile auto-save skipped:', profileErr); }
         const items = state.cart.map(item => {
           const product = PRODUCTS.find(p => p.id === item.productId);
           return product ? { productId: product.id, title: product.title, price: Number(product.price) || 0, qty: Number(item.qty) || 1, image: product.image || '' } : null;
         }).filter(Boolean);
         if (!items.length) throw new Error('Cart products could not be found. Please refresh the page.');
         const result = await postToGoogleSheets({
-          action: 'createOrder', customerName, email: state.user.email || '', phone, address, city, postalCode,
-          subtotal, discount: bankDiscount + promoDiscount, shipping: 0, total: finalTotal,
-          paymentMethod: state.paymentMethod === 'bank' ? 'Bank Deposit (5% OFF)' : state.paymentMethod === 'cod' ? 'Cash on Delivery (COD)' : 'PAYFAST Online',
+          action: 'createOrder', customerName, email: state.user.email || '', phone, address, city, district, province, postalCode,
+          subtotal, discount: bankDiscount + promoDiscount, shipping, total: finalTotal,
+          paymentMethod: state.paymentMethod === 'cod' ? 'Cash on Delivery (COD)' : 'EasyPaisa Online Payment',
           paymentStatus: state.paymentMethod === 'cod' ? 'Pending - COD' : 'Pending Verification',
+          gateway: state.paymentMethod === 'cod' ? 'COD' : 'EasyPaisa', accountTitle: state.paymentMethod === 'online' ? 'HY store official' : '', transactionId, accountHolderName, accountHolder: accountHolderName, receipt,
           status: 'Order Confirmed', step: 1, courier: 'Not assigned yet', items
         });
         const orderId = String(result.orderId || '');
@@ -1788,7 +1788,7 @@
         if (!savedOrder) savedOrder = {
           id: orderId, date: new Date().toLocaleDateString('en-PK'), status: result.status || 'Order Confirmed', step: 1,
           total: finalTotal, itemsCount: items.reduce((n, x) => n + x.qty, 0), title: items[0].title,
-          courier: 'Not assigned yet', city, payment: state.paymentMethod === 'bank' ? 'Bank Deposit (5% OFF)' : state.paymentMethod === 'cod' ? 'Cash on Delivery (COD)' : 'PAYFAST Online'
+          courier: 'Not assigned yet', city, payment: state.paymentMethod === 'cod' ? 'Cash on Delivery (COD)' : 'EasyPaisa Online Payment'
         };
         state.orders = [savedOrder, ...state.orders.filter(o => o.id !== orderId)];
         state.lastOrder = savedOrder;
@@ -1991,7 +1991,7 @@
         <div class="screen-animate px-4 md:px-8 pt-4 md:pt-8 pb-10 max-w-[560px] mx-auto space-y-5">
           <div class="flex items-center justify-between">
             <div>
-              <h1 class="text-[28px] font-extrabold text-hyblack-900 tracking-tight leading-tight">Hi, there.</h1>
+              <h1 class="text-[28px] font-extrabold text-hyblack-900 tracking-tight leading-tight">Hi, ${escapeHtml(state.user.name || 'there')}.</h1>
               <p class="text-xs font-semibold text-gray-500 mt-0.5">You're saving at checkout.</p>
             </div>
             <div class="w-12 h-12 rounded-full bg-hyblack-900 text-white flex items-center justify-center font-brand font-bold text-lg shadow-sm border-2 border-hyred-600">
@@ -2032,7 +2032,7 @@
             </button>
 
             <!-- 2. Addresses (Solid Jet Black Tile + Crisp White Pin Icon) -->
-            <button onclick="showToast('Saved Address: ${state.user.address}, ${state.user.city}')" class="w-full bg-white hover:bg-gray-50 rounded-2xl p-3.5 shadow-card border border-gray-100 flex items-center justify-between transition group">
+            <button onclick="navigateTo('addresses')" class="w-full bg-white hover:bg-gray-50 rounded-2xl p-3.5 shadow-card border border-gray-100 flex items-center justify-between transition group">
               <div class="flex items-center gap-3.5">
                 <div class="w-11 h-11 rounded-xl bg-hyblack-900 text-white flex items-center justify-center shrink-0 shadow-sm">
                   <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -2049,7 +2049,7 @@
             </button>
 
             <!-- 3. Profile (Solid Deep Crimson Tile + Crisp White User Icon) -->
-            <button onclick="showToast('Signed in as ${state.user.email}')" class="w-full bg-white hover:bg-gray-50 rounded-2xl p-3.5 shadow-card border border-gray-100 flex items-center justify-between transition group">
+            <button onclick="navigateTo('profile-edit')" class="w-full bg-white hover:bg-gray-50 rounded-2xl p-3.5 shadow-card border border-gray-100 flex items-center justify-between transition group">
               <div class="flex items-center gap-3.5">
                 <div class="w-11 h-11 rounded-xl bg-hyred-800 text-white flex items-center justify-center shrink-0 shadow-sm">
                   <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -2080,6 +2080,44 @@
       `;
     }
 
+    // --- PROFILE EDIT + SAVED ADDRESSES ---
+    function renderProfileEditScreen() {
+      if (!state.user.isLoggedIn) return renderSignInScreen();
+      const parts = String(state.user.name || '').trim().split(/\s+/);
+      return `<div class="screen-animate px-4 md:px-8 pt-5 pb-12 max-w-[560px] mx-auto space-y-4">
+        <button onclick="navigateTo('account')" class="text-sm font-bold text-hyred-600">← Back to Profile</button>
+        <h1 class="text-2xl font-extrabold">Edit Profile</h1><p class="text-xs text-gray-500">Your saved details will automatically appear at checkout. You can edit them anytime.</p>
+        <form onsubmit="saveCustomerProfileForm(event)" class="bg-white rounded-2xl border border-gray-100 shadow-card p-4 space-y-3">
+          <label class="block text-xs font-bold">Full Name<input id="profile-name" required value="${escapeHtml(state.user.name || '')}" class="mt-1 w-full rounded-xl border border-gray-200 p-3 text-sm"></label>
+          <label class="block text-xs font-bold">Email (cannot be changed)<input readonly value="${escapeHtml(state.user.email || '')}" class="mt-1 w-full rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm"></label>
+          <label class="block text-xs font-bold">Phone Number<input id="profile-phone" required value="${escapeHtml(state.user.phone || '')}" placeholder="03xx-xxxxxxx" class="mt-1 w-full rounded-xl border border-gray-200 p-3 text-sm"></label>
+          <button class="w-full rounded-xl bg-hyred-600 text-white font-extrabold py-3">Save Profile</button>
+        </form></div>`;
+    }
+    async function saveCustomerProfileForm(e) {
+      e.preventDefault(); const name=document.getElementById('profile-name').value.trim(); const phone=document.getElementById('profile-phone').value.trim();
+      try { await postToGoogleSheets({action:'saveCustomerProfile',customerId:state.user.customerId,email:state.user.email,name,phone}); state.user.name=name;state.user.phone=phone;saveState();showToast('Profile saved successfully.');navigateTo('account'); }
+      catch(err){showToast(err.message||'Profile save failed.');}
+    }
+    function renderAddressesScreen() {
+      if (!state.user.isLoggedIn) return renderSignInScreen();
+      const addresses=Array.isArray(state.user.addresses)?state.user.addresses:[];
+      return `<div class="screen-animate px-4 md:px-8 pt-5 pb-12 max-w-[620px] mx-auto space-y-4">
+        <button onclick="navigateTo('account')" class="text-sm font-bold text-hyred-600">← Back to Profile</button><h1 class="text-2xl font-extrabold">My Addresses</h1>
+        ${addresses.map(a=>`<div class="bg-white rounded-2xl border border-gray-100 p-4 shadow-card"><div class="flex justify-between"><b class="text-sm">${escapeHtml(a.Name||state.user.name||'Delivery Address')}</b>${String(a.IsDefault)==='true'?'<span class="text-xs text-green-600 font-bold">Default</span>':''}</div><p class="text-xs text-gray-600 mt-2">${escapeHtml([a.Address,a.City,a.District,a.Province,a.PostalCode].filter(Boolean).join(', '))}</p><p class="text-xs text-gray-500 mt-1">${escapeHtml(a.Phone||'')}</p></div>`).join('')}
+        <form onsubmit="saveCustomerAddressForm(event)" class="bg-white rounded-2xl border border-gray-100 shadow-card p-4 space-y-3"><h2 class="font-extrabold">Add New Address</h2>
+          <input id="address-name" required placeholder="Receiver Name" value="${escapeHtml(state.user.name||'')}" class="w-full rounded-xl border border-gray-200 p-3 text-sm">
+          <input id="address-phone" required placeholder="Phone Number" value="${escapeHtml(state.user.phone||'')}" class="w-full rounded-xl border border-gray-200 p-3 text-sm">
+          <textarea id="address-line" required placeholder="Complete House / Street / Area Address" class="w-full rounded-xl border border-gray-200 p-3 text-sm">${escapeHtml(state.user.address||'')}</textarea>
+          <div class="grid grid-cols-2 gap-2"><input id="address-city" required placeholder="City" value="${escapeHtml(state.user.city||'')}" class="w-full rounded-xl border border-gray-200 p-3 text-sm"><input id="address-district" required placeholder="District" value="${escapeHtml(state.user.district||'')}" class="w-full rounded-xl border border-gray-200 p-3 text-sm"><input id="address-province" required placeholder="Province" value="${escapeHtml(state.user.province||'')}" class="w-full rounded-xl border border-gray-200 p-3 text-sm"><input id="address-postal" required placeholder="Postal Code" value="${escapeHtml(state.user.postalCode||'')}" class="w-full rounded-xl border border-gray-200 p-3 text-sm"></div>
+          <label class="flex gap-2 items-center text-xs"><input id="address-default" type="checkbox" checked> Set as default address</label><button class="w-full rounded-xl bg-hyred-600 text-white font-extrabold py-3">Save Address</button></form></div>`;
+    }
+    async function saveCustomerAddressForm(e) {
+      e.preventDefault(); const a={name:document.getElementById('address-name').value.trim(),phone:document.getElementById('address-phone').value.trim(),address:document.getElementById('address-line').value.trim(),city:document.getElementById('address-city').value.trim(),district:document.getElementById('address-district').value.trim(),province:document.getElementById('address-province').value.trim(),postalCode:document.getElementById('address-postal').value.trim(),isDefault:document.getElementById('address-default').checked};
+      try {const r=await postToGoogleSheets({action:'saveCustomerAddress',customerId:state.user.customerId,email:state.user.email,...a});state.user.address=a.address;state.user.city=a.city;state.user.district=a.district;state.user.province=a.province;state.user.postalCode=a.postalCode;state.user.phone=a.phone;state.user.name=a.name;state.user.addresses=r.addresses||[...(state.user.addresses||[]),{Name:a.name,Phone:a.phone,Address:a.address,City:a.city,District:a.district,Province:a.province,PostalCode:a.postalCode,IsDefault:a.isDefault}];saveState();showToast('Address saved successfully.');renderMain();}
+      catch(err){showToast(err.message||'Address save failed.');}
+    }
+
     // --- SCREEN 7A: SIGN IN SCREEN ---
     const HY_GOOGLE_CLIENT_ID = '21998030518-8t3hlj709qfv273nd9124eebl1uudi7r.apps.googleusercontent.com';
     let googleSignInInitialized = false;
@@ -2101,6 +2139,7 @@
         state.user.email = result.user.email || '';
         state.user.name = result.user.name || '';
         state.user.phone = result.user.phone || '';
+        state.user.address = result.user.address || ''; state.user.city = result.user.city || ''; state.user.district = result.user.district || ''; state.user.province = result.user.province || ''; state.user.postalCode = result.user.postalCode || ''; state.user.addresses = result.user.addresses || [];
         saveState(); showToast('Google sign-in successful.');
         if (returnToCheckoutAfterLogin) { returnToCheckoutAfterLogin=false; navigateTo('checkout'); }
         else navigateTo('account');
@@ -2226,6 +2265,7 @@
         state.user.email = result.user.email || state.user.pendingEmail;
         state.user.name = result.user.name || '';
         state.user.phone = result.user.phone || '';
+        state.user.address = result.user.address || ''; state.user.city = result.user.city || ''; state.user.district = result.user.district || ''; state.user.province = result.user.province || ''; state.user.postalCode = result.user.postalCode || ''; state.user.addresses = result.user.addresses || [];
         saveState(); showToast('Welcome to HY Gifts!');
         if (returnToCheckoutAfterLogin) { returnToCheckoutAfterLogin=false; navigateTo('checkout'); }
         else navigateTo('account');
@@ -2386,6 +2426,12 @@
           break;
         case 'account':
           main.innerHTML = renderAccountScreen();
+          break;
+        case 'profile-edit':
+          main.innerHTML = renderProfileEditScreen();
+          break;
+        case 'addresses':
+          main.innerHTML = renderAddressesScreen();
           break;
         case 'signin':
           main.innerHTML = renderSignInScreen();
