@@ -485,177 +485,6 @@
 
   <!-- APPLICATION LOGIC & CATALOG DATA -->
   <script>
-    const FALLBACK_PRODUCTS = [
-      {
-        id: 'hy-101',
-        title: 'Electric Gatling Bubble & Gel Blaster Pro',
-        price: 3499,
-        oldPrice: 4500,
-        category: 'Guns & Shooters',
-        menuTags: ['Boy', 'New Arrival', 'Sale', 'Hy Gifts Sports Arena'],
-        section: 'Trending Now',
-        rating: 4.9,
-        reviewsCount: 142,
-        badge: 'BESTSELLER',
-        image: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=700&q=80',
-        features: [
-          'High-speed motorized rotary barrel with LED muzzle glow',
-          'Rechargeable 7.4V Li-Ion battery + USB fast charger included',
-          'Safe, non-toxic eco-friendly gel & bubble ammo',
-          'Lightweight tactical ergonomic grip for outdoor play'
-        ],
-        description: 'Dominate outdoor battles with the Electric Gatling Blaster Pro. Built with a high-torque motor and durable ABS body for nonstop action.',
-        reviews: []
-      },
-      {
-        id: 'hy-102',
-        title: '3D Levitating Magnetic Moon Night Lamp',
-        price: 4250,
-        oldPrice: 5400,
-        category: 'Luxury Gifts',
-        menuTags: ['Girl', 'New Arrival', 'Hy Gifts Tech'],
-        section: 'Trending Now',
-        rating: 4.8,
-        reviewsCount: 98,
-        badge: 'PREMIUM GIFT',
-        image: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=80',
-        features: [
-          '360-degree silent magnetic levitation & smooth rotation',
-          '3 touch-controlled lighting modes: Warm, Cool White & Lunar Gold',
-          '3D printed lunar surface texture based on NASA satellite imagery',
-          'Ideal luxury gift box for birthdays, anniversaries & room decor'
-        ],
-        description: 'A mesmerizing floating 3D Moon Lamp suspended mid-air above a walnut-finish base. Turns any bedroom or desk into a celestial showcase.',
-        reviews: []
-      },
-      {
-        id: 'hy-103',
-        title: '4WD Hand-Gesture Stunt Drift RC Car',
-        price: 3899,
-        oldPrice: 4999,
-        category: 'Flying & RC',
-        menuTags: ['Boy', 'Hobby', 'Hy Gifts Tech'],
-        section: 'Trending Now',
-        rating: 4.9,
-        reviewsCount: 116,
-        badge: 'HOT',
-        image: 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&w=700&q=80',
-        features: [
-          'Dual control: Smart wearable gravity watch + 2.4GHz remote',
-          '360-degree omnidirectional Mecanum drift wheels',
-          'All-terrain off-road & climbing mode transformation',
-          'Dynamic LED underglow lights & realistic engine sound effects'
-        ],
-        description: 'Control every drift, spin, and side-slide with a simple wave of your hand using the included gesture sensor watch.',
-        reviews: []
-      },
-      {
-        id: 'hy-104',
-        title: 'Montessori Wooden STEM Puzzle & Counting Board',
-        price: 1650,
-        oldPrice: 2200,
-        category: 'Education & Learning',
-        menuTags: ['Baby', 'Education & Learning', 'Boy', 'Girl'],
-        section: 'Trending Now',
-        rating: 4.8,
-        reviewsCount: 84,
-        badge: 'NEW',
-        image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=700&q=80',
-        features: [
-          '100% natural smooth-sanded beechwood with non-toxic water paint',
-          'Teaches numbers, shapes, colors, and early math skills',
-          'Develops fine motor coordination and problem-solving',
-          'Safe rounded edges designed for toddlers aged 2–6 years'
-        ],
-        description: 'Screen-free hands-on learning toy crafted from eco-friendly wood to build early logic and color recognition.',
-        reviews: []
-      },
-      {
-        id: 'hy-105',
-        title: 'Royal Rose & Watch Luxury Gift Box Set',
-        price: 2799,
-        oldPrice: 3600,
-        category: 'Gifts For Girls',
-        menuTags: ['Girl', 'Sale', 'Essentials'],
-        section: 'Featured Gift Sets',
-        rating: 4.9,
-        reviewsCount: 129,
-        badge: 'BESTSELLER',
-        image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80',
-        features: [
-          'Preserved eternal red rose presentation box',
-          'Minimalist rose-gold wristwatch & matching bracelet',
-          'Includes custom greeting card sleeve for personal messages',
-          'Ready-to-gift luxury ribbon packaging'
-        ],
-        description: 'Curated romantic & birthday gift box combining timeless accessories with an eternal preserved rose.',
-        reviews: []
-      },
-      {
-        id: 'hy-106',
-        title: 'Mini Foldable HD Camera Drone with Altitude Hold',
-        price: 5499,
-        oldPrice: 6999,
-        category: 'Flying & RC',
-        menuTags: ['Hobby', 'Hy Gifts Tech', 'Boy'],
-        section: 'Featured Gift Sets',
-        rating: 4.7,
-        reviewsCount: 73,
-        badge: 'HOT',
-        image: 'https://images.unsplash.com/photo-1507582020474-9a35b7d455d9?auto=format&fit=crop&w=700&q=80',
-        features: [
-          'One-key takeoff/landing and optical flow hover stability',
-          'Foldable pocket-sized arms with protective carry case',
-          'Live Wi-Fi FPV smartphone preview & 360-degree flip stunts',
-          'Includes spare propeller blades & guard rings'
-        ],
-        description: 'Easy-to-fly foldable quadcopter engineered for beginners and hobbyists with smooth hovering and crisp aerial shots.',
-        reviews: []
-      },
-      {
-        id: 'hy-107',
-        title: 'Desktop Mini Basketball & Table Football Combo',
-        price: 950,
-        oldPrice: 1350,
-        category: 'Sports & Outdoor',
-        menuTags: ['999', 'Hy Gifts Sports Arena', 'Sale'],
-        section: 'Featured Gift Sets',
-        rating: 4.6,
-        reviewsCount: 61,
-        badge: 'UNDER 999',
-        image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=700&q=80',
-        features: [
-          'Spring-loaded finger launcher for thrilling desktop shootouts',
-          'Compact travel-friendly size for office desks & study tables',
-          'Includes mini basketballs, backboard & score counter',
-          'Great party favor or Secret Santa gift under Rs. 999'
-        ],
-        description: 'Bring arcade basketball excitement right to your study desk with this addictive tabletop game.',
-        reviews: []
-      },
-      {
-        id: 'hy-108',
-        title: 'Galaxy Star Projector Astronaut Night Light',
-        price: 2499,
-        oldPrice: 3200,
-        category: 'Luxury Gifts',
-        menuTags: ['Girl', 'Boy', 'Hy Gifts Tech', 'New Arrival'],
-        section: 'Featured Gift Sets',
-        rating: 4.9,
-        reviewsCount: 154,
-        badge: 'TRENDING',
-        image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=700&q=80',
-        features: [
-          '8 vivid nebula cloud & twinkling green star modes',
-          '360-degree magnetic rotating astronaut helmet',
-          'Wireless remote control with auto-off sleep timer',
-          'USB powered — transforms ceilings into a starry cosmos'
-        ],
-        description: 'Turn any room into a breathtaking planetarium with the viral Astronaut Nebula & Star Projector.',
-        reviews: []
-      }
-    ];
-
     let PRODUCTS = [];
     let PRODUCTS_LOADING = true;
 
@@ -689,7 +518,7 @@
 
     const defaultState = {
       route: 'home',
-      selectedProductId: 'hy-101',
+      selectedProductId: '',
       activeTopCategory: 'All Trending',
       productsFilterCategory: 'All',
       productsSortBy: 'featured',
@@ -724,14 +553,33 @@
 
     const HY_GIFTS_API_URL = 'https://script.google.com/macros/s/AKfycbzFLVxKRSS0kGjE2YN4Q7azxXz-bBne1nfyxzGq3nemNmZ7WvynM0G5EBvXDvkI7DP1TQ/exec';
 
+    function splitProductBulletLines(value) {
+      if (Array.isArray(value)) return value.map(x => String(x).trim().replace(/^[•\-*\s]+/, '')).filter(Boolean);
+      return String(value ?? '')
+        .replace(/\r\n?/g, '\n')
+        .split(/\n|(?=•\s*)/)
+        .map(line => line.trim().replace(/^[•\-*\s]+/, '').trim())
+        .filter(Boolean);
+    }
+
+    function renderProductDescription(value) {
+      const raw = String(value ?? '').trim();
+      if (!raw) return '';
+      const lines = splitProductBulletLines(raw);
+      const isBulletList = /[\r\n]|•/.test(raw);
+      if (isBulletList && lines.length) {
+        return `<ul class="space-y-1.5 text-[13px] text-gray-600 leading-relaxed list-disc pl-5">${lines.map(line => `<li>${escapeHtml(line)}</li>`).join('')}</ul>`;
+      }
+      return `<p class="text-[13px] text-gray-600 leading-relaxed">${escapeHtml(raw)}</p>`;
+    }
+
     function normalizeSheetProduct(row, index) {
       const tagsRaw = row.MenuTags ?? row.menuTags ?? row.Tags ?? '';
       const tags = Array.isArray(tagsRaw) ? tagsRaw : String(tagsRaw).split(/[,;|]/).map(x => x.trim()).filter(Boolean);
       const rawSection = String(row.Section ?? row.section ?? '').trim();
       const section = rawSection || 'Featured Products';
       const featuresRaw = row.Features ?? row.features ?? '';
-      const features = Array.isArray(featuresRaw) ? featuresRaw
-        : String(featuresRaw).split(/\s*\|\s*|\s*;\s*/).map(x => x.trim()).filter(Boolean);
+      const features = splitProductBulletLines(featuresRaw);
       return {
         id: String(row.ProductID ?? row.id ?? ('sheet-' + String(row.Title ?? row.title ?? row.Name ?? row.name ?? ('product-' + index)).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-'))),
         title: String(row.Title ?? row.title ?? row.Name ?? row.name ?? 'Untitled Product'),
@@ -758,71 +606,60 @@
 
     const HY_PRODUCTS_CACHE_KEY = 'hy_gifts_products_cache_v2';
 
-    function hydrateCachedProducts() {
-      try {
-        const raw = localStorage.getItem(HY_PRODUCTS_CACHE_KEY);
-        if (!raw) return false;
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          PRODUCTS = parsed;
-          PRODUCTS_LOADING = false;
-          return true;
-        }
-      } catch (e) {}
-      return false;
-    }
+    let __hyProductsRetryTimer = null;
+    let __hyProductsRequestActive = false;
 
     async function loadProductsFromGoogleSheets() {
-      const hasCache = hydrateCachedProducts();
-      if (hasCache) {
-        renderApp();
-      } else {
-        PRODUCTS_LOADING = true;
-        renderApp();
-      }
+      if (__hyProductsRequestActive) return;
+      __hyProductsRequestActive = true;
+      PRODUCTS_LOADING = true;
+      PRODUCTS = [];
+      renderApp();
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 7000);
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+      let loadedSuccessfully = false;
       try {
         const response = await fetch(HY_GIFTS_API_URL + '?action=getProducts', {
           method: 'GET',
+          cache: 'no-store',
           signal: controller.signal
         });
-        clearTimeout(timeoutId);
         if (!response.ok) throw new Error('Google Sheets API HTTP ' + response.status);
         const payload = await response.json();
         if (!payload || payload.ok !== true || !Array.isArray(payload.products)) {
           throw new Error((payload && payload.error) || 'Invalid Google Sheets response');
         }
+
         const seen = new Set();
         const freshProducts = payload.products.map(normalizeSheetProduct).filter(p => {
-          if (!p.title || !p.id || p.price < 0) return false;
+          if (!p.title || !p.id || !Number.isFinite(p.price) || p.price < 0) return false;
           const key = String(p.id).trim().toLowerCase();
           if (seen.has(key)) return false;
           seen.add(key);
           return true;
         });
+        if (!freshProducts.length) throw new Error('Google Sheets returned no active products');
 
-        if (freshProducts.length > 0) {
-          PRODUCTS = freshProducts;
-          try { localStorage.setItem(HY_PRODUCTS_CACHE_KEY, JSON.stringify(freshProducts)); } catch (e) {}
-        } else if (!hasCache) {
-          PRODUCTS = [...FALLBACK_PRODUCTS];
-        }
-
+        PRODUCTS = freshProducts;
+        try { localStorage.setItem(HY_PRODUCTS_CACHE_KEY, JSON.stringify(freshProducts)); } catch (e) {}
         const liveProductIds = new Set(PRODUCTS.map(p => p.id));
         state.cart = (Array.isArray(state.cart) ? state.cart : []).filter(item => liveProductIds.has(item.productId) && Number(item.qty) > 0);
+        if (!liveProductIds.has(state.selectedProductId)) state.selectedProductId = PRODUCTS[0].id;
         saveState();
+        loadedSuccessfully = true;
       } catch (error) {
-        clearTimeout(timeoutId);
-        console.warn('Google Sheets catalog fallback active:', error);
-        if (!hasCache) {
-          PRODUCTS = [...FALLBACK_PRODUCTS];
-          showToast('Loaded featured catalog products. Refresh to sync live inventory.');
-        }
+        console.warn('Google Sheets products are still loading; retrying:', error);
+        PRODUCTS = [];
       } finally {
-        PRODUCTS_LOADING = false;
+        clearTimeout(timeoutId);
+        __hyProductsRequestActive = false;
+        PRODUCTS_LOADING = !loadedSuccessfully;
         renderApp();
+        if (!loadedSuccessfully) {
+          if (__hyProductsRetryTimer) clearTimeout(__hyProductsRetryTimer);
+          __hyProductsRetryTimer = setTimeout(loadProductsFromGoogleSheets, 5000);
+        }
       }
     }
 
@@ -2050,11 +1887,11 @@
               <div class="pt-4 border-t border-gray-200/70 space-y-2.5">
                 <h2 class="text-[15px] font-extrabold text-hyblack-900">Description</h2>
                 <p class="text-[13px] font-bold text-hyblack-800">${product.title}</p>
-                <p class="text-[13px] text-gray-600 leading-relaxed">${product.description}</p>
-                <p class="text-[13px] font-bold text-hyblack-800 pt-1">Features:</p>
+                ${renderProductDescription(product.description)}
+                ${product.features.length ? `<p class="text-[13px] font-bold text-hyblack-800 pt-1">Features:</p>
                 <ul class="space-y-1.5 text-[13px] text-gray-700 list-disc pl-5">
-                  ${(pdpExpanded ? product.features : product.features.slice(0, 3)).map(f => `<li>${f}</li>`).join('')}
-                </ul>
+                  ${(pdpExpanded ? product.features : product.features.slice(0, 3)).map(f => `<li>${escapeHtml(f)}</li>`).join('')}
+                </ul>` : ''}
                 <div class="pt-2 flex justify-center">
                   <button onclick="togglePdpDescription()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-hyred-600/40 bg-white text-hyred-600 text-xs font-bold hover:bg-hyred-50 transition">
                     <span>${pdpExpanded ? 'Show less' : 'Read more'}</span>
