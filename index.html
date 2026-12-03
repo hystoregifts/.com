@@ -1802,7 +1802,7 @@
                   <h2 class="text-[17px] md:text-[20px] font-extrabold text-hyblack-900 tracking-tight">${escapeHtml(sectionName)}</h2>
                   <button onclick="navigateTo('products', { category: '${sectionName.replace(/'/g, "\\'")}' })" class="text-[12px] md:text-[13px] font-bold text-hyred-600 hover:text-hyred-700 flex items-center gap-0.5">See All</button>
                 </div>
-                <div class="grid grid-cols-3 md:grid-cols-4 gap-2 sm:gap-3 md:gap-5">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
                   ${sectionProducts.map(p => renderProductCard(p)).join('')}
                 </div>
               </section>`;
