@@ -1,0 +1,3416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>HY GIFTS — Pakistan's Premier Personalized & Luxury Gift Store</title>
+  <meta name="description" content="Shop luxury customized gifts, personalized mugs, LED photo lamps, gadgets & curated gift boxes across Pakistan. Fast COD & EasyPaisa delivery." />
+
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- Modern Typography: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              red: '#D92332',
+              redHover: '#B91C29',
+              redTint: '#FFF5F6',
+              black: '#09090B',
+              charcoal: '#18181B',
+              white: '#FFFFFF',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --hy-red: #D92332;
+      --hy-red-dark: #B51B28;
+      --hy-red-tint: #FFF5F6;
+      --hy-black: #09090B;
+      --hy-white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: #09090B;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes hyTickerSlide {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @media (max-width: 767px) {
+      .hy-ticker-track {
+        display: flex;
+        width: max-content;
+        animation: hyTickerSlide 18s linear infinite;
+      }
+    }
+
+    @keyframes viewReveal {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-enter {
+      animation: viewReveal 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shimmerSweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton-box {
+      background: linear-gradient(90deg, #F4F4F5 25%, #FAFAFA 50%, #F4F4F5 75%);
+      background-size: 200% 100%;
+      animation: shimmerSweep 1.4s infinite linear;
+    }
+
+    @keyframes toastDrop {
+      0% { transform: translateY(-24px) scale(0.96); opacity: 0; }
+      12% { transform: translateY(0) scale(1); opacity: 1; }
+      88% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-18px) scale(0.97); opacity: 0; }
+    }
+    .toast-visible {
+      animation: toastDrop 3.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes successPop {
+      0% { transform: scale(0.5); opacity: 0; }
+      75% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .success-badge-anim {
+      animation: successPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .zoom-stage img {
+      transition: transform 0.28s ease;
+    }
+    .zoom-stage.zoomed img {
+      transform: scale(1.65);
+      cursor: zoom-out;
+    }
+
+    .otp-digit:focus {
+      border-color: #D92332;
+      box-shadow: 0 0 0 3px rgba(217, 35, 50, 0.14);
+      outline: none;
+    }
+
+    @keyframes spinLoader { to { transform: rotate(360deg); } }
+    .btn-spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 9999px;
+      display: inline-block;
+      animation: spinLoader 0.65s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#09090B] min-h-screen flex flex-col">
+
+  <!-- TOP NOTIFICATION TOAST -->
+  <div id="hy-toast-wrap" class="fixed top-3 left-0 right-0 mx-auto z-[120] w-[calc(100vw-24px)] max-w-[400px] pointer-events-none hidden">
+    <div id="hy-toast-card" class="pointer-events-auto bg-white border border-zinc-200 shadow-[0_14px_36px_rgba(9,9,11,0.16)] rounded-2xl p-3.5 flex items-center gap-3">
+      <div id="hy-toast-icon" class="w-9 h-9 rounded-full bg-[#09090B] text-white flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <span id="hy-toast-title" class="text-[11px] font-extrabold uppercase tracking-wider text-[#09090B] truncate">HY GIFTS</span>
+          <span class="text-[10px] font-semibold text-zinc-400">Now</span>
+        </div>
+        <p id="hy-toast-msg" class="text-[12.5px] font-semibold text-zinc-700 leading-snug mt-0.5 break-words"></p>
+      </div>
+      <button type="button" onclick="dismissToast()" aria-label="Close alert" class="w-7 h-7 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[#09090B] flex items-center justify-center shrink-0 text-xs font-bold">
+        &times;
+      </button>
+    </div>
+  </div>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="w-full bg-[#09090B] text-white text-[11px] font-bold tracking-wide py-1.5 px-4 overflow-hidden border-b border-zinc-800">
+    <div class="max-w-[1280px] mx-auto flex items-center justify-center md:justify-between">
+      <div class="hy-ticker-track md:w-auto flex items-center gap-6 whitespace-nowrap">
+        <span class="inline-flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#D92332]"></span>
+          NATIONWIDE EXPRESS DELIVERY ACROSS PAKISTAN &bull; FREE SHIPPING ABOVE RS. 3,000
+        </span>
+        <span class="md:hidden inline-flex items-center gap-2" aria-hidden="true">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#D92332]"></span>
+          CUSTOMIZED &amp; LUXURY GIFTS &bull; CASH ON DELIVERY &amp; EASYPAISA
+        </span>
+      </div>
+      <div class="hidden md:flex items-center gap-5 text-[11px] text-zinc-300">
+        <button type="button" onclick="navigateTo('track-order')" class="hover:text-white transition">Track Parcel</button>
+        <span class="text-zinc-700">|</span>
+        <a href="https://wa.me/923209306672" target="_blank" rel="noopener" class="hover:text-white transition">WhatsApp: 0320-9306672</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header id="app-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-200/80"></header>
+
+  <!-- INSTANT SEARCH MODAL OVERLAY -->
+  <div id="search-modal" class="fixed inset-0 z-[70] bg-white md:bg-[#09090B]/50 md:backdrop-blur-xs hidden flex-col md:items-center md:justify-start md:pt-12">
+    <div class="w-full h-full md:h-auto md:max-h-[82vh] md:max-w-[860px] bg-white md:rounded-3xl md:border md:border-zinc-200 md:shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex items-center gap-2.5 px-4 py-3.5 border-b border-zinc-200">
+        <button type="button" onclick="closeSearchModal()" aria-label="Close search" class="w-10 h-10 rounded-full border border-zinc-200 hover:bg-zinc-100 text-[#09090B] flex items-center justify-center shrink-0 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="flex-1 relative">
+          <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+          <input
+            id="instant-search-input"
+            type="search"
+            oninput="runInstantSearch(this.value)"
+            placeholder="Search personalized mugs, lamps, frames, gift boxes..."
+            class="w-full h-11 pl-10 pr-10 rounded-full bg-zinc-100 focus:bg-white border border-transparent focus:border-[#D92332] text-sm font-semibold text-[#09090B] placeholder-zinc-400 outline-none transition"
+          />
+          <button id="instant-search-clear" type="button" onclick="clearInstantSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-zinc-200 text-[#09090B] text-xs font-bold flex items-center justify-center">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <div id="instant-search-tags" class="px-4 py-3 border-b border-zinc-100 bg-zinc-50/70"></div>
+      <div id="instant-search-results" class="flex-1 overflow-y-auto p-4"></div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION VIEWPORT -->
+  <main id="main-viewport" class="flex-1 w-full pb-20 md:pb-0"></main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#09090B] text-white border-t border-zinc-800 pb-24 md:pb-0">
+    <div class="max-w-[1280px] mx-auto px-4 md:px-8 py-10 md:py-14 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+      <div class="space-y-3.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-full bg-[#D92332] overflow-hidden flex items-center justify-center border border-white/15 shrink-0">
+            <img src="logo.png" alt="HY GIFTS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+            <span style="display:none;" class="w-full h-full items-center justify-center font-display font-bold text-base text-white">HY</span>
+          </div>
+          <div>
+            <span class="font-display font-bold text-lg tracking-tight text-white">HY <span class="text-[#D92332]">GIFTS</span></span>
+            <p class="text-[10px] uppercase tracking-widest text-zinc-400">Official Store</p>
+          </div>
+        </div>
+        <p class="text-xs text-zinc-400 leading-relaxed">
+          Curated personalized gifts, engraved keepsakes, LED lamps &amp; luxury gift sets crafted with care and delivered nationwide across Pakistan.
+        </p>
+        <div class="flex items-center gap-2 pt-1">
+          <a href="https://wa.me/923209306672" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-[#D92332] text-white text-xs font-extrabold hover:bg-[#B91C29] transition">WhatsApp Us</a>
+          <button type="button" onclick="navigateTo('track-order')" class="px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-xs font-bold hover:border-white transition">Track Order</button>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-white mb-3.5">Explore Store</h4>
+        <ul class="space-y-2.5 text-xs text-zinc-400">
+          <li><button type="button" onclick="navigateTo('home')" class="hover:text-white transition">Home Storefront</button></li>
+          <li><button type="button" onclick="navigateTo('products')" class="hover:text-white transition">All Gifts Catalog</button></li>
+          <li><button type="button" onclick="navigateTo('products', { category: 'New Arrival' })" class="hover:text-white transition">New Arrivals</button></li>
+          <li><button type="button" onclick="navigateTo('products', { category: 'Sale' })" class="hover:text-white transition">Special Offers &amp; Deals</button></li>
+          <li><button type="button" onclick="navigateTo('menu')" class="hover:text-white transition">All Categories</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-white mb-3.5">Customer Care</h4>
+        <ul class="space-y-2.5 text-xs text-zinc-400">
+          <li><button type="button" onclick="navigateTo('account')" class="hover:text-white transition">My Account &amp; Orders</button></li>
+          <li><button type="button" onclick="navigateTo('notifications')" class="hover:text-white transition">Notification Center</button></li>
+          <li><button type="button" onclick="navigateTo('policies')" class="hover:text-white transition">Customization &amp; Shipping Policy</button></li>
+          <li><button type="button" onclick="navigateTo('policies')" class="hover:text-white transition">Returns, Refunds &amp; FAQs</button></li>
+          <li><button type="button" onclick="navigateTo('admin')" class="hover:text-[#D92332] transition">Store Admin Portal</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-white mb-3.5">Contact &amp; Support</h4>
+        <ul class="space-y-2.5 text-xs text-zinc-400">
+          <li>WhatsApp Helpline: <strong class="text-white">0320-9306672</strong></li>
+          <li>Support Email: <strong class="text-white">hystoresupport@gmail.com</strong></li>
+          <li>EasyPaisa Title: <strong class="text-white">Hy Gifts official</strong></li>
+          <li>Delivery: <span class="text-zinc-300">Punjab Rs. 250 &bull; Other Regions Rs. 500 (Free Rs. 3,000+)</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-zinc-800/90 py-4 px-4 text-center text-[11px] text-zinc-500">
+      &copy; 2026 HY GIFTS Pakistan. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- FIXED MOBILE BOTTOM NAVIGATION BAR -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-zinc-200 z-40 px-2 py-1.5">
+    <div class="grid grid-cols-5 items-center max-w-[480px] mx-auto">
+      <button type="button" onclick="navigateTo('home')" data-nav="home" class="mob-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 text-[#D92332]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+        <span class="text-[10px] font-bold">Home</span>
+      </button>
+
+      <button type="button" onclick="navigateTo('products')" data-nav="products" class="mob-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 text-zinc-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span class="text-[10px] font-bold">Shop</span>
+      </button>
+
+      <button type="button" onclick="navigateTo('track-order')" data-nav="track-order" class="mob-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 text-zinc-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <span class="text-[10px] font-bold">Track</span>
+      </button>
+
+      <button type="button" onclick="navigateTo('account')" data-nav="account" class="mob-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 text-zinc-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path stroke-linecap="round" d="M5 20c1.5-3.2 4-4.8 7-4.8s5.5 1.6 7 4.8"/></svg>
+        <span class="text-[10px] font-bold">Account</span>
+      </button>
+
+      <button type="button" onclick="toggleMobileDrawer(true)" data-nav="menu" class="mob-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 text-zinc-500">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span class="text-[10px] font-bold">Menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE SLIDE-OUT DRAWER MENU -->
+  <div id="mobile-drawer-backdrop" onclick="toggleMobileDrawer(false)" class="md:hidden fixed inset-0 z-[80] bg-[#09090B]/60 backdrop-blur-xs hidden">
+    <aside onclick="event.stopPropagation()" class="w-[290px] max-w-[84vw] h-full bg-white shadow-2xl flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="px-4 py-4 bg-[#09090B] text-white flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-[#D92332] overflow-hidden flex items-center justify-center font-display font-bold text-white">
+              <img src="logo.png" alt="HY GIFTS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+              <span style="display:none;" class="w-full h-full items-center justify-center">HY</span>
+            </div>
+            <div>
+              <p class="font-display font-bold text-base leading-none">HY <span class="text-[#D92332]">GIFTS</span></p>
+              <p class="text-[10px] uppercase tracking-widest text-zinc-400 mt-0.5">Personalized Store</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleMobileDrawer(false)" aria-label="Close Menu" class="w-8 h-8 rounded-full bg-zinc-800 hover:bg-[#D92332] text-white flex items-center justify-center text-lg">&times;</button>
+        </div>
+
+        <div class="p-3 space-y-1 border-b border-zinc-100">
+          <p class="px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">Navigation</p>
+          <button type="button" onclick="toggleMobileDrawer(false); navigateTo('home')" class="w-full px-3 py-2.5 rounded-xl text-left text-xs font-extrabold text-[#09090B] hover:bg-zinc-100 flex items-center justify-between"><span>Home</span><span>&rsaquo;</span></button>
+          <button type="button" onclick="toggleMobileDrawer(false); navigateTo('products')" class="w-full px-3 py-2.5 rounded-xl text-left text-xs font-extrabold text-[#09090B] hover:bg-zinc-100 flex items-center justify-between"><span>All Products</span><span>&rsaquo;</span></button>
+          <button type="button" onclick="toggleMobileDrawer(false); navigateTo('track-order')" class="w-full px-3 py-2.5 rounded-xl text-left text-xs font-extrabold text-[#09090B] hover:bg-zinc-100 flex items-center justify-between"><span>Track Order</span><span>&rsaquo;</span></button>
+          <button type="button" onclick="toggleMobileDrawer(false); navigateTo('account')" class="w-full px-3 py-2.5 rounded-xl text-left text-xs font-extrabold text-[#09090B] hover:bg-zinc-100 flex items-center justify-between"><span>My Account</span><span>&rsaquo;</span></button>
+          <button type="button" onclick="toggleMobileDrawer(false); navigateTo('notifications')" class="w-full px-3 py-2.5 rounded-xl text-left text-xs font-extrabold text-[#09090B] hover:bg-zinc-100 flex items-center justify-between"><span>Notifications</span><span>&rsaquo;</span></button>
+          <button type="button" onclick="toggleMobileDrawer(false); navigateTo('policies')" class="w-full px-3 py-2.5 rounded-xl text-left text-xs font-extrabold text-[#09090B] hover:bg-zinc-100 flex items-center justify-between"><span>Policies &amp; FAQs</span><span>&rsaquo;</span></button>
+          <button type="button" onclick="toggleMobileDrawer(false); navigateTo('admin')" class="w-full px-3 py-2.5 rounded-xl text-left text-xs font-extrabold text-[#D92332] hover:bg-[#FFF5F6] flex items-center justify-between"><span>Admin Dashboard</span><span>&rsaquo;</span></button>
+        </div>
+
+        <div id="mobile-drawer-cats" class="p-3 space-y-1"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- COMPLETE BACKEND-ONLY APPLICATION LOGIC -->
+  <script>
+    const HY_GIFTS_API_URL = 'https://script.google.com/macros/s/AKfycbzFLVxKRSS0kGjE2YN4Q7azxXz-bBne1nfyxzGq3nemNmZ7WvynM0G5EBvXDvkI7DP1TQ/exec';
+    const HY_GOOGLE_CLIENT_ID = '21998030518-8t3hlj709qfv273nd9124eebl1uudi7r.apps.googleusercontent.com';
+
+    const MENU_CATEGORIES = [
+      'Sale',
+      'New Arrival',
+      'Personalized Mugs',
+      'LED Photo Lamps',
+      'Photo Frames',
+      'Luxury Gift Boxes',
+      'Keychains & Accessories',
+      'Home & Cushions',
+      'Desk & Clocks',
+      'Hobby',
+      'Boy',
+      'Girl',
+      'Baby',
+      'Education & Learning',
+      'Hy Gifts Tech',
+      '999'
+    ];
+
+    const PAKISTAN_CITIES = [
+      ['Lahore','Lahore','Punjab','54000'],['Faisalabad','Faisalabad','Punjab','38000'],['Rawalpindi','Rawalpindi','Punjab','46000'],
+      ['Multan','Multan','Punjab','60000'],['Gujranwala','Gujranwala','Punjab','52250'],['Sialkot','Sialkot','Punjab','51310'],
+      ['Gujrat','Gujrat','Punjab','50700'],['Mandi Bahauddin','Mandi Bahauddin','Punjab','50400'],['Phalia','Mandi Bahauddin','Punjab','50430'],
+      ['Malakwal','Mandi Bahauddin','Punjab','50530'],['Hafizabad','Hafizabad','Punjab','52110'],['Sheikhupura','Sheikhupura','Punjab','39350'],
+      ['Kasur','Kasur','Punjab','55050'],['Okara','Okara','Punjab','56300'],['Sahiwal','Sahiwal','Punjab','57000'],
+      ['Chiniot','Chiniot','Punjab','35400'],['Jhang','Jhang','Punjab','35200'],['Toba Tek Singh','Toba Tek Singh','Punjab','36050'],
+      ['Sargodha','Sargodha','Punjab','40100'],['Khushab','Khushab','Punjab','41000'],['Mianwali','Mianwali','Punjab','42200'],
+      ['Bhakkar','Bhakkar','Punjab','30000'],['Attock','Attock','Punjab','43600'],['Jhelum','Jhelum','Punjab','49600'],
+      ['Chakwal','Chakwal','Punjab','48800'],['Murree','Rawalpindi','Punjab','47150'],['Bahawalpur','Bahawalpur','Punjab','63100'],
+      ['Rahim Yar Khan','Rahim Yar Khan','Punjab','64200'],['Dera Ghazi Khan','Dera Ghazi Khan','Punjab','32200'],
+      ['Muzaffargarh','Muzaffargarh','Punjab','34200'],['Khanewal','Khanewal','Punjab','58150'],['Vehari','Vehari','Punjab','61100'],
+      ['Karachi','Karachi','Sindh','74000'],['Hyderabad','Hyderabad','Sindh','71000'],['Sukkur','Sukkur','Sindh','65200'],
+      ['Larkana','Larkana','Sindh','77150'],['Nawabshah','Shaheed Benazirabad','Sindh','67450'],['Mirpur Khas','Mirpur Khas','Sindh','69000'],
+      ['Peshawar','Peshawar','Khyber Pakhtunkhwa','25000'],['Mardan','Mardan','Khyber Pakhtunkhwa','23200'],
+      ['Abbottabad','Abbottabad','Khyber Pakhtunkhwa','22010'],['Swat','Swat','Khyber Pakhtunkhwa','19200'],
+      ['Kohat','Kohat','Khyber Pakhtunkhwa','26000'],['Mansehra','Mansehra','Khyber Pakhtunkhwa','21300'],
+      ['Haripur','Haripur','Khyber Pakhtunkhwa','22620'],['Quetta','Quetta','Balochistan','87300'],
+      ['Gwadar','Gwadar','Balochistan','91200'],['Islamabad','Islamabad','Federal Capital','44000'],
+      ['Muzaffarabad','Muzaffarabad','Azad Jammu & Kashmir','13100'],['Mirpur AJK','Mirpur','Azad Jammu & Kashmir','10250'],
+      ['Gilgit','Gilgit','Gilgit-Baltistan','15100'],['Skardu','Skardu','Gilgit-Baltistan','16100']
+    ];
+
+    // Live Backend Products & Reviews Only (Zero Demo Data)
+    let PRODUCTS = [];
+    let PRODUCTS_LOADING = true;
+    let BACKEND_ERROR = '';
+    let HOME_REVIEWS = [];
+    let HOME_REVIEWS_LOADING = true;
+
+    const defaultState = {
+      route: 'home',
+      selectedProductId: '',
+      productsFilterCategory: 'All',
+      productsSortBy: 'featured',
+      priceMaxFilter: 50000,
+      searchQuery: '',
+      trackOrderQuery: '',
+      cart: [],
+      orderNote: '',
+      giftMessage: '',
+      paymentMethod: 'cod',
+      billingSame: true,
+      promoCode: '',
+      promoDiscountPercent: 0,
+      soundMuted: false,
+      storeSettings: {
+        punjabShipping: 250,
+        otherShipping: 500,
+        freeShippingThreshold: 3000,
+        heroHeadline: 'Make Every Gift Unforgettable.',
+        heroSubtext: 'Luxury personalized keepsakes, custom photo lamps & curated gift boxes crafted in Pakistan.',
+        whatsappNumber: '0320-9306672',
+        supportEmail: 'hystoresupport@gmail.com',
+        easypaisaTitle: 'Hy Gifts official',
+        easypaisaNumber: '03478306672',
+        promoCodes: { 'HY10': 10, 'GIFT10': 10 }
+      },
+      adminAuthenticated: false,
+      adminTab: 'overview',
+      user: {
+        isLoggedIn: false,
+        customerId: '',
+        email: '',
+        pendingEmail: '',
+        name: '',
+        phone: '',
+        address: '',
+        city: '',
+        district: '',
+        province: '',
+        postalCode: '',
+        addresses: []
+      },
+      alerts: [],
+      orders: [],
+      accountOrders: [],
+      lastOrder: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('hy_gifts_v4_live_state');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const merged = {
+            ...defaultState,
+            ...parsed,
+            storeSettings: { ...defaultState.storeSettings, ...(parsed.storeSettings || {}) },
+            user: { ...defaultState.user, ...(parsed.user || {}) }
+          };
+          if (!['cod', 'online'].includes(merged.paymentMethod)) merged.paymentMethod = 'cod';
+          return merged;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    let state = loadState();
+    let returnToCheckoutAfterLogin = false;
+
+    function saveState() {
+      try {
+        localStorage.setItem('hy_gifts_v4_live_state', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function formatRs(amount) {
+      return 'Rs. ' + Number(amount || 0).toLocaleString('en-PK', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      });
+    }
+
+    function normalizeEmail(email) {
+      return String(email || '').trim().toLowerCase();
+    }
+
+    function playTickSound(type = 'tick') {
+      if (state.soundMuted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const freqs = type === 'success' ? [680, 920] : [880];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.11);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.11 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.14);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.16);
+        });
+        setTimeout(() => ctx.close().catch(() => {}), 600);
+      } catch (e) {}
+    }
+
+    function pushNotification(title, message, type = 'info') {
+      state.alerts = Array.isArray(state.alerts) ? state.alerts : [];
+      const time = new Date().toLocaleTimeString('en-PK', { hour: '2-digit', minute: '2-digit' });
+      state.alerts.unshift({ id: Date.now() + Math.random(), title, message, type, time });
+      if (state.alerts.length > 50) state.alerts = state.alerts.slice(0, 50);
+      saveState();
+      renderHeader();
+    }
+
+    function dismissToast() {
+      const wrap = document.getElementById('hy-toast-wrap');
+      const card = document.getElementById('hy-toast-card');
+      clearTimeout(window._hyToastTimer);
+      if (card) card.classList.remove('toast-visible');
+      if (wrap) wrap.classList.add('hidden');
+    }
+
+    function showToast(message, opts = {}) {
+      const wrap = document.getElementById('hy-toast-wrap');
+      const card = document.getElementById('hy-toast-card');
+      const msgEl = document.getElementById('hy-toast-msg');
+      const titleEl = document.getElementById('hy-toast-title');
+      const iconEl = document.getElementById('hy-toast-icon');
+      if (!wrap || !card || !msgEl) return;
+
+      const isError = opts.variant === 'error' || /fail|error|invalid|not found|required|unable|expired|empty/i.test(String(message));
+      const title = opts.title || (isError ? 'Alert' : 'HY GIFTS');
+
+      titleEl.textContent = title;
+      titleEl.className = isError
+        ? 'text-[11px] font-extrabold uppercase tracking-wider text-[#D92332] truncate'
+        : 'text-[11px] font-extrabold uppercase tracking-wider text-[#09090B] truncate';
+      msgEl.textContent = message;
+
+      if (isError) {
+        iconEl.className = 'w-9 h-9 rounded-full bg-[#D92332] text-white flex items-center justify-center shrink-0';
+        iconEl.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>';
+      } else {
+        iconEl.className = 'w-9 h-9 rounded-full bg-[#09090B] text-white flex items-center justify-center shrink-0';
+        iconEl.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+        playTickSound('tick');
+      }
+
+      if (opts.saveToAlerts !== false) {
+        pushNotification(title, message, opts.type || (isError ? 'warning' : 'info'));
+      }
+
+      wrap.classList.remove('hidden');
+      card.classList.remove('toast-visible');
+      void card.offsetWidth;
+      card.classList.add('toast-visible');
+      clearTimeout(window._hyToastTimer);
+      window._hyToastTimer = setTimeout(dismissToast, 3600);
+    }
+
+    // =========================================================================
+    // LIVE GOOGLE SHEETS BACKEND INTEGRATION (100% REAL DATA ONLY)
+    // =========================================================================
+    function splitBulletLines(val) {
+      if (Array.isArray(val)) return val.map(x => String(x).trim().replace(/^[•\-*\s]+/, '')).filter(Boolean);
+      return String(val ?? '')
+        .replace(/\r\n?/g, '\n')
+        .split(/\n|(?=•\s*)/)
+        .map(s => s.trim().replace(/^[•\-*\s]+/, '').trim())
+        .filter(Boolean);
+    }
+
+    function normalizeSheetProduct(row, idx) {
+      const tagsRaw = row.MenuTags ?? row.menuTags ?? row.Tags ?? '';
+      const menuTags = Array.isArray(tagsRaw) ? tagsRaw : String(tagsRaw).split(/[,;|]/).map(s => s.trim()).filter(Boolean);
+      const imgs = [
+        row.ImageURL ?? row.image ?? row.Image ?? '',
+        row.ImageURL2 ?? row.Image2 ?? row.image2 ?? '',
+        row.ImageURL3 ?? row.Image3 ?? row.image3 ?? ''
+      ].map(s => String(s || '').trim()).filter((v, i, a) => v && a.indexOf(v) === i);
+
+      return {
+        id: String(row.ProductID ?? row.id ?? ('prod-' + idx)),
+        title: String(row.Title ?? row.title ?? row.Name ?? row.name ?? '').trim(),
+        price: Number(row.Price ?? row.price ?? 0) || 0,
+        oldPrice: Number(row.OldPrice ?? row.oldPrice ?? 0) || 0,
+        category: String(row.Category ?? row.category ?? 'Gifts').trim(),
+        menuTags,
+        section: String(row.Section ?? row.section ?? 'Featured Products').trim() || 'Featured Products',
+        badge: String(row.Badge ?? row.badge ?? '').trim(),
+        stockQty: row.StockQty !== undefined && row.StockQty !== '' ? Number(row.StockQty) : 50,
+        colors: row.Colors ? String(row.Colors).split(',').map(s => s.trim()).filter(Boolean) : [],
+        sizes: row.Sizes ? String(row.Sizes).split(',').map(s => s.trim()).filter(Boolean) : [],
+        customizable: String(row.Customizable ?? 'true').toLowerCase() !== 'false',
+        image: imgs[0] || '',
+        images: imgs,
+        features: splitBulletLines(row.Features ?? row.features ?? ''),
+        description: String(row.Description ?? row.description ?? row.Desc ?? '').trim()
+      };
+    }
+
+    async function loadProductsFromGoogleSheets() {
+      PRODUCTS_LOADING = true;
+      BACKEND_ERROR = '';
+      renderViewport();
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 14000);
+      try {
+        const res = await fetch(HY_GIFTS_API_URL + '?action=getProducts&ts=' + Date.now(), {
+          method: 'GET',
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const payload = await res.json();
+        if (payload && payload.ok === true && Array.isArray(payload.products)) {
+          const seen = new Set();
+          PRODUCTS = payload.products.map(normalizeSheetProduct).filter(p => {
+            const k = p.id.toLowerCase();
+            if (!p.title || seen.has(k)) return false;
+            seen.add(k);
+            return true;
+          });
+        } else {
+          PRODUCTS = [];
+          BACKEND_ERROR = payload?.error || 'Backend returned no product list.';
+        }
+      } catch (err) {
+        PRODUCTS = [];
+        BACKEND_ERROR = err.message || 'Unable to connect to live store backend.';
+      } finally {
+        clearTimeout(timer);
+        PRODUCTS_LOADING = false;
+        if (!PRODUCTS.find(p => p.id === state.selectedProductId) && PRODUCTS[0]) {
+          state.selectedProductId = PRODUCTS[0].id;
+        }
+        renderApp();
+      }
+    }
+
+    function normalizeSheetReview(r) {
+      return {
+        productId: String(r.ProductID || r.productId || '').trim(),
+        productTitle: String(r.ProductTitle || r.productTitle || '').trim(),
+        name: String(r.CustomerName || r.Name || r.name || 'Verified Buyer').trim(),
+        email: normalizeEmail(r.Email || r.email || r.CustomerEmail || ''),
+        rating: Math.min(5, Math.max(1, Number(r.Rating || r.rating || 5) || 5)),
+        comment: String(r.Comment || r.comment || r.Review || r.review || '').trim(),
+        date: r.Date || r.date ? new Date(r.Date || r.date).toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' }) : ''
+      };
+    }
+
+    async function loadAllReviewsFromGoogleSheets() {
+      HOME_REVIEWS_LOADING = true;
+      try {
+        const res = await fetch(HY_GIFTS_API_URL + '?action=getReviews&ts=' + Date.now(), {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        if (res.ok) {
+          const payload = await res.json();
+          const list = Array.isArray(payload?.reviews) ? payload.reviews : [];
+          HOME_REVIEWS = list
+            .filter(r => r && (r.Comment || r.comment || r.Review || r.review))
+            .map(normalizeSheetReview);
+        } else {
+          HOME_REVIEWS = [];
+        }
+      } catch (e) {
+        HOME_REVIEWS = [];
+      } finally {
+        HOME_REVIEWS_LOADING = false;
+        if (state.route === 'home') renderViewport();
+      }
+    }
+
+    async function postToGoogleSheets(data) {
+      const res = await fetch(HY_GIFTS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error('Backend HTTP ' + res.status);
+      const result = await res.json();
+      if (!result || result.ok !== true) throw new Error(result?.error || 'Backend request failed');
+      return result;
+    }
+
+    function mapSheetOrder(order, items = []) {
+      if (!order) return null;
+      const rawDate = order.OrderDate || order.date || '';
+      const date = rawDate ? new Date(rawDate).toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+      const statusText = String(order.Status ?? order.status ?? 'Order Confirmed');
+      const lower = statusText.toLowerCase();
+      const storedStep = Number(order.Step ?? order.step ?? 0);
+      const derivedStep = lower.includes('deliver') && !lower.includes('out for') ? 4
+        : lower.includes('out for') ? 3
+        : (lower.includes('packed') || lower.includes('sealed') || lower.includes('dispatch')) ? 2 : 1;
+      const first = items[0] || {};
+      return {
+        id: String(order.OrderID ?? order.id ?? ''),
+        customerName: String(order.CustomerName ?? order.customerName ?? order.Name ?? ''),
+        email: normalizeEmail(order.Email ?? order.email ?? ''),
+        phone: String(order.Phone ?? order.phone ?? ''),
+        address: String(order.Address ?? order.address ?? ''),
+        date,
+        status: statusText,
+        step: Math.min(4, Math.max(1, storedStep > 1 ? storedStep : derivedStep)),
+        total: Number(order.Total ?? order.total ?? 0) || 0,
+        itemsCount: Number(order.ItemsCount ?? order.itemsCount ?? items.length) || items.length,
+        title: String(first.ProductTitle ?? first.title ?? 'HY GIFTS Order'),
+        courier: String(order.Courier ?? order.courier ?? 'Courier assignment pending'),
+        trackingLink: String(order.TrackingLink ?? ''),
+        city: String(order.City ?? order.city ?? ''),
+        payment: String(order.PaymentMethod ?? order.payment ?? 'Cash on Delivery'),
+        paymentStatus: String(order.PaymentStatus ?? 'Pending'),
+        items
+      };
+    }
+
+    async function fetchOrderFromGoogleSheets(orderId) {
+      const url = HY_GIFTS_API_URL + '?action=getOrder&orderId=' + encodeURIComponent(orderId) + '&ts=' + Date.now();
+      const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+      if (!res.ok) throw new Error('Tracking HTTP ' + res.status);
+      const payload = await res.json();
+      if (!payload?.ok) throw new Error(payload?.error || 'Tracking failed');
+      if (!payload.order) return null;
+      return mapSheetOrder(payload.order, Array.isArray(payload.items) ? payload.items : []);
+    }
+
+    function getOrdersForEmail(email) {
+      const target = normalizeEmail(email);
+      if (!target) return [];
+      const all = [...(state.accountOrders || []), ...(state.orders || [])];
+      const map = new Map();
+      all.forEach(o => {
+        if (o && o.id && normalizeEmail(o.email) === target) {
+          map.set(String(o.id).toUpperCase(), { ...o, email: target });
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    async function syncOrdersByEmail(email) {
+      const clean = normalizeEmail(email);
+      if (!clean) return [];
+      let remote = [];
+      try {
+        const res = await fetch(HY_GIFTS_API_URL + '?action=getOrdersByEmail&email=' + encodeURIComponent(clean) + '&ts=' + Date.now(), {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        if (res.ok) {
+          const payload = await res.json();
+          const list = Array.isArray(payload?.orders) ? payload.orders : (Array.isArray(payload?.data) ? payload.data : []);
+          remote = list.map(r => mapSheetOrder(r, Array.isArray(r.items) ? r.items : [])).filter(Boolean);
+        }
+      } catch (e) {}
+      const merged = new Map();
+      [...remote, ...getOrdersForEmail(clean)].forEach(o => merged.set(o.id.toUpperCase(), { ...o, email: clean }));
+      const finalOrders = Array.from(merged.values());
+      state.accountOrders = [
+        ...finalOrders,
+        ...(state.accountOrders || []).filter(o => normalizeEmail(o.email) !== clean)
+      ];
+      saveState();
+      return finalOrders;
+    }
+
+    // =========================================================================
+    // CLIENT-SIDE ROUTER
+    // =========================================================================
+    const navHistory = ['home'];
+
+    function routeToHash(route, params = {}) {
+      if (route === 'home') return '#/home';
+      if (route === 'product-detail') {
+        const pid = encodeURIComponent(params.productId || state.selectedProductId || '');
+        return pid ? `#/product/${pid}` : '#/products';
+      }
+      if (route === 'products') {
+        const cat = params.category || state.productsFilterCategory;
+        return cat && cat !== 'All' ? `#/products?category=${encodeURIComponent(cat)}` : '#/products';
+      }
+      if (route === 'track-order') {
+        const oid = encodeURIComponent(params.orderId || state.trackOrderQuery || '');
+        return oid ? `#/track-order/${oid}` : '#/track-order';
+      }
+      return `#/${route}`;
+    }
+
+    function parseHash(hashStr) {
+      const cleaned = String(hashStr || window.location.hash || '').replace(/^#\/?/, '').trim();
+      if (!cleaned) return { route: 'home', params: {}, explicit: false };
+      const [pathPart, queryPart] = cleaned.split('?');
+      const segs = pathPart.split('/').filter(Boolean);
+      const qp = new URLSearchParams(queryPart || '');
+      const head = (segs[0] || 'home').toLowerCase();
+      if (head === 'product' || head === 'product-detail') {
+        return { route: 'product-detail', params: { productId: segs[1] ? decodeURIComponent(segs[1]) : (qp.get('id') || '') }, explicit: true };
+      }
+      if (head === 'products') {
+        return { route: 'products', params: { category: segs[1] ? decodeURIComponent(segs[1]) : (qp.get('category') || 'All') }, explicit: true };
+      }
+      if (head === 'track-order' || head === 'track') {
+        return { route: 'track-order', params: { orderId: segs[1] ? decodeURIComponent(segs[1]) : (qp.get('orderId') || '') }, explicit: true };
+      }
+      const valid = ['home', 'cart', 'checkout', 'account', 'profile-edit', 'addresses', 'signin', 'otp', 'menu', 'policies', 'notifications', 'admin'];
+      return { route: valid.includes(head) ? head : 'home', params: {}, explicit: true };
+    }
+
+    function navigateTo(route, params = {}, pushHistory = true) {
+      let target = route;
+      if (target === 'checkout' && !state.user.isLoggedIn) {
+        returnToCheckoutAfterLogin = true;
+        showToast('Please sign in first to proceed to checkout.');
+        target = 'signin';
+      }
+      if (params.productId) state.selectedProductId = params.productId;
+      if (params.category !== undefined) state.productsFilterCategory = params.category || 'All';
+      if (params.orderId !== undefined) state.trackOrderQuery = params.orderId;
+
+      if (state.route !== target) navHistory.push(target);
+      state.route = target;
+      saveState();
+
+      const nextHash = routeToHash(target, params);
+      if (pushHistory && window.location.hash !== nextHash) {
+        window.history.pushState({ route: target, params }, '', nextHash);
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      renderApp();
+    }
+
+    function goBack() {
+      if (navHistory.length > 1) {
+        navHistory.pop();
+        navigateTo(navHistory[navHistory.length - 1], {}, true);
+      } else {
+        navigateTo('home');
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      const parsed = parseHash(window.location.hash);
+      navigateTo(parsed.route, parsed.params, false);
+    });
+
+    // =========================================================================
+    // CART & SHIPPING CALCULATIONS
+    // =========================================================================
+    function getCartCount() {
+      return (state.cart || []).reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+    }
+
+    function getCartSubtotal() {
+      return (state.cart || []).reduce((sum, item) => {
+        const p = PRODUCTS.find(x => x.id === item.productId);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+    }
+
+    function calculateShippingFee(provinceName = '', subtotalOverride = null) {
+      const sub = subtotalOverride !== null ? subtotalOverride : getCartSubtotal();
+      const freeLimit = Number(state.storeSettings.freeShippingThreshold) || 3000;
+      if (sub >= freeLimit && sub > 0) return 0;
+      const isPunjab = String(provinceName || state.user.province || '').trim().toLowerCase() === 'punjab';
+      return isPunjab ? (Number(state.storeSettings.punjabShipping) || 250) : (Number(state.storeSettings.otherShipping) || 500);
+    }
+
+    function addToCart(productId, qty = 1, customOptions = null) {
+      const prod = PRODUCTS.find(p => String(p.id) === String(productId));
+      if (!prod) {
+        showToast('Product unavailable. Please refresh catalog.', { variant: 'error' });
+        return;
+      }
+      if (prod.stockQty !== undefined && prod.stockQty <= 0) {
+        showToast('Sorry, this item is currently out of stock.', { variant: 'error' });
+        return;
+      }
+      const addQty = Math.max(1, Math.min(99, Number(qty) || 1));
+      const variantKey = customOptions ? JSON.stringify(customOptions) : '';
+      const existing = state.cart.find(c => c.productId === prod.id && (c.variantKey || '') === variantKey);
+      if (existing) {
+        existing.qty += addQty;
+      } else {
+        state.cart.push({
+          productId: prod.id,
+          qty: addQty,
+          variantKey,
+          options: customOptions || {}
+        });
+      }
+      saveState();
+      renderHeader();
+      showToast(`"${prod.title}" added to your bag`, { title: 'Added to Bag' });
+    }
+
+    function buyNow(productId, qty = 1, customOptions = null) {
+      const prod = PRODUCTS.find(p => String(p.id) === String(productId));
+      if (!prod) return;
+      state.cart = [{
+        productId: prod.id,
+        qty: Math.max(1, Number(qty) || 1),
+        variantKey: customOptions ? JSON.stringify(customOptions) : '',
+        options: customOptions || {}
+      }];
+      saveState();
+      navigateTo('checkout');
+    }
+
+    function updateCartQty(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      saveState();
+      renderApp();
+    }
+
+    function removeCartItem(index) {
+      const removed = state.cart[index];
+      const prod = removed ? PRODUCTS.find(p => p.id === removed.productId) : null;
+      state.cart.splice(index, 1);
+      saveState();
+      renderApp();
+      showToast(prod ? `Removed "${prod.title}"` : 'Item removed from cart');
+    }
+
+    // =========================================================================
+    // HEADER & NAVIGATION RENDERER
+    // =========================================================================
+    function renderHeader() {
+      const header = document.getElementById('app-header');
+      if (!header) return;
+      const bagCount = getCartCount();
+      const alertCount = (state.alerts || []).length;
+
+      header.innerHTML = `
+        <div class="max-w-[1280px] mx-auto px-4 md:px-8 h-16 md:h-[72px] flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 shrink-0">
+            ${state.route !== 'home' ? `
+              <button type="button" onclick="goBack()" aria-label="Go Back" class="md:hidden w-9 h-9 rounded-full border border-zinc-200 flex items-center justify-center text-[#09090B] hover:bg-zinc-100">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+            ` : ''}
+            <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group">
+              <div class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-[#09090B] overflow-hidden flex items-center justify-center border border-zinc-200 shrink-0">
+                <img src="logo.png" alt="HY GIFTS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+                <span style="display:none;" class="w-full h-full bg-[#D92332] text-white font-display font-bold text-sm items-center justify-center">HY</span>
+              </div>
+              <div>
+                <span class="block font-display font-bold text-lg md:text-xl leading-none tracking-tight text-[#09090B]">
+                  HY <span class="text-[#D92332]">GIFTS</span>
+                </span>
+                <span class="hidden sm:block text-[9px] font-extrabold uppercase tracking-[0.18em] text-zinc-400 mt-0.5">Personalized Luxury</span>
+              </div>
+            </button>
+          </div>
+
+          <nav class="hidden md:flex items-center gap-7">
+            ${[
+              { id: 'home', label: 'Home' },
+              { id: 'products', label: 'Shop Gifts' },
+              { id: 'menu', label: 'Categories' },
+              { id: 'track-order', label: 'Track Order' },
+              { id: 'policies', label: 'Policies & Support' }
+            ].map(link => {
+              const active = state.route === link.id || (link.id === 'products' && state.route === 'product-detail');
+              return `
+                <button type="button" onclick="navigateTo('${link.id}')" class="relative py-2 text-[13px] font-extrabold tracking-tight transition ${active ? 'text-[#D92332]' : 'text-[#09090B] hover:text-[#D92332]'}">
+                  ${link.label}
+                  ${active ? '<span class="absolute left-0 right-0 bottom-0 h-[2.5px] bg-[#D92332] rounded-full"></span>' : ''}
+                </button>
+              `;
+            }).join('')}
+          </nav>
+
+          <div class="flex items-center gap-2 md:gap-2.5 shrink-0">
+            <button type="button" onclick="openSearchModal()" aria-label="Search Gifts" class="w-10 h-10 rounded-full border border-zinc-200 bg-white hover:border-[#09090B] text-[#09090B] flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+            </button>
+
+            <button type="button" onclick="navigateTo('notifications')" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-zinc-200 bg-white hover:border-[#09090B] text-[#09090B] flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              ${alertCount > 0 ? `<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#D92332]"></span>` : ''}
+            </button>
+
+            <button type="button" onclick="navigateTo('account')" aria-label="Customer Account" class="hidden sm:flex w-10 h-10 rounded-full border ${state.user.isLoggedIn ? 'border-[#09090B] bg-[#09090B] text-white' : 'border-zinc-200 bg-white text-[#09090B] hover:border-[#09090B]'} items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path stroke-linecap="round" d="M5 20c1.5-3.2 4-4.8 7-4.8s5.5 1.6 7 4.8"/></svg>
+            </button>
+
+            <button type="button" onclick="navigateTo('cart')" aria-label="Shopping Cart" class="relative h-10 px-3.5 rounded-full bg-[#09090B] hover:bg-[#D92332] text-white flex items-center gap-2 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 12H5L6 7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 016 0v2"/></svg>
+              <span class="text-xs font-extrabold">${bagCount}</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        const navKey = btn.getAttribute('data-nav');
+        const isActive = state.route === navKey || (navKey === 'products' && state.route === 'product-detail');
+        btn.classList.toggle('text-[#D92332]', isActive);
+        btn.classList.toggle('text-zinc-500', !isActive);
+      });
+    }
+
+    // =========================================================================
+    // PRODUCT IMAGE & CARD COMPONENTS (100% LIVE BACKEND PRODUCTS)
+    // =========================================================================
+    function renderProductImg(product, cls = 'w-full h-full object-cover', overrideUrl = '') {
+      const svgFallback = encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="#09090B"/>
+          <rect x="155" y="140" width="90" height="75" rx="12" fill="none" stroke="#D92332" stroke-width="6"/>
+          <path d="M155 168h90M200 140v75" stroke="#FFFFFF" stroke-width="5"/>
+          <text x="200" y="255" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="700" font-size="18">HY GIFTS</text>
+        </svg>
+      `);
+      const src = overrideUrl || product.image || ('data:image/svg+xml;utf8,' + svgFallback);
+      return `<img src="${src}" alt="${escapeHtml(product.title)}" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${svgFallback}';" class="${cls}" />`;
+    }
+
+    function renderProductCard(product) {
+      const discount = (product.oldPrice && product.oldPrice > product.price)
+        ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
+        : 0;
+      const outOfStock = product.stockQty !== undefined && product.stockQty <= 0;
+
+      return `
+        <article onclick="openProduct('${product.id}')" class="group bg-white rounded-2xl border border-zinc-200/90 hover:border-[#09090B] overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-200">
+          <div>
+            <div class="relative aspect-square w-full bg-zinc-50 overflow-hidden border-b border-zinc-100">
+              ${renderProductImg(product, 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300')}
+              ${product.badge ? `
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[9.5px] font-extrabold uppercase tracking-wider bg-[#D92332] text-white">
+                  ${escapeHtml(product.badge)}
+                </span>
+              ` : ''}
+              ${discount > 0 ? `
+                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-white border border-zinc-200 text-[#D92332] text-[10px] font-extrabold">
+                  -${discount}%
+                </span>
+              ` : ''}
+            </div>
+
+            <div class="p-3 md:p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-1 text-[10.5px] text-zinc-500 font-semibold">
+                <span class="truncate">${escapeHtml(product.category)}</span>
+              </div>
+
+              <h3 class="text-[13px] md:text-[14px] font-bold text-[#09090B] leading-snug line-clamp-2 group-hover:text-[#D92332] transition-colors">
+                ${escapeHtml(product.title)}
+              </h3>
+
+              <div class="flex items-baseline gap-2 pt-0.5 flex-wrap">
+                <span class="text-[14px] md:text-[15px] font-extrabold text-[#D92332]">${formatRs(product.price)}</span>
+                ${product.oldPrice > product.price ? `<span class="text-[11px] font-medium text-zinc-400 line-through">${formatRs(product.oldPrice)}</span>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 pt-0">
+            <button
+              type="button"
+              ${outOfStock ? 'disabled' : ''}
+              onclick="event.stopPropagation(); addToCart('${product.id}', 1)"
+              class="w-full py-2.5 px-3 rounded-xl ${outOfStock ? 'bg-zinc-200 text-zinc-500 cursor-not-allowed' : 'bg-[#09090B] hover:bg-[#D92332] text-white'} text-[11.5px] font-extrabold transition"
+            >
+              ${outOfStock ? 'Out of Stock' : 'Add to Cart'}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSkeletonGrid(count = 4) {
+      return `
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+          ${Array.from({ length: count }, () => `
+            <div class="rounded-2xl border border-zinc-200 overflow-hidden bg-white">
+              <div class="aspect-square skeleton-box"></div>
+              <div class="p-3.5 space-y-2.5">
+                <div class="h-2.5 skeleton-box rounded w-1/2"></div>
+                <div class="h-3.5 skeleton-box rounded w-4/5"></div>
+                <div class="h-4 skeleton-box rounded w-1/3"></div>
+                <div class="h-9 skeleton-box rounded-xl w-full mt-2"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderEmptyCatalogNotice() {
+      return `
+        <div class="rounded-3xl border border-zinc-200 bg-zinc-50 p-8 md:p-12 text-center space-y-3">
+          <p class="text-base md:text-lg font-bold text-[#09090B]">
+            ${BACKEND_ERROR ? 'Unable to load products from backend right now' : 'No products available in store catalog yet'}
+          </p>
+          <p class="text-xs text-zinc-500 max-w-md mx-auto">
+            ${BACKEND_ERROR ? escapeHtml(BACKEND_ERROR) : 'Products added in your connected Google Sheet will automatically appear here.'}
+          </p>
+          <button type="button" onclick="loadProductsFromGoogleSheets()" class="px-5 py-2.5 rounded-xl bg-[#D92332] hover:bg-[#B91C29] text-white text-xs font-extrabold transition">
+            Refresh Store Catalog
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 1. ULTRA-MINIMALIST MOBILE-FIRST HOMEPAGE (ZERO DEMO DATA, ZERO DEMO REVIEWS)
+    // =========================================================================
+    function renderHomeView() {
+      const newArrivals = PRODUCTS.filter(p => p.section === 'New Arrivals' || p.menuTags.includes('New Arrival')).slice(0, 4);
+      const trending = PRODUCTS.filter(p => p.section === 'Trending Gifts' || p.menuTags.includes('Trending')).slice(0, 4);
+      const bestSellers = PRODUCTS.filter(p => p.section === 'Best Sellers' || p.menuTags.includes('Best Sellers')).slice(0, 4);
+      const specialOffers = PRODUCTS.filter(p => p.oldPrice > p.price || p.menuTags.includes('Sale')).slice(0, 4);
+
+      const quickCategories = [
+        { name: 'Personalized Mugs', tag: 'Custom Print' },
+        { name: 'LED Photo Lamps', tag: 'Engraved' },
+        { name: 'Photo Frames', tag: 'Memories' },
+        { name: 'Luxury Gift Boxes', tag: 'Curated' },
+        { name: 'Keychains & Accessories', tag: 'Under 999' },
+        { name: 'Home & Cushions', tag: 'Decor' }
+      ];
+
+      return `
+        <div class="view-enter">
+          <!-- COMPACT LUXURY HERO SECTION -->
+          <section class="border-b border-zinc-200/80 bg-white">
+            <div class="max-w-[1280px] mx-auto px-4 md:px-8 py-7 md:py-16 grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-12 items-center">
+              <div class="md:col-span-7 space-y-4 md:space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200">
+                  <span class="w-2 h-2 rounded-full bg-[#D92332]"></span>
+                  <span class="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#09090B]">Custom Gifting Crafted in Pakistan</span>
+                </div>
+
+                <h1 class="text-[32px] sm:text-[42px] md:text-[56px] font-bold leading-[1.06] tracking-tight text-[#09090B]">
+                  ${escapeHtml(state.storeSettings.heroHeadline)}
+                </h1>
+
+                <p class="text-[13.5px] md:text-[16px] text-zinc-600 leading-relaxed max-w-xl font-medium">
+                  ${escapeHtml(state.storeSettings.heroSubtext)}
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <button type="button" onclick="navigateTo('products')" class="px-6 py-3.5 rounded-xl bg-[#D92332] hover:bg-[#B91C29] text-white text-xs md:text-sm font-extrabold tracking-wide transition">
+                    Shop All Gifts &rarr;
+                  </button>
+                  <button type="button" onclick="navigateTo('track-order')" class="px-6 py-3.5 rounded-xl bg-white border border-[#09090B] text-[#09090B] hover:bg-[#09090B] hover:text-white text-xs md:text-sm font-extrabold transition">
+                    Track Your Parcel
+                  </button>
+                </div>
+
+                <!-- Store Guarantees -->
+                <div class="grid grid-cols-3 gap-3 pt-3 border-t border-zinc-100 max-w-md">
+                  <div>
+                    <p class="text-sm md:text-base font-extrabold text-[#09090B]">24h</p>
+                    <p class="text-[11px] text-zinc-500 font-medium">Design Preview</p>
+                  </div>
+                  <div>
+                    <p class="text-sm md:text-base font-extrabold text-[#09090B]">COD &amp; Online</p>
+                    <p class="text-[11px] text-zinc-500 font-medium">Secure Payment</p>
+                  </div>
+                  <div>
+                    <p class="text-sm md:text-base font-extrabold text-[#09090B]">Nationwide</p>
+                    <p class="text-[11px] text-zinc-500 font-medium">Express Shipping</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hero Featured Visual -->
+              <div class="md:col-span-5">
+                <div class="relative rounded-3xl overflow-hidden border border-zinc-200 bg-[#09090B] aspect-[4/3] md:aspect-square">
+                  <img
+                    src="b1.png"
+                    alt="HY GIFTS Signature Collection"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    class="w-full h-full object-cover"
+                  />
+                  <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#09090B] via-[#18181B] to-[#D92332]/40 text-white">
+                    <span class="px-3 py-1 rounded-full bg-[#D92332] text-[10px] font-extrabold uppercase tracking-widest mb-3">HY GIFTS</span>
+                    <p class="font-display text-2xl md:text-3xl font-bold">Personalized Gifts &amp; Keepsakes</p>
+                    <p class="text-xs text-zinc-300 mt-2 max-w-xs">Crafted to order with custom names, photos &amp; luxury packaging.</p>
+                  </div>
+                  <div class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-zinc-200 flex items-center justify-between gap-3">
+                    <div>
+                      <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#D92332]">Free Delivery Offer</p>
+                      <p class="text-xs font-extrabold text-[#09090B]">Orders above Rs. ${Number(state.storeSettings.freeShippingThreshold).toLocaleString()}</p>
+                    </div>
+                    <button type="button" onclick="navigateTo('products')" class="px-3.5 py-2 rounded-xl bg-[#09090B] hover:bg-[#D92332] text-white text-[11px] font-extrabold shrink-0 transition">
+                      Explore
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CURATED CATEGORIES STRIP -->
+          <section class="max-w-[1280px] mx-auto px-4 md:px-8 pt-8 md:pt-12">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="text-lg md:text-2xl font-bold text-[#09090B] tracking-tight">Shop by Category</h2>
+                <p class="text-xs text-zinc-500">Find the right keepsake for every occasion</p>
+              </div>
+              <button type="button" onclick="navigateTo('menu')" class="text-xs font-extrabold text-[#D92332] hover:underline">
+                View All &rarr;
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 md:gap-3.5">
+              ${quickCategories.map(cat => `
+                <button type="button" onclick="navigateTo('products', { category: '${cat.name}' })" class="group p-3.5 md:p-4 rounded-2xl bg-white border border-zinc-200 hover:border-[#D92332] text-left transition flex flex-col justify-between min-h-[84px]">
+                  <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-[#D92332]">${cat.tag}</span>
+                  <div class="flex items-center justify-between gap-1 mt-2">
+                    <span class="text-xs md:text-[13px] font-extrabold text-[#09090B] group-hover:text-[#D92332] leading-snug">${cat.name}</span>
+                    <span class="text-zinc-400 group-hover:text-[#D92332] text-xs">&rarr;</span>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- LIVE STORE CATALOG SECTIONS -->
+          <section class="max-w-[1280px] mx-auto px-4 md:px-8 pt-10 md:pt-14">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#D92332]">Live Storefront</span>
+                <h2 class="text-lg md:text-2xl font-bold text-[#09090B] tracking-tight">New Arrivals</h2>
+              </div>
+              <button type="button" onclick="navigateTo('products')" class="px-3.5 py-2 rounded-xl border border-zinc-200 hover:border-[#09090B] text-xs font-extrabold text-[#09090B] transition">
+                See All
+              </button>
+            </div>
+            ${PRODUCTS_LOADING ? renderSkeletonGrid(4) : PRODUCTS.length === 0 ? renderEmptyCatalogNotice() : `
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+                ${(newArrivals.length ? newArrivals : PRODUCTS.slice(0, 4)).map(p => renderProductCard(p)).join('')}
+              </div>
+            `}
+          </section>
+
+          <!-- MINIMALIST PROMO BANNER -->
+          <section class="max-w-[1280px] mx-auto px-4 md:px-8 pt-10 md:pt-14">
+            <div class="rounded-3xl bg-[#09090B] text-white p-6 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+              <div class="space-y-1.5 max-w-xl">
+                <span class="inline-block px-2.5 py-0.5 rounded bg-[#D92332] text-white text-[10px] font-extrabold uppercase tracking-wider">Special Offer</span>
+                <h3 class="text-xl md:text-3xl font-bold tracking-tight">Get 10% Instant Discount on Your Order</h3>
+                <p class="text-xs md:text-sm text-zinc-400">Apply promo code <strong class="text-white">HY10</strong> at checkout across personalized gifts &amp; boxes.</p>
+              </div>
+              <button type="button" onclick="navigateTo('products')" class="px-6 py-3.5 rounded-xl bg-white hover:bg-[#D92332] text-[#09090B] hover:text-white text-xs md:text-sm font-extrabold transition shrink-0">
+                Shop Now &rarr;
+              </button>
+            </div>
+          </section>
+
+          ${(!PRODUCTS_LOADING && PRODUCTS.length > 0) ? `
+            <!-- TRENDING & BEST SELLERS -->
+            <section class="max-w-[1280px] mx-auto px-4 md:px-8 pt-10 md:pt-14">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#D92332]">Popular Picks</span>
+                  <h2 class="text-lg md:text-2xl font-bold text-[#09090B] tracking-tight">Featured &amp; Best Sellers</h2>
+                </div>
+                <button type="button" onclick="navigateTo('products')" class="px-3.5 py-2 rounded-xl border border-zinc-200 hover:border-[#09090B] text-xs font-extrabold text-[#09090B] transition">
+                  Browse All
+                </button>
+              </div>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+                ${(bestSellers.length ? bestSellers : (trending.length ? trending : PRODUCTS.slice(0, 8))).map(p => renderProductCard(p)).join('')}
+              </div>
+            </section>
+
+            ${specialOffers.length > 0 ? `
+              <!-- SPECIAL OFFERS -->
+              <section class="max-w-[1280px] mx-auto px-4 md:px-8 pt-10 md:pt-14">
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#D92332]">Value Deals</span>
+                    <h2 class="text-lg md:text-2xl font-bold text-[#09090B] tracking-tight">Special Offers</h2>
+                  </div>
+                  <button type="button" onclick="navigateTo('products', { category: 'Sale' })" class="px-3.5 py-2 rounded-xl border border-zinc-200 hover:border-[#09090B] text-xs font-extrabold text-[#09090B] transition">
+                    All Deals
+                  </button>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+                  ${specialOffers.map(p => renderProductCard(p)).join('')}
+                </div>
+              </section>
+            ` : ''}
+          ` : ''}
+
+          ${HOME_REVIEWS.length > 0 ? `
+            <!-- VERIFIED CUSTOMER REVIEWS SECTION (ABOVE FOOTER — LIVE GOOGLE SHEET REVIEWS ONLY) -->
+            <section class="max-w-[1280px] mx-auto px-4 md:px-8 pt-10 md:pt-14">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#D92332]">Google Sheet Verified Feedback</span>
+                  <h2 class="text-lg md:text-2xl font-bold text-[#09090B] tracking-tight">Customer Reviews &amp; Ratings</h2>
+                </div>
+                <p class="text-xs font-semibold text-zinc-500">Click the Google icon on any review to view or email the reviewer</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
+                ${HOME_REVIEWS.slice(0, 6).map(rev => `
+                  <article class="rounded-2xl border border-zinc-200 bg-white hover:border-[#09090B] p-5 flex flex-col justify-between gap-4 transition">
+                    <div class="space-y-3">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-0.5 text-[#D92332] text-sm font-extrabold">
+                          ${'&#9733;'.repeat(rev.rating)}<span class="text-zinc-200">${'&#9733;'.repeat(5 - rev.rating)}</span>
+                        </div>
+                        ${rev.email ? `
+                          <button
+                            type="button"
+                            onclick="openReviewerEmail('${escapeHtml(rev.email)}', '${escapeHtml(rev.name)}')"
+                            title="Open reviewer email: ${escapeHtml(rev.email)}"
+                            aria-label="Reviewer Google Email"
+                            class="w-8 h-8 rounded-full bg-zinc-50 border border-zinc-200 hover:border-[#09090B] hover:bg-white flex items-center justify-center shadow-2xs transition cursor-pointer"
+                          >
+                            ${renderGoogleBadgeIcon()}
+                          </button>
+                        ` : `
+                          <span class="w-8 h-8 rounded-full bg-zinc-50 border border-zinc-200 flex items-center justify-center">
+                            ${renderGoogleBadgeIcon()}
+                          </span>
+                        `}
+                      </div>
+
+                      <p class="text-xs md:text-[13px] text-zinc-700 leading-relaxed line-clamp-4">
+                        &ldquo;${escapeHtml(rev.comment)}&rdquo;
+                      </p>
+                    </div>
+
+                    <div class="pt-3 border-t border-zinc-100 flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-[#09090B] truncate">${escapeHtml(rev.name)}</p>
+                        ${rev.productTitle ? `
+                          <button type="button" onclick="openProduct('${escapeHtml(rev.productId)}')" class="text-[11px] font-semibold text-[#D92332] hover:underline truncate block max-w-full text-left">
+                            ${escapeHtml(rev.productTitle)}
+                          </button>
+                        ` : ''}
+                      </div>
+                      ${rev.date ? `<span class="text-[10.5px] font-semibold text-zinc-400 shrink-0">${escapeHtml(rev.date)}</span>` : ''}
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- CUSTOMER SUPPORT & PARCEL TRACKING STRIP -->
+          <section class="max-w-[1280px] mx-auto px-4 md:px-8 py-10 md:py-14">
+            <div class="rounded-3xl border border-zinc-200 bg-zinc-50 p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <div class="space-y-2">
+                <h3 class="text-lg md:text-2xl font-bold text-[#09090B]">Need Custom Design Help or Order Tracking?</h3>
+                <p class="text-xs md:text-sm text-zinc-600 leading-relaxed">
+                  Track your parcel status live with your Order ID or reach our gifting specialists directly on WhatsApp.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-3 md:justify-end">
+                <button type="button" onclick="navigateTo('track-order')" class="px-5 py-3 rounded-xl bg-[#09090B] hover:bg-[#D92332] text-white text-xs font-extrabold transition">
+                  Track Parcel
+                </button>
+                <a href="https://wa.me/923209306672" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-[#D92332] hover:bg-[#B91C29] text-white text-xs font-extrabold transition">
+                  WhatsApp Support
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 2. SHOP / CATALOG WITH FILTER & SORT
+    // =========================================================================
+    function renderProductsView() {
+      const categories = ['All', ...new Set(PRODUCTS.flatMap(p => [p.category, ...(p.menuTags || [])]).filter(Boolean))];
+      let list = [...PRODUCTS];
+
+      if (state.productsFilterCategory !== 'All') {
+        list = list.filter(p =>
+          p.category === state.productsFilterCategory ||
+          p.section === state.productsFilterCategory ||
+          (p.menuTags || []).includes(state.productsFilterCategory)
+        );
+      }
+
+      if (state.searchQuery) {
+        const q = state.searchQuery.toLowerCase();
+        list = list.filter(p => [p.title, p.category, p.description, ...(p.menuTags || [])].join(' ').toLowerCase().includes(q));
+      }
+
+      list = list.filter(p => p.price <= (Number(state.priceMaxFilter) || 50000));
+
+      if (state.productsSortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (state.productsSortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (state.productsSortBy === 'newest') list.reverse();
+      else if (state.productsSortBy === 'trending') list.sort((a, b) => (b.price || 0) - (a.price || 0));
+
+      return `
+        <div class="view-enter max-w-[1280px] mx-auto px-4 md:px-8 py-6 md:py-10 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-zinc-200 pb-4">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#D92332]">HY GIFTS Catalog</span>
+              <h1 class="text-2xl md:text-3xl font-bold text-[#09090B] tracking-tight mt-0.5">
+                ${state.productsFilterCategory === 'All' ? 'All Gift Collections' : escapeHtml(state.productsFilterCategory)}
+              </h1>
+            </div>
+            <p class="text-xs font-bold text-zinc-500">${list.length} gift items available</p>
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${categories.map(cat => {
+              const active = state.productsFilterCategory === cat;
+              return `
+                <button type="button" onclick="state.productsFilterCategory = '${cat.replace(/'/g, "\\'")}'; state.searchQuery = ''; saveState(); renderViewport();" class="px-3.5 py-2 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${active ? 'bg-[#09090B] text-white' : 'bg-white border border-zinc-200 text-[#09090B] hover:border-[#D92332]'}">
+                  ${cat === '999' ? 'Under Rs. 999' : escapeHtml(cat)}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="bg-zinc-50 rounded-2xl p-3.5 border border-zinc-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 flex-wrap">
+              <label class="text-xs font-bold text-zinc-600 flex items-center gap-2">
+                <span>Max Price: <strong class="text-[#09090B]">${formatRs(state.priceMaxFilter)}</strong></span>
+                <input type="range" min="500" max="50000" step="500" value="${state.priceMaxFilter}" oninput="state.priceMaxFilter = Number(this.value); renderViewport();" class="accent-[#D92332] w-28 sm:w-36 cursor-pointer" />
+              </label>
+              ${(state.productsFilterCategory !== 'All' || state.searchQuery || state.priceMaxFilter < 50000) ? `
+                <button type="button" onclick="state.productsFilterCategory='All'; state.searchQuery=''; state.priceMaxFilter=50000; renderViewport();" class="text-xs font-extrabold text-[#D92332] hover:underline">
+                  Reset Filters
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-zinc-500">Sort by:</span>
+              <select onchange="state.productsSortBy = this.value; saveState(); renderViewport();" class="bg-white border border-zinc-200 rounded-xl px-3 py-1.5 text-xs font-extrabold text-[#09090B] focus:outline-none focus:border-[#D92332]">
+                <option value="featured" ${state.productsSortBy === 'featured' ? 'selected' : ''}>Featured</option>
+                <option value="trending" ${state.productsSortBy === 'trending' ? 'selected' : ''}>Trending</option>
+                <option value="newest" ${state.productsSortBy === 'newest' ? 'selected' : ''}>Newest</option>
+                <option value="price-asc" ${state.productsSortBy === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
+                <option value="price-desc" ${state.productsSortBy === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          ${PRODUCTS_LOADING ? renderSkeletonGrid(8) : list.length > 0 ? `
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+              ${list.map(p => renderProductCard(p)).join('')}
+            </div>
+          ` : renderEmptyCatalogNotice()}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 3. PRODUCT DETAILS PAGE (LIVE GOOGLE SHEET REVIEWS ONLY + LOADING BUTTON)
+    // =========================================================================
+    let pdpState = {
+      productId: '',
+      imgIndex: 0,
+      qty: 1,
+      selectedColor: '',
+      selectedSize: '',
+      customText: '',
+      giftNote: '',
+      customPhotoName: '',
+      reviewRating: 5,
+      reviews: [],
+      reviewsLoading: false,
+      loadedReviewsForId: ''
+    };
+
+    async function loadProductReviewsFromSheet(productId) {
+      if (!productId) return;
+      pdpState.reviewsLoading = true;
+      pdpState.loadedReviewsForId = String(productId);
+      if (state.route === 'product-detail') renderViewport();
+      try {
+        const res = await fetch(HY_GIFTS_API_URL + '?action=getReviews&productId=' + encodeURIComponent(productId) + '&ts=' + Date.now(), {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        if (res.ok) {
+          const payload = await res.json();
+          const list = Array.isArray(payload?.reviews) ? payload.reviews : [];
+          pdpState.reviews = list.filter(r => r && (r.Comment || r.comment || r.Review || r.review)).map(r => ({
+            name: String(r.CustomerName || r.Name || r.name || 'Verified Buyer').trim(),
+            rating: Math.min(5, Math.max(1, Number(r.Rating || r.rating || 5) || 5)),
+            comment: String(r.Comment || r.comment || r.Review || r.review || '').trim(),
+            date: r.Date || r.date ? new Date(r.Date || r.date).toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' }) : ''
+          }));
+        } else {
+          pdpState.reviews = [];
+        }
+      } catch (e) {
+        pdpState.reviews = [];
+      } finally {
+        pdpState.reviewsLoading = false;
+        if (state.route === 'product-detail') renderViewport();
+      }
+    }
+
+    async function submitProductReview(e, productId, productTitle) {
+      e.preventDefault();
+      const btn = document.getElementById('rev-submit-btn');
+      const nameEl = document.getElementById('rev-name');
+      const emailEl = document.getElementById('rev-email');
+      const commentEl = document.getElementById('rev-comment');
+      const customerName = (nameEl?.value || '').trim();
+      const reviewerEmail = normalizeEmail(emailEl?.value || state.user.email || '');
+      const comment = (commentEl?.value || '').trim();
+      const rating = Number(pdpState.reviewRating) || 5;
+
+      if (!customerName || !reviewerEmail || !comment) {
+        showToast('Please enter your name, email, and review message.', { variant: 'error' });
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="btn-spinner mr-2"></span> Submitting Review...';
+      }
+
+      try {
+        await postToGoogleSheets({
+          action: 'submitReview',
+          productId: String(productId),
+          productTitle: String(productTitle || ''),
+          customerName,
+          email: reviewerEmail,
+          rating,
+          comment
+        });
+
+        const newReviewObj = {
+          productId: String(productId),
+          productTitle: String(productTitle || ''),
+          name: customerName,
+          email: reviewerEmail,
+          rating,
+          comment,
+          date: new Date().toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' })
+        };
+
+        pdpState.reviews = [newReviewObj, ...pdpState.reviews];
+        HOME_REVIEWS = [newReviewObj, ...HOME_REVIEWS];
+        pdpState.reviewRating = 5;
+        showToast('Thank you! Your review has been published.');
+        renderViewport();
+      } catch (err) {
+        showToast(err.message || 'Could not submit review. Please try again.', { variant: 'error' });
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Submit Review';
+        }
+      }
+    }
+
+    function openProduct(productId) {
+      const prod = PRODUCTS.find(p => String(p.id) === String(productId)) || PRODUCTS[0];
+      if (!prod) return;
+      pdpState = {
+        productId: prod.id,
+        imgIndex: 0,
+        qty: 1,
+        selectedColor: (prod.colors && prod.colors[0]) || '',
+        selectedSize: (prod.sizes && prod.sizes[0]) || '',
+        customText: '',
+        giftNote: '',
+        customPhotoName: '',
+        reviewRating: 5,
+        reviews: [],
+        reviewsLoading: true,
+        loadedReviewsForId: String(prod.id)
+      };
+      navigateTo('product-detail', { productId: prod.id });
+      loadProductReviewsFromSheet(prod.id);
+    }
+
+    function renderProductDetailView() {
+      const prod = PRODUCTS.find(p => String(p.id) === String(state.selectedProductId)) || PRODUCTS[0];
+      if (!prod) {
+        return `<div class="max-w-[1280px] mx-auto px-4 md:px-8 py-10">${PRODUCTS_LOADING ? renderSkeletonGrid(4) : renderEmptyCatalogNotice()}</div>`;
+      }
+      if (pdpState.loadedReviewsForId !== String(prod.id) && !pdpState.reviewsLoading) {
+        setTimeout(() => loadProductReviewsFromSheet(prod.id), 0);
+      }
+
+      const gallery = (Array.isArray(prod.images) && prod.images.length ? prod.images : [prod.image]).filter(Boolean);
+      const activeImg = gallery[pdpState.imgIndex] || gallery[0] || prod.image;
+      const discount = (prod.oldPrice && prod.oldPrice > prod.price)
+        ? Math.round(((prod.oldPrice - prod.price) / prod.oldPrice) * 100)
+        : 0;
+      const inStock = prod.stockQty === undefined || prod.stockQty > 0;
+      const related = PRODUCTS.filter(p => p.id !== prod.id && (p.category === prod.category || p.section === prod.section)).slice(0, 4);
+
+      return `
+        <div class="view-enter max-w-[1280px] mx-auto px-4 md:px-8 py-5 md:py-10 pb-28 md:pb-14 space-y-10">
+          <!-- Breadcrumb -->
+          <div class="flex items-center gap-2 text-xs font-semibold text-zinc-500 overflow-x-auto no-scrollbar whitespace-nowrap">
+            <button type="button" onclick="navigateTo('home')" class="hover:text-[#09090B]">Home</button>
+            <span>/</span>
+            <button type="button" onclick="navigateTo('products', { category: '${prod.category.replace(/'/g, "\\'")}' })" class="hover:text-[#09090B]">${escapeHtml(prod.category)}</button>
+            <span>/</span>
+            <span class="text-[#09090B] font-bold truncate">${escapeHtml(prod.title)}</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start">
+            <!-- Left: Gallery & Tap-to-Zoom -->
+            <div class="md:col-span-6 space-y-3">
+              <div onclick="this.classList.toggle('zoomed')" title="Tap to toggle image zoom" class="zoom-stage relative aspect-square w-full rounded-3xl bg-zinc-50 border border-zinc-200 overflow-hidden cursor-zoom-in">
+                ${renderProductImg(prod, 'w-full h-full object-cover', activeImg)}
+                ${discount > 0 ? `<span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-[#D92332] text-white text-xs font-extrabold">-${discount}% OFF</span>` : ''}
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/90 border border-zinc-200 text-[10px] font-bold text-[#09090B]">Tap to Zoom</span>
+              </div>
+
+              ${gallery.length > 1 ? `
+                <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar">
+                  ${gallery.map((url, idx) => `
+                    <button type="button" onclick="pdpState.imgIndex = ${idx}; renderViewport();" class="w-16 h-16 md:w-20 md:h-20 rounded-2xl overflow-hidden border-2 shrink-0 transition ${pdpState.imgIndex === idx ? 'border-[#D92332]' : 'border-zinc-200 opacity-70 hover:opacity-100'}">
+                      <img src="${url}" alt="Thumbnail ${idx + 1}" class="w-full h-full object-cover" />
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Right: Details, Customization & Purchase Controls -->
+            <div class="md:col-span-6 space-y-5">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-[#D92332]">${escapeHtml(prod.category)}</span>
+                  <button type="button" onclick="copyShareProduct('${prod.title.replace(/'/g, "\\'")}')" class="text-xs font-bold text-zinc-500 hover:text-[#09090B] flex items-center gap-1">
+                    <span>Share</span> &nearr;
+                  </button>
+                </div>
+
+                <h1 class="text-2xl md:text-3xl font-bold text-[#09090B] leading-tight tracking-tight">
+                  ${escapeHtml(prod.title)}
+                </h1>
+
+                <div class="flex items-center gap-3 flex-wrap text-xs">
+                  <span class="font-extrabold ${inStock ? 'text-[#09090B]' : 'text-[#D92332]'}">
+                    ${inStock ? `In Stock (${prod.stockQty ?? 'Ready to Ship'})` : 'Out of Stock'}
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex items-baseline gap-3 py-3 border-y border-zinc-200">
+                <span class="text-3xl font-extrabold text-[#D92332]">${formatRs(prod.price)}</span>
+                ${prod.oldPrice > prod.price ? `<span class="text-base font-semibold text-zinc-400 line-through">${formatRs(prod.oldPrice)}</span>` : ''}
+                ${discount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-[#FFF5F6] text-[#D92332] text-xs font-extrabold">Save ${formatRs(prod.oldPrice - prod.price)}</span>` : ''}
+              </div>
+
+              ${(prod.colors && prod.colors.length) ? `
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-extrabold uppercase tracking-wider text-zinc-500">Color Option: <strong class="text-[#09090B]">${escapeHtml(pdpState.selectedColor)}</strong></label>
+                  <div class="flex flex-wrap gap-2">
+                    ${prod.colors.map(col => `
+                      <button type="button" onclick="pdpState.selectedColor='${escapeHtml(col)}'; renderViewport();" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${pdpState.selectedColor === col ? 'bg-[#09090B] text-white border-[#09090B]' : 'bg-white text-[#09090B] border-zinc-200 hover:border-[#09090B]'}">
+                        ${escapeHtml(col)}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              ${(prod.sizes && prod.sizes.length) ? `
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-extrabold uppercase tracking-wider text-zinc-500">Size / Variant: <strong class="text-[#09090B]">${escapeHtml(pdpState.selectedSize)}</strong></label>
+                  <div class="flex flex-wrap gap-2">
+                    ${prod.sizes.map(sz => `
+                      <button type="button" onclick="pdpState.selectedSize='${escapeHtml(sz)}'; renderViewport();" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${pdpState.selectedSize === sz ? 'bg-[#09090B] text-white border-[#09090B]' : 'bg-white text-[#09090B] border-zinc-200 hover:border-[#09090B]'}">
+                        ${escapeHtml(sz)}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <!-- Personalization / Gift Customization Box -->
+              <div class="rounded-2xl bg-zinc-50 border border-zinc-200 p-4 space-y-3">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#09090B]">Personalization &amp; Gift Options (Optional)</p>
+                <input
+                  type="text"
+                  value="${escapeHtml(pdpState.customText)}"
+                  oninput="pdpState.customText = this.value"
+                  placeholder="Custom Name, Date, or Engraving Text..."
+                  class="w-full bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#09090B] focus:outline-none focus:border-[#D92332]"
+                />
+                <input
+                  type="text"
+                  value="${escapeHtml(pdpState.giftNote)}"
+                  oninput="pdpState.giftNote = this.value"
+                  placeholder="Free Gift Card Message..."
+                  class="w-full bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#09090B] focus:outline-none focus:border-[#D92332]"
+                />
+                <label class="flex items-center justify-between gap-2 bg-white border border-dashed border-zinc-300 rounded-xl px-3.5 py-2.5 cursor-pointer hover:border-[#D92332] transition">
+                  <span class="text-xs font-bold text-zinc-600 truncate">${pdpState.customPhotoName ? `Photo: ${escapeHtml(pdpState.customPhotoName)}` : 'Upload Custom Photo for Printing (Optional)'}</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-zinc-100 text-[11px] font-extrabold text-[#09090B] shrink-0">Choose File</span>
+                  <input type="file" accept="image/*" onchange="pdpState.customPhotoName = this.files?.[0]?.name || ''; renderViewport();" class="hidden" />
+                </label>
+              </div>
+
+              <!-- Quantity & Main CTA Buttons -->
+              <div class="flex items-center gap-3">
+                <div class="inline-flex items-center border border-zinc-300 rounded-xl overflow-hidden bg-white h-12">
+                  <button type="button" onclick="pdpState.qty = Math.max(1, pdpState.qty - 1); renderViewport();" class="w-11 h-full font-extrabold text-base hover:bg-zinc-100">&minus;</button>
+                  <span class="w-10 text-center text-sm font-extrabold">${pdpState.qty}</span>
+                  <button type="button" onclick="pdpState.qty = Math.min(50, pdpState.qty + 1); renderViewport();" class="w-11 h-full font-extrabold text-base hover:bg-zinc-100">+</button>
+                </div>
+
+                <button
+                  type="button"
+                  ${!inStock ? 'disabled' : ''}
+                  onclick="addToCart('${prod.id}', pdpState.qty, { color: pdpState.selectedColor, size: pdpState.selectedSize, customText: pdpState.customText, giftNote: pdpState.giftNote, photo: pdpState.customPhotoName })"
+                  class="flex-1 h-12 rounded-xl bg-[#D92332] hover:bg-[#B91C29] disabled:bg-zinc-300 text-white font-extrabold text-sm transition"
+                >
+                  Add to Cart
+                </button>
+
+                <button
+                  type="button"
+                  ${!inStock ? 'disabled' : ''}
+                  onclick="buyNow('${prod.id}', pdpState.qty, { color: pdpState.selectedColor, size: pdpState.selectedSize, customText: pdpState.customText, giftNote: pdpState.giftNote, photo: pdpState.customPhotoName })"
+                  class="h-12 px-5 rounded-xl bg-[#09090B] hover:bg-zinc-800 disabled:bg-zinc-300 text-white font-extrabold text-sm transition shrink-0"
+                >
+                  Buy Now
+                </button>
+              </div>
+
+              <!-- Description & Features -->
+              ${(prod.description || (prod.features && prod.features.length)) ? `
+                <div class="pt-4 border-t border-zinc-200 space-y-3">
+                  <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#09090B]">Product Description</h2>
+                  ${prod.description ? `<p class="text-xs md:text-[13.5px] text-zinc-600 leading-relaxed">${escapeHtml(prod.description)}</p>` : ''}
+                  ${(prod.features && prod.features.length) ? `
+                    <ul class="space-y-1.5 pt-1 text-xs md:text-[13px] text-zinc-700">
+                      ${prod.features.map(f => `<li class="flex items-start gap-2"><span class="text-[#D92332] font-extrabold">&#10003;</span><span>${escapeHtml(f)}</span></li>`).join('')}
+                    </ul>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- LIVE CUSTOMER REVIEWS SECTION (GOOGLE SHEET ONLY — ZERO DEMO REVIEWS) -->
+          <section class="border-t border-zinc-200 pt-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start">
+            <div class="md:col-span-5 rounded-3xl border border-zinc-200 bg-zinc-50 p-5 md:p-6 space-y-4">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#D92332]">Share Your Experience</span>
+                <h2 class="text-lg md:text-xl font-bold text-[#09090B] mt-0.5">Write a Product Review</h2>
+              </div>
+
+              <form onsubmit="submitProductReview(event, '${prod.id}', '${prod.title.replace(/'/g, "\'")}')" class="space-y-3">
+                <div>
+                  <label class="block text-[11px] font-extrabold uppercase tracking-wider text-zinc-500 mb-1.5">Your Rating</label>
+                  <div class="flex items-center gap-1.5">
+                    ${[1, 2, 3, 4, 5].map(star => `
+                      <button type="button" onclick="pdpState.reviewRating = ${star}; renderViewport();" class="w-9 h-9 rounded-xl border text-base font-extrabold transition ${star <= pdpState.reviewRating ? 'bg-[#09090B] text-[#D92332] border-[#09090B]' : 'bg-white text-zinc-300 border-zinc-200'}">
+                        &#9733;
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input
+                    id="rev-name"
+                    type="text"
+                    required
+                    value="${escapeHtml(state.user.name || '')}"
+                    placeholder="Your Full Name *"
+                    class="w-full bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#09090B] focus:outline-none focus:border-[#D92332]"
+                  />
+                  <input
+                    id="rev-email"
+                    type="email"
+                    required
+                    value="${escapeHtml(state.user.email || '')}"
+                    placeholder="Your Google / Email *"
+                    class="w-full bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#09090B] focus:outline-none focus:border-[#D92332]"
+                  />
+                </div>
+
+                <textarea
+                  id="rev-comment"
+                  rows="3"
+                  required
+                  placeholder="Write your honest feedback about quality, customization & delivery..."
+                  class="w-full bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#09090B] focus:outline-none focus:border-[#D92332]"
+                ></textarea>
+
+                <button
+                  id="rev-submit-btn"
+                  type="submit"
+                  class="w-full py-3.5 px-4 rounded-xl bg-[#D92332] hover:bg-[#B91C29] disabled:opacity-75 text-white text-xs font-extrabold inline-flex items-center justify-center transition"
+                >
+                  Submit Review
+                </button>
+              </form>
+            </div>
+
+            <div class="md:col-span-7 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#D92332]">Verified Feedback</span>
+                  <h2 class="text-lg md:text-xl font-bold text-[#09090B]">Customer Reviews (${pdpState.reviews.length})</h2>
+                </div>
+              </div>
+
+              ${pdpState.reviewsLoading ? `
+                <div class="space-y-3">
+                  <div class="h-20 skeleton-box rounded-2xl"></div>
+                  <div class="h-20 skeleton-box rounded-2xl"></div>
+                </div>
+              ` : pdpState.reviews.length > 0 ? `
+                <div class="space-y-3">
+                  ${pdpState.reviews.map(rev => `
+                    <div class="p-4 rounded-2xl border border-zinc-200 bg-white space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                          <strong class="text-xs font-extrabold text-[#09090B]">${escapeHtml(rev.name)}</strong>
+                          ${rev.email ? `
+                            <button type="button" onclick="openReviewerEmail('${escapeHtml(rev.email)}', '${escapeHtml(rev.name)}')" title="Click to open reviewer email (${escapeHtml(rev.email)})" class="w-6 h-6 rounded-full bg-zinc-50 border border-zinc-200 hover:border-[#09090B] flex items-center justify-center transition">
+                              ${renderGoogleBadgeIcon()}
+                            </button>
+                          ` : ''}
+                          <span class="text-xs text-[#D92332] font-extrabold">${'&#9733;'.repeat(rev.rating)}</span>
+                        </div>
+                        ${rev.date ? `<span class="text-[11px] text-zinc-400 font-semibold">${escapeHtml(rev.date)}</span>` : ''}
+                      </div>
+                      <p class="text-xs text-zinc-600 leading-relaxed">${escapeHtml(rev.comment)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : `
+                <div class="rounded-2xl border border-dashed border-zinc-300 p-8 text-center space-y-1">
+                  <p class="text-xs font-extrabold text-[#09090B]">No customer reviews yet</p>
+                  <p class="text-[11px] text-zinc-500">Be the first to share your review for this product.</p>
+                </div>
+              `}
+            </div>
+          </section>
+
+          ${related.length > 0 ? `
+            <section class="border-t border-zinc-200 pt-8 space-y-4">
+              <h2 class="text-xl font-bold text-[#09090B]">You May Also Like</h2>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+                ${related.map(r => renderProductCard(r)).join('')}
+              </div>
+            </section>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function openReviewerEmail(email, name) {
+      const clean = normalizeEmail(email);
+      if (!clean) {
+        showToast('Reviewer email not provided.', { variant: 'error' });
+        return;
+      }
+      navigator.clipboard?.writeText(clean).catch(() => {});
+      showToast(`${name}: ${clean}`, { title: 'Google Verified Reviewer', saveToAlerts: false });
+      window.location.href = 'mailto:' + encodeURIComponent(clean);
+    }
+
+    function renderGoogleBadgeIcon() {
+      return `
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+      `;
+    }
+
+    function copyShareProduct(title) {
+      const url = window.location.href;
+      navigator.clipboard?.writeText(`${title} — ${url}`).catch(() => {});
+      showToast('Product link copied to clipboard');
+    }
+
+    // =========================================================================
+    // 4. SHOPPING CART VIEW
+    // =========================================================================
+    function renderCartView() {
+      const subtotal = getCartSubtotal();
+      const count = getCartCount();
+      const freeLimit = Number(state.storeSettings.freeShippingThreshold) || 3000;
+      const remaining = Math.max(0, freeLimit - subtotal);
+      const pct = Math.min(100, Math.round((subtotal / freeLimit) * 100));
+      const promoDiscount = state.promoDiscountPercent > 0 ? Math.round(subtotal * (state.promoDiscountPercent / 100)) : 0;
+      const shippingEst = calculateShippingFee(state.user.province || 'Punjab', subtotal);
+      const total = Math.max(0, subtotal - promoDiscount + shippingEst);
+
+      if (state.cart.length === 0) {
+        return `
+          <div class="view-enter max-w-[480px] mx-auto px-4 py-20 text-center space-y-4">
+            <div class="w-16 h-16 rounded-2xl bg-zinc-100 text-[#09090B] flex items-center justify-center mx-auto">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 12H5L6 7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 016 0v2"/></svg>
+            </div>
+            <h1 class="text-xl font-bold text-[#09090B]">Your HY GIFTS Bag is Empty</h1>
+            <p class="text-xs text-zinc-500">Explore customized mugs, photo lamps, frames &amp; luxury gift boxes.</p>
+            <button type="button" onclick="navigateTo('products')" class="px-6 py-3 rounded-xl bg-[#D92332] text-white text-xs font-extrabold">
+              Continue Shopping
+            </button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="view-enter max-w-[1280px] mx-auto px-4 md:px-8 py-6 md:py-10 pb-28 md:pb-14">
+          <div class="flex items-center justify-between border-b border-zinc-200 pb-4 mb-6">
+            <div>
+              <h1 class="text-2xl md:text-3xl font-bold text-[#09090B]">Shopping Bag (${count})</h1>
+              <p class="text-xs text-zinc-500">Saved automatically across sessions</p>
+            </div>
+            <button type="button" onclick="navigateTo('products')" class="text-xs font-extrabold text-[#D92332] hover:underline">
+              + Add More Gifts
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
+            <div class="md:col-span-7 space-y-4">
+              <div class="p-4 rounded-2xl border border-zinc-200 bg-zinc-50 space-y-2">
+                <p class="text-xs font-extrabold text-[#09090B]">
+                  ${remaining === 0 ? 'Free Nationwide Shipping Unlocked!' : `Add ${formatRs(remaining)} more for FREE Shipping`}
+                </p>
+                <div class="w-full h-1.5 bg-zinc-200 rounded-full overflow-hidden">
+                  <div class="h-full ${remaining === 0 ? 'bg-[#09090B]' : 'bg-[#D92332]'} transition-all" style="width:${pct}%"></div>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                ${state.cart.map((item, idx) => {
+                  const p = PRODUCTS.find(x => x.id === item.productId);
+                  if (!p) return '';
+                  const opts = item.options || {};
+                  const optSummary = [opts.color, opts.size, opts.customText ? `Text: "${opts.customText}"` : ''].filter(Boolean).join(' • ');
+                  return `
+                    <div class="p-3.5 md:p-4 rounded-2xl border border-zinc-200 bg-white flex gap-3.5 items-center">
+                      <div onclick="openProduct('${p.id}')" class="w-20 h-20 md:w-24 md:h-24 rounded-xl bg-zinc-50 overflow-hidden shrink-0 cursor-pointer border border-zinc-100">
+                        ${renderProductImg(p)}
+                      </div>
+                      <div class="flex-1 min-w-0 space-y-1">
+                        <div class="flex items-start justify-between gap-2">
+                          <h3 onclick="openProduct('${p.id}')" class="text-xs md:text-sm font-extrabold text-[#09090B] line-clamp-2 cursor-pointer hover:text-[#D92332]">
+                            ${escapeHtml(p.title)}
+                          </h3>
+                          <button type="button" onclick="removeCartItem(${idx})" aria-label="Remove item" class="text-zinc-400 hover:text-[#D92332] text-sm font-bold px-1">&times;</button>
+                        </div>
+                        ${optSummary ? `<p class="text-[11px] text-zinc-500 truncate">${escapeHtml(optSummary)}</p>` : ''}
+                        <div class="flex items-center justify-between pt-1.5">
+                          <span class="text-sm font-extrabold text-[#D92332]">${formatRs(p.price * item.qty)}</span>
+                          <div class="inline-flex items-center border border-zinc-200 rounded-xl overflow-hidden">
+                            <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-8 h-8 font-extrabold hover:bg-zinc-100">&minus;</button>
+                            <span class="w-8 text-center text-xs font-extrabold">${item.qty}</span>
+                            <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-8 h-8 font-extrabold hover:bg-zinc-100">+</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="p-4 rounded-2xl border border-zinc-200 bg-white space-y-3">
+                <label class="block text-xs font-extrabold text-[#09090B]">Gift Card Message &amp; Order Notes</label>
+                <textarea rows="2" oninput="state.giftMessage = this.value; saveState();" placeholder="Write a personal gift message or delivery instruction..." class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-medium focus:outline-none focus:border-[#D92332]">${escapeHtml(state.giftMessage || '')}</textarea>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 space-y-4">
+              <div class="p-5 md:p-6 rounded-3xl border border-zinc-200 bg-zinc-50 space-y-4">
+                <h2 class="text-base font-bold text-[#09090B] border-b border-zinc-200 pb-3">Order Summary</h2>
+
+                <div class="flex gap-2">
+                  <input id="cart-promo-input" type="text" value="${escapeHtml(state.promoCode)}" placeholder="Promo code (e.g. HY10)" class="flex-1 bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 text-xs font-extrabold uppercase focus:outline-none focus:border-[#D92332]" />
+                  <button type="button" onclick="applyCartPromo()" class="px-4 py-2.5 rounded-xl bg-[#09090B] hover:bg-[#D92332] text-white text-xs font-extrabold transition">Apply</button>
+                </div>
+
+                <div class="space-y-2 text-xs">
+                  <div class="flex justify-between text-zinc-600">
+                    <span>Subtotal (${count} items)</span>
+                    <strong class="text-[#09090B]">${formatRs(subtotal)}</strong>
+                  </div>
+                  ${promoDiscount > 0 ? `
+                    <div class="flex justify-between text-[#D92332]">
+                      <span>Promo Discount (${state.promoCode})</span>
+                      <strong>-${formatRs(promoDiscount)}</strong>
+                    </div>
+                  ` : ''}
+                  <div class="flex justify-between text-zinc-600">
+                    <span>Estimated Shipping (${state.user.province || 'Punjab'})</span>
+                    <strong class="text-[#09090B]">${shippingEst === 0 ? 'FREE' : formatRs(shippingEst)}</strong>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-zinc-200 flex items-baseline justify-between">
+                  <span class="text-sm font-extrabold text-[#09090B]">Estimated Total</span>
+                  <span class="text-2xl font-extrabold text-[#D92332]">${formatRs(total)}</span>
+                </div>
+
+                <button type="button" onclick="navigateTo('checkout')" class="w-full py-3.5 rounded-xl bg-[#D92332] hover:bg-[#B91C29] text-white text-sm font-extrabold transition">
+                  Proceed to Checkout &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function applyCartPromo() {
+      const code = (document.getElementById('cart-promo-input')?.value || '').trim().toUpperCase();
+      const codes = state.storeSettings.promoCodes || { 'HY10': 10, 'GIFT10': 10 };
+      if (codes[code]) {
+        state.promoCode = code;
+        state.promoDiscountPercent = codes[code];
+        showToast(`Promo code ${code} applied (${codes[code]}% OFF)`);
+      } else if (!code) {
+        state.promoCode = '';
+        state.promoDiscountPercent = 0;
+      } else {
+        showToast('Invalid promo code. Try HY10.', { variant: 'error' });
+      }
+      saveState();
+      renderViewport();
+    }
+
+    // =========================================================================
+    // 5. CHECKOUT VIEW (COD + EASYPAISA VERIFICATION)
+    // =========================================================================
+    function renderCheckoutView() {
+      const subtotal = getCartSubtotal();
+      const promoDiscount = state.promoDiscountPercent > 0 ? Math.round(subtotal * (state.promoDiscountPercent / 100)) : 0;
+      const shippingFee = calculateShippingFee(state.user.province || '', subtotal);
+      const finalTotal = Math.max(0, subtotal - promoDiscount + shippingFee);
+
+      const firstName = (state.user.name || '').trim().split(/\s+/)[0] || '';
+      const lastName = (state.user.name || '').trim().split(/\s+/).slice(1).join(' ');
+
+      return `
+        <div class="view-enter max-w-[680px] mx-auto px-4 md:px-6 py-6 md:py-10 pb-24 space-y-6">
+          <div class="border-b border-zinc-200 pb-4 flex items-center justify-between">
+            <div>
+              <h1 class="text-2xl font-bold text-[#09090B]">Secure Checkout</h1>
+              <p class="text-xs text-zinc-500">Signed in as <strong class="text-[#09090B]">${escapeHtml(state.user.email)}</strong></p>
+            </div>
+            <button type="button" onclick="navigateTo('cart')" class="text-xs font-extrabold text-[#D92332] hover:underline">Edit Bag</button>
+          </div>
+
+          <form id="hy-checkout-form" onsubmit="submitOrderCheckout(event)" class="space-y-6">
+            <div class="space-y-3">
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#09090B]">1. Delivery Information</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="chk-fname" type="text" required value="${escapeHtml(firstName)}" placeholder="First Name *" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold focus:outline-none focus:border-[#D92332]" />
+                <input id="chk-lname" type="text" required value="${escapeHtml(lastName)}" placeholder="Last Name *" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold focus:outline-none focus:border-[#D92332]" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="chk-email" type="email" required value="${escapeHtml(state.user.email)}" placeholder="Email Address *" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold bg-zinc-50" />
+                <input id="chk-phone" type="tel" required value="${escapeHtml(state.user.phone || '')}" placeholder="Phone / WhatsApp (03XX-XXXXXXX) *" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold focus:outline-none focus:border-[#D92332]" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <select id="chk-city" required onchange="onCheckoutCityChange()" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold bg-white focus:outline-none focus:border-[#D92332]">
+                  <option value="">Select City *</option>
+                  ${PAKISTAN_CITIES.map(c => `
+                    <option value="${c[0]}" ${state.user.city === c[0] ? 'selected' : ''} data-district="${c[1]}" data-province="${c[2]}" data-postal="${c[3]}">
+                      ${c[0]} (${c[2]})
+                    </option>
+                  `).join('')}
+                  <option value="Other">Other City / Town</option>
+                </select>
+                <input id="chk-other-city" type="text" placeholder="Enter City Name" class="hidden w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold" />
+                <input id="chk-district" type="text" required value="${escapeHtml(state.user.district || '')}" placeholder="District *" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold focus:outline-none focus:border-[#D92332]" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="chk-province" type="text" required onchange="onCheckoutCityChange()" value="${escapeHtml(state.user.province || '')}" placeholder="Province / Region *" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold focus:outline-none focus:border-[#D92332]" />
+                <input id="chk-postal" type="text" required value="${escapeHtml(state.user.postalCode || '')}" placeholder="Postal Code *" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold focus:outline-none focus:border-[#D92332]" />
+              </div>
+
+              <input id="chk-address" type="text" required value="${escapeHtml(state.user.address || '')}" placeholder="Complete House, Street, Block / Area Address *" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold focus:outline-none focus:border-[#D92332]" />
+            </div>
+
+            <div class="space-y-2.5">
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#09090B]">2. Billing Address</h2>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="state.billingSame = true; renderViewport();" class="p-3 rounded-xl border text-xs font-extrabold text-left transition ${state.billingSame ? 'border-[#09090B] bg-[#09090B] text-white' : 'border-zinc-200 bg-white text-[#09090B]'}">
+                  Same as Shipping
+                </button>
+                <button type="button" onclick="state.billingSame = false; renderViewport();" class="p-3 rounded-xl border text-xs font-extrabold text-left transition ${!state.billingSame ? 'border-[#09090B] bg-[#09090B] text-white' : 'border-zinc-200 bg-white text-[#09090B]'}">
+                  Different Billing
+                </button>
+              </div>
+              ${!state.billingSame ? `
+                <input id="chk-billing-address" type="text" required placeholder="Enter Billing Street, City & Postal Code *" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold" />
+              ` : ''}
+            </div>
+
+            <div class="space-y-3">
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#09090B]">3. Payment Method</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" onclick="state.paymentMethod = 'cod'; saveState(); renderViewport();" class="p-4 rounded-2xl border-2 text-left transition ${state.paymentMethod === 'cod' ? 'border-[#D92332] bg-[#FFF5F6]' : 'border-zinc-200 bg-white'}">
+                  <p class="text-xs font-extrabold text-[#09090B]">Cash on Delivery (COD)</p>
+                  <p class="text-[11px] text-zinc-500 mt-0.5">Pay cash upon parcel arrival</p>
+                </button>
+
+                <button type="button" onclick="state.paymentMethod = 'online'; saveState(); renderViewport();" class="p-4 rounded-2xl border-2 text-left transition ${state.paymentMethod === 'online' ? 'border-[#D92332] bg-[#FFF5F6]' : 'border-zinc-200 bg-white'}">
+                  <p class="text-xs font-extrabold text-[#09090B]">EasyPaisa / Online Payment</p>
+                  <p class="text-[11px] text-zinc-500 mt-0.5">Upload payment receipt for verification</p>
+                </button>
+              </div>
+
+              ${state.paymentMethod === 'online' ? `
+                <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-4 space-y-3">
+                  <div class="p-3 rounded-xl bg-white border border-zinc-200 flex items-center justify-between gap-3">
+                    <div>
+                      <p class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">EasyPaisa Account</p>
+                      <p class="text-xs font-extrabold text-[#09090B]">Title: ${escapeHtml(state.storeSettings.easypaisaTitle)}</p>
+                      <p class="text-sm font-extrabold text-[#D92332]">${escapeHtml(state.storeSettings.easypaisaNumber)}</p>
+                    </div>
+                    <button type="button" onclick="navigator.clipboard?.writeText('${escapeHtml(state.storeSettings.easypaisaNumber)}'); showToast('Account number copied');" class="px-3 py-2 rounded-xl bg-[#09090B] text-white text-xs font-extrabold">
+                      Copy Number
+                    </button>
+                  </div>
+
+                  <input id="chk-tx-id" type="text" required placeholder="EasyPaisa Transaction ID (TID) *" class="w-full bg-white border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold" />
+                  <input id="chk-holder" type="text" required placeholder="Sender Account Holder Name *" class="w-full bg-white border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold" />
+                  <label class="block text-xs font-bold text-[#09090B]">
+                    Upload Payment Receipt Screenshot (Max 4MB) *
+                    <input id="chk-receipt" type="file" accept="image/*,.pdf" required class="block w-full mt-1.5 text-xs bg-white border border-zinc-200 rounded-xl p-2" />
+                  </label>
+                  <p class="text-[11px] text-zinc-500">
+                    Note: Order payment status remains <strong>Pending Verification</strong> until verified by our accounts team.
+                  </p>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-4 md:p-5 space-y-2.5 text-xs">
+              <div class="flex justify-between text-zinc-600">
+                <span>Items Subtotal (${getCartCount()})</span>
+                <strong class="text-[#09090B]">${formatRs(subtotal)}</strong>
+              </div>
+              ${promoDiscount > 0 ? `
+                <div class="flex justify-between text-[#D92332]">
+                  <span>Discount (${state.promoCode})</span>
+                  <strong>-${formatRs(promoDiscount)}</strong>
+                </div>
+              ` : ''}
+              <div class="flex justify-between text-zinc-600">
+                <span>Shipping Charges</span>
+                <strong id="chk-shipping-display" class="text-[#09090B]">${shippingFee === 0 ? 'FREE' : formatRs(shippingFee)}</strong>
+              </div>
+              <div class="pt-2.5 border-t border-zinc-200 flex items-baseline justify-between">
+                <span class="text-sm font-extrabold text-[#09090B]">Final Total (PKR)</span>
+                <span id="chk-total-display" class="text-xl font-extrabold text-[#D92332]">${formatRs(finalTotal)}</span>
+              </div>
+            </div>
+
+            <label class="flex items-start gap-2.5 text-xs font-semibold text-zinc-700 cursor-pointer">
+              <input id="chk-agree" type="checkbox" required class="mt-0.5 accent-[#D92332] w-4 h-4 shrink-0" />
+              <span>
+                I agree to HY GIFTS <button type="button" onclick="navigateTo('policies')" class="text-[#D92332] font-extrabold underline">Shipping, Customization &amp; Return Policies</button>.
+              </span>
+            </label>
+
+            <button id="chk-submit-btn" type="submit" class="w-full py-4 rounded-xl bg-[#D92332] hover:bg-[#B91C29] text-white text-sm font-extrabold tracking-wide transition">
+              Place Order &bull; ${formatRs(finalTotal)}
+            </button>
+          </form>
+        </div>
+      `;
+    }
+
+    function onCheckoutCityChange() {
+      const sel = document.getElementById('chk-city');
+      const opt = sel?.selectedOptions?.[0];
+      const otherInput = document.getElementById('chk-other-city');
+      const districtInput = document.getElementById('chk-district');
+      const provInput = document.getElementById('chk-province');
+      const postalInput = document.getElementById('chk-postal');
+      if (!opt) return;
+
+      if (otherInput) {
+        otherInput.classList.toggle('hidden', opt.value !== 'Other');
+        otherInput.required = opt.value === 'Other';
+      }
+      if (opt.value && opt.value !== 'Other') {
+        if (districtInput) districtInput.value = opt.dataset.district || '';
+        if (provInput) provInput.value = opt.dataset.province || '';
+        if (postalInput && opt.dataset.postal) postalInput.value = opt.dataset.postal;
+      }
+
+      const provVal = provInput?.value || '';
+      const sub = getCartSubtotal();
+      const promo = state.promoDiscountPercent > 0 ? Math.round(sub * (state.promoDiscountPercent / 100)) : 0;
+      const ship = calculateShippingFee(provVal, sub);
+      const total = Math.max(0, sub - promo + ship);
+
+      const shipEl = document.getElementById('chk-shipping-display');
+      const totEl = document.getElementById('chk-total-display');
+      const btnEl = document.getElementById('chk-submit-btn');
+      if (shipEl) shipEl.textContent = ship === 0 ? 'FREE' : formatRs(ship);
+      if (totEl) totEl.textContent = formatRs(total);
+      if (btnEl) btnEl.textContent = `Place Order • ${formatRs(total)}`;
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve(null);
+        if (file.size > 4 * 1024 * 1024) return reject(new Error('Receipt file must be 4MB or smaller.'));
+        const reader = new FileReader();
+        reader.onload = () => resolve({
+          name: file.name,
+          mimeType: file.type || 'image/jpeg',
+          base64: String(reader.result).split(',')[1] || ''
+        });
+        reader.onerror = () => reject(new Error('Failed to read receipt file.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitOrderCheckout(e) {
+      e.preventDefault();
+      if (!state.user.isLoggedIn || !state.user.email) {
+        returnToCheckoutAfterLogin = true;
+        navigateTo('signin');
+        return;
+      }
+      if (!state.cart.length) {
+        showToast('Your cart is empty.', { variant: 'error' });
+        return;
+      }
+
+      const btn = document.getElementById('chk-submit-btn');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="btn-spinner mr-2"></span> Confirming Order...';
+      }
+
+      try {
+        const fname = document.getElementById('chk-fname').value.trim();
+        const lname = document.getElementById('chk-lname').value.trim();
+        const customerName = `${fname} ${lname}`.trim();
+        const email = normalizeEmail(state.user.email);
+        const phone = document.getElementById('chk-phone').value.trim();
+        const cityChoice = document.getElementById('chk-city').value.trim();
+        const city = cityChoice === 'Other' ? document.getElementById('chk-other-city').value.trim() : cityChoice;
+        const district = document.getElementById('chk-district').value.trim();
+        const province = document.getElementById('chk-province').value.trim();
+        const postalCode = document.getElementById('chk-postal').value.trim();
+        const address = document.getElementById('chk-address').value.trim();
+
+        const subtotal = getCartSubtotal();
+        const discount = state.promoDiscountPercent > 0 ? Math.round(subtotal * (state.promoDiscountPercent / 100)) : 0;
+        const shipping = calculateShippingFee(province, subtotal);
+        const total = Math.max(0, subtotal - discount + shipping);
+
+        let transactionId = '';
+        let accountHolderName = '';
+        let receipt = null;
+        if (state.paymentMethod === 'online') {
+          transactionId = document.getElementById('chk-tx-id').value.trim();
+          accountHolderName = document.getElementById('chk-holder').value.trim();
+          const file = document.getElementById('chk-receipt')?.files?.[0];
+          if (!transactionId || !accountHolderName || !file) {
+            throw new Error('Transaction ID, Account Holder Name, and receipt image are required.');
+          }
+          receipt = await fileToBase64(file);
+        }
+
+        const items = state.cart.map(c => {
+          const p = PRODUCTS.find(x => x.id === c.productId);
+          if (!p) return null;
+          const opts = c.options || {};
+          const suffix = [opts.color, opts.size, opts.customText ? `Custom: ${opts.customText}` : ''].filter(Boolean).join(', ');
+          return {
+            productId: p.id,
+            title: suffix ? `${p.title} (${suffix})` : p.title,
+            price: Number(p.price) || 0,
+            qty: Number(c.qty) || 1,
+            image: p.image || ''
+          };
+        }).filter(Boolean);
+
+        state.user = { ...state.user, name: customerName, phone, address, city, district, province, postalCode };
+        saveState();
+        postToGoogleSheets({
+          action: 'saveCustomerProfile',
+          customerId: state.user.customerId,
+          email,
+          name: customerName,
+          phone,
+          address,
+          city,
+          district,
+          province,
+          postalCode
+        }).catch(() => {});
+
+        const res = await postToGoogleSheets({
+          action: 'createOrder',
+          customerName,
+          email,
+          phone,
+          address,
+          city,
+          district,
+          province,
+          postalCode,
+          subtotal,
+          discount,
+          shipping,
+          total,
+          orderNote: [state.orderNote, state.giftMessage].filter(Boolean).join(' | '),
+          paymentMethod: state.paymentMethod === 'cod' ? 'Cash on Delivery (COD)' : 'EasyPaisa Online Payment',
+          paymentStatus: state.paymentMethod === 'cod' ? 'Pending - COD' : 'Pending Verification',
+          gateway: state.paymentMethod === 'cod' ? 'COD' : 'EasyPaisa',
+          accountTitle: state.paymentMethod === 'online' ? state.storeSettings.easypaisaTitle : '',
+          transactionId,
+          accountHolderName,
+          accountHolder: accountHolderName,
+          receipt,
+          status: 'Order Confirmed',
+          step: 1,
+          courier: 'Assignment Pending',
+          items
+        });
+
+        const orderId = String(res.orderId || '');
+        if (!orderId) throw new Error('Order ID was not returned by the server.');
+
+        const confirmedOrder = {
+          id: orderId,
+          customerName,
+          email,
+          phone,
+          address,
+          city,
+          date: new Date().toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' }),
+          status: 'Order Confirmed',
+          step: 1,
+          total,
+          itemsCount: items.reduce((n, i) => n + i.qty, 0),
+          title: items[0].title,
+          courier: 'Assignment Pending',
+          payment: state.paymentMethod === 'cod' ? 'Cash on Delivery (COD)' : 'EasyPaisa Online Payment',
+          paymentStatus: state.paymentMethod === 'cod' ? 'Pending - COD' : 'Pending Verification',
+          items
+        };
+
+        state.orders = [confirmedOrder, ...state.orders.filter(o => o.id !== orderId)];
+        state.accountOrders = [confirmedOrder, ...state.accountOrders.filter(o => o.id !== orderId)];
+        state.lastOrder = confirmedOrder;
+        state.cart = [];
+        state.promoCode = '';
+        state.promoDiscountPercent = 0;
+        saveState();
+
+        pushNotification(`Order #${orderId} Confirmed`, `Your order of ${formatRs(total)} has been confirmed.`, 'order');
+        showOrderSuccessModal(orderId);
+      } catch (err) {
+        showToast(err.message || 'Order failed. Please try again.', { variant: 'error' });
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Place Order';
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. ORDER SUCCESS OVERLAY
+    // =========================================================================
+    function showOrderSuccessModal(orderId) {
+      playTickSound('success');
+      const existing = document.getElementById('hy-order-success');
+      if (existing) existing.remove();
+
+      const modal = document.createElement('div');
+      modal.id = 'hy-order-success';
+      modal.className = 'fixed inset-0 z-[110] bg-[#09090B]/75 backdrop-blur-xs flex items-center justify-center p-4';
+      modal.innerHTML = `
+        <div class="bg-white rounded-3xl max-w-[420px] w-full p-7 text-center border border-zinc-200 shadow-2xl relative space-y-5">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="state.soundMuted = !state.soundMuted; saveState(); this.textContent = state.soundMuted ? 'Sound: Muted' : 'Sound: On';" class="px-3 py-1 rounded-full bg-zinc-100 text-[11px] font-bold text-[#09090B]">
+              ${state.soundMuted ? 'Sound: Muted' : 'Sound: On'}
+            </button>
+            <button type="button" onclick="closeOrderSuccessModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[#09090B] font-bold">
+              &times;
+            </button>
+          </div>
+
+          <div class="success-badge-anim w-20 h-20 rounded-full bg-[#D92332] text-white flex items-center justify-center mx-auto shadow-lg">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+
+          <div class="space-y-1.5">
+            <h2 class="text-2xl font-bold text-[#09090B]">Order Confirmed!</h2>
+            <p class="text-xs text-zinc-500">Thank you for shopping with HY GIFTS Pakistan.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-1">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">Your Unique Order ID</p>
+            <p class="text-xl font-extrabold text-[#09090B]">#${escapeHtml(orderId)}</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="navigator.clipboard?.writeText('${escapeHtml(orderId)}'); showToast('Order ID copied!');" class="py-3 px-4 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-[#09090B] text-xs font-extrabold transition">
+              Copy Order ID
+            </button>
+            <button type="button" onclick="closeOrderSuccessModal(true, '${escapeHtml(orderId)}')" class="py-3 px-4 rounded-xl bg-[#09090B] hover:bg-[#D92332] text-white text-xs font-extrabold transition">
+              Track Order &rarr;
+            </button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    function closeOrderSuccessModal(goTrack = false, orderId = '') {
+      const el = document.getElementById('hy-order-success');
+      if (el) el.remove();
+      if (goTrack) {
+        navigateTo('track-order', { orderId });
+      } else {
+        navigateTo('home');
+      }
+    }
+
+    // =========================================================================
+    // 7. ORDER TRACKING SYSTEM (BACKEND VERIFIED ONLY)
+    // =========================================================================
+    let verifiedTrackedOrder = null;
+
+    function renderTrackOrderView() {
+      const q = (state.trackOrderQuery || '').trim().toUpperCase().replace(/^#/, '');
+      const ord = verifiedTrackedOrder && verifiedTrackedOrder.id.toUpperCase() === q ? verifiedTrackedOrder : null;
+
+      const steps = [
+        { num: 1, title: 'Order Confirmed', desc: 'Your order has been verified and queued.' },
+        { num: 2, title: 'Packed & Sealed', desc: 'Gift items inspected and sealed securely.' },
+        { num: 3, title: 'Out for Delivery', desc: 'Dispatched via courier partner to your city.' },
+        { num: 4, title: 'Delivered', desc: 'Delivered safely to your shipping address.' }
+      ];
+
+      return `
+        <div class="view-enter max-w-[780px] mx-auto px-4 md:px-8 py-8 md:py-12 space-y-6">
+          <div class="text-center space-y-2 max-w-lg mx-auto">
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#D92332]">Live Shipment Status</span>
+            <h1 class="text-2xl md:text-4xl font-bold text-[#09090B] tracking-tight">Track Your Order</h1>
+            <p class="text-xs md:text-sm text-zinc-500">Enter your valid HY GIFTS Order ID to view live packing &amp; courier progress.</p>
+          </div>
+
+          <form onsubmit="lookupOrderTracking(event)" class="max-w-lg mx-auto flex gap-2">
+            <input
+              id="track-id-input"
+              type="text"
+              required
+              value="${escapeHtml(q)}"
+              placeholder="Enter Order ID"
+              class="flex-1 border-2 border-[#09090B] rounded-xl px-4 py-3 text-xs md:text-sm font-extrabold uppercase focus:outline-none focus:border-[#D92332]"
+            />
+            <button id="track-submit-btn" type="submit" class="px-6 py-3 rounded-xl bg-[#D92332] hover:bg-[#B91C29] text-white text-xs md:text-sm font-extrabold shrink-0 transition">
+              Track
+            </button>
+          </form>
+
+          ${ord ? `
+            <div class="rounded-3xl border border-zinc-200 bg-white overflow-hidden shadow-sm">
+              <div class="bg-[#09090B] text-white p-5 md:p-6 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded bg-[#D92332] text-white text-[10px] font-extrabold uppercase">
+                    ${escapeHtml(ord.status)}
+                  </span>
+                  <h2 class="text-xl md:text-2xl font-bold mt-1.5">Order #${escapeHtml(ord.id)}</h2>
+                  <p class="text-xs text-zinc-400">Placed on ${escapeHtml(ord.date || 'Recently')} &bull; ${escapeHtml(ord.customerName)}</p>
+                </div>
+                <div class="text-left sm:text-right">
+                  <p class="text-[10px] uppercase tracking-wider text-zinc-400">Total Amount</p>
+                  <p class="text-xl font-extrabold text-white">${formatRs(ord.total)}</p>
+                </div>
+              </div>
+
+              <div class="p-5 md:p-6 space-y-6">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                  <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200">
+                    <span class="text-[10px] font-bold uppercase text-zinc-400 block">Courier</span>
+                    <strong class="text-[#09090B] mt-0.5 block truncate">${escapeHtml(ord.courier || 'Pending')}</strong>
+                  </div>
+                  <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200">
+                    <span class="text-[10px] font-bold uppercase text-zinc-400 block">Destination</span>
+                    <strong class="text-[#09090B] mt-0.5 block truncate">${escapeHtml(ord.city || 'Pakistan')}</strong>
+                  </div>
+                  <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200">
+                    <span class="text-[10px] font-bold uppercase text-zinc-400 block">Payment</span>
+                    <strong class="text-[#09090B] mt-0.5 block truncate">${escapeHtml(ord.payment)}</strong>
+                  </div>
+                  <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200">
+                    <span class="text-[10px] font-bold uppercase text-zinc-400 block">Items</span>
+                    <strong class="text-[#09090B] mt-0.5 block">${ord.itemsCount} Item(s)</strong>
+                  </div>
+                </div>
+
+                <div class="space-y-4">
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-zinc-400">Delivery Timeline</p>
+                  ${steps.map((s, idx) => {
+                    const done = s.num <= ord.step;
+                    return `
+                      <div class="relative flex items-start gap-3.5">
+                        ${idx < steps.length - 1 ? `<div class="absolute left-[13px] top-7 bottom-[-16px] w-[2px] ${s.num < ord.step ? 'bg-[#D92332]' : 'bg-zinc-200'}"></div>` : ''}
+                        <div class="relative z-10 w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${done ? 'bg-[#D92332] text-white' : 'bg-zinc-100 text-zinc-400 border border-zinc-200'}">
+                          ${done ? '&#10003;' : s.num}
+                        </div>
+                        <div>
+                          <p class="text-xs font-extrabold ${done ? 'text-[#09090B]' : 'text-zinc-400'}">${s.title}</p>
+                          <p class="text-[11px] text-zinc-500 mt-0.5">${s.desc}</p>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${(ord.items && ord.items.length) ? `
+                  <div class="border-t border-zinc-200 pt-4 space-y-2">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-zinc-400">Parcel Contents</p>
+                    ${ord.items.map(it => `
+                      <div class="flex items-center justify-between text-xs py-1.5">
+                        <span class="font-bold text-[#09090B]">${escapeHtml(it.ProductTitle || it.title)}</span>
+                        <span class="px-2.5 py-0.5 rounded bg-zinc-100 font-extrabold">x${Number(it.Quantity || it.qty || 1)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+
+                <div class="pt-2 flex flex-wrap gap-2.5">
+                  <button type="button" onclick="navigator.clipboard?.writeText('Order #${escapeHtml(ord.id)} — Status: ${escapeHtml(ord.status)} (${escapeHtml(ord.courier)})'); showToast('Tracking summary copied!');" class="px-4 py-2.5 rounded-xl bg-[#09090B] text-white text-xs font-extrabold">
+                    Copy Tracking Info
+                  </button>
+                  ${ord.trackingLink ? `<a href="${escapeHtml(ord.trackingLink)}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-[#D92332] text-white text-xs font-extrabold">Open Courier Link &nearr;</a>` : ''}
+                </div>
+              </div>
+            </div>
+          ` : `
+            <div class="rounded-2xl border border-dashed border-zinc-300 p-8 text-center text-xs text-zinc-500">
+              Enter your Order ID above to fetch live tracking details from our server.
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    async function lookupOrderTracking(e) {
+      e.preventDefault();
+      const id = (document.getElementById('track-id-input')?.value || '').trim().toUpperCase().replace(/^#/, '');
+      if (!id) return;
+      const btn = document.getElementById('track-submit-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Checking...'; }
+      try {
+        let order = await fetchOrderFromGoogleSheets(id);
+        if (!order) {
+          order = [...(state.orders || []), ...(state.accountOrders || [])].find(o => o.id.toUpperCase() === id) || null;
+        }
+        if (!order) {
+          verifiedTrackedOrder = null;
+          state.trackOrderQuery = id;
+          renderViewport();
+          showToast('Order ID not found. Please verify your tracking number.', { variant: 'error' });
+          return;
+        }
+        verifiedTrackedOrder = order;
+        state.trackOrderQuery = order.id;
+        renderViewport();
+        showToast(`Order #${order.id}: ${order.status}`);
+      } catch (err) {
+        showToast(err.message || 'Unable to verify order right now.', { variant: 'error' });
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Track'; }
+      }
+    }
+
+    // =========================================================================
+    // 8. CUSTOMER AUTHENTICATION & ACCOUNT
+    // =========================================================================
+    let googleInitDone = false;
+
+    function initGoogleAuthButton() {
+      const el = document.getElementById('hy-google-btn');
+      if (!el || !window.google?.accounts?.id) {
+        setTimeout(initGoogleAuthButton, 250);
+        return;
+      }
+      if (!googleInitDone) {
+        google.accounts.id.initialize({
+          client_id: HY_GOOGLE_CLIENT_ID,
+          callback: onGoogleSignInResponse
+        });
+        googleInitDone = true;
+      }
+      el.innerHTML = '';
+      google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', shape: 'pill', width: 300 });
+    }
+
+    async function onGoogleSignInResponse(response) {
+      try {
+        const res = await postToGoogleSheets({ action: 'googleLogin', credential: response.credential });
+        state.user = {
+          ...state.user,
+          isLoggedIn: true,
+          customerId: res.user.customerId || '',
+          email: normalizeEmail(res.user.email || ''),
+          name: res.user.name || '',
+          phone: res.user.phone || '',
+          address: res.user.address || '',
+          city: res.user.city || '',
+          district: res.user.district || '',
+          province: res.user.province || '',
+          postalCode: res.user.postalCode || '',
+          addresses: res.user.addresses || []
+        };
+        saveState();
+        await syncOrdersByEmail(state.user.email);
+        showToast(`Welcome back, ${state.user.name || state.user.email}!`);
+        if (returnToCheckoutAfterLogin) {
+          returnToCheckoutAfterLogin = false;
+          navigateTo('checkout');
+        } else {
+          navigateTo('account');
+        }
+      } catch (err) {
+        showToast(err.message || 'Google Sign-In failed.', { variant: 'error' });
+      }
+    }
+
+    function renderSignInView() {
+      setTimeout(initGoogleAuthButton, 100);
+      return `
+        <div class="view-enter max-w-[440px] mx-auto px-4 py-12">
+          <div class="rounded-3xl border border-zinc-200 bg-white p-6 md:p-8 space-y-6">
+            <div class="text-center space-y-1.5">
+              <span class="inline-block px-3 py-0.5 rounded-full bg-[#09090B] text-white text-[10px] font-extrabold uppercase tracking-wider">HY GIFTS Account</span>
+              <h1 class="text-2xl font-bold text-[#09090B]">Sign In or Register</h1>
+              <p class="text-xs text-zinc-500">Access your private orders, saved addresses &amp; faster checkout.</p>
+            </div>
+
+            <form onsubmit="requestEmailOtp(event)" class="space-y-3">
+              <label class="block text-xs font-bold text-[#09090B]">
+                Email Address
+                <input id="auth-email-input" type="email" required value="${escapeHtml(state.user.pendingEmail || '')}" placeholder="you@example.com" class="mt-1.5 w-full border border-zinc-200 rounded-xl px-4 py-3 text-sm font-semibold focus:outline-none focus:border-[#D92332]" />
+              </label>
+              <button id="auth-send-otp-btn" type="submit" class="w-full py-3.5 rounded-xl bg-[#D92332] hover:bg-[#B91C29] text-white text-xs font-extrabold transition">
+                Send 6-Digit Verification Code
+              </button>
+            </form>
+
+            <div class="flex items-center gap-3 text-[10px] font-bold text-zinc-400">
+              <span class="h-px bg-zinc-200 flex-1"></span>OR<span class="h-px bg-zinc-200 flex-1"></span>
+            </div>
+
+            <div id="hy-google-btn" class="flex justify-center min-h-[44px]"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function requestEmailOtp(e) {
+      e.preventDefault();
+      const email = normalizeEmail(document.getElementById('auth-email-input')?.value);
+      if (!email) return;
+      const btn = document.getElementById('auth-send-otp-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending OTP...'; }
+      try {
+        await postToGoogleSheets({ action: 'sendLoginOtp', email });
+        state.user.pendingEmail = email;
+        saveState();
+        showToast('6-digit OTP sent to ' + email);
+        navigateTo('otp');
+      } catch (err) {
+        showToast(err.message || 'Could not send OTP.', { variant: 'error' });
+        if (btn) { btn.disabled = false; btn.textContent = 'Send 6-Digit Verification Code'; }
+      }
+    }
+
+    function renderOtpView() {
+      return `
+        <div class="view-enter max-w-[440px] mx-auto px-4 py-12">
+          <div class="rounded-3xl border border-zinc-200 bg-white p-6 md:p-8 space-y-6">
+            <div class="space-y-1">
+              <h1 class="text-2xl font-bold text-[#09090B]">Enter 6-Digit Code</h1>
+              <p class="text-xs text-zinc-500">
+                Sent to <strong class="text-[#09090B]">${escapeHtml(state.user.pendingEmail)}</strong>
+                <button type="button" onclick="navigateTo('signin')" class="text-[#D92332] font-extrabold ml-1 hover:underline">Change</button>
+              </p>
+            </div>
+
+            <div class="grid grid-cols-6 gap-2">
+              ${[0,1,2,3,4,5].map(i => `
+                <input type="text" inputmode="numeric" maxlength="1" data-otp="${i}" oninput="onOtpDigit(this, ${i})" onkeydown="onOtpKey(event, ${i})" class="otp-digit w-full aspect-[4/5] rounded-xl border-2 border-zinc-200 text-center text-lg font-extrabold text-[#09090B]" />
+              `).join('')}
+            </div>
+
+            <div class="space-y-2.5">
+              <button id="otp-verify-btn" type="button" onclick="submitOtpVerify()" class="w-full py-3.5 rounded-xl bg-[#D92332] hover:bg-[#B91C29] text-white text-xs font-extrabold">
+                Verify &amp; Continue
+              </button>
+              <button type="button" onclick="resendOtp()" class="w-full py-2.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-[#09090B] text-xs font-bold">
+                Resend Code
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function onOtpDigit(el, idx) {
+      el.value = el.value.replace(/[^0-9]/g, '');
+      if (el.value && idx < 5) {
+        document.querySelector(`[data-otp="${idx + 1}"]`)?.focus();
+      }
+      const full = Array.from(document.querySelectorAll('[data-otp]')).every(i => i.value.length === 1);
+      if (full) submitOtpVerify();
+    }
+
+    function onOtpKey(e, idx) {
+      if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+        document.querySelector(`[data-otp="${idx - 1}"]`)?.focus();
+      }
+    }
+
+    async function resendOtp() {
+      try {
+        await postToGoogleSheets({ action: 'sendLoginOtp', email: state.user.pendingEmail });
+        showToast('New verification code sent.');
+      } catch (err) {
+        showToast(err.message || 'Resend failed.', { variant: 'error' });
+      }
+    }
+
+    async function submitOtpVerify() {
+      const otp = Array.from(document.querySelectorAll('[data-otp]')).map(i => i.value).join('');
+      if (otp.length !== 6) {
+        showToast('Please enter all 6 digits.', { variant: 'error' });
+        return;
+      }
+      const btn = document.getElementById('otp-verify-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Verifying...'; }
+      try {
+        const res = await postToGoogleSheets({ action: 'verifyLoginOtp', email: state.user.pendingEmail, otp });
+        state.user = {
+          ...state.user,
+          isLoggedIn: true,
+          customerId: res.user.customerId || '',
+          email: normalizeEmail(res.user.email || state.user.pendingEmail),
+          name: res.user.name || '',
+          phone: res.user.phone || '',
+          address: res.user.address || '',
+          city: res.user.city || '',
+          district: res.user.district || '',
+          province: res.user.province || '',
+          postalCode: res.user.postalCode || '',
+          addresses: res.user.addresses || []
+        };
+        saveState();
+        await syncOrdersByEmail(state.user.email);
+        showToast('Successfully signed in!');
+        if (returnToCheckoutAfterLogin) {
+          returnToCheckoutAfterLogin = false;
+          navigateTo('checkout');
+        } else {
+          navigateTo('account');
+        }
+      } catch (err) {
+        showToast(err.message || 'Invalid or expired OTP.', { variant: 'error' });
+        if (btn) { btn.disabled = false; btn.textContent = 'Verify & Continue'; }
+      }
+    }
+
+    function signOutAccount() {
+      state.user = JSON.parse(JSON.stringify(defaultState.user));
+      saveState();
+      showToast('You have been signed out.');
+      navigateTo('home');
+    }
+
+    function renderAccountView() {
+      if (!state.user.isLoggedIn) return renderSignInView();
+      const myOrders = getOrdersForEmail(state.user.email);
+
+      return `
+        <div class="view-enter max-w-[1100px] mx-auto px-4 md:px-8 py-6 md:py-10 space-y-6">
+          <div class="rounded-3xl bg-[#09090B] text-white p-6 md:p-8 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="px-2.5 py-0.5 rounded bg-[#D92332] text-white text-[10px] font-extrabold uppercase">Verified Member</span>
+              <h1 class="text-2xl font-bold">${escapeHtml(state.user.name || 'HY GIFTS Customer')}</h1>
+              <p class="text-xs text-zinc-400">${escapeHtml(state.user.email)} ${state.user.customerId ? `• ID: ${escapeHtml(state.user.customerId)}` : ''}</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="navigateTo('profile-edit')" class="px-4 py-2.5 rounded-xl bg-white text-[#09090B] text-xs font-extrabold">Edit Profile</button>
+              <button type="button" onclick="navigateTo('addresses')" class="px-4 py-2.5 rounded-xl bg-zinc-800 text-white text-xs font-extrabold">Saved Addresses</button>
+              <button type="button" onclick="signOutAccount()" class="px-4 py-2.5 rounded-xl bg-[#D92332] text-white text-xs font-extrabold">Sign Out</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-lg font-bold text-[#09090B]">My Order History (${myOrders.length})</h2>
+            ${myOrders.length > 0 ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${myOrders.map(o => `
+                  <div class="p-4 rounded-2xl border border-zinc-200 bg-white flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2">
+                        <strong class="text-xs font-extrabold text-[#09090B]">#${escapeHtml(o.id)}</strong>
+                        <span class="px-2 py-0.5 rounded bg-[#FFF5F6] text-[#D92332] text-[10px] font-extrabold">${escapeHtml(o.status)}</span>
+                      </div>
+                      <p class="text-xs font-semibold text-zinc-600 truncate mt-1">${escapeHtml(o.title)}</p>
+                      <p class="text-xs font-extrabold text-[#09090B] mt-1">${formatRs(o.total)}</p>
+                    </div>
+                    <button type="button" onclick='verifiedTrackedOrder = ${JSON.stringify(o).replace(/'/g, "&#39;")}; navigateTo("track-order", { orderId: "${escapeHtml(o.id)}" });' class="px-4 py-2 rounded-xl bg-[#09090B] hover:bg-[#D92332] text-white text-xs font-extrabold shrink-0 transition">
+                      Track
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="rounded-2xl border border-zinc-200 p-8 text-center space-y-3">
+                <p class="text-xs font-bold text-zinc-600">No orders placed under this account yet.</p>
+                <button type="button" onclick="navigateTo('products')" class="px-5 py-2.5 rounded-xl bg-[#D92332] text-white text-xs font-extrabold">Explore Gifts</button>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProfileEditView() {
+      if (!state.user.isLoggedIn) return renderSignInView();
+      return `
+        <div class="view-enter max-w-[520px] mx-auto px-4 py-8 space-y-4">
+          <button type="button" onclick="navigateTo('account')" class="text-xs font-extrabold text-[#D92332]">&larr; Back to Account</button>
+          <h1 class="text-2xl font-bold">Edit Profile</h1>
+          <form onsubmit="saveProfileEdit(event)" class="rounded-2xl border border-zinc-200 p-5 space-y-3">
+            <input id="prof-name" required value="${escapeHtml(state.user.name)}" placeholder="Full Name" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold" />
+            <input readonly value="${escapeHtml(state.user.email)}" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold bg-zinc-50" />
+            <input id="prof-phone" required value="${escapeHtml(state.user.phone)}" placeholder="Phone Number" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold" />
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#D92332] text-white text-xs font-extrabold">Save Profile</button>
+          </form>
+        </div>
+      `;
+    }
+
+    async function saveProfileEdit(e) {
+      e.preventDefault();
+      const name = document.getElementById('prof-name').value.trim();
+      const phone = document.getElementById('prof-phone').value.trim();
+      try {
+        await postToGoogleSheets({ action: 'saveCustomerProfile', customerId: state.user.customerId, email: state.user.email, name, phone });
+        state.user.name = name;
+        state.user.phone = phone;
+        saveState();
+        showToast('Profile updated');
+        navigateTo('account');
+      } catch (err) {
+        showToast(err.message || 'Save failed', { variant: 'error' });
+      }
+    }
+
+    function renderAddressesView() {
+      if (!state.user.isLoggedIn) return renderSignInView();
+      const list = state.user.addresses || [];
+      return `
+        <div class="view-enter max-w-[580px] mx-auto px-4 py-8 space-y-4">
+          <button type="button" onclick="navigateTo('account')" class="text-xs font-extrabold text-[#D92332]">&larr; Back to Account</button>
+          <h1 class="text-2xl font-bold">Saved Addresses</h1>
+          ${list.map(a => `
+            <div class="p-4 rounded-2xl border border-zinc-200 space-y-1 text-xs">
+              <strong class="text-[#09090B]">${escapeHtml(a.Name || state.user.name)}</strong>
+              <p class="text-zinc-600">${escapeHtml([a.Address, a.City, a.District, a.Province, a.PostalCode].filter(Boolean).join(', '))}</p>
+            </div>
+          `).join('')}
+          <form onsubmit="saveNewAddress(event)" class="rounded-2xl border border-zinc-200 p-5 space-y-3">
+            <h2 class="text-sm font-extrabold">Add / Update Default Address</h2>
+            <input id="adr-name" required value="${escapeHtml(state.user.name)}" placeholder="Recipient Name" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold" />
+            <input id="adr-phone" required value="${escapeHtml(state.user.phone)}" placeholder="Phone" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold" />
+            <input id="adr-line" required value="${escapeHtml(state.user.address)}" placeholder="Complete Address" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adr-city" required value="${escapeHtml(state.user.city)}" placeholder="City" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold" />
+              <input id="adr-district" required value="${escapeHtml(state.user.district)}" placeholder="District" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold" />
+              <input id="adr-province" required value="${escapeHtml(state.user.province)}" placeholder="Province" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold" />
+              <input id="adr-postal" required value="${escapeHtml(state.user.postalCode)}" placeholder="Postal Code" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#09090B] hover:bg-[#D92332] text-white text-xs font-extrabold transition">Save Address</button>
+          </form>
+        </div>
+      `;
+    }
+
+    async function saveNewAddress(e) {
+      e.preventDefault();
+      const payload = {
+        action: 'saveCustomerAddress',
+        customerId: state.user.customerId,
+        email: state.user.email,
+        name: document.getElementById('adr-name').value.trim(),
+        phone: document.getElementById('adr-phone').value.trim(),
+        address: document.getElementById('adr-line').value.trim(),
+        city: document.getElementById('adr-city').value.trim(),
+        district: document.getElementById('adr-district').value.trim(),
+        province: document.getElementById('adr-province').value.trim(),
+        postalCode: document.getElementById('adr-postal').value.trim(),
+        isDefault: true
+      };
+      try {
+        const res = await postToGoogleSheets(payload);
+        Object.assign(state.user, {
+          name: payload.name, phone: payload.phone, address: payload.address,
+          city: payload.city, district: payload.district, province: payload.province, postalCode: payload.postalCode,
+          addresses: res.addresses || [payload]
+        });
+        saveState();
+        showToast('Address saved');
+        renderViewport();
+      } catch (err) {
+        showToast(err.message || 'Address save failed', { variant: 'error' });
+      }
+    }
+
+    // =========================================================================
+    // 9. NOTIFICATIONS, CATEGORIES, POLICIES & ADMIN DASHBOARD
+    // =========================================================================
+    function renderNotificationsView() {
+      return `
+        <div class="view-enter max-w-[680px] mx-auto px-4 py-8 space-y-5">
+          <div class="flex items-center justify-between border-b border-zinc-200 pb-3">
+            <div>
+              <h1 class="text-2xl font-bold text-[#09090B]">Notification Center</h1>
+              <p class="text-xs text-zinc-500">${(state.alerts || []).length} recorded updates</p>
+            </div>
+            <button type="button" onclick="state.alerts = []; saveState(); renderHeader(); renderViewport();" class="text-xs font-extrabold text-[#D92332] hover:underline">
+              Clear All
+            </button>
+          </div>
+          ${(state.alerts && state.alerts.length) ? `
+            <div class="space-y-2.5">
+              ${state.alerts.map(a => `
+                <div class="p-4 rounded-2xl border border-zinc-200 bg-white flex items-start justify-between gap-3">
+                  <div>
+                    <p class="text-xs font-extrabold text-[#09090B]">${escapeHtml(a.title)}</p>
+                    <p class="text-xs text-zinc-600 mt-0.5">${escapeHtml(a.message)}</p>
+                  </div>
+                  <span class="text-[10px] font-bold text-zinc-400 shrink-0">${escapeHtml(a.time)}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="p-12 text-center border border-zinc-200 rounded-2xl text-xs text-zinc-500">
+              You're all caught up. Order confirmations and account alerts appear here.
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderMenuCategoriesView() {
+      const dynamicCats = [...new Set([...MENU_CATEGORIES, ...PRODUCTS.map(p => p.category).filter(Boolean)])];
+      return `
+        <div class="view-enter max-w-[1100px] mx-auto px-4 md:px-8 py-8 space-y-6">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#D92332]">Browse Collections</span>
+            <h1 class="text-2xl md:text-3xl font-bold text-[#09090B]">Gift Categories</h1>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
+            ${dynamicCats.map(cat => `
+              <button type="button" onclick="navigateTo('products', { category: '${cat.replace(/'/g, "\\'")}' })" class="p-5 rounded-2xl bg-white border border-zinc-200 hover:border-[#D92332] hover:bg-[#09090B] hover:text-white text-left transition flex items-center justify-between">
+                <span class="text-xs md:text-sm font-extrabold">${escapeHtml(cat)}</span>
+                <span class="text-[#D92332] font-extrabold">&rarr;</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPoliciesView() {
+      return `
+        <div class="view-enter max-w-[840px] mx-auto px-4 md:px-8 py-8 space-y-6">
+          <div class="border-b border-zinc-200 pb-4">
+            <h1 class="text-2xl md:text-3xl font-bold text-[#09090B]">Policies, Support &amp; FAQs</h1>
+            <p class="text-xs text-zinc-500 mt-1">HY GIFTS Official Store Guidelines &bull; Pakistan</p>
+          </div>
+
+          <div class="space-y-4 text-xs md:text-[13px] text-zinc-700 leading-relaxed">
+            <div class="p-5 rounded-2xl border border-zinc-200 space-y-2">
+              <h2 class="text-base font-bold text-[#09090B]">1. Customized Gifts Policy</h2>
+              <p>Within 24 hours of placing an order for a personalized gift, our design team reaches out via WhatsApp or Email to confirm your name, text, or photo layout before printing/engraving begins. Custom items require 1–3 working days for production and are non-returnable unless damaged in transit.</p>
+            </div>
+            <div class="p-5 rounded-2xl border border-zinc-200 space-y-2">
+              <h2 class="text-base font-bold text-[#09090B]">2. Shipping &amp; Delivery Policy</h2>
+              <p>Standard shipping is Rs. ${state.storeSettings.punjabShipping} within Punjab and Rs. ${state.storeSettings.otherShipping} for other regions across Pakistan. Orders above Rs. ${Number(state.storeSettings.freeShippingThreshold).toLocaleString()} qualify for FREE delivery. Transit takes 2–3 working days in Punjab and 3–5 working days nationwide.</p>
+            </div>
+            <div class="p-5 rounded-2xl border border-zinc-200 space-y-2">
+              <h2 class="text-base font-bold text-[#09090B]">3. Returns &amp; Refunds</h2>
+              <p>We offer a 7-day replacement or refund guarantee on defective or transit-damaged non-custom items. Please record an unboxing video upon parcel receipt and contact WhatsApp support at <strong>${escapeHtml(state.storeSettings.whatsappNumber)}</strong> within 48 hours.</p>
+            </div>
+            <div class="p-5 rounded-2xl border border-zinc-200 space-y-2">
+              <h2 class="text-base font-bold text-[#09090B]">4. Privacy &amp; Terms</h2>
+              <p>Customer addresses, phone numbers, and uploaded photos are used strictly for order fulfillment and are never shared with third parties.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminView() {
+      if (!state.adminAuthenticated) {
+        return `
+          <div class="view-enter max-w-[420px] mx-auto px-4 py-14">
+            <div class="rounded-3xl border border-zinc-200 bg-white p-6 md:p-8 space-y-5">
+              <div class="space-y-1">
+                <span class="px-2.5 py-0.5 rounded bg-[#D92332] text-white text-[10px] font-extrabold uppercase">Restricted Access</span>
+                <h1 class="text-2xl font-bold text-[#09090B]">HY GIFTS Admin Portal</h1>
+                <p class="text-xs text-zinc-500">Sign in with your authorized store administrator email &amp; passcode verified by Google Apps Script.</p>
+              </div>
+              <form onsubmit="verifyAdminAccess(event)" class="space-y-3">
+                <input id="adm-email" type="email" required value="${escapeHtml(state.user.email || '')}" placeholder="Admin Email" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold" />
+                <input id="adm-key" type="password" required placeholder="Admin Security Key" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold" />
+                <button id="adm-login-btn" type="submit" class="w-full py-3.5 rounded-xl bg-[#09090B] hover:bg-[#D92332] text-white text-xs font-extrabold transition">
+                  Authenticate Admin
+                </button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      const realOrders = [...(state.orders || []), ...(state.accountOrders || [])];
+      const uniqueOrders = Array.from(new Map(realOrders.map(o => [o.id, o])).values());
+      const revenue = uniqueOrders.reduce((s, o) => s + (Number(o.total) || 0), 0);
+      const pendingCount = uniqueOrders.filter(o => o.step < 4).length;
+
+      return `
+        <div class="view-enter max-w-[1280px] mx-auto px-4 md:px-8 py-6 md:py-10 space-y-6">
+          <div class="rounded-3xl bg-[#09090B] text-white p-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-[#D92332] text-white text-[10px] font-extrabold uppercase">Live Store Management</span>
+              <h1 class="text-2xl font-bold mt-1">HY GIFTS Admin Dashboard</h1>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${['overview', 'products', 'orders', 'settings'].map(t => `
+                <button type="button" onclick="state.adminTab = '${t}'; renderViewport();" class="px-4 py-2 rounded-xl text-xs font-extrabold capitalize transition ${state.adminTab === t ? 'bg-[#D92332] text-white' : 'bg-zinc-800 text-zinc-300 hover:text-white'}">
+                  ${t}
+                </button>
+              `).join('')}
+              <button type="button" onclick="state.adminAuthenticated = false; saveState(); renderViewport();" class="px-4 py-2 rounded-xl bg-white text-[#09090B] text-xs font-extrabold">
+                Lock
+              </button>
+            </div>
+          </div>
+
+          ${state.adminTab === 'overview' ? `
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div class="p-5 rounded-2xl border border-zinc-200 bg-white">
+                <p class="text-[11px] font-bold uppercase text-zinc-400">Live Products</p>
+                <p class="text-2xl font-extrabold text-[#09090B] mt-1">${PRODUCTS.length}</p>
+              </div>
+              <div class="p-5 rounded-2xl border border-zinc-200 bg-white">
+                <p class="text-[11px] font-bold uppercase text-zinc-400">Total Orders</p>
+                <p class="text-2xl font-extrabold text-[#09090B] mt-1">${uniqueOrders.length}</p>
+              </div>
+              <div class="p-5 rounded-2xl border border-zinc-200 bg-white">
+                <p class="text-[11px] font-bold uppercase text-zinc-400">Pending / Active</p>
+                <p class="text-2xl font-extrabold text-[#D92332] mt-1">${pendingCount}</p>
+              </div>
+              <div class="p-5 rounded-2xl border border-zinc-200 bg-white">
+                <p class="text-[11px] font-bold uppercase text-zinc-400">Order Revenue</p>
+                <p class="text-2xl font-extrabold text-[#09090B] mt-1">${formatRs(revenue)}</p>
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.adminTab === 'products' ? `
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+              <form onsubmit="adminCreateProduct(event)" class="md:col-span-5 p-5 rounded-2xl border border-zinc-200 bg-white space-y-3">
+                <h2 class="text-base font-bold text-[#09090B]">Add New Gift Product</h2>
+                <input id="adm-p-title" required placeholder="Product Title *" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold" />
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="adm-p-price" type="number" required placeholder="Price (PKR) *" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold" />
+                  <input id="adm-p-old" type="number" placeholder="Old Price (Optional)" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="adm-p-cat" required placeholder="Category *" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold" />
+                  <input id="adm-p-stock" type="number" value="25" placeholder="Stock Qty" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold" />
+                </div>
+                <input id="adm-p-img" required placeholder="Main Image URL *" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold" />
+                <textarea id="adm-p-desc" rows="2" required placeholder="Product Description *" class="w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold"></textarea>
+                <button type="submit" class="w-full py-3 rounded-xl bg-[#D92332] text-white text-xs font-extrabold">Publish to Google Sheet</button>
+              </form>
+
+              <div class="md:col-span-7 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-base font-bold text-[#09090B]">Live Backend Catalog (${PRODUCTS.length})</h2>
+                  <button type="button" onclick="loadProductsFromGoogleSheets()" class="text-xs font-extrabold text-[#D92332] hover:underline">Sync Sheet</button>
+                </div>
+                <div class="space-y-2.5 max-h-[540px] overflow-y-auto">
+                  ${PRODUCTS.length ? PRODUCTS.map(p => `
+                    <div class="p-3.5 rounded-2xl border border-zinc-200 bg-white flex items-center justify-between gap-3">
+                      <div class="min-w-0">
+                        <strong class="text-xs font-extrabold text-[#09090B] truncate block">${escapeHtml(p.title)}</strong>
+                        <p class="text-[11px] text-zinc-500">${escapeHtml(p.category)} &bull; ${formatRs(p.price)} &bull; Stock: ${p.stockQty ?? 50}</p>
+                      </div>
+                      <button type="button" onclick="adminRemoveProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-[#FFF5F6] text-[#D92332] text-xs font-extrabold shrink-0">
+                        Delete
+                      </button>
+                    </div>
+                  `).join('') : '<p class="text-xs text-zinc-500">No products in Google Sheet yet.</p>'}
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.adminTab === 'orders' ? `
+            <div class="space-y-3">
+              <h2 class="text-base font-bold text-[#09090B]">Orders Management (${uniqueOrders.length})</h2>
+              ${uniqueOrders.length ? uniqueOrders.map(o => `
+                <div class="p-4 rounded-2xl border border-zinc-200 bg-white flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <strong class="text-sm font-extrabold text-[#09090B]">#${escapeHtml(o.id)} — ${escapeHtml(o.customerName)}</strong>
+                    <p class="text-xs text-zinc-500">${escapeHtml(o.city)} &bull; ${escapeHtml(o.payment)} (${escapeHtml(o.paymentStatus || 'Pending')}) &bull; ${formatRs(o.total)}</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <select onchange="adminUpdateOrderStatus('${escapeHtml(o.id)}', this.value)" class="border border-zinc-200 rounded-xl px-3 py-2 text-xs font-extrabold">
+                      ${['Order Confirmed', 'Packed & Sealed', 'Out for Delivery', 'Delivered', 'Cancelled'].map(st => `
+                        <option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>
+                      `).join('')}
+                    </select>
+                  </div>
+                </div>
+              `).join('') : '<p class="text-xs text-zinc-500">No customer orders recorded yet.</p>'}
+            </div>
+          ` : ''}
+
+          ${state.adminTab === 'settings' ? `
+            <form onsubmit="adminSaveSettings(event)" class="max-w-xl p-6 rounded-2xl border border-zinc-200 bg-white space-y-4">
+              <h2 class="text-base font-bold text-[#09090B]">Shipping &amp; Store Configuration</h2>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="text-xs font-bold">Punjab Shipping (PKR)
+                  <input id="set-punjab" type="number" value="${state.storeSettings.punjabShipping}" class="mt-1 w-full border border-zinc-200 rounded-xl p-3 text-xs font-extrabold" />
+                </label>
+                <label class="text-xs font-bold">Other Regions Shipping (PKR)
+                  <input id="set-other" type="number" value="${state.storeSettings.otherShipping}" class="mt-1 w-full border border-zinc-200 rounded-xl p-3 text-xs font-extrabold" />
+                </label>
+              </div>
+              <label class="block text-xs font-bold">Free Delivery Threshold (PKR)
+                <input id="set-free" type="number" value="${state.storeSettings.freeShippingThreshold}" class="mt-1 w-full border border-zinc-200 rounded-xl p-3 text-xs font-extrabold" />
+              </label>
+              <label class="block text-xs font-bold">Hero Headline
+                <input id="set-hero" type="text" value="${escapeHtml(state.storeSettings.heroHeadline)}" class="mt-1 w-full border border-zinc-200 rounded-xl p-3 text-xs font-semibold" />
+              </label>
+              <button type="submit" class="px-6 py-3 rounded-xl bg-[#D92332] text-white text-xs font-extrabold">Save Store Settings</button>
+            </form>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    async function verifyAdminAccess(e) {
+      e.preventDefault();
+      const email = normalizeEmail(document.getElementById('adm-email').value);
+      const adminKey = document.getElementById('adm-key').value.trim();
+      const btn = document.getElementById('adm-login-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Verifying with Server...'; }
+      try {
+        await postToGoogleSheets({ action: 'adminLogin', email, adminKey });
+        state.adminAuthenticated = true;
+        saveState();
+        showToast('Admin authenticated');
+        renderViewport();
+      } catch (err) {
+        showToast('Server rejected admin credentials.', { variant: 'error' });
+        if (btn) { btn.disabled = false; btn.textContent = 'Authenticate Admin'; }
+      }
+    }
+
+    async function adminCreateProduct(e) {
+      e.preventDefault();
+      const newProd = {
+        id: 'HY-PROD-' + Date.now(),
+        title: document.getElementById('adm-p-title').value.trim(),
+        price: Number(document.getElementById('adm-p-price').value),
+        oldPrice: Number(document.getElementById('adm-p-old').value || 0),
+        category: document.getElementById('adm-p-cat').value.trim(),
+        menuTags: ['New Arrival', 'Featured'],
+        section: 'New Arrivals',
+        badge: 'NEW',
+        stockQty: Number(document.getElementById('adm-p-stock').value || 25),
+        image: document.getElementById('adm-p-img').value.trim(),
+        images: [document.getElementById('adm-p-img').value.trim()],
+        description: document.getElementById('adm-p-desc').value.trim(),
+        features: []
+      };
+      try {
+        await postToGoogleSheets({ action: 'saveProduct', product: newProd });
+        PRODUCTS = [newProd, ...PRODUCTS];
+        showToast('Product saved to Google Sheet');
+        renderViewport();
+      } catch (err) {
+        showToast(err.message || 'Could not save product to backend.', { variant: 'error' });
+      }
+    }
+
+    async function adminRemoveProduct(id) {
+      try {
+        await postToGoogleSheets({ action: 'deleteProduct', productId: id });
+        PRODUCTS = PRODUCTS.filter(p => p.id !== id);
+        showToast('Product deleted');
+        renderViewport();
+      } catch (err) {
+        showToast(err.message || 'Could not delete product.', { variant: 'error' });
+      }
+    }
+
+    function adminUpdateOrderStatus(orderId, newStatus) {
+      const stepMap = { 'Order Confirmed': 1, 'Packed & Sealed': 2, 'Out for Delivery': 3, 'Delivered': 4, 'Cancelled': 1 };
+      [state.orders, state.accountOrders].forEach(arr => {
+        (arr || []).forEach(o => {
+          if (o.id === orderId) {
+            o.status = newStatus;
+            o.step = stepMap[newStatus] || 1;
+          }
+        });
+      });
+      saveState();
+      postToGoogleSheets({ action: 'updateOrderStatus', orderId, status: newStatus, step: stepMap[newStatus] || 1 }).catch(() => {});
+      showToast(`Order #${orderId} updated to ${newStatus}`);
+    }
+
+    function adminSaveSettings(e) {
+      e.preventDefault();
+      state.storeSettings.punjabShipping = Number(document.getElementById('set-punjab').value) || 250;
+      state.storeSettings.otherShipping = Number(document.getElementById('set-other').value) || 500;
+      state.storeSettings.freeShippingThreshold = Number(document.getElementById('set-free').value) || 3000;
+      state.storeSettings.heroHeadline = document.getElementById('set-hero').value.trim() || state.storeSettings.heroHeadline;
+      saveState();
+      showToast('Store settings saved');
+    }
+
+    // =========================================================================
+    // SEARCH MODAL & MOBILE DRAWER HELPERS
+    // =========================================================================
+    function openSearchModal() {
+      const m = document.getElementById('search-modal');
+      const inp = document.getElementById('instant-search-input');
+      const tagsBox = document.getElementById('instant-search-tags');
+      if (tagsBox) {
+        const liveCats = [...new Set(PRODUCTS.map(p => p.category).filter(Boolean))].slice(0, 8);
+        tagsBox.innerHTML = liveCats.length ? `
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 mb-2">Available Categories</p>
+          <div class="flex flex-wrap gap-2">
+            ${liveCats.map(tag => `
+              <button type="button" onclick="applyQuickSearch('${escapeHtml(tag)}')" class="px-3 py-1.5 rounded-full bg-white border border-zinc-200 hover:border-[#D92332] hover:text-[#D92332] text-xs font-bold text-[#09090B] transition">
+                ${escapeHtml(tag)}
+              </button>
+            `).join('')}
+          </div>
+        ` : '';
+      }
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      setTimeout(() => inp?.focus(), 40);
+      runInstantSearch(inp?.value || '');
+    }
+
+    function closeSearchModal() {
+      const m = document.getElementById('search-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function clearInstantSearch() {
+      const inp = document.getElementById('instant-search-input');
+      if (inp) inp.value = '';
+      runInstantSearch('');
+      inp?.focus();
+    }
+
+    function applyQuickSearch(term) {
+      const inp = document.getElementById('instant-search-input');
+      if (inp) inp.value = term;
+      runInstantSearch(term);
+    }
+
+    function runInstantSearch(query) {
+      const q = String(query || '').trim().toLowerCase();
+      const clr = document.getElementById('instant-search-clear');
+      const box = document.getElementById('instant-search-results');
+      if (clr) clr.classList.toggle('hidden', q.length === 0);
+
+      const matches = q
+        ? PRODUCTS.filter(p => [p.title, p.category, p.description, ...(p.menuTags || [])].join(' ').toLowerCase().includes(q))
+        : PRODUCTS.slice(0, 8);
+
+      if (!matches.length) {
+        box.innerHTML = `<div class="py-14 text-center text-xs font-bold text-zinc-500">${PRODUCTS.length === 0 ? 'No live products loaded from backend yet.' : `No gifts found matching "${escapeHtml(query)}"`}</div>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <p class="text-xs font-bold text-zinc-500 mb-3">${q ? `${matches.length} matching gifts` : 'Store Catalog'}</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          ${matches.map(p => `
+            <div onclick="closeSearchModal(); openProduct('${p.id}')" class="rounded-2xl border border-zinc-200 bg-white overflow-hidden cursor-pointer hover:border-[#D92332] transition">
+              <div class="aspect-square bg-zinc-50">${renderProductImg(p)}</div>
+              <div class="p-2.5">
+                <p class="text-xs font-bold text-[#09090B] line-clamp-2">${escapeHtml(p.title)}</p>
+                <p class="text-xs font-extrabold text-[#D92332] mt-1">${formatRs(p.price)}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function toggleMobileDrawer(open) {
+      const bd = document.getElementById('mobile-drawer-backdrop');
+      const cats = document.getElementById('mobile-drawer-cats');
+      if (!bd) return;
+      if (open) {
+        if (cats && !cats.dataset.ready) {
+          cats.innerHTML = `<p class="px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">Categories</p>` +
+            MENU_CATEGORIES.map(c => `
+              <button type="button" onclick="toggleMobileDrawer(false); navigateTo('products', { category: '${c.replace(/'/g, "\\'")}' })" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-zinc-700 hover:bg-[#D92332] hover:text-white flex items-center justify-between">
+                <span>${escapeHtml(c)}</span><span>&rsaquo;</span>
+              </button>
+            `).join('');
+          cats.dataset.ready = '1';
+        }
+        bd.classList.remove('hidden');
+      } else {
+        bd.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // MAIN VIEW DISPATCHER & BOOT
+    // =========================================================================
+    function renderViewport() {
+      const vp = document.getElementById('main-viewport');
+      if (!vp) return;
+      switch (state.route) {
+        case 'home': vp.innerHTML = renderHomeView(); break;
+        case 'products': vp.innerHTML = renderProductsView(); break;
+        case 'product-detail': vp.innerHTML = renderProductDetailView(); break;
+        case 'cart': vp.innerHTML = renderCartView(); break;
+        case 'checkout': vp.innerHTML = renderCheckoutView(); break;
+        case 'track-order': vp.innerHTML = renderTrackOrderView(); break;
+        case 'account': vp.innerHTML = renderAccountView(); break;
+        case 'profile-edit': vp.innerHTML = renderProfileEditView(); break;
+        case 'addresses': vp.innerHTML = renderAddressesView(); break;
+        case 'signin': vp.innerHTML = renderSignInView(); break;
+        case 'otp': vp.innerHTML = renderOtpView(); break;
+        case 'notifications': vp.innerHTML = renderNotificationsView(); break;
+        case 'menu': vp.innerHTML = renderMenuCategoriesView(); break;
+        case 'policies': vp.innerHTML = renderPoliciesView(); break;
+        case 'admin': vp.innerHTML = renderAdminView(); break;
+        default: vp.innerHTML = renderHomeView();
+      }
+    }
+
+    function renderApp() {
+      renderHeader();
+      renderViewport();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Purge any legacy demo state if present
+      try { localStorage.removeItem('hy_gifts_v3_state'); } catch (e) {}
+      const parsed = parseHash(window.location.hash);
+      if (parsed.explicit) {
+        navigateTo(parsed.route, parsed.params, false);
+      } else {
+        renderApp();
+      }
+      loadProductsFromGoogleSheets();
+      loadAllReviewsFromGoogleSheets();
+    });
+  </script>
+</body>
+</html>
