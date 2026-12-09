@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>HY GIFTS — Pakistan's Premier Personalized & Luxury Gift Store</title>
+  <title>Happy You — Pakistan's Premier Personalized & Luxury Gift Store</title>
   <meta name="description" content="Shop luxury customized gifts, personalized mugs, LED photo lamps, gadgets & curated gift boxes across Pakistan. Fast COD & EasyPaisa delivery." />
 
   <!-- Google Identity Services -->
@@ -133,6 +133,37 @@
       outline: none;
     }
 
+
+    @keyframes hyCardEnterRight {
+      0% { opacity: 0; transform: translate3d(100%, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes hyCardExitLeft {
+      0% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 0; transform: translate3d(-100%, 0, 0); }
+    }
+    .hy-card-enter {
+      animation: hyCardEnterRight 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hy-card-exit {
+      animation: hyCardExitLeft 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes hyBannerEnterRight {
+      0% { opacity: 0.25; transform: translate3d(100%, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes hyBannerExitLeft {
+      0% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 0.25; transform: translate3d(-100%, 0, 0); }
+    }
+    .hy-banner-enter {
+      animation: hyBannerEnterRight 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hy-banner-exit {
+      animation: hyBannerExitLeft 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     @keyframes spinLoader { to { transform: rotate(360deg); } }
     .btn-spinner {
       width: 15px;
@@ -157,7 +188,7 @@
       </div>
       <div class="flex-1 min-w-0">
         <div class="flex items-center justify-between gap-2">
-          <span id="hy-toast-title" class="text-[11px] font-extrabold uppercase tracking-wider text-[#060017] truncate">HY GIFTS</span>
+          <span id="hy-toast-title" class="text-[11px] font-extrabold uppercase tracking-wider text-[#060017] truncate">Happy You</span>
           <span class="text-[10px] font-semibold text-zinc-400">Now</span>
         </div>
         <p id="hy-toast-msg" class="text-[12.5px] font-semibold text-zinc-700 leading-snug mt-0.5 break-words"></p>
@@ -228,11 +259,11 @@
       <div class="space-y-3.5">
         <div class="flex items-center gap-2.5">
           <div class="w-10 h-10 rounded-full bg-[#ff0015] overflow-hidden flex items-center justify-center border border-white/15 shrink-0">
-            <img src="logo.png" alt="HY GIFTS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+            <img src="logo.png" alt="Happy You" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
             <span style="display:none;" class="w-full h-full items-center justify-center font-display font-bold text-base text-white">HY</span>
           </div>
           <div>
-            <span class="font-display font-bold text-lg tracking-tight text-white">HY <span class="text-[#ff0015]">GIFTS</span></span>
+            <span class="font-display font-bold text-lg tracking-tight text-white">Happy You</span>
             <p class="text-[10px] uppercase tracking-widest text-zinc-400">Official Store</p>
           </div>
         </div>
@@ -278,7 +309,7 @@
       </div>
     </div>
     <div class="border-t border-zinc-800/90 py-4 px-4 text-center text-[11px] text-zinc-500">
-      &copy; 2026 HY GIFTS Pakistan. All Rights Reserved.
+      &copy; 2026 Happy You Pakistan. All Rights Reserved.
     </div>
   </footer>
 
@@ -319,11 +350,11 @@
         <div class="px-4 py-4 bg-[#060017] text-white flex items-center justify-between">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-full bg-[#ff0015] overflow-hidden flex items-center justify-center font-display font-bold text-white">
-              <img src="logo.png" alt="HY GIFTS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+              <img src="logo.png" alt="Happy You" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
               <span style="display:none;" class="w-full h-full items-center justify-center">HY</span>
             </div>
             <div>
-              <p class="font-display font-bold text-base leading-none">HY <span class="text-[#ff0015]">GIFTS</span></p>
+              <p class="font-display font-bold text-base leading-none">Happy You</p>
               <p class="text-[10px] uppercase tracking-widest text-zinc-400 mt-0.5">Personalized Store</p>
             </div>
           </div>
@@ -388,6 +419,7 @@
       selectedProductId: '',
       productsFilterCategory: 'All',
       productsSortBy: 'featured',
+      priceMinFilter: 0,
       priceMaxFilter: 50000,
       searchQuery: '',
       trackOrderQuery: '',
@@ -528,7 +560,7 @@
       if (!wrap || !card || !msgEl) return;
 
       const isError = opts.variant === 'error' || /fail|error|invalid|not found|required|unable|expired|empty/i.test(String(message));
-      const title = opts.title || (isError ? 'Alert' : 'HY GIFTS');
+      const title = opts.title || (isError ? 'Alert' : 'Happy You');
 
       titleEl.textContent = title;
       titleEl.className = isError
@@ -741,7 +773,7 @@
         step: Math.min(4, Math.max(1, storedStep > 1 ? storedStep : derivedStep)),
         total: Number(order.Total ?? order.total ?? 0) || 0,
         itemsCount: Number(order.ItemsCount ?? order.itemsCount ?? items.length) || items.length,
-        title: String(first.ProductTitle ?? first.title ?? 'HY GIFTS Order'),
+        title: String(first.ProductTitle ?? first.title ?? 'Happy You Order'),
         courier: String(order.Courier ?? order.courier ?? 'Courier assignment pending'),
         trackingLink: String(order.TrackingLink ?? ''),
         city: String(order.City ?? order.city ?? ''),
@@ -897,7 +929,7 @@
       const sub = subtotalOverride !== null ? subtotalOverride : getCartSubtotal();
       const freeLimit = Number(state.storeSettings.freeShippingThreshold) || 3000;
       if (sub >= freeLimit && sub > 0) return 0;
-      const isPunjab = String(provinceName || state.user.province || '').trim().toLowerCase() === 'punjab';
+      const isPunjab = normalizeProvinceName(provinceName || state.user.province || '').toLowerCase() === 'punjab';
       return isPunjab ? (Number(state.storeSettings.punjabShipping) || 250) : (Number(state.storeSettings.otherShipping) || 500);
     }
 
@@ -1008,12 +1040,12 @@
             ` : ''}
             <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group">
               <div class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-[#060017] overflow-hidden flex items-center justify-center border border-zinc-200 shrink-0">
-                <img src="logo.png" alt="HY GIFTS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+                <img src="logo.png" alt="Happy You" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
                 <span style="display:none;" class="w-full h-full bg-[#ff0015] text-white font-display font-bold text-sm items-center justify-center">HY</span>
               </div>
               <div>
                 <span class="block font-display font-bold text-lg md:text-xl leading-none tracking-tight text-[#060017]">
-                  HY <span class="text-[#ff0015]">GIFTS</span>
+                  Happy You
                 </span>
                 <span class="hidden sm:block text-[9px] font-extrabold uppercase tracking-[0.18em] text-zinc-400 mt-0.5">Personalized Luxury</span>
               </div>
@@ -1077,7 +1109,7 @@
           <rect width="400" height="400" fill="#060017"/>
           <rect x="155" y="140" width="90" height="75" rx="12" fill="none" stroke="#ff0015" stroke-width="6"/>
           <path d="M155 168h90M200 140v75" stroke="#FFFFFF" stroke-width="5"/>
-          <text x="200" y="255" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="700" font-size="18">HY GIFTS</text>
+          <text x="200" y="255" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="700" font-size="18">Happy You</text>
         </svg>
       `);
       const src = overrideUrl || product.image || ('data:image/svg+xml;utf8,' + svgFallback);
@@ -1174,111 +1206,88 @@
     // =========================================================================
     // 1. ULTRA-MINIMALIST MOBILE-FIRST HOMEPAGE (ZERO DEMO DATA, ZERO DEMO REVIEWS)
     // =========================================================================
-    function renderHomeView() {
-      const categories = STORE_CATEGORIES.filter(c => String(c.CategoryType || '').toUpperCase() !== 'TOP_FILTER');
-      const activeSections = STORE_SECTIONS.filter(s => {
-        const title = String(s.SectionTitle || '').trim();
-        return title && PRODUCTS.some(p => String(p.section || '').trim().toLowerCase() === title.toLowerCase());
-      });
+    let homeCarouselIndex = 0;
+    let homeBannerIndex = 0;
 
+    const HERO_BANNERS = [
+      {
+        desktop: 'B1.png',
+        mobile: 'B2.png',
+        alt: 'Happy You personalized gifts banner',
+        fallbackBg: 'from-[#060017] via-[#1a0005] to-[#ff0015]',
+        tag: 'Happy You Official',
+        title: 'Personalized Luxury Gifts Crafted For You',
+        sub: 'Custom photo lamps, engraved keepsakes & curated gift boxes across Pakistan.'
+      },
+      {
+        desktop: 'B2.png',
+        mobile: 'B1.png',
+        alt: 'Happy You special offers banner',
+        fallbackBg: 'from-[#ff0015] via-[#8f000c] to-[#060017]',
+        tag: 'Limited Edition',
+        title: 'Make Every Celebration Unforgettable',
+        sub: 'Fast nationwide Cash on Delivery & EasyPaisa with custom gift wrapping.'
+      }
+    ];
+
+    function renderHomeBannerSlide(idx, animClass = '') {
+      const b = HERO_BANNERS[idx % HERO_BANNERS.length];
       return `
-        <div class="view-enter pb-8">
-          <section class="max-w-[1440px] mx-auto px-3 md:px-8 pt-4 md:pt-7">
-            <div class="relative overflow-hidden rounded-2xl md:rounded-[30px] bg-[#060017] min-h-[300px] md:min-h-[470px] shadow-xl">
-              <picture class="absolute inset-0">
-                <source media="(max-width: 767px)" srcset="b1-mobile.png">
-                <img src="b1.png" alt="HY GIFTS personalized gift collection"
-                  onerror="this.style.display='none';"
-                  class="w-full h-full object-cover opacity-75">
-              </picture>
-              <div class="absolute inset-0 bg-gradient-to-r from-[#060017]/95 via-[#060017]/65 to-transparent"></div>
-              <div class="relative z-10 min-h-[300px] md:min-h-[470px] flex items-center px-5 py-9 md:px-14 md:py-14">
-                <div class="max-w-2xl space-y-4 md:space-y-6">
-                  <span class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[10px] md:text-xs font-extrabold uppercase tracking-[0.18em] text-white">
-                    <span class="w-2 h-2 rounded-full bg-[#ff0015]"></span> Personalized gifts • Made for your memories
-                  </span>
-                  <h1 class="font-display text-3xl sm:text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-white">
-                    ${escapeHtml(state.storeSettings.heroHeadline)}
-                  </h1>
-                  <p class="max-w-xl text-sm md:text-lg leading-relaxed text-white/80">
-                    ${escapeHtml(state.storeSettings.heroSubtext)}
-                  </p>
-                  <div class="flex flex-wrap gap-3 pt-1">
-                    <button type="button" onclick="navigateTo('products')" class="rounded-xl bg-[#ff0015] px-6 py-3.5 text-xs md:text-sm font-extrabold text-white shadow-lg shadow-[#ff0015]/25 hover:brightness-110 transition">
-                      Explore Gifts <span aria-hidden="true">→</span>
-                    </button>
-                    <button type="button" onclick="navigateTo('track-order')" class="rounded-xl border border-white/60 bg-white/10 px-6 py-3.5 text-xs md:text-sm font-extrabold text-white backdrop-blur hover:bg-white hover:text-[#060017] transition">
-                      Track Your Order
-                    </button>
-                  </div>
-                  <div class="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-[10px] md:text-xs font-bold text-white/75">
-                    <span>✓ Custom names & messages</span><span>✓ Photo printing</span><span>✓ Nationwide delivery</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          ${categories.length ? `
-            <section class="max-w-[1280px] mx-auto px-4 md:px-8 pt-8 md:pt-12">
-              <div class="flex items-end justify-between gap-3 mb-4">
-                <div><p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#ff0015]">Browse the collection</p>
-                  <h2 class="text-xl md:text-2xl font-bold text-[#060017]">Shop by Category</h2></div>
-                <button type="button" onclick="navigateTo('menu')" class="text-xs font-extrabold text-[#ff0015]">View all →</button>
-              </div>
-              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 md:gap-3">
-                ${categories.map(c => `
-                  <button type="button" onclick="navigateTo('products',{category:'${String(c.CategoryName||'').replace(/'/g,"\\'")}'} )"
-                    class="group min-h-[76px] rounded-xl md:rounded-2xl border border-zinc-200 bg-white p-3 md:p-4 text-left hover:border-[#ff0015] hover:shadow-md transition">
-                    <span class="block text-xs md:text-sm font-extrabold text-[#060017] group-hover:text-[#ff0015]">${escapeHtml(c.CategoryName||'')}</span>
-                    <span class="mt-1 block text-[10px] text-zinc-500">Explore collection →</span>
-                  </button>`).join('')}
-              </div>
-            </section>` : ''}
-
-          ${activeSections.map(section => {
-            const title = String(section.SectionTitle || '').trim();
-            const items = PRODUCTS.filter(p => String(p.section || '').trim().toLowerCase() === title.toLowerCase());
-            return `
-              <section class="max-w-[1280px] mx-auto px-4 md:px-8 pt-9 md:pt-12">
-                <div class="flex items-end justify-between gap-3 mb-4">
-                  <div><p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#ff0015]">HY GIFTS Collection</p>
-                    <h2 class="text-xl md:text-2xl font-bold text-[#060017]">${escapeHtml(title)}</h2></div>
-                  <button type="button" onclick="navigateTo('products',{category:'All'})" class="text-xs font-extrabold text-[#ff0015]">Shop all →</button>
-                </div>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
-                  ${items.map(p => renderProductCard(p)).join('')}
-                </div>
-              </section>`;
-          }).join('')}
-
-          ${HOME_REVIEWS.length ? `
-            <section class="max-w-[1280px] mx-auto px-4 md:px-8 pt-10 md:pt-14">
-              <div class="mb-5"><p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#ff0015]">Customer feedback</p>
-                <h2 class="text-xl md:text-2xl font-bold text-[#060017]">Reviews from Our Customers</h2></div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:gap-5">
-                ${HOME_REVIEWS.slice(0,6).map(rev => `
-                  <article class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
-                    <div class="mb-2 text-[#ff0015] text-sm font-extrabold">${'★'.repeat(rev.rating)}<span class="text-zinc-200">${'★'.repeat(5-rev.rating)}</span></div>
-                    <p class="text-sm leading-relaxed text-zinc-700">${escapeHtml(rev.comment)}</p>
-                    <div class="mt-4 border-t border-zinc-100 pt-3">
-                      <p class="text-xs font-extrabold text-[#060017]">${escapeHtml(rev.name)}</p>
-                      <p class="text-[10px] text-zinc-400">${escapeHtml(rev.date||'')}</p>
-                    </div>
-                  </article>`).join('')}
-              </div>
-            </section>` : ''}
-
-          ${PRODUCTS_LOADING ? `<div class="max-w-[1280px] mx-auto px-4 md:px-8 pt-8">${renderSkeletonGrid(4)}</div>` : ''}
-          ${!PRODUCTS_LOADING && !PRODUCTS.length ? `<div class="max-w-[1280px] mx-auto px-4 md:px-8 pt-8">${renderEmptyCatalogNotice()}</div>` : ''}
+        <div class="relative w-full overflow-hidden ${animClass}">
+          <picture class="block w-full">
+            <source media="(max-width: 767px)" srcset="${b.mobile}">
+            <img src="${b.desktop}" alt="${escapeHtml(b.alt)}" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='flex';" class="w-full h-auto max-h-[540px] object-cover block">
+          </picture>
+          <div style="display:none;" class="w-full min-h-[240px] md:min-h-[380px] bg-gradient-to-r ${b.fallbackBg} text-white px-6 md:px-14 py-10 flex-col justify-center items-start">
+            <span class="px-3 py-1 rounded-full bg-white/15 text-[10px] font-extrabold uppercase tracking-widest mb-3">${escapeHtml(b.tag)}</span>
+            <h1 class="text-2xl md:text-4xl font-extrabold max-w-xl leading-tight">${escapeHtml(b.title)}</h1>
+            <p class="text-xs md:text-sm text-zinc-200 max-w-lg mt-2">${escapeHtml(b.sub)}</p>
+            <button type="button" onclick="navigateTo('products')" class="mt-5 px-5 py-2.5 rounded-xl bg-white text-[#060017] hover:bg-[#ff0015] hover:text-white text-xs font-extrabold transition">Shop Now &rarr;</button>
+          </div>
         </div>
       `;
     }
 
-    function renderProductsView() {
-      const categories = ['All', ...new Set(PRODUCTS.flatMap(p => [p.category, ...(p.menuTags || [])]).filter(Boolean))];
-      let list = [...PRODUCTS];
+    function stepHomeBanner(delta = 1) {
+      if (state.route !== 'home' || HERO_BANNERS.length <= 1) return;
+      const stage = document.getElementById('hy-hero-banner-stage');
+      if (!stage) {
+        homeBannerIndex = (homeBannerIndex + delta + HERO_BANNERS.length) % HERO_BANNERS.length;
+        return;
+      }
+      const currentEl = stage.firstElementChild;
+      if (currentEl) {
+        currentEl.classList.remove('hy-banner-enter');
+        currentEl.classList.add('hy-banner-exit');
+      }
+      setTimeout(() => {
+        homeBannerIndex = (homeBannerIndex + delta + HERO_BANNERS.length) % HERO_BANNERS.length;
+        const freshStage = document.getElementById('hy-hero-banner-stage');
+        if (freshStage) {
+          freshStage.innerHTML = renderHomeBannerSlide(homeBannerIndex, 'hy-banner-enter');
+        }
+        document.querySelectorAll('[data-banner-dot]').forEach((dot, i) => {
+          dot.className = i === homeBannerIndex
+            ? 'w-6 h-2 rounded-full bg-[#ff0015] transition-all'
+            : 'w-2 h-2 rounded-full bg-white/70 hover:bg-white transition-all';
+        });
+      }, 480);
+    }
+    let filterDraftCategory = 'All';
+    let filterDraftMin = 0;
+    let filterDraftMax = 50000;
 
+    function getStoreFilterCategories() {
+      const fromTaxonomy = STORE_CATEGORIES
+        .filter(c => String(c.Active).toLowerCase() !== 'false' && String(c.CategoryType || '').toUpperCase() !== 'TOP_FILTER')
+        .map(c => String(c.CategoryName || '').trim())
+        .filter(Boolean);
+      const fromProducts = PRODUCTS.map(p => String(p.category || '').trim()).filter(Boolean);
+      return [...new Set([...fromTaxonomy, ...fromProducts])];
+    }
+
+    function getFilteredProducts() {
+      let list = [...PRODUCTS];
       if (state.productsFilterCategory !== 'All') {
         list = list.filter(p =>
           p.category === state.productsFilterCategory ||
@@ -1286,74 +1295,245 @@
           (p.menuTags || []).includes(state.productsFilterCategory)
         );
       }
-
       if (state.searchQuery) {
         const q = state.searchQuery.toLowerCase();
         list = list.filter(p => [p.title, p.category, p.description, ...(p.menuTags || [])].join(' ').toLowerCase().includes(q));
       }
-
-      list = list.filter(p => p.price <= (Number(state.priceMaxFilter) || 50000));
+      const min = Math.max(0, Number(state.priceMinFilter) || 0);
+      const max = Math.max(min, Number(state.priceMaxFilter) || 50000);
+      list = list.filter(p => p.price >= min && p.price <= max);
 
       if (state.productsSortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
       else if (state.productsSortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
       else if (state.productsSortBy === 'newest') list.reverse();
       else if (state.productsSortBy === 'trending') list.sort((a, b) => (b.price || 0) - (a.price || 0));
+      return list;
+    }
 
+    function renderFilterDrawer() {
+      const categories = getStoreFilterCategories();
       return `
-        <div class="view-enter max-w-[1280px] mx-auto px-4 md:px-8 py-6 md:py-10 space-y-5">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-zinc-200 pb-4">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#ff0015]">HY GIFTS Catalog</span>
-              <h1 class="text-2xl md:text-3xl font-bold text-[#060017] tracking-tight mt-0.5">
-                ${state.productsFilterCategory === 'All' ? 'All Gift Collections' : escapeHtml(state.productsFilterCategory)}
-              </h1>
+        <div id="product-filter-overlay" onclick="if(event.target===this) toggleProductFilter(false)" class="fixed inset-0 z-[95] bg-[#060017]/55 backdrop-blur-sm hidden">
+          <aside id="product-filter-panel" class="absolute right-0 top-0 h-full w-full max-w-[390px] bg-white shadow-2xl flex flex-col translate-x-full transition-transform duration-300">
+            <div class="px-5 py-4 border-b border-zinc-200 flex items-center justify-between">
+              <div><p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-[#ff0015]">Refine your search</p><h3 class="text-xl font-extrabold text-[#060017]">Filter Products</h3></div>
+              <button type="button" onclick="toggleProductFilter(false)" aria-label="Close filters" class="w-10 h-10 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[#060017] text-2xl leading-none">&times;</button>
             </div>
-            <p class="text-xs font-bold text-zinc-500">${list.length} gift items available</p>
-          </div>
+            <div class="flex-1 overflow-y-auto p-5 space-y-7">
+              <section class="space-y-3">
+                <div class="flex items-center justify-between"><h4 class="text-sm font-extrabold text-[#060017]">Categories</h4><span class="text-[10px] text-zinc-400">${categories.length} available</span></div>
+                <select id="filter-category-select" onchange="filterDraftCategory=this.value" class="w-full h-12 rounded-xl border border-zinc-200 bg-white px-3 text-sm font-semibold text-[#060017] outline-none focus:border-[#ff0015]">
+                  <option value="All" ${filterDraftCategory === 'All' ? 'selected' : ''}>All Categories</option>
+                  ${categories.map(cat => `<option value="${escapeHtml(cat)}" ${filterDraftCategory === cat ? 'selected' : ''}>${escapeHtml(cat)}</option>`).join('')}
+                </select>
+                ${!categories.length ? '<p class="text-xs text-zinc-500">Categories will appear here when loaded from your store backend.</p>' : ''}
+              </section>
+              <section class="space-y-3">
+                <h4 class="text-sm font-extrabold text-[#060017]">Price Range</h4>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="space-y-1.5"><span class="text-[11px] font-bold text-zinc-500">Minimum (Rs.)</span><input id="filter-min-price" type="number" min="0" value="${filterDraftMin}" oninput="filterDraftMin=Math.max(0,Number(this.value)||0)" class="w-full h-11 rounded-xl border border-zinc-200 px-3 text-sm font-bold outline-none focus:border-[#ff0015]"></label>
+                  <label class="space-y-1.5"><span class="text-[11px] font-bold text-zinc-500">Maximum (Rs.)</span><input id="filter-max-price" type="number" min="0" value="${filterDraftMax}" oninput="filterDraftMax=Math.max(0,Number(this.value)||0)" class="w-full h-11 rounded-xl border border-zinc-200 px-3 text-sm font-bold outline-none focus:border-[#ff0015]"></label>
+                </div>
+                <p class="text-[11px] text-zinc-400">Choose the price range you want to shop in.</p>
+              </section>
+            </div>
+            <div class="p-5 border-t border-zinc-200 grid grid-cols-2 gap-3">
+              <button type="button" onclick="resetProductFilters(true)" class="h-12 rounded-xl border border-zinc-200 text-xs font-extrabold text-[#060017] hover:bg-zinc-50">Reset</button>
+              <button type="button" onclick="applyProductFilters()" class="h-12 rounded-xl bg-[#ff0015] text-white text-sm font-extrabold shadow-lg shadow-red-200 hover:brightness-95">OK</button>
+            </div>
+          </aside>
+        </div>`;
+    }
 
-          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-            ${categories.map(cat => {
-              const active = state.productsFilterCategory === cat;
-              return `
-                <button type="button" onclick="state.productsFilterCategory = '${cat.replace(/'/g, "\\'")}'; state.searchQuery = ''; saveState(); renderViewport();" class="px-3.5 py-2 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${active ? 'bg-[#060017] text-white' : 'bg-white border border-zinc-200 text-[#060017] hover:border-[#ff0015]'}">
-                  ${cat === '999' ? 'Under Rs. 999' : escapeHtml(cat)}
+    function toggleProductFilter(open) {
+      const overlay = document.getElementById('product-filter-overlay');
+      const panel = document.getElementById('product-filter-panel');
+      if (!overlay || !panel) return;
+      if (open) {
+        filterDraftCategory = state.productsFilterCategory || 'All';
+        filterDraftMin = Number(state.priceMinFilter) || 0;
+        filterDraftMax = Number(state.priceMaxFilter) || 50000;
+        const cat = document.getElementById('filter-category-select');
+        const min = document.getElementById('filter-min-price');
+        const max = document.getElementById('filter-max-price');
+        if (cat) cat.value = filterDraftCategory;
+        if (min) min.value = filterDraftMin;
+        if (max) max.value = filterDraftMax;
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => panel.classList.remove('translate-x-full'));
+      } else {
+        panel.classList.add('translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 260);
+      }
+    }
+
+    function applyProductFilters() {
+      const minInput = document.getElementById('filter-min-price');
+      const maxInput = document.getElementById('filter-max-price');
+      const min = Math.max(0, Number(minInput ? minInput.value : filterDraftMin) || 0);
+      const max = Math.max(0, Number(maxInput ? maxInput.value : filterDraftMax) || 0);
+      if (max < min) {
+        showToast('Maximum price must be greater than minimum price.', { variant: 'error' });
+        return;
+      }
+      state.productsFilterCategory = filterDraftCategory || 'All';
+      state.priceMinFilter = min;
+      state.priceMaxFilter = max;
+      state.searchQuery = '';
+      saveState();
+      toggleProductFilter(false);
+      renderViewport();
+    }
+
+    function resetProductFilters(closeAfter = false) {
+      state.productsFilterCategory = 'All';
+      state.priceMinFilter = 0;
+      state.priceMaxFilter = 50000;
+      state.searchQuery = '';
+      filterDraftCategory = 'All';
+      filterDraftMin = 0;
+      filterDraftMax = 50000;
+      saveState();
+      if (closeAfter) {
+        toggleProductFilter(false);
+        renderViewport();
+      } else {
+        renderViewport();
+      }
+    }
+
+
+    function renderHomeCarouselCards(animClass = '') {
+      if (PRODUCTS_LOADING) return renderSkeletonGrid(3);
+      if (!PRODUCTS.length) return renderEmptyCatalogNotice();
+      const carouselItems = Array.from({ length: Math.min(3, PRODUCTS.length) }, (_, i) => PRODUCTS[(homeCarouselIndex + i) % PRODUCTS.length]);
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5 ${animClass}">
+          ${carouselItems.map((p, i) => `
+            <article onclick="openProduct('${String(p.id).replace(/'/g, "\'")}')" class="${i > 0 ? 'hidden md:flex' : 'flex'} group min-w-0 min-h-[148px] md:min-h-[172px] items-stretch overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm hover:shadow-lg hover:border-[#ff0015]/50 transition-all duration-300 cursor-pointer">
+              <div class="w-[40%] md:w-[42%] shrink-0 bg-zinc-50 overflow-hidden">${renderProductImg(p, 'w-full h-full min-h-[148px] md:min-h-[172px] object-cover group-hover:scale-105 transition-transform duration-500')}</div>
+              <div class="flex-1 min-w-0 p-3.5 md:p-4 flex flex-col justify-between items-start">
+                <div class="w-full min-w-0">
+                  <span class="text-[9px] md:text-[10px] font-extrabold uppercase tracking-wider text-[#ff0015] block mb-1 truncate">${escapeHtml(p.category || 'Gift')}</span>
+                  <h3 class="text-sm md:text-base font-extrabold leading-snug text-[#060017] line-clamp-2">${escapeHtml(p.title)}</h3>
+                  <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mt-2">
+                    <span class="text-sm md:text-base font-extrabold text-[#ff0015]">${formatRs(p.price)}</span>
+                    ${p.oldPrice > p.price ? `<span class="text-[10px] md:text-xs text-zinc-400 line-through">${formatRs(p.oldPrice)}</span>` : ''}
+                  </div>
+                </div>
+                <button type="button" onclick="event.stopPropagation(); openProduct('${String(p.id).replace(/'/g, "\'")}')" class="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#060017] px-3.5 py-2 text-[10px] md:text-xs font-extrabold text-white group-hover:bg-[#ff0015] transition">
+                  <span>Explore</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg>
                 </button>
-              `;
-            }).join('')}
-          </div>
+              </div>
+            </article>`).join('')}
+        </div>`;
+    }
 
-          <div class="bg-zinc-50 rounded-2xl p-3.5 border border-zinc-200 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3 flex-wrap">
-              <label class="text-xs font-bold text-zinc-600 flex items-center gap-2">
-                <span>Max Price: <strong class="text-[#060017]">${formatRs(state.priceMaxFilter)}</strong></span>
-                <input type="range" min="500" max="50000" step="500" value="${state.priceMaxFilter}" oninput="state.priceMaxFilter = Number(this.value); renderViewport();" class="accent-[#ff0015] w-28 sm:w-36 cursor-pointer" />
-              </label>
-              ${(state.productsFilterCategory !== 'All' || state.searchQuery || state.priceMaxFilter < 50000) ? `
-                <button type="button" onclick="state.productsFilterCategory='All'; state.searchQuery=''; state.priceMaxFilter=50000; renderViewport();" class="text-xs font-extrabold text-[#ff0015] hover:underline">
-                  Reset Filters
+    function stepHomeCarousel(delta = 1) {
+      if (state.route !== 'home' || PRODUCTS.length <= 1) return;
+      const stage = document.getElementById('hy-featured-carousel-stage');
+      if (!stage) {
+        homeCarouselIndex = (homeCarouselIndex + delta + PRODUCTS.length) % PRODUCTS.length;
+        return;
+      }
+      const inner = stage.firstElementChild;
+      if (inner) {
+        inner.classList.remove('hy-card-enter');
+        inner.classList.add('hy-card-exit');
+      }
+      setTimeout(() => {
+        homeCarouselIndex = (homeCarouselIndex + delta + PRODUCTS.length) % PRODUCTS.length;
+        const freshStage = document.getElementById('hy-featured-carousel-stage');
+        if (freshStage) {
+          freshStage.innerHTML = renderHomeCarouselCards('hy-card-enter');
+        }
+      }, 240);
+    }
+
+    function renderHomeView() {
+      const products = getFilteredProducts();
+      const categories = getStoreFilterCategories();
+      return `
+        <div class="view-enter pb-10">
+          <!-- HERO BANNER (Slides Out Left, New Enters Right every 9s) -->
+          <section class="w-full pt-0">
+            <div class="relative w-full overflow-hidden bg-[#060017]">
+              <div id="hy-hero-banner-stage" class="w-full overflow-hidden">
+                ${renderHomeBannerSlide(homeBannerIndex)}
+              </div>
+              <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-black/35 backdrop-blur-xs px-2.5 py-1.5 rounded-full">
+                ${HERO_BANNERS.map((_, i) => `
+                  <button type="button" data-banner-dot="${i}" onclick="homeBannerIndex = ${i}; document.getElementById('hy-hero-banner-stage').innerHTML = renderHomeBannerSlide(${i}, 'hy-banner-enter'); document.querySelectorAll('[data-banner-dot]').forEach((d, idx) => d.className = idx === ${i} ? 'w-6 h-2 rounded-full bg-[#ff0015] transition-all' : 'w-2 h-2 rounded-full bg-white/70 hover:bg-white transition-all');" aria-label="Banner ${i + 1}" class="${i === homeBannerIndex ? 'w-6 h-2 rounded-full bg-[#ff0015] transition-all' : 'w-2 h-2 rounded-full bg-white/70 hover:bg-white transition-all'}"></button>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- FEATURED GIFTS / CATEGORIES SLIDER ABOVE PRODUCTS (Slides Out Left, New Enters Right every 9s) -->
+          <section class="max-w-[1440px] mx-auto px-4 md:px-8 pt-6 md:pt-9">
+            <div class="flex items-end justify-between gap-3 mb-4">
+              <div><p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-[#ff0015]">Picked for you</p><h2 class="text-xl md:text-2xl font-extrabold text-[#060017]">Featured Gifts &amp; Categories</h2></div>
+              <button type="button" onclick="navigateTo('products')" class="text-xs font-extrabold text-[#ff0015]">View all <span aria-hidden="true">→</span></button>
+            </div>
+            <div id="hy-featured-carousel-stage" class="overflow-hidden">
+              ${renderHomeCarouselCards()}
+            </div>
+          </section>
+
+          <!-- ALL PRODUCTS WITH INLINE CATEGORY + OK FILTER & FULL FILTER DRAWER -->
+          <section class="max-w-[1440px] mx-auto px-4 md:px-8 pt-8 md:pt-12">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 md:mb-5">
+              <div><p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-[#ff0015]">Explore our collection</p><h2 class="text-xl md:text-2xl font-extrabold text-[#060017]">All Products</h2><p class="text-[11px] text-zinc-500 mt-1">${products.length} products available</p></div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select onchange="filterDraftCategory = this.value" aria-label="Select Category" class="h-10 rounded-xl border border-zinc-200 bg-white px-3 text-xs font-extrabold text-[#060017] outline-none focus:border-[#ff0015]">
+                  <option value="All" ${(filterDraftCategory || state.productsFilterCategory) === 'All' ? 'selected' : ''}>All Categories</option>
+                  ${categories.map(cat => `<option value="${escapeHtml(cat)}" ${(filterDraftCategory || state.productsFilterCategory) === cat ? 'selected' : ''}>${escapeHtml(cat)}</option>`).join('')}
+                </select>
+                <button type="button" onclick="applyProductFilters()" class="h-10 px-4 rounded-xl bg-[#ff0015] text-white text-xs font-extrabold shadow-sm hover:brightness-95 transition">
+                  OK
                 </button>
-              ` : ''}
+                <button type="button" onclick="toggleProductFilter(true)" aria-label="Filter products" class="shrink-0 inline-flex items-center gap-2 h-10 px-3.5 rounded-xl border border-zinc-200 bg-white text-[#060017] text-xs font-extrabold shadow-sm hover:border-[#ff0015] hover:text-[#ff0015] transition">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 12h10m-7 6h4"/><circle cx="8" cy="6" r="1.5" fill="white"/><circle cx="15" cy="12" r="1.5" fill="white"/><circle cx="12" cy="18" r="1.5" fill="white"/></svg>
+                  More Filters
+                  ${(state.productsFilterCategory !== 'All' || state.priceMinFilter > 0 || state.priceMaxFilter < 50000) ? '<span class="w-2 h-2 rounded-full bg-[#ff0015]"></span>' : ''}
+                </button>
+              </div>
             </div>
+            ${PRODUCTS_LOADING ? renderSkeletonGrid(8) : products.length ? `<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">${products.map(p => renderProductCard(p)).join('')}</div>` : '<div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-8 text-center"><p class="text-sm font-bold text-[#060017]">No products match these filters.</p><button type="button" onclick="resetProductFilters()" class="mt-3 text-xs font-extrabold text-[#ff0015]">Clear filters</button></div>'}
+          </section>
 
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-semibold text-zinc-500">Sort by:</span>
-              <select onchange="state.productsSortBy = this.value; saveState(); renderViewport();" class="bg-white border border-zinc-200 rounded-xl px-3 py-1.5 text-xs font-extrabold text-[#060017] focus:outline-none focus:border-[#ff0015]">
-                <option value="featured" ${state.productsSortBy === 'featured' ? 'selected' : ''}>Featured</option>
-                <option value="trending" ${state.productsSortBy === 'trending' ? 'selected' : ''}>Trending</option>
-                <option value="newest" ${state.productsSortBy === 'newest' ? 'selected' : ''}>Newest</option>
-                <option value="price-asc" ${state.productsSortBy === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
-                <option value="price-desc" ${state.productsSortBy === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
-              </select>
-            </div>
+          ${HOME_REVIEWS.length ? `
+            <section class="max-w-[1280px] mx-auto px-4 md:px-8 pt-10 md:pt-14">
+              <div class="mb-5"><p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-[#ff0015]">Customer feedback</p><h2 class="text-xl md:text-2xl font-bold text-[#060017]">Reviews from Our Customers</h2></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:gap-5">
+                ${HOME_REVIEWS.slice(0,6).map(rev => `<article class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm"><div class="mb-2 text-[#ff0015] text-sm font-extrabold">${'★'.repeat(rev.rating)}<span class="text-zinc-200">${'★'.repeat(5-rev.rating)}</span></div><p class="text-sm leading-relaxed text-zinc-700">${escapeHtml(rev.comment)}</p><div class="mt-4 border-t border-zinc-100 pt-3"><p class="text-xs font-extrabold text-[#060017]">${escapeHtml(rev.name)}</p><p class="text-[10px] text-zinc-400">${escapeHtml(rev.date||'')}</p></div></article>`).join('')}
+              </div>
+            </section>` : ''}
+          ${renderFilterDrawer()}
+        </div>`;
+    }
+
+    function renderProductsView() {
+      const list = getFilteredProducts();
+      const hasFilters = state.productsFilterCategory !== 'All' || state.searchQuery || state.priceMinFilter > 0 || state.priceMaxFilter < 50000;
+      return `
+        <div class="view-enter max-w-[1440px] mx-auto px-4 md:px-8 py-6 md:py-10 space-y-5">
+          <div class="flex items-center justify-between gap-3 border-b border-zinc-200 pb-4">
+            <div><span class="text-[10px] font-extrabold uppercase tracking-widest text-[#ff0015]">Happy You Catalog</span><h1 class="text-2xl md:text-3xl font-bold text-[#060017] tracking-tight mt-0.5">${state.productsFilterCategory === 'All' ? 'All Gift Collections' : escapeHtml(state.productsFilterCategory)}</h1><p class="text-xs font-bold text-zinc-500 mt-1">${list.length} gift items available</p></div>
+            <button type="button" onclick="toggleProductFilter(true)" aria-label="Filter products" class="shrink-0 inline-flex items-center gap-2 h-11 px-4 rounded-xl border border-zinc-200 bg-white text-[#060017] text-xs font-extrabold shadow-sm hover:border-[#ff0015] hover:text-[#ff0015] transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 12h10m-7 6h4"/></svg>Filter ${hasFilters ? '<span class="w-2 h-2 rounded-full bg-[#ff0015]"></span>' : ''}
+            </button>
           </div>
-
-          ${PRODUCTS_LOADING ? renderSkeletonGrid(8) : list.length > 0 ? `
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
-              ${list.map(p => renderProductCard(p)).join('')}
-            </div>
-          ` : renderEmptyCatalogNotice()}
-        </div>
-      `;
+          <div class="flex items-center justify-end gap-2">
+            <span class="text-xs font-semibold text-zinc-500">Sort by:</span>
+            <select onchange="state.productsSortBy=this.value; saveState(); renderViewport();" class="bg-white border border-zinc-200 rounded-xl px-3 py-2 text-xs font-extrabold text-[#060017] focus:outline-none focus:border-[#ff0015]">
+              <option value="featured" ${state.productsSortBy === 'featured' ? 'selected' : ''}>Featured</option><option value="trending" ${state.productsSortBy === 'trending' ? 'selected' : ''}>Trending</option><option value="newest" ${state.productsSortBy === 'newest' ? 'selected' : ''}>Newest</option><option value="price-asc" ${state.productsSortBy === 'price-asc' ? 'selected' : ''}>Price: Low to High</option><option value="price-desc" ${state.productsSortBy === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
+            </select>
+          </div>
+          ${PRODUCTS_LOADING ? renderSkeletonGrid(8) : list.length ? `<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">${list.map(p => renderProductCard(p)).join('')}</div>` : '<div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-8 text-center"><p class="text-sm font-bold text-[#060017]">No products match these filters.</p><button type="button" onclick="resetProductFilters()" class="mt-3 text-xs font-extrabold text-[#ff0015]">Clear filters</button></div>'}
+          ${renderFilterDrawer()}
+        </div>`;
     }
 
     // =========================================================================
@@ -1855,7 +2035,7 @@
             <div class="w-16 h-16 rounded-2xl bg-zinc-100 text-[#060017] flex items-center justify-center mx-auto">
               <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 12H5L6 7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 016 0v2"/></svg>
             </div>
-            <h1 class="text-xl font-bold text-[#060017]">Your HY GIFTS Bag is Empty</h1>
+            <h1 class="text-xl font-bold text-[#060017]">Your Happy You Bag is Empty</h1>
             <p class="text-xs text-zinc-500">Explore customized mugs, photo lamps, frames &amp; luxury gift boxes.</p>
             <button type="button" onclick="navigateTo('products')" class="px-6 py-3 rounded-xl bg-[#ff0015] text-white text-xs font-extrabold">
               Continue Shopping
@@ -2001,6 +2181,262 @@
     // =========================================================================
     // 5. CHECKOUT VIEW (COD + EASYPAISA VERIFICATION)
     // =========================================================================
+
+    const PAKISTAN_PROVINCES = [
+      'Punjab',
+      'Sindh',
+      'Khyber Pakhtunkhwa',
+      'Balochistan',
+      'Islamabad Capital Territory',
+      'Azad Jammu and Kashmir',
+      'Gilgit-Baltistan'
+    ];
+
+    function normalizeProvinceName(prov) {
+      const p = String(prov || '').trim();
+      if (p === 'Federal Capital') return 'Islamabad Capital Territory';
+      if (p === 'Azad Jammu & Kashmir') return 'Azad Jammu and Kashmir';
+      return p;
+    }
+
+    const PAKISTAN_CITIES_BY_PROVINCE = {
+      'Punjab': [
+        ['Lahore','Lahore','54000'],['Faisalabad','Faisalabad','38000'],['Rawalpindi','Rawalpindi','46000'],
+        ['Multan','Multan','60000'],['Gujranwala','Gujranwala','52250'],['Sialkot','Sialkot','51310'],
+        ['Gujrat','Gujrat','50700'],['Mandi Bahauddin','Mandi Bahauddin','50400'],['Phalia','Mandi Bahauddin','50430'],
+        ['Malakwal','Mandi Bahauddin','50530'],['Hafizabad','Hafizabad','52110'],['Sheikhupura','Sheikhupura','39350'],
+        ['Kasur','Kasur','55050'],['Okara','Okara','56300'],['Sahiwal','Sahiwal','57000'],
+        ['Chiniot','Chiniot','35400'],['Jhang','Jhang','35200'],['Toba Tek Singh','Toba Tek Singh','36050'],
+        ['Sargodha','Sargodha','40100'],['Khushab','Khushab','41000'],['Mianwali','Mianwali','42200'],
+        ['Bhakkar','Bhakkar','30000'],['Attock','Attock','43600'],['Jhelum','Jhelum','49600'],
+        ['Chakwal','Chakwal','48800'],['Murree','Rawalpindi','47150'],['Bahawalpur','Bahawalpur','63100'],
+        ['Rahim Yar Khan','Rahim Yar Khan','64200'],['Dera Ghazi Khan','Dera Ghazi Khan','32200'],
+        ['Muzaffargarh','Muzaffargarh','34200'],['Khanewal','Khanewal','58150'],['Vehari','Vehari','61100'],
+        ['Bahawalnagar','Bahawalnagar','62300'],['Pakpattan','Pakpattan','57400'],['Lodhran','Lodhran','59320'],
+        ['Rajanpur','Rajanpur','33500'],['Layyah','Layyah','31200'],['Narowal','Narowal','51600'],
+        ['Nankana Sahib','Nankana Sahib','39100'],['Wazirabad','Wazirabad','52000'],['Kamoke','Gujranwala','52470'],
+        ['Daska','Sialkot','51010'],['Taxila','Rawalpindi','47080'],['Wah Cantt','Rawalpindi','47040'],
+        ['Kharian','Gujrat','50090'],['Lalamusa','Gujrat','50200'],['Bhalwal','Sargodha','40410']
+      ],
+      'Sindh': [
+        ['Karachi','Karachi','74000'],['Hyderabad','Hyderabad','71000'],['Sukkur','Sukkur','65200'],
+        ['Larkana','Larkana','77150'],['Nawabshah','Shaheed Benazirabad','67450'],['Mirpur Khas','Mirpur Khas','69000'],
+        ['Jacobabad','Jacobabad','79000'],['Shikarpur','Shikarpur','78100'],['Khairpur','Khairpur','66020'],
+        ['Dadu','Dadu','76200'],['Tando Adam','Sanghar','68050'],['Tando Allahyar','Tando Allahyar','70010'],
+        ['Thatta','Thatta','73130'],['Badin','Badin','72220'],['Umerkot','Umerkot','69100']
+      ],
+      'Khyber Pakhtunkhwa': [
+        ['Peshawar','Peshawar','25000'],['Mardan','Mardan','23200'],['Abbottabad','Abbottabad','22010'],
+        ['Swat','Swat','19200'],['Mingora','Swat','19130'],['Kohat','Kohat','26000'],
+        ['Mansehra','Mansehra','21300'],['Haripur','Haripur','22620'],['Nowshera','Nowshera','24100'],
+        ['Charsadda','Charsadda','24420'],['Swabi','Swabi','23430'],['Dera Ismail Khan','Dera Ismail Khan','29050'],
+        ['Bannu','Bannu','28100'],['Chitral','Chitral','17200'],['Dir','Lower Dir','18800']
+      ],
+      'Balochistan': [
+        ['Quetta','Quetta','87300'],['Gwadar','Gwadar','91200'],['Turbat','Kech','92600'],
+        ['Khuzdar','Khuzdar','89100'],['Chaman','Chaman','86000'],['Sibi','Sibi','82000'],
+        ['Zhob','Zhob','85200'],['Loralai','Loralai','84800'],['Hub','Lasbela','90250'],
+        ['Dera Murad Jamali','Nasirabad','80700']
+      ],
+      'Islamabad Capital Territory': [
+        ['Islamabad','Islamabad','44000']
+      ],
+      'Azad Jammu and Kashmir': [
+        ['Muzaffarabad','Muzaffarabad','13100'],['Mirpur','Mirpur','10250'],['Kotli','Kotli','11100'],
+        ['Rawalakot','Poonch','12350'],['Bagh','Bagh','12500'],['Bhimber','Bhimber','10040'],
+        ['Neelum','Neelum','13210']
+      ],
+      'Gilgit-Baltistan': [
+        ['Gilgit','Gilgit','15100'],['Skardu','Skardu','16100'],['Hunza','Hunza','15700'],
+        ['Chilas','Diamer','14100'],['Ghizer','Ghizer','15200'],['Ghanche','Ghanche','16300']
+      ]
+    };
+
+    let checkoutCityDropdownOpen = false;
+    let checkoutCitySearchQuery = '';
+    let checkoutLocationError = '';
+
+    function isValidProvinceCity(province, city) {
+      const normProv = normalizeProvinceName(province);
+      const cleanCity = String(city || '').trim();
+      if (!normProv || !cleanCity) return false;
+      const list = PAKISTAN_CITIES_BY_PROVINCE[normProv] || [];
+      return list.some(c => c[0].toLowerCase() === cleanCity.toLowerCase());
+    }
+
+    function toggleCheckoutCityDropdown(forceState = null) {
+      const prov = normalizeProvinceName(state.user.province);
+      if (!prov) {
+        checkoutLocationError = 'Please select a Province / Territory first.';
+        renderCheckoutLocationSection();
+        return;
+      }
+      checkoutCityDropdownOpen = forceState !== null ? Boolean(forceState) : !checkoutCityDropdownOpen;
+      if (checkoutCityDropdownOpen) {
+        checkoutCitySearchQuery = '';
+      }
+      renderCheckoutLocationSection();
+      if (checkoutCityDropdownOpen) {
+        setTimeout(() => {
+          const searchInp = document.getElementById('chk-city-search-input');
+          if (searchInp) searchInp.focus();
+        }, 30);
+      }
+    }
+
+    function onCheckoutProvinceChange(provValue) {
+      const normProv = normalizeProvinceName(provValue);
+      state.user.province = normProv;
+      if (!isValidProvinceCity(normProv, state.user.city)) {
+        state.user.city = '';
+        state.user.district = '';
+        state.user.postalCode = '';
+      }
+      checkoutLocationError = '';
+      checkoutCityDropdownOpen = false;
+      checkoutCitySearchQuery = '';
+      saveState();
+      renderCheckoutLocationSection();
+      updateCheckoutTotalsUI();
+    }
+
+    function filterCheckoutCitySearch(val) {
+      checkoutCitySearchQuery = String(val || '');
+      const listBox = document.getElementById('chk-city-options-list');
+      if (listBox) {
+        listBox.innerHTML = buildCheckoutCityListHtml();
+      }
+    }
+
+    function selectCheckoutCity(cityName) {
+      const normProv = normalizeProvinceName(state.user.province);
+      const list = PAKISTAN_CITIES_BY_PROVINCE[normProv] || [];
+      const match = list.find(c => c[0].toLowerCase() === String(cityName || '').trim().toLowerCase());
+      if (!match) {
+        checkoutLocationError = `Selected city "${cityName}" does not belong to ${normProv || 'the selected province'}.`;
+        renderCheckoutLocationSection();
+        return;
+      }
+      state.user.city = match[0];
+      state.user.district = match[1];
+      if (match[2]) state.user.postalCode = match[2];
+      checkoutLocationError = '';
+      checkoutCityDropdownOpen = false;
+      checkoutCitySearchQuery = '';
+      saveState();
+      renderCheckoutLocationSection();
+      updateCheckoutTotalsUI();
+    }
+
+    function buildCheckoutCityListHtml() {
+      const normProv = normalizeProvinceName(state.user.province);
+      const cities = PAKISTAN_CITIES_BY_PROVINCE[normProv] || [];
+      const q = checkoutCitySearchQuery.trim().toLowerCase();
+      const filtered = q ? cities.filter(c => c[0].toLowerCase().includes(q)) : cities;
+      if (!filtered.length) {
+        return `<div class="px-4 py-4 text-xs text-zinc-500 text-center">No matching city found in ${escapeHtml(normProv)}.</div>`;
+      }
+      return filtered.map(c => {
+        const cityOnly = c[0];
+        const isSelected = String(state.user.city || '').toLowerCase() === cityOnly.toLowerCase();
+        return `
+          <button
+            type="button"
+            onclick="selectCheckoutCity('${cityOnly.replace(/'/g, "\'")}')"
+            class="w-full px-4 py-2.5 text-left text-xs font-bold flex items-center justify-between transition ${isSelected ? 'bg-[#fff1f2] text-[#ff0015]' : 'text-[#060017] hover:bg-zinc-50'}"
+          >
+            <span>${escapeHtml(cityOnly)}</span>
+            ${isSelected ? '<span class="text-[#ff0015] font-extrabold">&#10003;</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCheckoutLocationFieldsHtml() {
+      const normProv = normalizeProvinceName(state.user.province);
+      if (normProv !== state.user.province) state.user.province = normProv;
+      const selectedCity = state.user.city || '';
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+          <div>
+            <label class="block text-[11px] font-extrabold text-zinc-500 mb-1">A. Province / Territory *</label>
+            <select id="chk-province" required onchange="onCheckoutProvinceChange(this.value)" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold bg-white text-[#060017] focus:outline-none focus:border-[#ff0015]">
+              <option value="">Select Province / Territory *</option>
+              ${PAKISTAN_PROVINCES.map(p => `<option value="${escapeHtml(p)}" ${normProv === p ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="relative">
+            <label class="block text-[11px] font-extrabold text-zinc-500 mb-1">B. Select City *</label>
+            <input type="hidden" id="chk-city" value="${escapeHtml(selectedCity)}" />
+            <button
+              type="button"
+              id="chk-city-trigger"
+              onclick="toggleCheckoutCityDropdown()"
+              aria-expanded="${checkoutCityDropdownOpen ? 'true' : 'false'}"
+              class="w-full border ${checkoutCityDropdownOpen ? 'border-[#ff0015]' : 'border-zinc-200'} rounded-xl px-4 py-3 text-xs font-semibold bg-white text-left flex items-center justify-between gap-2 transition"
+            >
+              <span class="${selectedCity ? 'text-[#060017]' : 'text-zinc-400'} truncate">
+                ${selectedCity ? escapeHtml(selectedCity) : (normProv ? 'Select City' : 'Select Province First')}
+              </span>
+              <svg class="w-4 h-4 text-zinc-500 shrink-0 transition-transform duration-200 ${checkoutCityDropdownOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+
+            <div class="overflow-hidden transition-all duration-200 ease-out ${checkoutCityDropdownOpen ? 'max-h-[260px] opacity-100 mt-1.5 border border-zinc-200 rounded-xl bg-white shadow-lg md:absolute md:left-0 md:right-0 md:z-30' : 'max-h-0 opacity-0 pointer-events-none'}">
+              <div class="p-2 border-b border-zinc-100 bg-zinc-50">
+                <input
+                  id="chk-city-search-input"
+                  type="text"
+                  value="${escapeHtml(checkoutCitySearchQuery)}"
+                  oninput="filterCheckoutCitySearch(this.value)"
+                  placeholder="Search City..."
+                  class="w-full bg-white border border-zinc-200 rounded-lg px-3 py-2 text-xs font-semibold text-[#060017] focus:outline-none focus:border-[#ff0015]"
+                />
+              </div>
+              <div id="chk-city-options-list" class="max-h-[195px] overflow-y-auto divide-y divide-zinc-100">
+                ${buildCheckoutCityListHtml()}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        ${checkoutLocationError ? `
+          <div class="p-3 rounded-xl bg-[#fff1f2] border border-[#ff0015]/30 text-[#ff0015] text-xs font-bold">
+            ${escapeHtml(checkoutLocationError)}
+          </div>
+        ` : ''}
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="chk-district" type="text" required value="${escapeHtml(state.user.district || '')}" placeholder="District *" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold focus:outline-none focus:border-[#ff0015]" />
+          <input id="chk-postal" type="text" required value="${escapeHtml(state.user.postalCode || '')}" placeholder="Postal Code *" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold focus:outline-none focus:border-[#ff0015]" />
+        </div>
+      `;
+    }
+
+    function renderCheckoutLocationSection() {
+      const box = document.getElementById('chk-location-wrapper');
+      if (box) {
+        box.innerHTML = renderCheckoutLocationFieldsHtml();
+      }
+    }
+
+    function updateCheckoutTotalsUI() {
+      const provVal = normalizeProvinceName(state.user.province || '');
+      const sub = getCartSubtotal();
+      const promo = state.promoDiscountPercent > 0 ? Math.round(sub * (state.promoDiscountPercent / 100)) : 0;
+      const ship = calculateShippingFee(provVal, sub);
+      const total = Math.max(0, sub - promo + ship);
+
+      const shipEl = document.getElementById('chk-shipping-display');
+      const totEl = document.getElementById('chk-total-display');
+      const btnEl = document.getElementById('chk-submit-btn');
+      if (shipEl) shipEl.textContent = ship === 0 ? 'FREE' : formatRs(ship);
+      if (totEl) totEl.textContent = formatRs(total);
+      if (btnEl) btnEl.textContent = `Place Order • ${formatRs(total)}`;
+    }
+
     function renderCheckoutView() {
       const subtotal = getCartSubtotal();
       const promoDiscount = state.promoDiscountPercent > 0 ? Math.round(subtotal * (state.promoDiscountPercent / 100)) : 0;
@@ -2033,23 +2469,8 @@
                 <input id="chk-phone" type="tel" required value="${escapeHtml(state.user.phone || '')}" placeholder="Phone / WhatsApp (03XX-XXXXXXX) *" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold focus:outline-none focus:border-[#ff0015]" />
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <select id="chk-city" required onchange="onCheckoutCityChange()" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold bg-white focus:outline-none focus:border-[#ff0015]">
-                  <option value="">Select City *</option>
-                  ${PAKISTAN_CITIES.map(c => `
-                    <option value="${c[0]}" ${state.user.city === c[0] ? 'selected' : ''} data-district="${c[1]}" data-province="${c[2]}" data-postal="${c[3]}">
-                      ${c[0]} (${c[2]})
-                    </option>
-                  `).join('')}
-                  <option value="Other">Other City / Town</option>
-                </select>
-                <input id="chk-other-city" type="text" placeholder="Enter City Name" class="hidden w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold" />
-                <input id="chk-district" type="text" required value="${escapeHtml(state.user.district || '')}" placeholder="District *" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold focus:outline-none focus:border-[#ff0015]" />
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input id="chk-province" type="text" required onchange="onCheckoutCityChange()" value="${escapeHtml(state.user.province || '')}" placeholder="Province / Region *" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold focus:outline-none focus:border-[#ff0015]" />
-                <input id="chk-postal" type="text" required value="${escapeHtml(state.user.postalCode || '')}" placeholder="Postal Code *" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold focus:outline-none focus:border-[#ff0015]" />
+              <div id="chk-location-wrapper" class="space-y-3">
+                ${renderCheckoutLocationFieldsHtml()}
               </div>
 
               <input id="chk-address" type="text" required value="${escapeHtml(state.user.address || '')}" placeholder="Complete House, Street, Block / Area Address *" class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-xs font-semibold focus:outline-none focus:border-[#ff0015]" />
@@ -2134,7 +2555,7 @@
             <label class="flex items-start gap-2.5 text-xs font-semibold text-zinc-700 cursor-pointer">
               <input id="chk-agree" type="checkbox" required class="mt-0.5 accent-[#ff0015] w-4 h-4 shrink-0" />
               <span>
-                I agree to HY GIFTS <button type="button" onclick="navigateTo('policies')" class="text-[#ff0015] font-extrabold underline">Shipping, Customization &amp; Return Policies</button>.
+                I agree to Happy You <button type="button" onclick="navigateTo('policies')" class="text-[#ff0015] font-extrabold underline">Shipping, Customization &amp; Return Policies</button>.
               </span>
             </label>
 
@@ -2218,11 +2639,22 @@
         const customerName = `${fname} ${lname}`.trim();
         const email = normalizeEmail(state.user.email);
         const phone = document.getElementById('chk-phone').value.trim();
-        const cityChoice = document.getElementById('chk-city').value.trim();
-        const city = cityChoice === 'Other' ? document.getElementById('chk-other-city').value.trim() : cityChoice;
+        const province = normalizeProvinceName(document.getElementById('chk-province')?.value || state.user.province || '');
+        const city = (document.getElementById('chk-city')?.value || state.user.city || '').trim();
         const district = document.getElementById('chk-district').value.trim();
-        const province = document.getElementById('chk-province').value.trim();
         const postalCode = document.getElementById('chk-postal').value.trim();
+        if (!province) {
+          checkoutLocationError = 'Please select a valid Province / Territory.';
+          renderCheckoutLocationSection();
+          throw new Error(checkoutLocationError);
+        }
+        if (!city || !isValidProvinceCity(province, city)) {
+          checkoutLocationError = city
+            ? `Invalid location: "${city}" does not belong to ${province}. Please select a valid city.`
+            : `Please select a city belonging to ${province}.`;
+          renderCheckoutLocationSection();
+          throw new Error(checkoutLocationError);
+        }
         const address = document.getElementById('chk-address').value.trim();
 
         const subtotal = getCartSubtotal();
@@ -2379,7 +2811,7 @@
 
           <div class="space-y-1.5">
             <h2 class="text-2xl font-bold text-[#060017]">Order Confirmed!</h2>
-            <p class="text-xs text-zinc-500">Thank you for shopping with HY GIFTS Pakistan.</p>
+            <p class="text-xs text-zinc-500">Thank you for shopping with Happy You Pakistan.</p>
           </div>
 
           <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-1">
@@ -2431,7 +2863,7 @@
           <div class="text-center space-y-2 max-w-lg mx-auto">
             <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#ff0015]">Live Shipment Status</span>
             <h1 class="text-2xl md:text-4xl font-bold text-[#060017] tracking-tight">Track Your Order</h1>
-            <p class="text-xs md:text-sm text-zinc-500">Enter your valid HY GIFTS Order ID to view live packing &amp; courier progress.</p>
+            <p class="text-xs md:text-sm text-zinc-500">Enter your valid Happy You Order ID to view live packing &amp; courier progress.</p>
           </div>
 
           <form onsubmit="lookupOrderTracking(event)" class="max-w-lg mx-auto flex gap-2">
@@ -2620,7 +3052,7 @@
         <div class="view-enter max-w-[440px] mx-auto px-4 py-12">
           <div class="rounded-3xl border border-zinc-200 bg-white p-6 md:p-8 space-y-6">
             <div class="text-center space-y-1.5">
-              <span class="inline-block px-3 py-0.5 rounded-full bg-[#060017] text-white text-[10px] font-extrabold uppercase tracking-wider">HY GIFTS Account</span>
+              <span class="inline-block px-3 py-0.5 rounded-full bg-[#060017] text-white text-[10px] font-extrabold uppercase tracking-wider">Happy You Account</span>
               <h1 class="text-2xl font-bold text-[#060017]">Sign In or Register</h1>
               <p class="text-xs text-zinc-500">Access your private orders, saved addresses &amp; faster checkout.</p>
             </div>
@@ -2773,7 +3205,7 @@
           <div class="rounded-3xl bg-[#060017] text-white p-6 md:p-8 flex flex-wrap items-center justify-between gap-4">
             <div class="space-y-1">
               <span class="px-2.5 py-0.5 rounded bg-[#ff0015] text-white text-[10px] font-extrabold uppercase">Verified Member</span>
-              <h1 class="text-2xl font-bold">${escapeHtml(state.user.name || 'HY GIFTS Customer')}</h1>
+              <h1 class="text-2xl font-bold">${escapeHtml(state.user.name || 'Happy You Customer')}</h1>
               <p class="text-xs text-zinc-400">${escapeHtml(state.user.email)} ${state.user.customerId ? `• ID: ${escapeHtml(state.user.customerId)}` : ''}</p>
             </div>
             <div class="flex flex-wrap gap-2.5">
@@ -2968,7 +3400,7 @@
         <div class="view-enter max-w-[840px] mx-auto px-4 md:px-8 py-8 space-y-6">
           <div class="border-b border-zinc-200 pb-4">
             <h1 class="text-2xl md:text-3xl font-bold text-[#060017]">Policies, Support &amp; FAQs</h1>
-            <p class="text-xs text-zinc-500 mt-1">HY GIFTS Official Store Guidelines &bull; Pakistan</p>
+            <p class="text-xs text-zinc-500 mt-1">Happy You Official Store Guidelines &bull; Pakistan</p>
           </div>
 
           <div class="space-y-4 text-xs md:text-[13px] text-zinc-700 leading-relaxed">
@@ -3000,7 +3432,7 @@
             <div class="rounded-3xl border border-zinc-200 bg-white p-6 md:p-8 space-y-5">
               <div class="space-y-1">
                 <span class="px-2.5 py-0.5 rounded bg-[#ff0015] text-white text-[10px] font-extrabold uppercase">Restricted Access</span>
-                <h1 class="text-2xl font-bold text-[#060017]">HY GIFTS Admin Portal</h1>
+                <h1 class="text-2xl font-bold text-[#060017]">Happy You Admin Portal</h1>
                 <p class="text-xs text-zinc-500">Sign in with your authorized store administrator email &amp; passcode verified by Google Apps Script.</p>
               </div>
               <form onsubmit="verifyAdminAccess(event)" class="space-y-3">
@@ -3025,7 +3457,7 @@
           <div class="rounded-3xl bg-[#060017] text-white p-6 flex flex-wrap items-center justify-between gap-4">
             <div>
               <span class="px-2.5 py-0.5 rounded bg-[#ff0015] text-white text-[10px] font-extrabold uppercase">Live Store Management</span>
-              <h1 class="text-2xl font-bold mt-1">HY GIFTS Admin Dashboard</h1>
+              <h1 class="text-2xl font-bold mt-1">Happy You Admin Dashboard</h1>
             </div>
             <div class="flex flex-wrap gap-2">
               ${['overview', 'products', 'orders', 'settings'].map(t => `
@@ -3363,6 +3795,20 @@
         renderApp();
       }
       loadProductsFromGoogleSheets();
+      if (!window._happyYouBannerTimer) {
+        window._happyYouBannerTimer = setInterval(() => {
+          if (state.route === 'home' && HERO_BANNERS.length > 1) {
+            stepHomeBanner(1);
+          }
+        }, 15000);
+      }
+      if (!window._happyYouCarouselTimer) {
+        window._happyYouCarouselTimer = setInterval(() => {
+          if (state.route === 'home' && PRODUCTS.length > 1) {
+            stepHomeCarousel(1);
+          }
+        }, 8000);
+      }
       loadAllReviewsFromGoogleSheets();
       loadStoreTaxonomyFromGoogleSheets();
     });
