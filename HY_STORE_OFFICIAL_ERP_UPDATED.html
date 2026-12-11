@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>HY STORE OFFICIAL - Enterprise Admin ERP</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons (No Emojis) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --hy-red: #E50914;
+      --hy-red-dark: #B80710;
+      --hy-red-soft: #fef2f2;
+      --hy-blue: #1D4ED8;
+      --hy-blue-navy: #0F4C81;
+      --hy-blue-soft: #eff6ff;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --ink: #0f172a;
+      --text-body: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --bg: #F4F6F9;
+      --white: #ffffff;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text-body);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Inter', sans-serif;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Custom Scrollbar matching first ERP */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 10px;
+    }
+    .side::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 12.5px;
+      background: #f1f5f9;
+      color: #334155;
+      transition: all 0.16s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--hy-red);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(229, 9, 20, 0.22);
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--hy-red-dark);
+    }
+
+    .btn.blue {
+      background: var(--hy-blue);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.2);
+    }
+
+    .btn.blue:hover:not(:disabled) {
+      background: var(--hy-blue-navy);
+    }
+
+    .btn.outline {
+      background: #fff;
+      border-color: var(--line);
+      color: #334155;
+    }
+
+    .btn.outline:hover:not(:disabled) {
+      border-color: var(--hy-blue);
+      color: var(--hy-blue);
+      background: var(--hy-blue-soft);
+    }
+
+    .btn.sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .btn.xs {
+      padding: 5px 9px;
+      font-size: 11.5px;
+      border-radius: 8px;
+    }
+
+    /* Login Screen */
+    .login {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: radial-gradient(circle at 15% 10%, #fee2e2, transparent 40%), radial-gradient(circle at 85% 90%, #dbeafe, transparent 40%), var(--bg);
+    }
+
+    .login form {
+      width: min(420px, 100%);
+      padding: 32px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--hy-red), var(--hy-blue-navy));
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(15, 76, 129, 0.2);
+    }
+
+    .login h1 {
+      margin: 22px 0 4px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--hy-blue-navy);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin: 14px 0;
+    }
+
+    .field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--hy-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .login .primary {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    .error {
+      min-height: 18px;
+      color: var(--hy-red);
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* App Shell - First ERP Vibrant Red Sidebar + White Topbar */
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 256px 1fr;
+    }
+
+    .side {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #E50914 0%, #d00812 50%, #a8050d 100%);
+      color: #ffffff;
+      padding: 0;
+      z-index: 25;
+      box-shadow: 4px 0 24px rgba(168, 5, 13, 0.16);
+    }
+
+    .side-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .side-menu-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .side-brand-box {
+      padding: 14px 16px 6px;
+    }
+
+    .side-brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 10px 12px;
+      border-radius: 14px;
+    }
+
+    .side-brand-pill .mark {
+      width: 34px;
+      height: 34px;
+      font-size: 13px;
+      background: #ffffff;
+      color: var(--hy-red);
+    }
+
+    .side-brand-pill strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+
+    .side-brand-pill small {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .section-label {
+      padding: 16px 18px 6px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 12px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .nav button {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 9999px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.92);
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.16s ease;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .nav-left i {
+      width: 18px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .nav-left span {
+      truncate: true;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav button:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .nav button.active {
+      background: var(--hy-blue);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+    }
+
+    .count {
+      padding: 2px 9px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .nav button.active .count {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .side-foot {
+      margin-top: auto;
+      padding: 14px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 11.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      display: inline-block;
+    }
+
+    .side-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(2px);
+      z-index: 20;
+    }
+
+    .main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top White Header Bar */
+    .top {
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .top-brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-brand-text strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .top-brand-text small {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .top-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--line);
+    }
+
+    .top-title {
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--hy-blue-navy);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      background: var(--hy-blue-soft);
+      color: var(--hy-blue);
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .admin-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 10px;
+      border-left: 1px solid var(--line);
+    }
+
+    .admin-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--hy-red);
+      color: #fff;
+      font-weight: 700;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+    }
+
+    .content {
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* Royal Blue Hero Banner matching First ERP */
+    .hero-banner {
+      background: linear-gradient(90deg, #1D4ED8 0%, #1545b5 52%, #0F4C81 100%);
+      border-radius: 18px;
+      padding: 24px 28px;
+      color: #ffffff;
+      box-shadow: 0 10px 25px -5px rgba(29, 78, 216, 0.25);
+      margin-bottom: 22px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #bfdbfe;
+      margin-bottom: 4px;
+    }
+
+    .hero-banner h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .hero-banner p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #dbeafe;
+    }
+
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .hero-kpi-card {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 15px 16px;
+      transition: background 0.16s ease;
+    }
+
+    .hero-kpi-card:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .hero-kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #bfdbfe;
+    }
+
+    .hero-kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: #ffffff;
+    }
+
+    .hero-kpi-sub {
+      font-size: 11.5px;
+      color: #dbeafe;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Section Header */
+    .heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: #ffffff;
+      padding: 16px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .heading h1 {
+      margin: 0 0 2px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--hy-blue-navy);
+    }
+
+    .heading p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      position: relative;
+      width: min(340px, 100%);
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8.5px 12px 8.5px 34px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      outline: none;
+      transition: all 0.15s;
+    }
+
+    .search-box input:focus {
+      background: #fff;
+      border-color: var(--hy-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 12px;
+      pointer-events: none;
+    }
+
+    .sort-select {
+      padding: 8.5px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      outline: none;
+    }
+
+    .sort-select:focus {
+      border-color: var(--hy-blue);
+      background: #fff;
+    }
+
+    /* =========================================================
+       1. PRODUCT / CATALOG CARDS (Reference Pic + First ERP Theme)
+       ========================================================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .p-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .p-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--hy-blue);
+    }
+
+    .p-media {
+      position: relative;
+      height: 180px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .p-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .p-media-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: #94a3b8;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .p-media-placeholder i {
+      font-size: 26px;
+      color: #cbd5e1;
+    }
+
+    .stock-pill-top {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .top-pill-left {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--hy-red);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .p-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 9px;
+    }
+
+    .p-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 36px;
+    }
+
+    .p-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .tag-pill.dark {
+      background: var(--hy-blue-navy);
+      color: #ffffff;
+    }
+
+    .tag-pill.web {
+      background: var(--green-bg);
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .tag-pill.hidden-badge {
+      background: #f1f5f9;
+      color: #94a3b8;
+    }
+
+    .p-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
+    .p-old-price {
+      font-size: 11.5px;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+
+    .p-price {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--hy-red);
+    }
+
+    .p-stock-line {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p-stock-line strong {
+      color: #334155;
+      font-weight: 700;
+    }
+
+    .p-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .p-footer .btn {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    .p-footer .btn.icon-only {
+      flex: 0 0 auto;
+      padding: 7px 10px;
+    }
+
+    /* =========================================================
+       2. ORDER CARDS (Reference Pic Layout + First ERP Colors)
+       ========================================================= */
+    .order-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+      gap: 16px;
+    }
+
+    .o-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      transition: all 0.16s ease;
+    }
+
+    .o-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--hy-blue);
+    }
+
+    .o-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .o-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .o-id {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--hy-blue-navy);
+      margin-top: 1px;
+    }
+
+    .o-track {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--amber-bg);
+      color: var(--amber);
+      white-space: nowrap;
+    }
+
+    .status-pill.ok {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .status-pill.blue {
+      background: var(--hy-blue-soft);
+      color: var(--hy-blue);
+    }
+
+    .status-pill.danger {
+      background: var(--hy-red-soft);
+      color: var(--hy-red);
+    }
+
+    .o-status-select {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      outline: none;
+    }
+
+    .o-status-select:focus {
+      border-color: var(--hy-blue);
+      background: #fff;
+    }
+
+    .o-customer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .o-customer i {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .o-dates {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .o-money {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .o-money-col span {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .o-money-col strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--ink);
+    }
+
+    .o-money-col.total strong {
+      color: var(--hy-red);
+    }
+
+    .o-main-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .o-btn-view {
+      background: var(--hy-red);
+      color: #ffffff;
+      border: 0;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-weight: 700;
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .o-btn-view:hover {
+      background: var(--hy-red-dark);
+    }
+
+    .o-btn-deliver {
+      background: #e2e8f0;
+      color: #475569;
+      border: 0;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-weight: 700;
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .o-btn-deliver:hover {
+      background: #cbd5e1;
+      color: var(--ink);
+    }
+
+    .o-btn-deliver.ready {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .o-links-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      padding-top: 2px;
+    }
+
+    .o-links-row button, .o-links-row a {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font-weight: 600;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+
+    .o-links-row button:hover {
+      color: var(--hy-blue);
+    }
+
+    .o-icon-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 9px;
+      border-top: 1px dashed var(--line);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .o-icon-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* =========================================================
+       3. CUSTOMER DIRECTORY TABLE
+       ========================================================= */
+    .dir-table-wrap {
+      overflow-x: auto;
+    }
+
+    .dir-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    .dir-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #f8fafc;
+    }
+
+    .dir-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    .dir-table tr:hover td {
+      background: #f8fafc;
+    }
+
+    .cust-name {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+
+    .cust-id {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .dir-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #475569;
+      display: inline-grid;
+      place-items: center;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+
+    .icon-btn.wa {
+      color: var(--green);
+      border-color: #a7f3d0;
+      background: var(--green-bg);
+    }
+
+    .icon-btn.wa:hover {
+      background: #d1fae5;
+    }
+
+    /* Generic Card */
+    .g-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: all 0.16s ease;
+    }
+
+    .g-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--hy-blue);
+    }
+
+    .g-card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .g-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .g-card-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--hy-blue-navy);
+      overflow-wrap: anywhere;
+    }
+
+    .sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .fields {
+      display: grid;
+      margin-top: 12px;
+    }
+
+    .data {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid #f1f5f9;
+      padding: 7px 0;
+      font-size: 12.5px;
+    }
+
+    .data span:first-child {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .data span:last-child {
+      max-width: 65%;
+      text-align: right;
+      font-weight: 700;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .empty, .loading {
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .empty {
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      background: #ffffff;
+    }
+
+    .pager {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 0 4px;
+    }
+
+    /* =========================================================
+       SHOPIFY-STYLE PRODUCT MODAL & ORDER DETAIL VIEW MODAL
+       ========================================================= */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+    }
+
+    .modal {
+      width: min(820px, 100%);
+      max-height: 92vh;
+      overflow: auto;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      border: 1px solid var(--line);
+    }
+
+    .modal-top-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--hy-red), var(--hy-blue));
+    }
+
+    .modal-head, .modal-foot {
+      position: sticky;
+      z-index: 3;
+      background: #ffffff;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-head {
+      top: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-head h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--hy-blue-navy);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      background: #f8fafc;
+    }
+
+    /* Shopify-like Clean White Cards inside Modal */
+    .shopify-section {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .shopify-section-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 14px;
+    }
+
+    .form-grid .field {
+      margin: 6px 0 10px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .shopify-media-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      margin-bottom: 10px;
+    }
+
+    .preview {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border: 2px solid var(--hy-red);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .upload-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    /* Order Detail View Summary Strip inside View Modal */
+    .order-detail-banner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .odb-item span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .odb-item strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .odb-item.red strong {
+      color: var(--hy-red);
+    }
+
+    .modal-foot {
+      bottom: 0;
+      justify-content: flex-end;
+      gap: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--hy-blue-navy);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 90vw;
+    }
+
+    .toggle {
+      display: none;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .hero-kpis {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app {
+        display: block;
+      }
+      .side {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 260px;
+        transform: translateX(-105%);
+        transition: transform 0.24s ease;
+      }
+      .side.open {
+        transform: translateX(0);
+      }
+      .side.open + .side-backdrop {
+        display: block;
+      }
+      .toggle {
+        display: inline-flex;
+      }
+      .top {
+        padding: 0 14px;
+      }
+      .top-brand-mini, .top-divider, .sync-badge {
+        display: none;
+      }
+      .content {
+        padding: 14px 12px 28px;
+      }
+      .hero-banner {
+        padding: 18px;
+      }
+      .hero-banner h1 {
+        font-size: 20px;
+      }
+      .hero-kpis {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .p-media {
+        height: 140px;
+      }
+      .p-body {
+        padding: 11px;
+      }
+      .order-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid, .order-detail-banner {
+        grid-template-columns: 1fr;
+      }
+      .full {
+        grid-column: auto;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN SECTION -->
+  <section id="login" class="login">
+    <form id="loginForm">
+      <div class="brand">
+        <div class="mark">HY</div>
+        <div>HY STORE<small class="muted" style="display:block;font-size:11px;font-weight:500">HY STORE OFFICIAL ERP</small></div>
+      </div>
+      <h1>Admin sign in</h1>
+      <p class="muted" style="font-size:12.5px">Sign in to manage products, orders, and connected Google Sheets.</p>
+      <div class="field">
+        <label>Admin username</label>
+        <input id="user" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label>Admin password</label>
+        <input id="pass" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn primary" type="submit">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        <span>Sign in</span>
+      </button>
+      <div id="loginError" class="error"></div>
+      <p class="muted" style="font-size:11px;margin-top:10px">Authenticated via private Google Apps Script backend.</p>
+    </form>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <div id="app" class="app hidden">
+    <aside id="side" class="side">
+      <div class="side-head">
+        <span class="side-menu-label">MENU</span>
+        <button id="closeSideBtn" type="button" class="btn xs" style="background:rgba(255,255,255,0.12);color:#fff;border:0;display:none">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="side-brand-box">
+        <div class="side-brand-pill">
+          <div class="mark">HY</div>
+          <div>
+            <strong>HY STORE</strong>
+            <small>Official Admin ERP</small>
+          </div>
+        </div>
+      </div>
+      <div class="section-label">WORKSPACE</div>
+      <nav id="nav" class="nav"></nav>
+      <div class="side-foot">
+        <span id="sync">Connected</span>
+        <span class="status-dot" title="System Online"></span>
+      </div>
+    </aside>
+    <div id="sideBackdrop" class="side-backdrop"></div>
+
+    <main class="main">
+      <header class="top">
+        <div class="top-left">
+          <button id="toggle" class="btn outline sm toggle" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="top-brand-mini">
+            <div class="mark" style="width:34px;height:34px;font-size:13px">HY</div>
+            <div class="top-brand-text">
+              <strong>HY STORE</strong>
+              <small>HY STORE OFFICIAL ERP</small>
+            </div>
+          </div>
+          <div class="top-divider"></div>
+          <span id="topTitle" class="top-title">Overview</span>
+        </div>
+        <div class="top-actions">
+          <span class="sync-badge">
+            <i class="fa-solid fa-globe"></i>
+            <span>Sheets Sync: ON</span>
+          </span>
+          <button id="refresh" class="btn outline sm">
+            <i class="fa-solid fa-arrows-rotate"></i>
+            <span>Refresh</span>
+          </button>
+          <div class="admin-chip">
+            <div class="admin-avatar">HY</div>
+            <button id="logout" class="btn sm">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+              <span>Sign out</span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <div id="content" class="content">
+        <div class="loading">Loading workspace...</div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal"></div>
+  <div id="toastRoot"></div>
+
+  <script>
+    const API = "https://script.google.com/macros/s/AKfycbx7pX0jqNYIuZYvR1RzJXMTsIzu4Y5U1FlTuQM2O6DBWfrgMeq0kcOTPm5fbw38MK5kSg/exec";
+    const SIZE = 40;
+
+    let token = sessionStorage.getItem("hy_admin_session") || "";
+    let tabs = [];
+    let sheet = "";
+    let data = null;
+    let query = "";
+    let sortBy = "default";
+    let sortDir = "asc";
+    let page = 1;
+
+    // Instant local cache for uploaded gallery images (rowKey -> dataUrl or new URL)
+    const localImageCache = {};
+
+    const $ = id => document.getElementById(id);
+    const esc = x => String(x == null ? "" : x).replace(/[&<>"']/g, c => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      "\"": "&quot;",
+      "'": "&#39;"
+    }[c]));
+
+    function nonce() {
+      let b = new Uint8Array(24);
+      crypto.getRandomValues(b);
+      return Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+    }
+
+    function url(action, extra) {
+      let u = new URL(API);
+      u.searchParams.set("action", action);
+      if (token) u.searchParams.set("token", token);
+      Object.keys(extra || {}).forEach(k => u.searchParams.set(k, extra[k]));
+      u.searchParams.set("_", Date.now());
+      return u.toString();
+    }
+
+    async function get(action, extra) {
+      let d = await fetch(url(action, extra), { cache: "no-store" }).then(r => r.json());
+      if (!d || d.ok === false) throw Error(d && d.error || "Could not load data");
+      return d;
+    }
+
+    async function post(obj) {
+      await fetch(API, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify(Object.assign({ token: token }, obj))
+      });
+    }
+
+    function toast(t) {
+      $("toastRoot").innerHTML = '<div class="toast"><i class="fa-solid fa-circle-info"></i><span>' + esc(t) + '</span></div>';
+      setTimeout(() => $("toastRoot").innerHTML = "", 3600);
+    }
+
+    /* ---------------- AUTH ---------------- */
+    $("loginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      $("loginError").textContent = "Checking sign-in...";
+      let n = nonce(), u = $("user").value.trim(), p = $("pass").value;
+      try {
+        await fetch(API, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify({
+            action: "adminLogin",
+            username: u,
+            email: u,
+            adminKey: p,
+            nonce: n
+          })
+        });
+        $("pass").value = "";
+        await new Promise(r => setTimeout(r, 700));
+        let d = await fetch(API + "?action=adminSession&nonce=" + n + "&_=" + Date.now(), { cache: "no-store" }).then(r => r.json());
+        if (!d.ok || !d.token) throw Error(d.error || "Sign-in failed");
+        token = d.token;
+        sessionStorage.setItem("hy_admin_session", token);
+        show();
+        await loadTabs();
+      } catch (err) {
+        $("loginError").textContent = err.message || "Check username and password.";
+      }
+    });
+
+    function show() {
+      $("login").classList.add("hidden");
+      $("app").classList.remove("hidden");
+    }
+
+    function signout() {
+      $("login").classList.remove("hidden");
+      $("app").classList.add("hidden");
+      sessionStorage.removeItem("hy_admin_session");
+      token = "";
+      tabs = [];
+      sheet = "";
+    }
+
+    $("logout").onclick = signout;
+    $("toggle").onclick = () => $("side").classList.toggle("open");
+    $("sideBackdrop").onclick = () => $("side").classList.remove("open");
+
+    /* ---------------- NAVIGATION & DASHBOARD ---------------- */
+    function navIcon(name) {
+      let n = String(name || "").toLowerCase();
+      if (n === "@home") return "fa-wave-square";
+      if (/order/.test(n)) return "fa-cart-shopping";
+      if (/product|catalog|item|gift/.test(n)) return "fa-box-open";
+      if (/customer|client|user/.test(n)) return "fa-users";
+      if (/payment|invoice|billing/.test(n)) return "fa-file-invoice-dollar";
+      if (/review/.test(n)) return "fa-star";
+      if (/categor/.test(n)) return "fa-layer-group";
+      return "fa-table-list";
+    }
+
+    function nav() {
+      let list = [{ name: "@home", title: "Overview", rows: 0 }].concat(tabs);
+      $("nav").innerHTML = list.map(t =>
+        '<button class="' + ((sheet === t.name || (!sheet && t.name === "@home")) ? "active" : "") + '" data-tab="' + esc(t.name) + '">' +
+        '<div class="nav-left"><i class="fa-solid ' + navIcon(t.name) + '"></i><span>' + esc(t.title || t.name) + '</span></div>' +
+        (t.name === "@home" ? "" : '<span class="count">' + Number(t.rows || 0) + '</span>') +
+        '</button>'
+      ).join("");
+
+      $("nav").querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+        let n = b.dataset.tab;
+        $("side").classList.remove("open");
+        if (n === "@home") {
+          sheet = "";
+          nav();
+          dashboard();
+        } else {
+          loadSheet(n);
+        }
+      });
+    }
+
+    async function loadTabs() {
+      try {
+        tabs = (await get("adminTabs")).tabs || [];
+        nav();
+        dashboard();
+        $("sync").textContent = "Updated just now";
+      } catch (e) {
+        if (/session|authori|token/i.test(e.message)) {
+          signout();
+          $("loginError").textContent = "Session expired. Sign in again.";
+        } else {
+          $("content").innerHTML = '<div class="empty">' + esc(e.message) + '</div>';
+        }
+      }
+    }
+
+    function dashboard() {
+      sheet = "";
+      $("topTitle").textContent = "Overview";
+      let total = tabs.reduce((s, t) => s + Number(t.rows || 0), 0);
+      let find = n => tabs.find(t => t.name.toLowerCase() === n.toLowerCase());
+      let ordersTab = find("Orders");
+      let productsTab = find("Products") || find("Catalog");
+      let customersTab = find("Customers");
+
+      let todayStr = new Date().toLocaleDateString("en-GB", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+
+      let heroKpi = (label, val, sub, icon) =>
+        '<div class="hero-kpi-card">' +
+          '<div class="hero-kpi-label">' + label + '</div>' +
+          '<div class="hero-kpi-val">' + Number(val || 0).toLocaleString() + '</div>' +
+          '<div class="hero-kpi-sub"><i class="fa-solid ' + icon + '"></i><span>' + sub + '</span></div>' +
+        '</div>';
+
+      $("content").innerHTML =
+        '<div class="hero-banner">' +
+          '<div class="hero-top">' +
+            '<div>' +
+              '<div class="hero-kicker"><i class="fa-solid fa-chart-line"></i><span>BUSINESS OVERVIEW</span></div>' +
+              '<h1>HY STORE OFFICIAL ERP</h1>' +
+              '<p>' + esc(todayStr) + '</p>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+              (ordersTab ? '<button class="btn primary" data-open="' + esc(ordersTab.name) + '"><i class="fa-solid fa-cart-shopping"></i><span>Manage Orders</span></button>' : '') +
+              (productsTab ? '<button class="btn outline" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.25)" data-open="' + esc(productsTab.name) + '"><i class="fa-solid fa-box-open"></i><span>Products Catalog</span></button>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="hero-kpis">' +
+            heroKpi("TOTAL SECTIONS", tabs.length, "Connected sheet tabs", "fa-layer-group") +
+            heroKpi("TOTAL RECORDS", total, "Across all sheets", "fa-database") +
+            heroKpi("ORDERS", ordersTab && ordersTab.rows, "Customer orders", "fa-cart-shopping") +
+            heroKpi("PRODUCTS", productsTab && productsTab.rows, (customersTab && customersTab.rows || 0) + " customers", "fa-box-open") +
+          '</div>' +
+        '</div>' +
+        '<section class="panel">' +
+          '<div class="toolbar">' +
+            '<div><div class="toolbar-title">Workspace Sections</div><div class="muted" style="font-size:12px">Select a section to view cards, update photos, or inspect order details.</div></div>' +
+          '</div>' +
+          '<div class="cards-grid">' +
+            tabs.map(t =>
+              '<article class="g-card">' +
+                '<div class="g-card-body">' +
+                  '<div class="g-card-top">' +
+                    '<div><div class="g-card-title">' + esc(t.title || t.name) + '</div><div class="sub">' + Number(t.rows || 0) + ' records · ' + (t.headers || []).length + ' columns</div></div>' +
+                    '<span class="tag-pill web"><i class="fa-solid ' + navIcon(t.name) + '"></i><span>' + esc(t.name) + '</span></span>' +
+                  '</div>' +
+                  '<div class="card-actions"><button class="btn primary sm" data-open="' + esc(t.name) + '"><span>Open Section</span><i class="fa-solid fa-arrow-right"></i></button></div>' +
+                '</div>' +
+              '</article>'
+            ).join("") +
+          '</div>' +
+        '</section>';
+
+      $("content").querySelectorAll("[data-open]").forEach(b => b.onclick = () => loadSheet(b.dataset.open));
+    }
+
+    async function loadSheet(name) {
+      sheet = name;
+      query = "";
+      sortBy = "default";
+      sortDir = "asc";
+      page = 1;
+      nav();
+      $("topTitle").textContent = name;
+      $("content").innerHTML = '<div class="loading">Loading ' + esc(name) + '...</div>';
+      try {
+        data = await get("adminRows", { sheet: name });
+        render();
+        $("sync").textContent = "Updated just now";
+      } catch (e) {
+        $("content").innerHTML = '<div class="empty">' + esc(e.message) + '</div>';
+      }
+    }
+
+    /* ---------------- HELPERS & IMAGE LINK HANDLING ---------------- */
+    function nice(k) {
+      return String(k).replace(/([a-z])([A-Z])/g, "$1 $2").replace(/_/g, " ");
+    }
+
+    function pickField(r, patterns) {
+      for (let p of patterns) {
+        let k = Object.keys(r).find(x => p.test(x) && r[x] !== "" && r[x] != null);
+        if (k) return { key: k, val: r[k] };
+      }
+      return { key: "", val: "" };
+    }
+
+    function title(r) {
+      let ks = ["Title", "ProductName", "CustomerName", "Name", "OrderID", "ProductID", "PaymentID", "ReviewID", "SectionTitle", "CategoryName", "Key", "AlertID", "SessionID", "LineID", "CustomerID"];
+      for (let k of ks) if (r[k]) return String(r[k]);
+      return "Record #" + r.__rowNumber;
+    }
+
+    function status(r) {
+      let k = Object.keys(r).find(x => /status/i.test(x));
+      return k ? { key: k, val: String(r[k] || "") } : { key: "", val: "" };
+    }
+
+    function getImageKey(headers) {
+      return (headers || []).find(x => /(image|photo|screenshot|img|pic).*url|^image$|^photo$|^imageurl$/i.test(x)) ||
+             (headers || []).find(x => /(image|photo|screenshot|img|pic)/i.test(x)) || "";
+    }
+
+    function image(r) {
+      let cacheKey = sheet + "::" + r.__rowNumber;
+      if (localImageCache[cacheKey]) return localImageCache[cacheKey];
+      let k = Object.keys(r).find(x => /(image|photo|screenshot|img|pic).*url|^image$|^photo$|^imageurl$/i.test(x) && r[x]);
+      if (!k) k = Object.keys(r).find(x => /(image|photo|screenshot|img|pic)/i.test(x) && r[x]);
+      return k ? String(r[k]) : "";
+    }
+
+    function imgsrc(v) {
+      if (!v) return "";
+      let s = String(v).trim();
+      if (s.startsWith("data:image/")) return s;
+      if (s.includes(",") && !s.startsWith("data:")) {
+        s = s.split(",")[0].trim();
+      }
+      try {
+        let u = new URL(s);
+        if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+        let m = u.href.match(/(?:\/d\/|[?&]id=)([A-Za-z0-9_-]{15,})/);
+        if (m && u.hostname.includes("drive.google.com")) {
+          return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w600";
+        }
+        return u.href;
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function countPhotos(v) {
+      if (!v) return 0;
+      let s = String(v).trim();
+      if (s.startsWith("data:image/")) return 1;
+      return s.split(/[\n,]+/).map(x => x.trim()).filter(Boolean).length;
+    }
+
+    function formatMoney(v) {
+      if (v === "" || v == null) return "Rs 0.00";
+      let num = Number(String(v).replace(/[^0-9.-]/g, ""));
+      if (isNaN(num)) return String(v);
+      return "Rs " + num.toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    /* ---------------- SECTION TYPE DETECTION ---------------- */
+    function detectSectionType(name, headers) {
+      let n = String(name || "").toLowerCase();
+      let hs = (headers || []).map(h => h.toLowerCase());
+      if (/product|catalog|item|gift|shop/i.test(n) || hs.some(h => /price|saleprice|stock|imageurl/i.test(h))) {
+        return "products";
+      }
+      if (/order/i.test(n) || hs.some(h => /orderid|tracking|totalamount|balance/i.test(h))) {
+        return "orders";
+      }
+      if (/customer|client|directory|user/i.test(n) || hs.some(h => /customerid|phone|advance/i.test(h))) {
+        return "customers";
+      }
+      return "generic";
+    }
+
+    /* ---------------- RENDER CARDS & DIRECTORY ---------------- */
+    function render() {
+      if (!data) return;
+      let all = data.rows || [];
+      let q = query.toLowerCase();
+      let rows = q ? all.filter(r => data.headers.some(h => String(r[h] == null ? "" : r[h]).toLowerCase().includes(q))) : [...all];
+
+      if (sortBy !== "default") {
+        rows.sort((a, b) => {
+          let va = String(a[sortBy] == null ? "" : a[sortBy]);
+          let vb = String(b[sortBy] == null ? "" : b[sortBy]);
+          let na = Number(va), nb = Number(vb);
+          let cmp = (!isNaN(na) && !isNaN(nb) && va !== "" && vb !== "") ? (na - nb) : va.localeCompare(vb);
+          return sortDir === "asc" ? cmp : -cmp;
+        });
+      }
+
+      let pages = Math.max(1, Math.ceil(rows.length / SIZE));
+      page = Math.min(page, pages);
+      let shown = rows.slice((page - 1) * SIZE, page * SIZE);
+      let secType = detectSectionType(data.title || sheet, data.headers);
+
+      $("topTitle").textContent = data.title || sheet;
+
+      let bodyHtml = "";
+      if (!shown.length) {
+        bodyHtml = '<div class="empty">No records found matching your search.</div>';
+      } else if (secType === "products") {
+        bodyHtml = '<div class="cards-grid">' + shown.map(r => renderProductCard(r)).join("") + '</div>';
+      } else if (secType === "orders") {
+        bodyHtml = '<div class="order-cards-grid">' + shown.map(r => renderOrderCard(r)).join("") + '</div>';
+      } else if (secType === "customers") {
+        bodyHtml = renderCustomerDirectory(shown);
+      } else {
+        bodyHtml = '<div class="cards-grid">' + shown.map(r => renderGenericCard(r)).join("") + '</div>';
+      }
+
+      let sortableHeaders = (data.headers || []).filter(h => !/^__|image|photo|description/i.test(h)).slice(0, 6);
+
+      $("content").innerHTML =
+        '<div class="heading">' +
+          '<div><h1>' + esc(data.title || sheet) + '</h1><p>' + all.length.toLocaleString() + ' total records · ' + data.headers.length + ' columns</p></div>' +
+        '</div>' +
+        '<section class="panel">' +
+          '<div class="toolbar">' +
+            '<span class="toolbar-title">Showing ' + shown.length + ' of ' + rows.length.toLocaleString() + ' records</span>' +
+            '<div class="toolbar-controls">' +
+              '<div class="search-box">' +
+                '<i class="fa-solid fa-magnifying-glass"></i>' +
+                '<input id="search" type="search" placeholder="Search ' + esc(data.title || sheet) + '..." value="' + esc(query) + '">' +
+              '</div>' +
+              '<select id="sortSelect" class="sort-select" aria-label="Sort field">' +
+                '<option value="default">Sort: Sheet Order</option>' +
+                sortableHeaders.map(h => '<option value="' + esc(h) + '" ' + (sortBy === h ? "selected" : "") + '>' + esc(nice(h)) + '</option>').join("") +
+              '</select>' +
+              '<button id="sortDirBtn" class="btn outline sm" title="Toggle Sort Direction">' +
+                '<i class="fa-solid ' + (sortDir === "asc" ? "fa-arrow-up-short-wide" : "fa-arrow-down-wide-short") + '"></i>' +
+                '<span>' + (sortDir === "asc" ? "Asc" : "Desc") + '</span>' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+          bodyHtml +
+          '<div class="pager">' +
+            '<button id="prev" class="btn outline sm" ' + (page <= 1 ? "disabled" : "") + '><i class="fa-solid fa-chevron-left"></i><span>Previous</span></button>' +
+            '<span class="muted" style="font-size:12.5px;font-weight:600">Page ' + page + ' of ' + pages + '</span>' +
+            '<button id="next" class="btn outline sm" ' + (page >= pages ? "disabled" : "") + '><span>Next</span><i class="fa-solid fa-chevron-right"></i></button>' +
+          '</div>' +
+        '</section>';
+
+      // Bind Toolbar Events
+      $("search").oninput = e => {
+        query = e.target.value;
+        page = 1;
+        render();
+        $("search").focus();
+        $("search").setSelectionRange(query.length, query.length);
+      };
+      $("sortSelect").onchange = e => {
+        sortBy = e.target.value;
+        render();
+      };
+      $("sortDirBtn").onclick = () => {
+        sortDir = sortDir === "asc" ? "desc" : "asc";
+        render();
+      };
+      $("prev").onclick = () => { page--; render(); };
+      $("next").onclick = () => { page++; render(); };
+
+      // Bind Card Action Events
+      $("content").querySelectorAll("[data-edit]").forEach(b => b.onclick = () => edit(Number(b.dataset.edit), "edit"));
+      $("content").querySelectorAll("[data-view-order]").forEach(b => b.onclick = () => edit(Number(b.dataset.viewOrder), "view"));
+      $("content").querySelectorAll("[data-toggle-vis]").forEach(b => b.onclick = () => toggleVisibility(Number(b.dataset.toggleVis)));
+      $("content").querySelectorAll("[data-quick-photo]").forEach(inp => inp.onchange = e => handleQuickCardPhotoUpload(e, Number(inp.dataset.quickPhoto)));
+      $("content").querySelectorAll("[data-order-status]").forEach(sel => sel.onchange = e => quickUpdateField(Number(sel.dataset.orderStatus), sel.dataset.field, e.target.value));
+      $("content").querySelectorAll("[data-deliver]").forEach(b => b.onclick = () => quickUpdateField(Number(b.dataset.deliver), b.dataset.field, "Delivered"));
+    }
+
+    /* ---------------- 1. PRODUCT CARD TEMPLATE ---------------- */
+    function renderProductCard(r) {
+      let rowNo = Number(r.__rowNumber);
+      let im = image(r);
+      let src = imgsrc(im);
+      let photoCount = countPhotos(im);
+      let itemTitle = title(r);
+
+      let priceField = pickField(r, [/^saleprice$/i, /^price$/i, /sellingprice/i, /amount/i]);
+      let oldPriceField = pickField(r, [/originalprice|oldprice|regularprice|mrp|compareprice/i]);
+      let stockField = pickField(r, [/^stock$/i, /qty|quantity|onhand|inventory/i]);
+      let typeField = pickField(r, [/^type$/i, /^category$/i]);
+      let topField = pickField(r, [/^top$/i, /featured|bestseller|ishot/i]);
+      let st = status(r);
+
+      let isHidden = /hidden|inactive|draft|false|no/i.test(st.val);
+      let isTop = /true|yes|1|top|featured/i.test(String(topField.val));
+      let stockNum = stockField.val !== "" && !isNaN(Number(stockField.val)) ? Number(stockField.val) : null;
+
+      return (
+        '<article class="p-card">' +
+          '<div class="p-media">' +
+            (src
+              ? '<img loading="lazy" src="' + esc(src) + '" alt="' + esc(itemTitle) + '">'
+              : '<div class="p-media-placeholder"><i class="fa-regular fa-image"></i><span>No photo</span></div>'
+            ) +
+            (isTop ? '<span class="top-pill-left">Top</span>' : '') +
+            (stockNum !== null && stockNum > 0 ? '<span class="stock-pill-top">' + stockNum + '</span>' : '') +
+          '</div>' +
+          '<div class="p-body">' +
+            '<div class="p-title" title="' + esc(itemTitle) + '">' + esc(itemTitle) + '</div>' +
+            '<div class="p-tags">' +
+              '<span class="tag-pill">' + esc(typeField.val || "Product") + '</span>' +
+              (photoCount > 1 ? '<span class="tag-pill dark"><i class="fa-regular fa-images"></i><span>' + photoCount + ' photos</span></span>' : '') +
+              (isHidden
+                ? '<span class="tag-pill hidden-badge"><i class="fa-solid fa-eye-slash"></i><span>Hidden</span></span>'
+                : '<span class="tag-pill web"><i class="fa-solid fa-globe"></i><span>Web</span></span>'
+              ) +
+            '</div>' +
+            '<div class="p-price-row">' +
+              (oldPriceField.val ? '<span class="p-old-price">' + esc(formatMoney(oldPriceField.val)) + '</span>' : '') +
+              '<span class="p-price">' + esc(formatMoney(priceField.val)) + '</span>' +
+            '</div>' +
+            '<div class="p-stock-line">' +
+              (stockNum !== null
+                ? '<i class="fa-solid fa-cubes"></i><span>On-hand: <strong>' + stockNum + '</strong> units</span>'
+                : '<i class="fa-solid fa-box"></i><span>Stock tracked in sheet</span>'
+              ) +
+            '</div>' +
+            '<div class="p-footer">' +
+              '<button class="btn outline" data-edit="' + rowNo + '"><i class="fa-regular fa-pen-to-square"></i><span>Edit</span></button>' +
+              '<label class="btn outline icon-only" title="Upload from Gallery" style="margin:0;cursor:pointer"><i class="fa-solid fa-camera"></i><input type="file" accept="image/*" data-quick-photo="' + rowNo + '" hidden></label>' +
+              (st.key
+                ? '<button class="btn outline icon-only" title="' + (isHidden ? 'Show on Website' : 'Hide from Website') + '" data-toggle-vis="' + rowNo + '"><i class="fa-solid ' + (isHidden ? 'fa-eye' : 'fa-eye-slash') + '"></i></button>'
+                : ''
+              ) +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
+    /* ---------------- 2. ORDER CARD TEMPLATE (Outside Card + View Button) ---------------- */
+    function renderOrderCard(r) {
+      let rowNo = Number(r.__rowNumber);
+      let orderId = pickField(r, [/^orderid$/i, /^id$/i]).val || ("ORD-" + rowNo);
+      let trackId = pickField(r, [/track/i, /awb/i, /courier/i]).val || ("TRK-" + (10000 + rowNo));
+      let custName = pickField(r, [/customername|name|client/i]).val || "Customer";
+      let phoneVal = pickField(r, [/phone|mobile|whatsapp|contact/i]).val || "";
+      let cleanPhone = String(phoneVal).replace(/[^0-9]/g, "");
+      let orderDate = pickField(r, [/orderdate|created|date/i]).val || "-";
+      let dueDate = pickField(r, [/duedate|deliverydate/i]).val || "-";
+      let totalVal = pickField(r, [/total|grandtotal|amount/i]).val;
+      let paidVal = pickField(r, [/received|paid|advance/i]).val;
+      let balVal = pickField(r, [/balance|due|remaining/i]).val;
+      let st = status(r);
+      let stText = st.val || "Pending";
+      let isDone = /delivered|completed|paid|approved/i.test(stText);
+
+      let statusOpts = st.key ? options(st.key, stText) : ["Pending", "Proof Approval", "Printing", "Delivered"];
+
+      return (
+        '<article class="o-card">' +
+          '<div class="o-head">' +
+            '<div>' +
+              '<div class="o-kicker">ORDER</div>' +
+              '<div class="o-id">' + esc(orderId) + '</div>' +
+              '<div class="o-track">Track ' + esc(trackId) + '</div>' +
+            '</div>' +
+            '<span class="status-pill ' + (isDone ? "ok" : "") + '">' + esc(stText) + '</span>' +
+          '</div>' +
+          (st.key
+            ? '<select class="o-status-select" data-order-status="' + rowNo + '" data-field="' + esc(st.key) + '">' +
+                statusOpts.map(opt => '<option ' + (opt === stText ? "selected" : "") + '>' + esc(opt) + '</option>').join("") +
+              '</select>'
+            : ''
+          ) +
+          '<div class="o-customer"><i class="fa-regular fa-user"></i><span>' + esc(custName) + '</span></div>' +
+          '<div class="o-dates">' +
+            '<span>' + esc(orderDate) + '</span>' +
+            '<span>Due ' + esc(dueDate) + '</span>' +
+          '</div>' +
+          '<div class="o-money">' +
+            '<div class="o-money-col total"><span>TOTAL</span><strong>' + esc(formatMoney(totalVal)) + '</strong></div>' +
+            '<div class="o-money-col"><span>RECEIVED</span><strong>' + esc(formatMoney(paidVal)) + '</strong></div>' +
+            '<div class="o-money-col"><span>BALANCE</span><strong>' + esc(formatMoney(balVal !== "" ? balVal : totalVal)) + '</strong></div>' +
+          '</div>' +
+          '<div class="o-main-btns">' +
+            '<button class="o-btn-view" data-view-order="' + rowNo + '"><i class="fa-regular fa-eye"></i><span>View</span></button>' +
+            '<button class="o-btn-deliver ' + (isDone ? "ready" : "") + '" ' + (st.key ? 'data-deliver="' + rowNo + '" data-field="' + esc(st.key) + '"' : 'data-view-order="' + rowNo + '"') + '><i class="fa-solid fa-box"></i><span>Deliver</span></button>' +
+          '</div>' +
+          '<div class="o-links-row">' +
+            '<button type="button" data-view-order="' + rowNo + '"><i class="fa-solid fa-file-invoice"></i><span>Create / View invoice</span></button>' +
+            (cleanPhone
+              ? '<a href="https://wa.me/' + esc(cleanPhone) + '" target="_blank" rel="noopener" style="color:var(--green)"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>'
+              : '<span style="color:var(--green)"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></span>'
+            ) +
+          '</div>' +
+          '<div class="o-icon-strip">' +
+            '<span><i class="fa-regular fa-bell"></i><span>Approval</span></span>' +
+            '<span><i class="fa-regular fa-file-lines"></i><span>Docs / Data</span></span>' +
+            '<span><i class="fa-regular fa-credit-card"></i><span>Advance</span></span>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
+    /* ---------------- 3. CUSTOMER DIRECTORY TEMPLATE ---------------- */
+    function renderCustomerDirectory(rows) {
+      return (
+        '<div class="dir-table-wrap">' +
+          '<table class="dir-table">' +
+            '<thead>' +
+              '<tr>' +
+                '<th>Customer</th>' +
+                '<th>Phone</th>' +
+                '<th>City</th>' +
+                '<th>Balance</th>' +
+                '<th>Advance</th>' +
+                '<th style="text-align:right">Actions</th>' +
+              '</tr>' +
+            '</thead>' +
+            '<tbody>' +
+              rows.map(r => {
+                let rowNo = Number(r.__rowNumber);
+                let name = pickField(r, [/customername|name|fullname/i]).val || title(r);
+                let cid = pickField(r, [/customerid|id|code/i]).val || ("cust_" + rowNo);
+                let phone = pickField(r, [/phone|mobile|whatsapp|contact/i]).val || "-";
+                let city = pickField(r, [/city|address|area/i]).val || "-";
+                let bal = pickField(r, [/balance|due/i]).val;
+                let adv = pickField(r, [/advance|credit/i]).val;
+                let cleanPhone = String(phone).replace(/[^0-9]/g, "");
+
+                return (
+                  '<tr>' +
+                    '<td><div class="cust-name">' + esc(name) + '</div><div class="cust-id">' + esc(cid) + '</div></td>' +
+                    '<td>' + esc(phone) + '</td>' +
+                    '<td>' + esc(city) + '</td>' +
+                    '<td><strong style="color:var(--hy-red)">' + esc(formatMoney(bal)) + '</strong></td>' +
+                    '<td><strong>' + esc(formatMoney(adv)) + '</strong></td>' +
+                    '<td>' +
+                      '<div class="dir-actions">' +
+                        (cleanPhone ? '<a class="icon-btn wa" href="https://wa.me/' + esc(cleanPhone) + '" target="_blank" rel="noopener" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>' : '') +
+                        '<button class="btn outline sm" data-edit="' + rowNo + '"><i class="fa-regular fa-pen-to-square"></i><span>Edit</span></button>' +
+                      '</div>' +
+                    '</td>' +
+                  '</tr>'
+                );
+              }).join("") +
+            '</tbody>' +
+          '</table>' +
+        '</div>'
+      );
+    }
+
+    /* ---------------- 4. GENERIC CARD TEMPLATE ---------------- */
+    function renderGenericCard(r) {
+      let rowNo = Number(r.__rowNumber);
+      let im = image(r);
+      let src = imgsrc(im);
+      let st = status(r);
+      let fields = data.headers.filter(k => !/^__|image|photo|screenshot/i.test(k) && r[k] !== "" && r[k] != null).slice(0, 5);
+
+      return (
+        '<article class="g-card">' +
+          (src ? '<div class="p-media" style="height:150px"><img loading="lazy" src="' + esc(src) + '" alt=""></div>' : '') +
+          '<div class="g-card-body">' +
+            '<div class="g-card-top">' +
+              '<div><div class="g-card-title">' + esc(title(r)) + '</div><div class="sub">Row #' + rowNo + '</div></div>' +
+              (st.val ? '<span class="status-pill ' + (/paid|approved|active|delivered|read/i.test(st.val) ? "ok" : "") + '">' + esc(st.val) + '</span>' : '') +
+            '</div>' +
+            '<div class="fields">' +
+              fields.map(k => '<div class="data"><span>' + esc(nice(k)) + '</span><span>' + esc(String(r[k]).slice(0, 120)) + '</span></div>').join("") +
+            '</div>' +
+            '<div class="card-actions">' +
+              '<button class="btn primary sm" data-edit="' + rowNo + '"><i class="fa-regular fa-pen-to-square"></i><span>Edit record</span></button>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
+    /* ---------------- QUICK CARD ACTIONS ---------------- */
+    async function quickUpdateField(rowNo, fieldKey, newVal) {
+      let r = data.rows.find(x => Number(x.__rowNumber) === rowNo);
+      if (!r || !fieldKey) return;
+      r[fieldKey] = newVal;
+      render();
+      try {
+        await post({
+          action: "adminUpdateRow",
+          sheet: sheet,
+          rowNumber: rowNo,
+          updates: { [fieldKey]: newVal }
+        });
+        toast("Updated " + nice(fieldKey) + " to " + newVal);
+      } catch (err) {
+        toast("Update failed: " + err.message);
+      }
+    }
+
+    async function toggleVisibility(rowNo) {
+      let r = data.rows.find(x => Number(x.__rowNumber) === rowNo);
+      if (!r) return;
+      let st = status(r);
+      if (!st.key) return;
+      let currentlyHidden = /hidden|inactive|draft|false|no/i.test(st.val);
+      let nextVal = currentlyHidden ? "Active" : "Hidden";
+      await quickUpdateField(rowNo, st.key, nextVal);
+    }
+
+    /* ---------------- DIRECT GALLERY UPLOAD FROM CARD OUTSIDE ---------------- */
+    function handleQuickCardPhotoUpload(e, rowNo) {
+      let f = e.target.files && e.target.files[0];
+      if (!f) return;
+      if (!f.type.startsWith("image/")) {
+        toast("Please select an image file.");
+        return;
+      }
+      if (f.size > 3 * 1024 * 1024) {
+        toast("Image must be 3 MB or smaller.");
+        return;
+      }
+      let imgCol = getImageKey(data.headers);
+      if (!imgCol) {
+        toast("No image URL column found in this sheet.");
+        return;
+      }
+      let r = data.rows.find(x => Number(x.__rowNumber) === rowNo);
+      if (!r) return;
+
+      let rd = new FileReader();
+      rd.onload = async () => {
+        let dataUrl = String(rd.result);
+        let cacheKey = sheet + "::" + rowNo;
+
+        localImageCache[cacheKey] = dataUrl;
+        r[imgCol] = dataUrl;
+        render();
+        toast("Uploading gallery photo and updating link...");
+
+        try {
+          await post({
+            action: "adminUploadImage",
+            sheet: sheet,
+            rowNumber: rowNo,
+            column: imgCol,
+            image: {
+              name: f.name,
+              mimeType: f.type,
+              base64: dataUrl.split(",")[1]
+            }
+          });
+          await new Promise(res => setTimeout(res, 1100));
+          let fresh = await get("adminRows", { sheet: sheet });
+          let updatedRow = (fresh.rows || []).find(x => Number(x.__rowNumber) === rowNo);
+          if (updatedRow && updatedRow[imgCol]) {
+            localImageCache[cacheKey] = updatedRow[imgCol];
+          }
+          data = fresh;
+          render();
+          toast("Gallery photo uploaded and new link saved.");
+        } catch (err) {
+          toast("Upload error: " + err.message);
+        }
+      };
+      rd.readAsDataURL(f);
+    }
+
+    /* ---------------- SHOPIFY-STYLE PRODUCT & ORDER DETAIL MODAL ---------------- */
+    function options(key, val) {
+      let s = new Set();
+      (data.rows || []).forEach(r => {
+        if (r[key] !== "" && r[key] != null) s.add(String(r[key]));
+      });
+      if (val !== "" && val != null) s.add(String(val));
+      if (/^(true|false)$/i.test(String(val))) {
+        s.add("true");
+        s.add("false");
+      }
+      return Array.from(s).slice(0, 100);
+    }
+
+    function field(key, val, rowNo) {
+      let cacheKey = sheet + "::" + rowNo;
+      let isImg = /(image|photo|screenshot|img|pic).*url|^image$|^photo$|^imageurl$/i.test(key);
+      let v = (isImg && localImageCache[cacheKey]) ? localImageCache[cacheKey] : (val == null ? "" : String(val));
+
+      let html = "";
+      if (/status|^step$|^active$|readstatus|isdefault|isactive/i.test(key)) {
+        html = '<select data-key="' + esc(key) + '">' + options(key, v).map(x => '<option ' + (x === v ? "selected" : "") + '>' + esc(x) + '</option>').join("") + '</select>';
+      } else if (/description|message|address|note|comment|features|json/i.test(key)) {
+        html = '<textarea rows="3" data-key="' + esc(key) + '">' + esc(v) + '</textarea>';
+      } else {
+        html = '<input data-key="' + esc(key) + '" value="' + esc(v) + '" placeholder="' + (isImg ? "Paste image URL or upload from gallery below" : "") + '">';
+      }
+
+      let up = "";
+      if (isImg) {
+        let src = imgsrc(v);
+        up =
+          '<div class="shopify-media-box">' +
+            '<img id="modalImgPreview_' + esc(key) + '" class="preview ' + (src ? "" : "hidden") + '" src="' + esc(src) + '" alt="Preview">' +
+            '<div style="display:flex;flex-direction:column;gap:6px">' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+                '<label class="btn outline sm" style="margin:0;cursor:pointer"><i class="fa-regular fa-image"></i><span>Choose from Gallery</span><input type="file" accept="image/*" data-upload="' + esc(key) + '" hidden></label>' +
+                '<a id="modalImgLink_' + esc(key) + '" class="btn outline sm ' + (v && !v.startsWith("data:") ? "" : "hidden") + '" href="' + esc(v) + '" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Open link</span></a>' +
+              '</div>' +
+              '<span id="modalUploadStatus_' + esc(key) + '" class="upload-status"></span>' +
+            '</div>' +
+          '</div>';
+      }
+
+      return '<div class="field ' + (isImg ? "full" : "") + '"><label>' + esc(nice(key)) + '</label>' + html + up + '</div>';
+    }
+
+    function edit(rowNo, mode = "edit") {
+      let r = data.rows.find(x => Number(x.__rowNumber) === rowNo);
+      if (!r) return;
+
+      let secType = detectSectionType(data.title || sheet, data.headers);
+      let isOrderView = (mode === "view" || secType === "orders");
+      let isProductModal = (secType === "products");
+
+      let modalTitle = isOrderView
+        ? ('<i class="fa-regular fa-clipboard" style="color:var(--hy-red)"></i><span>Order Details — ' + esc(title(r)) + '</span>')
+        : isProductModal
+          ? ('<i class="fa-solid fa-box-open" style="color:var(--hy-red)"></i><span>Edit Product</span>')
+          : ('<i class="fa-regular fa-pen-to-square" style="color:var(--hy-red)"></i><span>Edit Record</span>');
+
+      // Group headers cleanly for Shopify-style Product card or Order Detail card
+      let mediaHeaders = data.headers.filter(k => /(image|photo|screenshot|img|pic)/i.test(k));
+      let pricingHeaders = data.headers.filter(k => !mediaHeaders.includes(k) && /price|mrp|cost|stock|qty|quantity|discount|total|paid|received|balance|due/i.test(k));
+      let generalHeaders = data.headers.filter(k => !mediaHeaders.includes(k) && !pricingHeaders.includes(k));
+
+      let orderBannerHtml = "";
+      if (isOrderView) {
+        let totalVal = pickField(r, [/total|grandtotal|amount/i]).val;
+        let paidVal = pickField(r, [/received|paid|advance/i]).val;
+        let balVal = pickField(r, [/balance|due|remaining/i]).val;
+        orderBannerHtml =
+          '<div class="order-detail-banner">' +
+            '<div class="odb-item red"><span>ORDER TOTAL</span><strong>' + esc(formatMoney(totalVal)) + '</strong></div>' +
+            '<div class="odb-item"><span>RECEIVED</span><strong>' + esc(formatMoney(paidVal)) + '</strong></div>' +
+            '<div class="odb-item"><span>BALANCE DUE</span><strong>' + esc(formatMoney(balVal !== "" ? balVal : totalVal)) + '</strong></div>' +
+          '</div>';
+      }
+
+      let sectionsHtml = "";
+      if (isProductModal || isOrderView) {
+        if (mediaHeaders.length) {
+          sectionsHtml +=
+            '<div class="shopify-section">' +
+              '<div class="shopify-section-title"><i class="fa-regular fa-images"></i><span>Media & Catalog Photos</span></div>' +
+              '<div class="form-grid">' + mediaHeaders.map(k => field(k, r[k], rowNo)).join("") + '</div>' +
+            '</div>';
+        }
+        if (generalHeaders.length) {
+          sectionsHtml +=
+            '<div class="shopify-section">' +
+              '<div class="shopify-section-title"><i class="fa-solid fa-circle-info"></i><span>' + (isOrderView ? 'Customer & Order Information' : 'Basic Information') + '</span></div>' +
+              '<div class="form-grid">' + generalHeaders.map(k => field(k, r[k], rowNo)).join("") + '</div>' +
+            '</div>';
+        }
+        if (pricingHeaders.length) {
+          sectionsHtml +=
+            '<div class="shopify-section" style="margin-bottom:0">' +
+              '<div class="shopify-section-title"><i class="fa-solid fa-tag"></i><span>' + (isOrderView ? 'Payment & Quantities' : 'Pricing & Inventory') + '</span></div>' +
+              '<div class="form-grid">' + pricingHeaders.map(k => field(k, r[k], rowNo)).join("") + '</div>' +
+            '</div>';
+        }
+      } else {
+        sectionsHtml =
+          '<div class="shopify-section" style="margin-bottom:0">' +
+            '<div class="form-grid">' + data.headers.map(k => field(k, r[k], rowNo)).join("") + '</div>' +
+          '</div>';
+      }
+
+      $("modal").innerHTML =
+        '<div class="modal-bg">' +
+          '<form id="form" class="modal">' +
+            '<div class="modal-top-bar"></div>' +
+            '<div class="modal-head">' +
+              '<div><h2>' + modalTitle + '</h2><div class="sub">' + esc(sheet) + ' · Row #' + rowNo + '</div></div>' +
+              '<button id="close" type="button" class="btn outline sm"><i class="fa-solid fa-xmark"></i><span>Close</span></button>' +
+            '</div>' +
+            '<div class="modal-body">' +
+              orderBannerHtml +
+              sectionsHtml +
+            '</div>' +
+            '<div class="modal-foot">' +
+              '<button id="cancel" type="button" class="btn outline">Cancel</button>' +
+              '<button id="save" class="btn primary"><i class="fa-regular fa-floppy-disk"></i><span>' + (isOrderView ? 'Update Order' : 'Save Changes') + '</span></button>' +
+            '</div>' +
+          '</form>' +
+        '</div>';
+
+      let close = () => $("modal").innerHTML = "";
+      $("close").onclick = $("cancel").onclick = close;
+
+      // Live preview when manually pasting an image URL
+      $("form").querySelectorAll("input[data-key]").forEach(inp => {
+        let k = inp.dataset.key;
+        let prevEl = $("modalImgPreview_" + k);
+        let linkEl = $("modalImgLink_" + k);
+        if (prevEl) {
+          inp.addEventListener("input", () => {
+            let s = imgsrc(inp.value);
+            if (s) {
+              prevEl.src = s;
+              prevEl.classList.remove("hidden");
+            } else {
+              prevEl.classList.add("hidden");
+            }
+            if (linkEl) {
+              if (inp.value && !inp.value.startsWith("data:")) {
+                linkEl.href = inp.value;
+                linkEl.classList.remove("hidden");
+              } else {
+                linkEl.classList.add("hidden");
+              }
+            }
+          });
+        }
+      });
+
+      // Gallery Upload inside Modal -> Auto-generates & updates link field + outside card immediately
+      $("form").querySelectorAll("[data-upload]").forEach(inp => inp.onchange = e => {
+        let f = e.target.files && e.target.files[0];
+        if (!f) return;
+        if (!f.type.startsWith("image/")) {
+          toast("Choose an image file.");
+          return;
+        }
+        if (f.size > 3 * 1024 * 1024) {
+          toast("Image must be 3 MB or smaller.");
+          return;
+        }
+
+        let colKey = inp.dataset.upload;
+        let urlInput = $("form").querySelector('[data-key="' + colKey + '"]');
+        let prevEl = $("modalImgPreview_" + colKey);
+        let linkEl = $("modalImgLink_" + colKey);
+        let statusEl = $("modalUploadStatus_" + colKey);
+        let cacheKey = sheet + "::" + rowNo;
+
+        let rd = new FileReader();
+        rd.onload = async () => {
+          let dataUrl = String(rd.result);
+
+          if (prevEl) {
+            prevEl.src = dataUrl;
+            prevEl.classList.remove("hidden");
+          }
+          if (statusEl) statusEl.textContent = "Uploading and generating link...";
+          localImageCache[cacheKey] = dataUrl;
+          r[colKey] = dataUrl;
+          render();
+
+          try {
+            await post({
+              action: "adminUploadImage",
+              sheet: sheet,
+              rowNumber: rowNo,
+              column: colKey,
+              image: {
+                name: f.name,
+                mimeType: f.type,
+                base64: dataUrl.split(",")[1]
+              }
+            });
+
+            await new Promise(res => setTimeout(res, 1100));
+            let fresh = await get("adminRows", { sheet: sheet });
+            data = fresh;
+            let updatedRow = (data.rows || []).find(x => Number(x.__rowNumber) === rowNo);
+
+            if (updatedRow && updatedRow[colKey]) {
+              let newHostedLink = String(updatedRow[colKey]);
+              localImageCache[cacheKey] = newHostedLink;
+              if (urlInput) urlInput.value = newHostedLink;
+              if (prevEl) prevEl.src = imgsrc(newHostedLink);
+              if (linkEl) {
+                linkEl.href = newHostedLink;
+                linkEl.classList.remove("hidden");
+              }
+              if (statusEl) statusEl.textContent = "New link generated and saved.";
+            } else {
+              if (statusEl) statusEl.textContent = "Uploaded successfully.";
+            }
+
+            render();
+            toast("Photo uploaded and link automatically updated.");
+          } catch (err) {
+            if (statusEl) statusEl.textContent = "Upload failed.";
+            toast("Upload could not be confirmed: " + err.message);
+          }
+        };
+        rd.readAsDataURL(f);
+      });
+
+      // Save all edited fields
+      $("form").onsubmit = async e => {
+        e.preventDefault();
+        let updates = {};
+        $("form").querySelectorAll("[data-key]").forEach(x => {
+          updates[x.dataset.key] = x.value;
+        });
+
+        $("save").disabled = true;
+        $("save").innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Saving...</span>';
+        try {
+          await post({
+            action: "adminUpdateRow",
+            sheet: sheet,
+            rowNumber: rowNo,
+            updates: updates
+          });
+          await new Promise(res => setTimeout(res, 800));
+          data = await get("adminRows", { sheet: sheet });
+          close();
+          render();
+          toast("Changes saved to Google Sheets.");
+        } catch (err) {
+          $("save").disabled = false;
+          $("save").innerHTML = '<i class="fa-regular fa-floppy-disk"></i><span>Save Changes</span>';
+          toast("Save could not be confirmed: " + err.message);
+        }
+      };
+    }
+
+    $("refresh").onclick = () => sheet ? loadSheet(sheet) : loadTabs();
+
+    if (token) {
+      show();
+      loadTabs();
+    } else {
+      $("login").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
