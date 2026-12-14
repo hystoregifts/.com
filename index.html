@@ -976,12 +976,22 @@
         }
       } catch (e) {}
       const merged = new Map();
-      [...remote, ...getOrdersForEmail(clean)].forEach(o => merged.set(o.id.toUpperCase(), { ...o, email: clean }));
+      // Local orders first, then remote backend orders overwrite them so live sheet status always wins
+      [...getOrdersForEmail(clean), ...remote].forEach(o => {
+        const key = String(o.id || '').toUpperCase();
+        const prev = merged.get(key) || {};
+        merged.set(key, { ...prev, ...o, email: clean });
+      });
       const finalOrders = Array.from(merged.values());
       state.accountOrders = [
         ...finalOrders,
         ...(state.accountOrders || []).filter(o => normalizeEmail(o.email) !== clean)
       ];
+      // Also update matching orders in state.orders so every view reflects latest status
+      state.orders = (state.orders || []).map(localOrd => {
+        const fresh = merged.get(String(localOrd.id || '').toUpperCase());
+        return fresh ? { ...localOrd, ...fresh } : localOrd;
+      });
       saveState();
       return finalOrders;
     }
@@ -1042,6 +1052,9 @@
       if (state.route !== target) navHistory.push(target);
       state.route = target;
       saveState();
+      if (target === 'account' && state.user && state.user.isLoggedIn && state.user.email) {
+        refreshAccountOrdersLive();
+      }
 
       const nextHash = routeToHash(target, params);
       if (pushHistory && window.location.hash !== nextHash) {
@@ -3409,6 +3422,11 @@
         }
         verifiedTrackedOrder = order;
         state.trackOrderQuery = order.id;
+        // Persist latest backend status into accountOrders & orders too
+        const upId = String(order.id || '').toUpperCase();
+        state.accountOrders = (state.accountOrders || []).map(o => String(o.id || '').toUpperCase() === upId ? { ...o, ...order } : o);
+        state.orders = (state.orders || []).map(o => String(o.id || '').toUpperCase() === upId ? { ...o, ...order } : o);
+        saveState();
         renderViewport();
         showToast(`Order #${order.id}: ${order.status}`);
       } catch (err) {
@@ -3621,6 +3639,67 @@
       navigateTo('home');
     }
 
+    let accountOrdersSyncing = false;
+
+    async function refreshAccountOrdersLive(manual = false) {
+      if (!state.user?.isLoggedIn || !state.user?.email || accountOrdersSyncing) return;
+      accountOrdersSyncing = true;
+      if (state.route === 'account') renderViewport();
+      try {
+        await syncOrdersByEmail(state.user.email);
+        // Also individually verify any non-delivered orders via getOrder so status matches Track Order 100%
+        const currentList = getOrdersForEmail(state.user.email);
+        const activeOrders = currentList.filter(o => {
+          const s = String(o.status || '').toLowerCase();
+          return !s.includes('deliver') && !s.includes('cancel');
+        });
+        if (activeOrders.length > 0) {
+          const updates = await Promise.all(
+            activeOrders.slice(0, 12).map(o => fetchOrderFromGoogleSheets(o.id).catch(() => null))
+          );
+          let changed = false;
+          updates.forEach(fresh => {
+            if (!fresh || !fresh.id) return;
+            const upId = String(fresh.id).toUpperCase();
+            state.accountOrders = (state.accountOrders || []).map(o => {
+              if (String(o.id || '').toUpperCase() === upId) {
+                changed = true;
+                return { ...o, ...fresh, email: normalizeEmail(state.user.email) };
+              }
+              return o;
+            });
+            state.orders = (state.orders || []).map(o =>
+              String(o.id || '').toUpperCase() === upId ? { ...o, ...fresh } : o
+            );
+          });
+          if (changed) saveState();
+        }
+        if (manual) showToast('Order statuses updated!');
+      } catch (e) {
+        if (manual) showToast('Could not refresh orders right now.', { variant: 'error' });
+      } finally {
+        accountOrdersSyncing = false;
+        if (state.route === 'account') renderViewport();
+      }
+    }
+
+    function getOrderStatusBadgeStyle(status) {
+      const s = String(status || '').toLowerCase();
+      if (s.includes('cancel')) {
+        return 'bg-zinc-200 text-zinc-700';
+      }
+      if (s.includes('deliver') && !s.includes('out for') && !s.includes('ready for')) {
+        return 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+      }
+      if (s.includes('transit') || s.includes('dispatch') || s.includes('out for') || s.includes('ship')) {
+        return 'bg-amber-50 text-amber-700 border border-amber-200';
+      }
+      if (s.includes('pack') || s.includes('ready') || s.includes('print') || s.includes('design')) {
+        return 'bg-sky-50 text-sky-700 border border-sky-200';
+      }
+      return 'bg-[#fff1f2] text-[#E10210] border border-[#E10210]/20';
+    }
+
     function renderAccountView() {
       if (!state.user.isLoggedIn) return renderSignInView();
       const myOrders = getOrdersForEmail(state.user.email);
@@ -3635,24 +3714,32 @@
             </div>
             <div class="flex flex-wrap gap-2.5">
               <button type="button" onclick="navigateTo('profile-edit')" class="px-4 py-2.5 rounded-xl bg-white text-[#09001F] text-xs font-extrabold">Edit Profile</button>
-              <button type="button" onclick="navigateTo('addresses')" class="px-4 py-2.5 rounded-xl bg-[#09001F] text-white text-xs font-extrabold">Saved Addresses</button>
+              <button type="button" onclick="navigateTo('addresses')" class="px-4 py-2.5 rounded-xl bg-[#09001F] border border-white/20 text-white text-xs font-extrabold">Saved Addresses</button>
               <button type="button" onclick="signOutAccount()" class="px-4 py-2.5 rounded-xl bg-[#E10210] text-white text-xs font-extrabold">Sign Out</button>
             </div>
           </div>
 
           <div class="space-y-3">
-            <h2 class="text-lg font-bold text-[#09001F]">My Order History (${myOrders.length})</h2>
+            <div class="flex items-center justify-between gap-3">
+              <h2 class="text-lg font-bold text-[#09001F]">My Order History (${myOrders.length})</h2>
+              <button type="button" onclick="refreshAccountOrdersLive(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-zinc-200 bg-white hover:border-[#09001F] text-[11px] font-extrabold text-[#09001F] transition">
+                <span>${accountOrdersSyncing ? 'Syncing Status...' : 'Refresh Status'}</span>
+              </button>
+            </div>
             ${myOrders.length > 0 ? `
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 ${myOrders.map(o => `
                   <div class="p-4 rounded-2xl border border-zinc-200 bg-white flex items-center justify-between gap-3">
                     <div class="min-w-0">
-                      <div class="flex items-center gap-2">
+                      <div class="flex items-center gap-2 flex-wrap">
                         <strong class="text-xs font-extrabold text-[#09001F]">#${escapeHtml(o.id)}</strong>
-                        <span class="px-2 py-0.5 rounded bg-[#fff1f2] text-[#E10210] text-[10px] font-extrabold">${escapeHtml(o.status)}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${getOrderStatusBadgeStyle(o.status)}">${escapeHtml(o.status || 'Confirmed')}</span>
                       </div>
-                      <p class="text-xs font-semibold text-zinc-600 truncate mt-1">${escapeHtml(o.title)}</p>
-                      <p class="text-xs font-extrabold text-[#09001F] mt-1">${formatRs(o.total)}</p>
+                      <p class="text-xs font-semibold text-zinc-600 truncate mt-1.5">${escapeHtml(o.title)}</p>
+                      <div class="flex items-center gap-2 text-xs mt-1">
+                        <span class="font-extrabold text-[#09001F]">${formatRs(o.total)}</span>
+                        ${o.date ? `<span class="text-[11px] text-zinc-400">&bull; ${escapeHtml(o.date)}</span>` : ''}
+                      </div>
                     </div>
                     <button type="button" onclick='verifiedTrackedOrder = ${JSON.stringify(o).replace(/'/g, "&#39;")}; navigateTo("track-order", { orderId: "${escapeHtml(o.id)}" });' class="px-4 py-2 rounded-xl bg-[#09001F] hover:bg-[#E10210] text-white text-xs font-extrabold shrink-0 transition">
                       Track
@@ -4242,6 +4329,9 @@
       }
       loadAllReviewsFromGoogleSheets();
       loadStoreTaxonomyFromGoogleSheets();
+      if (state.user && state.user.isLoggedIn && state.user.email) {
+        refreshAccountOrdersLive();
+      }
     });
   </script>
 
