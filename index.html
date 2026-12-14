@@ -532,7 +532,7 @@
 
   <!-- COMPLETE BACKEND-ONLY APPLICATION LOGIC -->
   <script>
-    const HY_GIFTS_API_URL = 'https://script.google.com/macros/s/AKfycbzFLVxKRSS0kGjE2YN4Q7azxXz-bBne1nfyxzGq3nemNmZ7WvynM0G5EBvXDvkI7DP1TQ/exec';
+    const HY_GIFTS_API_URL = 'https://script.google.com/macros/s/AKfycbx7pX0jqNYIuZYvR1RzJXMTsIzu4Y5U1FlTuQM2O6DBWfrgMeq0kcOTPm5fbw38MK5kSg/exec';
     const HY_GOOGLE_CLIENT_ID = '21998030518-8t3hlj709qfv273nd9124eebl1uudi7r.apps.googleusercontent.com';
 
     const PAKISTAN_CITIES = [
@@ -637,7 +637,25 @@
       return JSON.parse(JSON.stringify(defaultState));
     }
 
+    const HY_CUSTOMER_SESSION_KEY = 'hy_store_customer_session_v1';
+    function getCustomerSessionToken() {
+      try { return sessionStorage.getItem(HY_CUSTOMER_SESSION_KEY) || ''; } catch (e) { return ''; }
+    }
+    function setCustomerSessionToken(token) {
+      const value = String(token || '').trim();
+      if (!/^[a-f0-9]{64}$/i.test(value)) throw new Error('Sign-in session could not be created. Please sign in again.');
+      try { sessionStorage.setItem(HY_CUSTOMER_SESSION_KEY, value); }
+      catch (e) { throw new Error('Your browser could not save the secure sign-in session. Enable site storage and sign in again.'); }
+    }
+    function clearCustomerSessionToken() {
+      try { sessionStorage.removeItem(HY_CUSTOMER_SESSION_KEY); } catch (e) {}
+    }
+
     let state = loadState();
+    if (state.user?.isLoggedIn && !getCustomerSessionToken()) {
+      state.user = JSON.parse(JSON.stringify(defaultState.user));
+      saveState();
+    }
     if (!state.cartSessionId) { state.cartSessionId = 'HY-CART-' + Date.now() + '-' + Math.random().toString(36).slice(2,8); saveState(); }
     let returnToCheckoutAfterLogin = false;
 
@@ -963,18 +981,21 @@
     async function syncOrdersByEmail(email) {
       const clean = normalizeEmail(email);
       if (!clean) return [];
+      const token = getCustomerSessionToken();
+      if (!token) throw new Error('Your sign-in session ended. Sign in again to view your orders.');
       let remote = [];
       try {
-        const res = await fetch(HY_GIFTS_API_URL + '?action=getOrdersByEmail&email=' + encodeURIComponent(clean) + '&ts=' + Date.now(), {
-          method: 'GET',
-          cache: 'no-store'
-        });
-        if (res.ok) {
-          const payload = await res.json();
-          const list = Array.isArray(payload?.orders) ? payload.orders : (Array.isArray(payload?.data) ? payload.data : []);
-          remote = list.map(r => mapSheetOrder(r, Array.isArray(r.items) ? r.items : [])).filter(Boolean);
+        const payload = await postToGoogleSheets({ action: 'getOrdersByEmail', token });
+        const list = Array.isArray(payload?.orders) ? payload.orders : (Array.isArray(payload?.data) ? payload.data : []);
+        remote = list.map(r => mapSheetOrder(r, Array.isArray(r.items) ? r.items : [])).filter(Boolean);
+      } catch (err) {
+        if (/Customer session (?:missing|expired)/i.test(String(err?.message || err))) {
+          clearCustomerSessionToken();
+          state.user = JSON.parse(JSON.stringify(defaultState.user));
+          saveState();
         }
-      } catch (e) {}
+        throw err;
+      }
       const merged = new Map();
       // Local orders first, then remote backend orders overwrite them so live sheet status always wins
       [...getOrdersForEmail(clean), ...remote].forEach(o => {
@@ -3461,6 +3482,7 @@
     async function onGoogleSignInResponse(response) {
       try {
         const res = await postToGoogleSheets({ action: 'googleLogin', credential: response.credential });
+        setCustomerSessionToken(res.sessionToken);
         state.user = {
           ...state.user,
           isLoggedIn: true,
@@ -3603,6 +3625,7 @@
       if (btn) { btn.disabled = true; btn.textContent = 'Verifying...'; }
       try {
         const res = await postToGoogleSheets({ action: 'verifyLoginOtp', email: state.user.pendingEmail, otp });
+        setCustomerSessionToken(res.sessionToken);
         state.user = {
           ...state.user,
           isLoggedIn: true,
@@ -3633,6 +3656,7 @@
     }
 
     function signOutAccount() {
+      clearCustomerSessionToken();
       state.user = JSON.parse(JSON.stringify(defaultState.user));
       saveState();
       showToast('You have been signed out.');
