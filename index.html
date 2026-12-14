@@ -280,8 +280,8 @@
       #app-header .hy-header-actions > button[aria-label="Search Gifts"],
       #app-header .hy-header-actions > button[aria-label="Notifications"],
       #app-header .hy-header-actions > button[aria-label="Customer Account"] { display:none !important; }
-      #app-header .hy-header-actions > button[aria-label="Shopping Cart"] { height:38px !important; width:38px !important; padding:0 !important; border-radius:8px !important; justify-content:center !important; background:transparent !important; color:#FFFFFF !important; border:0 !important; }
-      #app-header .hy-header-actions > button[aria-label="Shopping Cart"] svg { width:20px !important; height:20px !important; color:#FFFFFF !important; stroke:#FFFFFF !important; }
+      #app-header .hy-header-actions > button[aria-label="Shopping Cart"] { height:44px !important; width:44px !important; padding:0 !important; border-radius:8px !important; justify-content:center !important; background:transparent !important; color:#FFFFFF !important; border:0 !important; }
+      #app-header .hy-header-actions > button[aria-label="Shopping Cart"] svg { width:26px !important; height:26px !important; color:#FFFFFF !important; stroke:#FFFFFF !important; }
       #app-header .hy-header-actions > button[aria-label="Shopping Cart"] span { position:absolute; top:-3px; right:-2px; min-width:16px; height:16px; border-radius:50%; background:var(--hy-red); color:#fff; font-size:9px; display:flex; align-items:center; justify-content:center; }
       #mobile-bottom-nav { display:none !important; }
       #main-viewport { padding-bottom:0 !important; }
@@ -322,10 +322,12 @@
     .hy-review-marquee:hover .hy-review-track { animation-play-state:paused; }
     .hy-review-card { flex:0 0 285px; width:285px; min-height:160px; }
     @keyframes hyReviewFlow { from { transform:translateX(0); } to { transform:translateX(-50%); } }
-    .hy-floating-actions { position:fixed; right:0; top:48%; transform:translateY(-50%); z-index:75; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+    .hy-floating-actions { position:fixed; right:0; top:48%; transform:translateY(-50%); z-index:75; display:none; flex-direction:column; align-items:flex-end; gap:10px; }
+    body.is-home-route .hy-floating-actions { display:flex; }
     .hy-floating-review { writing-mode:vertical-rl; transform:rotate(180deg); border-radius:0 12px 12px 0; padding:17px 12px; background:#E10210; color:white; font-weight:900; letter-spacing:.08em; box-shadow:0 6px 22px #0002; }
     .hy-floating-add { width:46px; height:46px; border-radius:50%; background:#fff; color:#E10210; border:2px solid #E10210; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 18px #0002; }
-    .hy-floating-wa { position:fixed; right:17px; bottom:22px; z-index:74; width:58px; height:58px; border-radius:50%; background:#E10210; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 22px #0003; }
+    .hy-floating-wa { position:fixed; right:17px; bottom:22px; z-index:74; width:58px; height:58px; border-radius:50%; background:#E10210; color:#fff; display:none; align-items:center; justify-content:center; box-shadow:0 6px 22px #0003; }
+    body.is-home-route .hy-floating-wa { display:flex; }
     .hy-review-stars { color:#f5b400; letter-spacing:1px; }
     @media(max-width:767px) { .hy-review-card { flex-basis:270px; width:270px; } .hy-review-track { animation-duration:58s; } .hy-floating-actions { top:48%; } .hy-floating-review { padding:15px 10px; font-size:12px; } .hy-floating-wa { width:54px; height:54px; right:13px; bottom:18px; } }
 
@@ -342,8 +344,8 @@
       #app-header .hy-brand-wrap > div:first-child img { object-fit:contain !important; }
       #app-header .hy-brand-wrap .hy-brand-name { font-size:21px !important; font-weight:800 !important; letter-spacing:-0.02em !important; color:#FFFFFF !important; }
       #app-header .hy-brand-wrap .hy-brand-sub { font-size:9px !important; letter-spacing:0.2em !important; margin-top:4px !important; color:#FFFFFF !important; }
-      #app-header .hy-header-actions > button[aria-label="Shopping Cart"] { background:transparent !important; background-color:transparent !important; border:0 !important; box-shadow:none !important; color:#FFFFFF !important; width:38px !important; height:38px !important; padding:0 !important; }
-      #app-header .hy-header-actions > button[aria-label="Shopping Cart"] svg { width:20px !important; height:20px !important; color:#FFFFFF !important; stroke:#FFFFFF !important; }
+      #app-header .hy-header-actions > button[aria-label="Shopping Cart"] { background:transparent !important; background-color:transparent !important; border:0 !important; box-shadow:none !important; color:#FFFFFF !important; width:44px !important; height:44px !important; padding:0 !important; }
+      #app-header .hy-header-actions > button[aria-label="Shopping Cart"] svg { width:26px !important; height:26px !important; color:#FFFFFF !important; stroke:#FFFFFF !important; }
       #app-header .hy-header-actions > button[aria-label="Shopping Cart"] span { position:absolute !important; top:2px !important; right:1px !important; min-width:16px !important; height:16px !important; padding:0 4px !important; border-radius:9999px !important; background:#E10210 !important; color:#FFFFFF !important; font-size:9.5px !important; font-weight:800 !important; display:flex !important; align-items:center !important; justify-content:center !important; }
       #app-header > div { height:74px !important; }
       .hy-pdp { padding:16px 14px 32px !important; }
@@ -379,27 +381,6 @@
       <button type="button" onclick="dismissToast()" aria-label="Close alert" class="w-7 h-7 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[#09001F] flex items-center justify-center shrink-0 text-xs font-bold">
         &times;
       </button>
-    </div>
-  </div>
-
-  <!-- ANNOUNCEMENT BAR -->
-  <div class="w-full bg-white text-[#1D4ED8] text-[11px] font-extrabold tracking-wide py-1.5 px-4 overflow-hidden border-b border-zinc-200">
-    <div class="max-w-[1280px] mx-auto flex items-center justify-center md:justify-between">
-      <div class="hy-ticker-track md:w-auto flex items-center gap-6 whitespace-nowrap text-[#1D4ED8]">
-        <span class="inline-flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#1D4ED8]"></span>
-          NATIONWIDE EXPRESS DELIVERY ACROSS PAKISTAN &bull; FREE SHIPPING ABOVE RS. 3,000
-        </span>
-        <span class="md:hidden inline-flex items-center gap-2" aria-hidden="true">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#1D4ED8]"></span>
-          CUSTOMIZED &amp; LUXURY GIFTS &bull; CASH ON DELIVERY &amp; EASYPAISA
-        </span>
-      </div>
-      <div class="hidden md:flex items-center gap-5 text-[11px] text-[#1D4ED8]">
-        <button type="button" onclick="navigateTo('track-order')" class="hover:underline transition">Track Parcel</button>
-        <span class="text-blue-200">|</span>
-        <a href="https://wa.me/923209306672" target="_blank" rel="noopener" class="hover:underline transition">WhatsApp: 0320-9306672</a>
-      </div>
     </div>
   </div>
 
@@ -1066,7 +1047,10 @@
       if (pushHistory && window.location.hash !== nextHash) {
         window.history.pushState({ route: target, params }, '', nextHash);
       }
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      document.body.classList.toggle('is-home-route', target === 'home');
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
       renderApp();
     }
 
@@ -3191,174 +3175,225 @@
       }
       const progressPct = current < 0 ? 0 : Math.round(((current + 1) / steps.length) * 100);
       const iconSvg = (markup) => markup.replace('<svg ', '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ');
-      return `
-        <div class="view-enter hy-track-page max-w-[920px] mx-auto px-4 md:px-8 py-6 md:py-12 space-y-6">
-          <section class="text-center space-y-2 max-w-xl mx-auto">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fff1f2] border border-[#E10210]/15 text-[10px] md:text-xs font-extrabold uppercase tracking-[.16em] text-[#E10210]">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#E10210] animate-pulse"></span> Live Order Tracking
-            </span>
-            <h1 class="text-2xl md:text-4xl font-black tracking-tight text-[#09001F]">Track Your Order</h1>
-            <p class="text-xs md:text-sm text-zinc-500">Enter your Order ID below for real-time shipment status &amp; delivery progress.</p>
-          </section>
 
-          <form onsubmit="lookupOrderTracking(event)" class="hy-track-search max-w-xl mx-auto flex flex-col sm:flex-row gap-2.5">
-            <input id="track-id-input" type="text" required value="${escapeHtml(q)}" placeholder="e.g. HY-1024" class="min-w-0 flex-1 border-2 border-zinc-200 bg-white rounded-2xl px-4 py-3.5 text-sm font-extrabold uppercase tracking-wider text-[#09001F] focus:outline-none focus:border-[#E10210] transition" />
-            <button id="track-submit-btn" type="submit" class="px-7 py-3.5 rounded-2xl bg-[#E10210] hover:bg-[#09001F] text-white text-xs md:text-sm font-extrabold shrink-0 shadow-sm transition">Track Now</button>
-          </form>
+      const trackingResultHtml = ord ? `
+        <section class="rounded-3xl border border-zinc-200/90 bg-white shadow-[0_12px_34px_rgba(9,0,31,.07)] overflow-hidden mt-8">
+          <div class="bg-[#09001F] text-white p-5 md:p-7 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p class="text-[10px] uppercase tracking-[.18em] text-zinc-400 font-bold">Order Reference</p>
+                <h2 class="text-xl md:text-2xl font-black tracking-tight mt-0.5">#${escapeHtml(ord.id)}</h2>
+                <p class="text-[11px] text-zinc-300 mt-1">Placed on ${escapeHtml(ord.date || 'Recently')}</p>
+              </div>
+              <div class="text-left sm:text-right">
+                <p class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Live Status</p>
+                <span class="inline-flex items-center gap-1.5 mt-1 rounded-full px-3.5 py-1 text-xs font-extrabold ${current === -1 ? 'bg-zinc-600' : 'bg-[#E10210]'} text-white">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  ${escapeHtml(ord.status)}
+                </span>
+              </div>
+            </div>
+            ${current >= 0 ? `
+              <div class="space-y-1.5 pt-1">
+                <div class="flex items-center justify-between text-[11px] font-bold text-zinc-300">
+                  <span>Step ${current + 1} of ${steps.length} &bull; ${escapeHtml(steps[current].title)}</span>
+                  <span>${progressPct}% Complete</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
+                  <div class="h-full rounded-full bg-[#E10210] transition-all duration-500" style="width:${progressPct}%"></div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
 
-          ${ord ? `
-            <section class="rounded-3xl border border-zinc-200/90 bg-white shadow-[0_12px_34px_rgba(9,0,31,.07)] overflow-hidden">
-              <!-- Top Dark Header -->
-              <div class="bg-[#09001F] text-white p-5 md:p-7 space-y-4">
-                <div class="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <p class="text-[10px] uppercase tracking-[.18em] text-zinc-400 font-bold">Order Reference</p>
-                    <h2 class="text-xl md:text-2xl font-black tracking-tight mt-0.5">#${escapeHtml(ord.id)}</h2>
-                    <p class="text-[11px] text-zinc-300 mt-1">Placed on ${escapeHtml(ord.date || 'Recently')}</p>
+          <div class="p-5 md:p-7 space-y-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-3.5">
+              ${[
+                ['Customer', ord.customerName || 'Valued Customer'],
+                ['Order Total', formatRs(ord.total)],
+                ['Payment', ord.payment || 'Cash on Delivery'],
+                ['Courier Service', ord.courier || 'Standard Express']
+              ].map(([label, value]) => `
+                <div class="rounded-2xl bg-zinc-50 border border-zinc-200/70 p-3.5 min-w-0">
+                  <p class="text-[10px] uppercase tracking-wider text-zinc-400 font-extrabold">${label}</p>
+                  <p class="text-xs md:text-sm font-extrabold text-[#09001F] mt-1 break-words">${escapeHtml(String(value))}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
+              <div class="md:col-span-7 rounded-2xl border border-zinc-200/80 bg-zinc-50/40 p-4 md:p-6">
+                <div class="flex items-center justify-between mb-5">
+                  <h3 class="text-base md:text-lg font-black text-[#09001F]">Shipment Progress</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white border border-zinc-200 text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">4 Stages</span>
+                </div>
+                ${current === -1 ? `
+                  <div class="rounded-xl bg-zinc-100 p-4 text-xs md:text-sm font-bold text-zinc-700">This order has been cancelled. Contact support on WhatsApp for assistance.</div>
+                ` : `
+                  <div class="hy-track-timeline">
+                    ${steps.map((step, idx) => {
+                      const done = idx <= current;
+                      const active = idx === current;
+                      return `
+                        <div class="hy-track-step ${done ? 'is-done' : ''} ${active ? 'is-current' : ''}">
+                          <div class="hy-track-rail">
+                            ${idx < steps.length - 1 ? `<span class="hy-track-line ${idx < current ? 'is-done' : ''}"></span>` : ''}
+                            <span class="hy-track-icon">
+                              ${done && !active
+                                ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>'
+                                : iconSvg(step.icon)}
+                            </span>
+                          </div>
+                          <div class="pt-0.5 ${idx < steps.length - 1 ? 'pb-6' : 'pb-1'}">
+                            <div class="flex items-center gap-2 flex-wrap">
+                              <p class="font-extrabold text-sm ${done ? 'text-[#09001F]' : 'text-zinc-400'}">${step.title}</p>
+                              ${active ? '<span class="px-2 py-0.5 rounded-full bg-[#fff1f2] text-[#E10210] text-[10px] font-extrabold uppercase tracking-wide">Current</span>' : ''}
+                              ${done && !active ? '<span class="text-[10px] font-bold text-emerald-600">Completed</span>' : ''}
+                            </div>
+                            <p class="text-xs mt-1 leading-relaxed ${done ? 'text-zinc-600' : 'text-zinc-400'}">${step.desc}</p>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
                   </div>
-                  <div class="text-left sm:text-right">
-                    <p class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Live Status</p>
-                    <span class="inline-flex items-center gap-1.5 mt-1 rounded-full px-3.5 py-1 text-xs font-extrabold ${current === -1 ? 'bg-zinc-600' : 'bg-[#E10210]'} text-white">
-                      <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-                      ${escapeHtml(ord.status)}
-                    </span>
+                `}
+              </div>
+
+              <aside class="md:col-span-5 space-y-4">
+                <div class="rounded-2xl border border-zinc-200 bg-white p-4 md:p-5 space-y-3">
+                  <h3 class="font-black text-sm text-[#09001F] border-b border-zinc-100 pb-2.5">Delivery Details</h3>
+                  <div class="space-y-2.5 text-xs">
+                    <div>
+                      <p class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Destination Address</p>
+                      <p class="text-[#09001F] font-semibold mt-0.5 leading-relaxed">${escapeHtml(ord.address || ord.city || 'Not provided')}</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                      <div>
+                        <p class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Total Items</p>
+                        <p class="text-[#09001F] font-extrabold mt-0.5">${Number(ord.itemsCount || 1)} Item(s)</p>
+                      </div>
+                      <div>
+                        <p class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Payment Status</p>
+                        <p class="text-[#09001F] font-extrabold mt-0.5">${escapeHtml(ord.paymentStatus || 'Pending')}</p>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                ${current >= 0 ? `
-                  <div class="space-y-1.5 pt-1">
-                    <div class="flex items-center justify-between text-[11px] font-bold text-zinc-300">
-                      <span>Step ${current + 1} of ${steps.length} &bull; ${escapeHtml(steps[current].title)}</span>
-                      <span>${progressPct}% Complete</span>
-                    </div>
-                    <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
-                      <div class="h-full rounded-full bg-[#E10210] transition-all duration-500" style="width:${progressPct}%"></div>
+
+                ${(ord.items && ord.items.length) ? `
+                  <div class="rounded-2xl border border-zinc-200 bg-white p-4 md:p-5">
+                    <h3 class="font-black text-sm text-[#09001F] border-b border-zinc-100 pb-2.5 mb-3">Ordered Items</h3>
+                    <div class="space-y-2.5">
+                      ${ord.items.map(it => `
+                        <div class="flex items-start justify-between gap-3 text-xs">
+                          <span class="font-semibold text-[#09001F] leading-snug">${escapeHtml(it.ProductTitle || it.title || 'Gift Item')}</span>
+                          <span class="px-2 py-0.5 rounded-md bg-zinc-100 font-extrabold text-[#09001F] shrink-0">&times;${Number(it.Quantity || it.qty || 1)}</span>
+                        </div>
+                      `).join('')}
                     </div>
                   </div>
                 ` : ''}
-              </div>
 
-              <div class="p-5 md:p-7 space-y-6">
-                <!-- Key Info Summary Pills -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-3.5">
-                  ${[
-                    ['Customer', ord.customerName || 'Valued Customer'],
-                    ['Order Total', formatRs(ord.total)],
-                    ['Payment', ord.payment || 'Cash on Delivery'],
-                    ['Courier Service', ord.courier || 'Standard Express']
-                  ].map(([label, value]) => `
-                    <div class="rounded-2xl bg-zinc-50 border border-zinc-200/70 p-3.5 min-w-0">
-                      <p class="text-[10px] uppercase tracking-wider text-zinc-400 font-extrabold">${label}</p>
-                      <p class="text-xs md:text-sm font-extrabold text-[#09001F] mt-1 break-words">${escapeHtml(String(value))}</p>
-                    </div>
-                  `).join('')}
+                <div class="flex flex-col gap-2">
+                  <button type="button" onclick="navigator.clipboard?.writeText('Order #${escapeHtml(ord.id)} — Status: ${escapeHtml(ord.status)}'); showToast('Tracking details copied!');" class="w-full rounded-xl bg-[#09001F] hover:bg-[#E10210] text-white px-4 py-3 text-xs font-extrabold transition">
+                    Copy Tracking Summary
+                  </button>
+                  ${ord.trackingLink ? `
+                    <a href="${escapeHtml(ord.trackingLink)}" target="_blank" rel="noopener" class="w-full text-center rounded-xl bg-[#E10210] hover:brightness-95 text-white px-4 py-3 text-xs font-extrabold transition">
+                      Track on Courier Website &rarr;
+                    </a>
+                  ` : ''}
                 </div>
-
-                <!-- 4-Step Vertical Timeline + Shipment Card -->
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
-                  <div class="md:col-span-7 rounded-2xl border border-zinc-200/80 bg-zinc-50/40 p-4 md:p-6">
-                    <div class="flex items-center justify-between mb-5">
-                      <h3 class="text-base md:text-lg font-black text-[#09001F]">Shipment Progress</h3>
-                      <span class="px-2.5 py-0.5 rounded-full bg-white border border-zinc-200 text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">4 Stages</span>
-                    </div>
-                    ${current === -1 ? `
-                      <div class="rounded-xl bg-zinc-100 p-4 text-xs md:text-sm font-bold text-zinc-700">This order has been cancelled. Contact support on WhatsApp for assistance.</div>
-                    ` : `
-                      <div class="hy-track-timeline">
-                        ${steps.map((step, idx) => {
-                          const done = idx <= current;
-                          const active = idx === current;
-                          return `
-                            <div class="hy-track-step ${done ? 'is-done' : ''} ${active ? 'is-current' : ''}">
-                              <div class="hy-track-rail">
-                                ${idx < steps.length - 1 ? `<span class="hy-track-line ${idx < current ? 'is-done' : ''}"></span>` : ''}
-                                <span class="hy-track-icon">
-                                  ${done && !active
-                                    ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>'
-                                    : iconSvg(step.icon)}
-                                </span>
-                              </div>
-                              <div class="pt-0.5 ${idx < steps.length - 1 ? 'pb-6' : 'pb-1'}">
-                                <div class="flex items-center gap-2 flex-wrap">
-                                  <p class="font-extrabold text-sm ${done ? 'text-[#09001F]' : 'text-zinc-400'}">${step.title}</p>
-                                  ${active ? '<span class="px-2 py-0.5 rounded-full bg-[#fff1f2] text-[#E10210] text-[10px] font-extrabold uppercase tracking-wide">Current</span>' : ''}
-                                  ${done && !active ? '<span class="text-[10px] font-bold text-emerald-600">Completed</span>' : ''}
-                                </div>
-                                <p class="text-xs mt-1 leading-relaxed ${done ? 'text-zinc-600' : 'text-zinc-400'}">${step.desc}</p>
-                              </div>
-                            </div>
-                          `;
-                        }).join('')}
-                      </div>
-                    `}
-                  </div>
-
-                  <aside class="md:col-span-5 space-y-4">
-                    <div class="rounded-2xl border border-zinc-200 bg-white p-4 md:p-5 space-y-3">
-                      <h3 class="font-black text-sm text-[#09001F] border-b border-zinc-100 pb-2.5">Delivery Details</h3>
-                      <div class="space-y-2.5 text-xs">
-                        <div>
-                          <p class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Destination Address</p>
-                          <p class="text-[#09001F] font-semibold mt-0.5 leading-relaxed">${escapeHtml(ord.address || ord.city || 'Not provided')}</p>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2 pt-1">
-                          <div>
-                            <p class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Total Items</p>
-                            <p class="text-[#09001F] font-extrabold mt-0.5">${Number(ord.itemsCount || 1)} Item(s)</p>
-                          </div>
-                          <div>
-                            <p class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Payment Status</p>
-                            <p class="text-[#09001F] font-extrabold mt-0.5">${escapeHtml(ord.paymentStatus || 'Pending')}</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    ${(ord.items && ord.items.length) ? `
-                      <div class="rounded-2xl border border-zinc-200 bg-white p-4 md:p-5">
-                        <h3 class="font-black text-sm text-[#09001F] border-b border-zinc-100 pb-2.5 mb-3">Ordered Items</h3>
-                        <div class="space-y-2.5">
-                          ${ord.items.map(it => `
-                            <div class="flex items-start justify-between gap-3 text-xs">
-                              <span class="font-semibold text-[#09001F] leading-snug">${escapeHtml(it.ProductTitle || it.title || 'Gift Item')}</span>
-                              <span class="px-2 py-0.5 rounded-md bg-zinc-100 font-extrabold text-[#09001F] shrink-0">&times;${Number(it.Quantity || it.qty || 1)}</span>
-                            </div>
-                          `).join('')}
-                        </div>
-                      </div>
-                    ` : ''}
-
-                    <div class="flex flex-col gap-2">
-                      <button type="button" onclick="navigator.clipboard?.writeText('Order #${escapeHtml(ord.id)} — Status: ${escapeHtml(ord.status)}'); showToast('Tracking details copied!');" class="w-full rounded-xl bg-[#09001F] hover:bg-[#E10210] text-white px-4 py-3 text-xs font-extrabold transition">
-                        Copy Tracking Summary
-                      </button>
-                      ${ord.trackingLink ? `
-                        <a href="${escapeHtml(ord.trackingLink)}" target="_blank" rel="noopener" class="w-full text-center rounded-xl bg-[#E10210] hover:brightness-95 text-white px-4 py-3 text-xs font-extrabold transition">
-                          Track on Courier Website &rarr;
-                        </a>
-                      ` : ''}
-                    </div>
-                  </aside>
-                </div>
-              </div>
-            </section>
-          ` : `
-            <div class="max-w-xl mx-auto rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 p-7 text-center space-y-2">
-              <div class="mx-auto w-12 h-12 rounded-full bg-white border border-zinc-200 flex items-center justify-center text-[#E10210] shadow-xs">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
-              </div>
-              <p class="text-sm font-extrabold text-[#09001F]">Ready to track your parcel</p>
-              <p class="text-xs text-zinc-500">Enter your HY STORE order ID above to view live status across Confirmed, Packed, In Transit &amp; Delivered.</p>
+              </aside>
             </div>
-          `}
+          </div>
+        </section>
+      ` : '';
+
+      return `
+        <div class="view-enter hy-track-page max-w-[1180px] mx-auto px-4 md:px-8 py-6 md:py-12">
+          <!-- MOBILE LAYOUT (UNCHANGED) -->
+          <div class="md:hidden space-y-6">
+            <section class="text-center space-y-2 max-w-xl mx-auto">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fff1f2] border border-[#E10210]/15 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#E10210]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#E10210] animate-pulse"></span> Live Order Tracking
+              </span>
+              <h1 class="text-2xl font-black tracking-tight text-[#09001F]">Track Your Order</h1>
+              <p class="text-xs text-zinc-500">Enter your Order ID below for real-time shipment status &amp; delivery progress.</p>
+            </section>
+
+            <form onsubmit="lookupOrderTracking(event, 'track-id-input-mob', 'track-submit-btn-mob')" class="hy-track-search max-w-xl mx-auto flex flex-col gap-2.5">
+              <input id="track-id-input-mob" type="text" required value="${escapeHtml(q)}" placeholder="e.g. HY-1024" class="min-w-0 flex-1 border-2 border-zinc-200 bg-white rounded-2xl px-4 py-3.5 text-sm font-extrabold uppercase tracking-wider text-[#09001F] focus:outline-none focus:border-[#E10210] transition" />
+              <button id="track-submit-btn-mob" type="submit" class="px-7 py-3.5 rounded-2xl bg-[#E10210] hover:bg-[#09001F] text-white text-xs font-extrabold shrink-0 shadow-sm transition">Track Now</button>
+            </form>
+
+            ${ord ? trackingResultHtml : `
+              <div class="max-w-xl mx-auto rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 p-7 text-center space-y-2">
+                <div class="mx-auto w-12 h-12 rounded-full bg-white border border-zinc-200 flex items-center justify-center text-[#E10210] shadow-xs">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+                </div>
+                <p class="text-sm font-extrabold text-[#09001F]">Ready to track your parcel</p>
+                <p class="text-xs text-zinc-500">Enter your HY STORE order ID above to view live status across Confirmed, Packed, In Transit &amp; Delivered.</p>
+              </div>
+            `}
+          </div>
+
+          <!-- DESKTOP LAYOUT (MINIMALIST TWO-COLUMN CARD WITH track.png ON RIGHT) -->
+          <div class="hidden md:block">
+            <div class="grid grid-cols-12 gap-7 items-stretch">
+              <!-- Left Column: Info Card + Order ID Form Card -->
+              <div class="col-span-5 flex flex-col gap-5 justify-center">
+                <div class="rounded-2xl border border-[#E10210]/15 bg-[#fff1f2]/65 px-6 py-5">
+                  <h2 class="text-xl font-extrabold tracking-tight text-[#09001F]">Where to find your order number</h2>
+                  <p class="text-sm text-zinc-600 mt-1.5">Use the order number from your confirmation message.</p>
+                </div>
+
+                <form onsubmit="lookupOrderTracking(event, 'track-id-input', 'track-submit-btn')" class="rounded-2xl border border-zinc-200 bg-white p-6 shadow-[0_6px_24px_rgba(9,0,31,0.04)] space-y-4">
+                  <div class="space-y-2">
+                    <label for="track-id-input" class="block text-xs font-extrabold text-[#09001F]">Order ID / Tracking number</label>
+                    <input
+                      id="track-id-input"
+                      type="text"
+                      required
+                      value="${escapeHtml(q)}"
+                      placeholder="HY-... or ORD-..."
+                      class="w-full h-12 rounded-xl border border-zinc-300 bg-white px-4 text-sm font-semibold uppercase tracking-wide text-[#09001F] placeholder-zinc-400 focus:outline-none focus:border-[#E10210] focus:ring-2 focus:ring-[#E10210]/15 transition"
+                    />
+                  </div>
+                  <button
+                    id="track-submit-btn"
+                    type="submit"
+                    class="inline-flex items-center justify-center rounded-xl bg-[#E10210] hover:bg-[#09001F] text-white text-sm font-extrabold px-6 py-3 shadow-xs transition cursor-pointer"
+                  >
+                    Track order
+                  </button>
+                </form>
+              </div>
+
+              <!-- Right Column: Visual Card with GitHub track.png -->
+              <div class="col-span-7">
+                <div class="h-full min-h-[340px] rounded-2xl border border-zinc-200/90 bg-[#fff8f8] flex items-center justify-center p-6 overflow-hidden">
+                  <img
+                    src="track.png"
+                    alt="Track your HY STORE order"
+                    class="max-h-[300px] w-auto object-contain select-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            ${trackingResultHtml}
+          </div>
         </div>
       `;
     }
 
-    async function lookupOrderTracking(e) {
+    async function lookupOrderTracking(e, inputId = 'track-id-input', btnId = 'track-submit-btn') {
       e.preventDefault();
-      const id = (document.getElementById('track-id-input')?.value || '').trim().toUpperCase().replace(/^#/, '');
+      const id = (document.getElementById(inputId)?.value || '').trim().toUpperCase().replace(/^#/, '');
       if (!id) return;
-      const btn = document.getElementById('track-submit-btn');
+      const btn = document.getElementById(btnId);
+      const origLabel = btn ? btn.textContent : 'Track order';
       if (btn) { btn.disabled = true; btn.textContent = 'Checking...'; }
       try {
         let order = await fetchOrderFromGoogleSheets(id);
@@ -3379,7 +3414,7 @@
       } catch (err) {
         showToast(err.message || 'Unable to verify order right now.', { variant: 'error' });
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = 'Track Now'; }
+        if (btn) { btn.disabled = false; btn.textContent = origLabel; }
       }
     }
 
@@ -4175,7 +4210,11 @@
       renderViewport();
     }
 
+    if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+    window.addEventListener('load', () => window.scrollTo(0, 0));
+
     document.addEventListener('DOMContentLoaded', () => {
+      window.scrollTo(0, 0);
       // Purge any legacy demo state if present
       try { localStorage.removeItem('hy_gifts_v3_state'); } catch (e) {}
       const parsed = parseHash(window.location.hash);
