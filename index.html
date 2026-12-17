@@ -441,6 +441,28 @@
 }
 
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style id="hy-giftree-inspired-theme">
+    :root { --hy-gift-red:#EE4B4B; --hy-gift-red-dark:#DC3B3B; --hy-gift-forest:#16453E; --hy-gift-muted:#62656B; --hy-gift-bg:#F5F5F5; }
+    body { font-family:'Plus Jakarta Sans',Montserrat,Arial,sans-serif; color:#22252A; background:#fff; }
+    #app-header { background:#fff; box-shadow:0 2px 16px rgba(22,69,62,.08); }
+    [class*="bg-[#E10210]"] { background-color:var(--hy-gift-red)!important; }
+    [class*="hover:bg-[#E10210]"]:hover { background-color:var(--hy-gift-red-dark)!important; }
+    [class*="text-[#E10210]"] { color:var(--hy-gift-red)!important; }
+    [class*="border-[#E10210]"] { border-color:var(--hy-gift-red)!important; }
+    [class*="bg-[#09001F]"] { background-color:var(--hy-gift-forest)!important; }
+    [class*="hover:bg-[#09001F]"]:hover { background-color:#103A34!important; }
+    [class*="text-[#09001F]"] { color:var(--hy-gift-forest)!important; }
+    [class*="border-[#09001F]"] { border-color:var(--hy-gift-forest)!important; }
+    .hy-brand-name { font-family:Montserrat,'Plus Jakarta Sans',sans-serif; letter-spacing:.015em; }
+    .hy-floating-wa { background:var(--hy-gift-forest)!important; }
+    .hy-floating-add,.hy-floating-review { border-radius:999px; }
+    #hy-hero-banner-stage { background:var(--hy-gift-bg); }
+    @media (max-width:640px) { #hy-mobile-store-banner { background:#fff; } }
+  </style>
+
 </head>
 <body class="bg-white text-[#09001F] min-h-screen flex flex-col">
 
@@ -938,6 +960,45 @@
         console.warn('Store sections could not be loaded:', err);
       } finally {
         if (state.route === 'home' || state.route === 'menu') renderViewport();
+      }
+    }
+
+    async function loadStoreSettingsFromGoogleSheets() {
+      try {
+        const res = await fetch(HY_GIFTS_API_URL + '?action=getSettings&ts=' + Date.now(), { method: 'GET', cache: 'no-store' });
+        if (!res.ok) throw new Error('Could not load store settings.');
+        const payload = await res.json();
+        if (payload?.ok !== true || !Array.isArray(payload.settings)) return;
+        const settings = Object.fromEntries(payload.settings.map(row => [
+          String(row.SettingKey || row.Key || '').trim(),
+          String(row.SettingValue ?? row.Value ?? '').trim()
+        ]).filter(([key]) => key));
+        state.storeSettings = {
+          ...state.storeSettings,
+          heroHeadline: settings.HeroHeadline || state.storeSettings.heroHeadline,
+          heroSubtext: settings.HeroSubtext || state.storeSettings.heroSubtext,
+          whatsappNumber: settings.WhatsAppNumber || state.storeSettings.whatsappNumber,
+          supportEmail: settings.SupportEmail || state.storeSettings.supportEmail,
+          punjabShipping: Number(settings.PunjabShipping || state.storeSettings.punjabShipping),
+          otherShipping: Number(settings.OtherShipping || state.storeSettings.otherShipping),
+          freeShippingThreshold: Number(settings.FreeShippingThreshold || state.storeSettings.freeShippingThreshold)
+        };
+        HERO_BANNERS.forEach((banner, index) => {
+          const path = settings['DesktopBanner' + (index + 1)];
+          if (path && /^(https:\/\/|\/|[a-z0-9._-]+\/)/i.test(path)) banner.desktop = path;
+        });
+        if (settings.MobileBanner && /^(https:\/\/|\/|[a-z0-9._-]+\/)/i.test(settings.MobileBanner)) {
+          HY_MOBILE_BANNER = settings.MobileBanner;
+        }
+        const mobileBanner = document.getElementById('hy-mobile-store-banner');
+        if (mobileBanner) mobileBanner.src = HY_MOBILE_BANNER;
+        const waDigits = String(state.storeSettings.whatsappNumber || '').replace(/\D/g, '');
+        if (waDigits) document.querySelectorAll('.hy-floating-wa').forEach(link => { link.href = 'https://wa.me/' + (waDigits.startsWith('0') ? '92' + waDigits.slice(1) : waDigits); });
+        const title = settings.StoreName || 'HY STORE';
+        document.title = title + ' | Customized Gifts & Luxury Hampers';
+        if (state.route === 'home') renderViewport();
+      } catch (err) {
+        console.warn('Store settings could not be loaded:', err);
       }
     }
 
@@ -1511,6 +1572,7 @@
         sub: 'Custom names, photos & luxury gift packaging ready for every special occasion.'
       }
     ];
+    let HY_MOBILE_BANNER = 'bannerdek.png';
 
     function renderHomeBannerSlide(idx) {
       const b = HERO_BANNERS[idx % HERO_BANNERS.length];
@@ -1752,7 +1814,7 @@
           <section class="w-full pt-0">
             <!-- MOBILE ONLY STATIC BANNER (CLEAN FULL IMAGE WITHOUT OVERLAY TEXT) -->
             <div onclick="navigateTo('products')" class="md:hidden relative w-full overflow-hidden bg-white cursor-pointer">
-              <img src="bannerdek.png" alt="HY STORE OFFICIAL Mobile Banner" class="w-full h-auto object-contain block select-none" />
+              <img id="hy-mobile-store-banner" src="${escapeHtml(HY_MOBILE_BANNER)}" alt="HY STORE Mobile Banner" class="w-full h-auto object-contain block select-none" />
             </div>
 
             <!-- DESKTOP ONLY SMOOTH SLIDING BANNER (Zero Jerk / Locked Container) -->
@@ -4516,6 +4578,7 @@
       }
       loadAllReviewsFromGoogleSheets();
       loadStoreTaxonomyFromGoogleSheets();
+      loadStoreSettingsFromGoogleSheets();
       if (state.user && state.user.isLoggedIn && state.user.email) {
         refreshAccountOrdersLive();
       }
