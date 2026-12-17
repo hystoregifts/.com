@@ -14,7 +14,9 @@ Tabs created: **Products**, **Categories**, **Home**, **Help**, **Orders**, and 
 
 ## Connect the storefront
 
-The deployed web-app URL is needed before the HTML can fetch this specific spreadsheet. Send that URL and the spreadsheet link so the storefront can be connected and its existing menu/demo content can be replaced safely.
+After deployment, open `index.html` and replace `PASTE_DEPLOYED_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE` in `SHEETS_API_URL` with the deployed URL ending in `/exec`. Save and publish the site. The storefront fetches Products, Categories, Home, and Help as JSON. Product and category pages and Help FAQs update from these tabs.
+
+The five drawer buttons are HOME, PRODUCT, CATEGORIES, TRACK, and HELP. TRACK currently shows the tracking lookup page; real tracking updates need an order/shipping service. Home promo copy and order processing are not yet connected to the sheet/backend.
 
 ## Important
 
