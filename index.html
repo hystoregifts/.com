@@ -184,34 +184,11 @@
       </button>
     </div>
     <nav class="flex-1 overflow-y-auto divide-y divide-gray-100 text-sm font-medium">
-      <button onclick="navigateTo('home'); toggleDrawer(false);" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed">
-        <span>Home</span>
-        <i data-lucide="home" class="w-4 h-4 text-gray-400"></i>
-      </button>
-      <button onclick="openCatalog('All', 'Best Sellers'); toggleDrawer(false);" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed">
-        <span class="font-semibold text-brandRed">Best Sellers</span>
-        <i data-lucide="chevron-right" class="w-4 h-4 text-brandRed"></i>
-      </button>
-      <button onclick="openCatalog('Magic Frames', 'Magic Photo Frames'); toggleDrawer(false);" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed">
-        <span>Magic Photo Frames &amp; LED Lamps</span>
-        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
-      </button>
-      <button onclick="openCatalog('Gift Hampers', 'Luxury Gift Hampers'); toggleDrawer(false);" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed">
-        <span>Chocolate &amp; Perfume Hampers</span>
-        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
-      </button>
-      <button onclick="openCatalog('Keepsakes', 'Engraved Keepsakes'); toggleDrawer(false);" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed">
-        <span>Engraved Wooden Boxes &amp; Mugs</span>
-        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
-      </button>
-      <button onclick="openCatalog('Corporate', 'Corporate & Business Gifts'); toggleDrawer(false);" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed">
-        <span>Business &amp; Corporate Gifting</span>
-        <i data-lucide="briefcase" class="w-4 h-4 text-gray-400"></i>
-      </button>
-      <button onclick="navigateTo('account'); toggleDrawer(false);" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed">
-        <span>My Account &amp; Orders</span>
-        <i data-lucide="user" class="w-4 h-4 text-gray-400"></i>
-      </button>
+      <button onclick="navigateTo('home'); toggleDrawer(false)" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed"><span>HOME</span><i data-lucide="home" class="w-4 h-4 text-gray-400"></i></button>
+      <button onclick="openCatalog('All','Products'); toggleDrawer(false)" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed"><span>PRODUCT</span><i data-lucide="package" class="w-4 h-4 text-gray-400"></i></button>
+      <button onclick="navigateTo('categories'); toggleDrawer(false)" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed"><span>CATEGORIES</span><i data-lucide="grid-2x2" class="w-4 h-4 text-gray-400"></i></button>
+      <button onclick="navigateTo('track'); toggleDrawer(false)" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed"><span>TRACK</span><i data-lucide="map-pin" class="w-4 h-4 text-gray-400"></i></button>
+      <button onclick="navigateTo('help'); toggleDrawer(false)" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed"><span>HELP</span><i data-lucide="circle-help" class="w-4 h-4 text-gray-400"></i></button>
     </nav>
     <div class="p-4 bg-brandGrayBg border-t border-gray-200 text-xs text-brandMuted">
       <p class="font-semibold text-brandSlate mb-1">Need Custom Bulk Orders?</p>
@@ -547,6 +524,27 @@
     <!-- =======================================================
          VIEW 2: CATALOG / COLLECTION VIEW (Matching Screenshot 2)
     ======================================================== -->
+    <section id="view-categories" class="view-section hidden">
+      <div class="max-w-6xl mx-auto px-4 py-10">
+        <p class="text-xs uppercase tracking-widest text-brandMuted">Browse</p><h1 class="font-display font-bold text-2xl mb-6">Categories</h1>
+        <div id="categories-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+    <section id="view-track" class="view-section hidden">
+      <div class="max-w-xl mx-auto px-4 py-12">
+        <h1 class="font-display font-bold text-2xl mb-3">Track your order</h1>
+        <p class="text-sm text-brandMuted mb-5">Enter the tracking number shared by the store to request an update.</p>
+        <form onsubmit="lookupOrder(event)" class="flex gap-2"><input id="tracking-number" required placeholder="Tracking number" class="flex-1 border border-gray-300 rounded px-3 py-2 text-sm"><button class="bg-brandRed text-white px-5 py-2 rounded font-bold text-sm">Check</button></form>
+        <p id="tracking-result" class="mt-4 text-sm text-brandMuted" aria-live="polite"></p>
+      </div>
+    </section>
+    <section id="view-help" class="view-section hidden">
+      <div class="max-w-3xl mx-auto px-4 py-10">
+        <h1 class="font-display font-bold text-2xl mb-6">Help</h1>
+        <div id="help-list" class="divide-y divide-gray-200 border-y border-gray-200"></div>
+        <p class="text-sm text-brandMuted mt-6">Need more help? Contact the store using the phone or WhatsApp details in the Settings sheet.</p>
+      </div>
+    </section>
     <section id="view-catalog" class="view-section hidden">
       <!-- Breadcrumb -->
       <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 text-xs text-brandMuted flex items-center gap-1.5">
@@ -1244,168 +1242,15 @@
   ========================================================== -->
   <script>
     // Curated HY STORE Product Catalog matching the exact GiftTree card visual badges & pricing
-    const PRODUCTS = [
-      {
-        id: 'hy-1',
-        title: 'LED Magic Mirror Photo Frame',
-        category: 'Magic Frames',
-        badgeOff: 'Rs. 500 OFF!',
-        ribbon: 'BEST SELLER',
-        customerFavorite: false,
-        rating: 4.9,
-        reviewCount: 28,
-        oldPrice: 2999,
-        price: 2499,
-        image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80',
-        whatsInside: [
-          '2-in-1 HD Mirror & Glowing LED Photo Frame',
-          'High-resolution UV-printed custom photo insert',
-          'USB & Battery dual power cable included',
-          'Complimentary HY STORE printed greeting card'
-        ],
-        description: 'Transforms from a sleek vanity mirror into a warm glowing custom photo frame at the touch of a button. Our #1 bestseller for birthdays and anniversaries.'
-      },
-      {
-        id: 'hy-2',
-        title: 'Royal Chocolate & Perfume Luxury Hamper',
-        category: 'Gift Hampers',
-        badgeOff: 'Rs. 700 OFF!',
-        ribbon: null,
-        customerFavorite: true,
-        rating: 5.0,
-        reviewCount: 42,
-        oldPrice: 5499,
-        price: 4799,
-        image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80',
-        whatsInside: [
-          '100ml Signature Oud & Amber Eau de Parfum',
-          'Assorted Ferrero Rocher & Belgian Dark Truffles',
-          'Handcrafted rigid magnetic gift box with satin bow',
-          'Personalized gold-foiled message card'
-        ],
-        description: 'An unforgettable luxury hamper curated with imported gourmet chocolates and a long-lasting signature fragrance, presented in our signature satin-tied box.'
-      },
-      {
-        id: 'hy-3',
-        title: 'Custom Acrylic Spotify Song & Photo Plaque',
-        category: 'Magic Frames',
-        badgeOff: 'Rs. 400 OFF!',
-        ribbon: null,
-        customerFavorite: false,
-        rating: 4.8,
-        reviewCount: 19,
-        oldPrice: 2199,
-        price: 1799,
-        image: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=700&q=80',
-        whatsInside: [
-          'Crystal-clear 5mm cast acrylic plaque with warm wooden LED base',
-          'Scannable Spotify code for your special song',
-          'High-definition photo & custom date engraving',
-          'Gift-ready kraft presentation box'
-        ],
-        description: 'Immortalize your favorite song and photo together on a glowing wooden-base acrylic plaque. Scan the code in Spotify to play your song instantly.'
-      },
-      {
-        id: 'hy-4',
-        title: 'Grand Gourmet Celebration Gift Basket',
-        category: 'Gift Hampers',
-        badgeOff: 'Rs. 800 OFF!',
-        ribbon: 'BEST SELLER',
-        customerFavorite: false,
-        rating: 4.9,
-        reviewCount: 34,
-        oldPrice: 6799,
-        price: 5999,
-        image: 'https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=700&q=80',
-        whatsInside: [
-          'Woven keepsake basket tied with coral-red satin ribbon',
-          'Roasted California almonds, cashews & gourmet popcorn',
-          'Swiss milk chocolate bars & artisanal cookies',
-          'Personalized message card & keepsake tag'
-        ],
-        description: 'Overflowing with sweet and savory gourmet treats, this grand wicker basket makes a dramatic centerpiece for weddings, Eid, and family celebrations.'
-      },
-      {
-        id: 'hy-5',
-        title: 'Engraved Walnut Keepsake Memory Box',
-        category: 'Keepsakes',
-        badgeOff: 'Rs. 500 OFF!',
-        ribbon: null,
-        customerFavorite: true,
-        rating: 4.9,
-        reviewCount: 16,
-        oldPrice: 3699,
-        price: 3199,
-        image: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=700&q=80',
-        whatsInside: [
-          'Solid seasoned walnut wood box with brass clasp',
-          'Deep laser-engraved names & date on lid',
-          'Includes 10 Polaroid-style mini photo prints inside',
-          'Velvet inner lining & gift card'
-        ],
-        description: 'A timeless wooden treasure chest custom-engraved with names and dates to store letters, jewelry, and cherished Polaroid memories.'
-      },
-      {
-        id: 'hy-6',
-        title: 'Executive Leather & Pen Corporate Gift Set',
-        category: 'Corporate',
-        badgeOff: 'Rs. 600 OFF!',
-        ribbon: 'BEST SELLER',
-        customerFavorite: false,
-        rating: 4.8,
-        reviewCount: 23,
-        oldPrice: 4199,
-        price: 3599,
-        image: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=700&q=80',
-        whatsInside: [
-          'Engraved matte-black metal rollerball pen',
-          'Personalized vegan leather notebook & cardholder',
-          'Insulated stainless steel temperature flask',
-          'Foam-fitted executive presentation box'
-        ],
-        description: 'Designed for executives, clients, and team appreciation. Each item is custom-engraved with the recipient’s name or company logo.'
-      },
-      {
-        id: 'hy-7',
-        title: '3D Crystal Moon & Couple Photo Lamp',
-        category: 'Magic Frames',
-        badgeOff: 'Rs. 450 OFF!',
-        ribbon: null,
-        customerFavorite: true,
-        rating: 4.9,
-        reviewCount: 31,
-        oldPrice: 2849,
-        price: 2399,
-        image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=80',
-        whatsInside: [
-          '3D textured moon lamp with custom photo & text print',
-          '16-color remote control & touch brightness sensor',
-          'Solid wooden stand & rechargeable USB cable',
-          'Complimentary greeting card'
-        ],
-        description: 'Bring the magic of the moonlight indoors with your custom portrait and heartfelt message printed directly onto a glowing 3D lunar sphere.'
-      },
-      {
-        id: 'hy-8',
-        title: 'Nikah & Wedding Mubarak Signature Hamper',
-        category: 'Gift Hampers',
-        badgeOff: 'Rs. 900 OFF!',
-        ribbon: null,
-        customerFavorite: true,
-        rating: 5.0,
-        reviewCount: 21,
-        oldPrice: 7399,
-        price: 6499,
-        image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80',
-        whatsInside: [
-          'Custom engraved Nikah Nama pen & couple name frame',
-          'His & Hers luxury fragrance duo',
-          'Premium Medjool stuffed dates & Belgian chocolates',
-          'White & gold bridal keepsake trunk'
-        ],
-        description: 'Thoughtfully assembled for newlyweds and Nikah ceremonies, blending spiritual elegance with personalized keepsakes.'
-      }
+    // Temporary starter products. The Google Sheet replaces these after its Web App URL is set.
+    let PRODUCTS = [
+      {id:'demo-1',title:'Demo LED Photo Frame',category:'Magic Frames',badgeOff:'',ribbon:'',customerFavorite:false,rating:0,reviewCount:0,oldPrice:0,price:0,image:'https://placehold.co/600x600?text=Add+product+image',whatsInside:[],description:'Edit or replace this demo row in the Products sheet.'},
+      {id:'demo-2',title:'Demo Gift Hamper',category:'Gift Hampers',badgeOff:'',ribbon:'',customerFavorite:false,rating:0,reviewCount:0,oldPrice:0,price:0,image:'https://placehold.co/600x600?text=Add+product+image',whatsInside:[],description:'Edit or replace this demo row in the Products sheet.'}
     ];
+    const SHEETS_API_URL = 'PASTE_DEPLOYED_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+    let STORE_CATEGORIES = [];
+    let STORE_HOME = [];
+    let STORE_HELP = [];
 
     // State Management
     let state = {
@@ -1437,15 +1282,7 @@
           helpful: 7
         }
       ],
-      cart: [
-        {
-          productId: 'hy-2',
-          qty: 1,
-          customText: 'Happy Anniversary!',
-          recipientAdded: false,
-          recipientInfo: null
-        }
-      ],
+      cart: [],
       orders: []
     };
 
@@ -1539,6 +1376,8 @@
       if (target) target.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
+      if (viewName === 'categories') renderCategories();
+      if (viewName === 'help') renderHelp();
       if (viewName === 'cart') renderCartView();
       if (viewName === 'account') renderAccountView();
       lucide.createIcons();
@@ -1972,6 +1811,47 @@
       `;
     }
 
+    function lookupOrder(event) {
+      event.preventDefault();
+      document.getElementById('tracking-result').textContent = 'Order tracking needs a store tracking connection. Please contact the store with your tracking number.';
+    }
+
+    function renderCategories() {
+      const box = document.getElementById('categories-grid');
+      if (!box) return;
+      const categories = STORE_CATEGORIES.filter(c => String(c.active ?? 'TRUE').toUpperCase() !== 'FALSE');
+      box.innerHTML = categories.map(c => `<button onclick="openCatalog('${String(c.name).replace(/'/g, "\\'")}','${String(c.name).replace(/'/g, "\\'")}')" class="border border-gray-200 rounded p-5 text-left hover:border-brandRed"><strong class="block font-display">${c.name}</strong><span class="text-xs text-brandMuted">${c.description || ''}</span></button>`).join('') || '<p class="text-sm text-brandMuted">Add categories in the Categories sheet.</p>';
+    }
+
+    function renderHelp() {
+      const box = document.getElementById('help-list');
+      if (!box) return;
+      box.innerHTML = STORE_HELP.map(item => `<details class="py-4"><summary class="font-semibold cursor-pointer">${item.question}</summary><p class="text-sm text-brandMuted mt-2">${item.answer}</p></details>`).join('') || '<p class="py-4 text-sm text-brandMuted">Add questions and answers in the Help sheet.</p>';
+    }
+
+    async function loadStoreSheetData() {
+      if (!SHEETS_API_URL.startsWith('https://script.google.com/')) return;
+      try {
+        const response = await fetch(SHEETS_API_URL);
+        if (!response.ok) throw new Error('Sheet feed unavailable');
+        const data = await response.json();
+        PRODUCTS = (data.products || []).map(row => ({
+          ...row,
+          price: Number(row.price) || 0, oldPrice: Number(row.oldPrice) || 0,
+          rating: Number(row.rating) || 0, reviewCount: Number(row.reviewCount) || 0,
+          customerFavorite: String(row.customerFavorite).toUpperCase() === 'TRUE',
+          ribbon: row.ribbon || null,
+          whatsInside: String(row.whatsInside || '').split(';').map(x => x.trim()).filter(Boolean)
+        }));
+        STORE_CATEGORIES = data.categories || [];
+        STORE_HOME = data.home || [];
+        STORE_HELP = data.help || [];
+        renderHomeGrid(); renderCatalogGrid(); renderCategories(); renderHelp();
+      } catch (error) {
+        console.error('Could not load Google Sheets data', error);
+      }
+    }
+
     // Drawer, Promo, Newsletter, Chat & Toast Helpers
     function toggleDrawer(open) {
       const drawer = document.getElementById('nav-drawer');
@@ -2034,6 +1914,9 @@
     window.addEventListener('DOMContentLoaded', () => {
       renderHomeGrid();
       renderCatalogGrid();
+      renderCategories();
+      renderHelp();
+      loadStoreSheetData();
       updateCartBadge();
       lucide.createIcons();
     });
