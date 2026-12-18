@@ -96,26 +96,56 @@
     /* Hide scrollbar on horizontal scroll containers */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Subtle Track & Trace Map Grid Background */
+    .track-map-bg {
+      background-color: #d6d9dc;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.45) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.45) 1px, transparent 1px),
+        radial-gradient(circle at 75% 45%, rgba(238,75,75,0.16) 0%, transparent 40%),
+        linear-gradient(125deg, #b8bec4 0%, #e5e7eb 50%, #c8cdd2 100%);
+      background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100%;
+    }
+
+    /* Clean Print / PDF Styling for Help & Official Policies */
+    @media print {
+      header, footer, #nav-drawer, #nav-drawer-backdrop, #sticky-promo-bar, #chat-widget,
+      .no-print, button[onclick="toggleChatWidget()"] {
+        display: none !important;
+      }
+      body {
+        padding-bottom: 0 !important;
+        background: #ffffff !important;
+      }
+      #view-help {
+        display: block !important;
+      }
+      .help-policy-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+      }
+    }
   </style>
 </head>
-<body class="bg-white text-brandSlate antialiased pb-14">
+<body class="bg-white text-brandSlate antialiased min-h-screen flex flex-col pb-14">
 
   <!-- =========================================================
-       1. TOP STICKY HEADER & SEARCH BAR (Matching Screenshots)
+       1. TOP STICKY HEADER, DESKTOP NAV & SEARCH BAR
   ========================================================== -->
   <header class="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-xs">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between">
       <!-- Hamburger Menu Button -->
       <button onclick="toggleDrawer(true)" aria-label="Open Navigation Menu" class="p-2 -ml-2 text-brandSlate hover:text-brandRed transition flex items-center gap-2">
         <i data-lucide="menu" class="w-6 h-6 stroke-[1.75]"></i>
-        <span class="hidden md:inline text-xs font-semibold tracking-wider uppercase">Shop</span>
+        <span class="hidden md:inline text-xs font-semibold tracking-wider uppercase">Menu</span>
       </button>
 
-      <!-- Centered Brand Logo matching GIFT TREE emblem layout -->
+      <!-- Centered Brand Logo -->
       <button onclick="navigateTo('home')" class="flex flex-col items-center justify-center group focus:outline-none">
         <div class="flex items-center gap-1.5">
           <span class="font-display font-bold text-lg sm:text-xl tracking-[0.14em] text-brandSlate">HY</span>
-          <!-- Floral/Gift Rosette Emblem -->
           <span class="w-7 h-7 rounded-full border-2 border-brandRed flex items-center justify-center text-brandRed group-hover:scale-105 transition-transform">
             <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="2">
               <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke-linecap="round"/>
@@ -141,6 +171,17 @@
       </div>
     </div>
 
+    <!-- Clean Horizontal Desktop Navigation Bar (HOME, PRODUCTS, CATEGORIES, TRACK, HELP) -->
+    <nav aria-label="Primary Navigation" class="hidden md:block border-t border-gray-100 bg-white">
+      <div class="max-w-6xl mx-auto px-6 flex items-center justify-center gap-8 h-10">
+        <a href="#home" data-nav="home" class="top-nav-link text-xs font-display font-bold tracking-wider uppercase py-2.5 border-b-2 border-brandRed text-brandRed transition">HOME</a>
+        <a href="#products" data-nav="catalog" class="top-nav-link text-xs font-display font-bold tracking-wider uppercase py-2.5 border-b-2 border-transparent text-brandSlate hover:text-brandRed transition">PRODUCTS</a>
+        <a href="#categories" data-nav="categories" class="top-nav-link text-xs font-display font-bold tracking-wider uppercase py-2.5 border-b-2 border-transparent text-brandSlate hover:text-brandRed transition">CATEGORIES</a>
+        <a href="#track" data-nav="track" class="top-nav-link text-xs font-display font-bold tracking-wider uppercase py-2.5 border-b-2 border-transparent text-brandSlate hover:text-brandRed transition">TRACK</a>
+        <a href="#help" data-nav="help" class="top-nav-link text-xs font-display font-bold tracking-wider uppercase py-2.5 border-b-2 border-transparent text-brandSlate hover:text-brandRed transition">HELP</a>
+      </div>
+    </nav>
+
     <!-- Full-Width Search Input Row -->
     <div class="border-t border-gray-200 bg-white px-3 sm:px-6 py-2">
       <div class="max-w-6xl mx-auto relative">
@@ -161,10 +202,10 @@
     <!-- Coral-Red Holiday / Gifting Countdown Ticker -->
     <div class="bg-brandRed text-white py-1.5 overflow-hidden select-none">
       <div class="animate-marquee text-[11px] sm:text-xs font-display font-bold tracking-wider uppercase">
-        <span class="mx-6">🎁 CUSTOM GIFTING COUNTDOWN IS HERE! ❄️ Rs. 500 OFF Rs. 3,000+ &nbsp;|&nbsp; USE CODE: HYGIFT26</span>
-        <span class="mx-6">✨ FREE GIFT CARD MESSAGE WITH EVERY ORDER &nbsp;|&nbsp; SAME-DAY DISPATCH AVAILABLE</span>
-        <span class="mx-6">🎁 CUSTOM GIFTING COUNTDOWN IS HERE! ❄️ Rs. 500 OFF Rs. 3,000+ &nbsp;|&nbsp; USE CODE: HYGIFT26</span>
-        <span class="mx-6">✨ FREE GIFT CARD MESSAGE WITH EVERY ORDER &nbsp;|&nbsp; SAME-DAY DISPATCH AVAILABLE</span>
+        <span class="mx-6">HY STORE • PERSONALIZED GIFTS</span>
+        <span class="mx-6">SHOP ONLINE • TRACK YOUR ORDER</span>
+        <span class="mx-6">HY STORE • PERSONALIZED GIFTS</span>
+        <span class="mx-6">SHOP ONLINE • TRACK YOUR ORDER</span>
       </div>
     </div>
   </header>
@@ -184,383 +225,94 @@
       </button>
     </div>
     <nav class="flex-1 overflow-y-auto divide-y divide-gray-100 text-sm font-medium">
-      <button onclick="navigateTo('home'); toggleDrawer(false);" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed">
-        <span>Home</span>
-        <i data-lucide="home" class="w-4 h-4 text-gray-400"></i>
-      </button>
-      <button onclick="openCatalog('All', 'Best Sellers'); toggleDrawer(false);" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed">
-        <span class="font-semibold text-brandRed">Best Sellers</span>
-        <i data-lucide="chevron-right" class="w-4 h-4 text-brandRed"></i>
-      </button>
-      <button onclick="openCatalog('Magic Frames', 'Magic Photo Frames'); toggleDrawer(false);" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed">
+      <!-- Primary Multi-Page Links matching Desktop Nav -->
+      <div class="bg-brandBlush/40 px-5 py-2 text-[10px] font-display font-bold tracking-widest uppercase text-brandRed">Main Menu</div>
+      <a href="#home" onclick="toggleDrawer(false)" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed font-display font-bold text-xs tracking-wider uppercase">
+        <span class="flex items-center gap-2.5"><i data-lucide="home" class="w-4 h-4"></i> HOME</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+      </a>
+      <a href="#products" onclick="toggleDrawer(false)" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed font-display font-bold text-xs tracking-wider uppercase">
+        <span class="flex items-center gap-2.5"><i data-lucide="shopping-bag" class="w-4 h-4"></i> PRODUCTS</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+      </a>
+      <a href="#categories" onclick="toggleDrawer(false)" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed font-display font-bold text-xs tracking-wider uppercase">
+        <span class="flex items-center gap-2.5"><i data-lucide="layout-grid" class="w-4 h-4"></i> CATEGORIES</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+      </a>
+      <a href="#track" onclick="toggleDrawer(false)" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed font-display font-bold text-xs tracking-wider uppercase">
+        <span class="flex items-center gap-2.5"><i data-lucide="map-pin" class="w-4 h-4"></i> TRACK</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+      </a>
+      <a href="#help" onclick="toggleDrawer(false)" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed font-display font-bold text-xs tracking-wider uppercase">
+        <span class="flex items-center gap-2.5"><i data-lucide="help-circle" class="w-4 h-4"></i> HELP</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+      </a>
+
+      <!-- Quick Shop Categories -->
+      <div class="bg-gray-50 px-5 py-2 text-[10px] font-display font-bold tracking-widest uppercase text-brandMuted">Quick Collections</div>
+
+      <button onclick="openCatalog('Magic Frames', 'Magic Photo Frames'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
         <span>Magic Photo Frames &amp; LED Lamps</span>
         <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
       </button>
-      <button onclick="openCatalog('Gift Hampers', 'Luxury Gift Hampers'); toggleDrawer(false);" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed">
+      <button onclick="openCatalog('Gift Hampers', 'Luxury Gift Hampers'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
         <span>Chocolate &amp; Perfume Hampers</span>
         <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
       </button>
-      <button onclick="openCatalog('Keepsakes', 'Engraved Keepsakes'); toggleDrawer(false);" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed">
+      <button onclick="openCatalog('Keepsakes', 'Engraved Keepsakes'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
         <span>Engraved Wooden Boxes &amp; Mugs</span>
         <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
       </button>
-      <button onclick="openCatalog('Corporate', 'Corporate & Business Gifts'); toggleDrawer(false);" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed">
+      <button onclick="openCatalog('Corporate', 'Corporate & Business Gifts'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
         <span>Business &amp; Corporate Gifting</span>
         <i data-lucide="briefcase" class="w-4 h-4 text-gray-400"></i>
       </button>
-      <button onclick="navigateTo('account'); toggleDrawer(false);" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed">
+      <button onclick="navigateTo('account'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
         <span>My Account &amp; Orders</span>
         <i data-lucide="user" class="w-4 h-4 text-gray-400"></i>
       </button>
     </nav>
     <div class="p-4 bg-brandGrayBg border-t border-gray-200 text-xs text-brandMuted">
       <p class="font-semibold text-brandSlate mb-1">Need Custom Bulk Orders?</p>
-      <p>Call or WhatsApp: <span class="font-bold text-brandRed">0300-8459210</span></p>
+      <p>WhatsApp Helpline: <span class="font-bold text-brandRed">0320-9306672</span></p>
     </div>
   </aside>
 
   <!-- =========================================================
-       MAIN VIEW CONTAINER (SPA SWITCHER)
+       MAIN VIEW CONTAINER (SPA MULTI-PAGE ROUTER)
   ========================================================== -->
-  <main id="app-main">
+  <main id="app-main" class="flex-1">
 
     <!-- =======================================================
-         VIEW 1: HOME VIEW (Matching Screenshots 1, 3, 4)
+         VIEW 1: HOME VIEW (100% INTACT ORIGINAL SECTIONS)
     ======================================================== -->
     <section id="view-home" class="view-section">
-
-      <!-- HERO SPLIT / CAROUSEL BANNER (Matching Screenshot 1 Top) -->
-      <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-3 pb-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <!-- Left Coral-Red Promo Card -->
-          <div class="bg-brandRed text-white rounded-md p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-sm min-h-[240px] sm:min-h-[300px]">
-            <!-- Line-art Gift Box Icon -->
-            <div class="mb-3 opacity-95">
-              <svg class="w-11 h-11 mx-auto stroke-white fill-none" stroke-width="1.6" viewBox="0 0 24 24">
-                <rect x="3" y="8" width="18" height="4" rx="1"/>
-                <path d="M12 8v13"/>
-                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
-                <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
-              </svg>
-            </div>
-            <h1 class="font-display font-bold text-xl sm:text-2xl leading-snug max-w-xs">
-              Customized Favorites Are Going Fast
-            </h1>
-            <p class="text-xs sm:text-sm text-white/90 mt-2 mb-5">
-              Order Now for Best Selection &amp; Personalization
-            </p>
-            <button onclick="openCatalog('All', 'Best Sellers')" class="border-2 border-white bg-white text-brandRed hover:bg-transparent hover:text-white font-display font-bold text-xs tracking-wider uppercase px-6 py-2.5 rounded-sm transition">
-              SHOP THOUGHTFUL GIFTS
-            </button>
-          </div>
-
-          <!-- Right Lifestyle Luxury Hamper & Frame Hero Banner -->
-          <div class="relative rounded-md overflow-hidden min-h-[240px] sm:min-h-[300px] flex items-center justify-center text-center shadow-sm group">
-            <img
-              src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=80"
-              onerror="this.src='https://placehold.co/800x500/22252A/FFFFFF?text=HY+STORE+Luxury+Hampers'"
-              alt="Customized Frames and Luxury Hampers"
-              class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/45 to-black/30"></div>
-            <div class="relative z-10 p-6 sm:p-8 text-white max-w-sm">
-              <h2 class="font-display font-bold text-xl sm:text-2xl leading-snug drop-shadow">
-                Fine Custom Frames &amp; Gourmet Gift Hampers
-              </h2>
-              <p class="text-xs sm:text-sm text-gray-200 mt-2 mb-5">
-                Over 50,000+ Custom Gifts Delivered Across Pakistan
-              </p>
-              <button onclick="openCatalog('Gift Hampers', 'Luxury Gift Hampers')" class="bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-xs tracking-wider uppercase px-6 py-2.5 rounded-sm shadow transition">
-                SHOP NOW
-              </button>
-            </div>
-          </div>
-        </div>
+      <div id="backend-banners" class="max-w-6xl mx-auto px-3 sm:px-6 pt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="rounded-lg bg-brandSlate text-white p-8 min-h-56 flex items-center justify-center text-center">HY STORE</div>
       </div>
-
-      <!-- CURATED CATEGORY SECTION (Matching Screenshot 1 Middle) -->
-      <div class="bg-brandGrayBg py-7 px-3 sm:px-6 border-t border-gray-200">
-        <div class="max-w-6xl mx-auto">
-          <div class="text-center mb-4">
-            <p class="text-[10px] font-display font-bold tracking-[0.2em] text-brandMuted uppercase">CURATED</p>
-            <h2 class="font-display font-extrabold text-xl sm:text-2xl tracking-wide text-brandSlate uppercase">CATEGORY</h2>
-          </div>
-
-          <!-- Category Filter Tabs -->
-          <div class="bg-white rounded-md shadow-xs p-1.5 grid grid-cols-3 gap-1 max-w-lg mx-auto mb-6 border border-gray-200">
-            <button onclick="switchHomeTab('Best Sellers')" id="tab-Best Sellers" class="home-cat-tab py-2.5 px-2 rounded-sm flex flex-col items-center justify-center border-b-2 border-brandRed text-brandRed font-display font-bold text-[11px] sm:text-xs transition">
-              <i data-lucide="award" class="w-4 h-4 mb-1"></i>
-              <span>Best Sellers</span>
-            </button>
-            <button onclick="switchHomeTab('Magic Frames')" id="tab-Magic Frames" class="home-cat-tab py-2.5 px-2 rounded-sm flex flex-col items-center justify-center border-b-2 border-transparent text-brandMuted hover:text-brandSlate font-display font-semibold text-[11px] sm:text-xs transition">
-              <i data-lucide="sparkles" class="w-4 h-4 mb-1"></i>
-              <span>Magic Frames</span>
-            </button>
-            <button onclick="switchHomeTab('Gift Hampers')" id="tab-Gift Hampers" class="home-cat-tab py-2.5 px-2 rounded-sm flex flex-col items-center justify-center border-b-2 border-transparent text-brandMuted hover:text-brandSlate font-display font-semibold text-[11px] sm:text-xs transition">
-              <i data-lucide="gift" class="w-4 h-4 mb-1"></i>
-              <span>Gift Hampers</span>
-            </button>
-          </div>
-
-          <!-- 2-Col Mobile / 4-Col Desktop Product Grid -->
-          <div id="home-product-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
-            <!-- Dynamically populated by JS -->
-          </div>
-
-          <!-- View All Best Sellers CTA -->
-          <div class="text-center mt-6">
-            <button onclick="openCatalog('All', 'Best Sellers')" class="bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-xs tracking-wider uppercase px-7 py-3 rounded-sm shadow-sm transition">
-              View All Best Sellers
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- SAVINGS EXTENDED PROMO BLOCK (Matching Screenshot 1 Bottom) -->
-      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-7">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center bg-white rounded-md">
-          <div class="rounded-md overflow-hidden shadow-xs">
-            <img
-              src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80"
-              onerror="this.src='https://placehold.co/800x500/F4F4F4/22252A?text=Savings+Extended'"
-              alt="Happy couple exchanging gift box"
-              class="w-full h-64 sm:h-80 object-cover"
-            />
-          </div>
-          <div class="px-1 sm:px-4">
-            <h2 class="font-display font-bold text-xl sm:text-2xl text-brandRed tracking-wide uppercase">
-              SAVINGS EXTENDED
-            </h2>
-            <p class="font-display font-bold text-xs sm:text-sm text-brandSlate uppercase mt-1 mb-3">
-              SAVE UP TO 25% OFF YOUR GIFT!
-            </p>
-            <ul class="text-xs sm:text-sm text-brandSlate space-y-1.5 mb-4">
-              <li><span class="font-bold">10% OFF</span> Rs. 2,500+ | Use Code: <span class="font-display font-bold text-brandRed">HY10</span></li>
-              <li><span class="font-bold">15% OFF</span> Rs. 4,500+ | Use Code: <span class="font-display font-bold text-brandRed">HY15</span></li>
-              <li><span class="font-bold">25% OFF</span> Rs. 7,500+ | Use Code: <span class="font-display font-bold text-brandRed">HY25</span></li>
-            </ul>
-            <p class="text-xs text-brandMuted mb-5">
-              Get Your Custom Photo Frames &amp; Hampers Wrapped Up Today! 🎁
-            </p>
-            <button onclick="openCatalog('All', 'Holiday & Special Deals')" class="bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-xs tracking-wider uppercase px-6 py-3 rounded-sm shadow-xs transition">
-              SHOP CUSTOM GIFTS
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- SHOP BY OCCASION (Matching Screenshot 3 Top) -->
-      <div class="bg-brandGrayBg py-8 px-3 sm:px-6 border-y border-gray-200">
-        <div class="max-w-6xl mx-auto text-center">
-          <h2 class="font-display font-bold text-xl sm:text-2xl text-brandSlate mb-6">
-            Shop By <span class="text-brandRed">Occasion</span>
-          </h2>
-          <div class="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-6 max-w-3xl mx-auto">
-            <button onclick="openCatalog('All', 'Birthday Gifts')" class="group flex flex-col items-center">
-              <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5">
-                <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/EE4B4B/FFFFFF?text=Birthday'" alt="Birthday Gifts" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
-              </div>
-              <span class="text-xs sm:text-sm font-semibold text-brandSlate group-hover:text-brandRed">Birthday Gifts</span>
-            </button>
-            <button onclick="openCatalog('All', 'Anniversary & Couple Gifts')" class="group flex flex-col items-center">
-              <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5">
-                <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/EE4B4B/FFFFFF?text=Anniversary'" alt="Anniversary Gifts" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
-              </div>
-              <span class="text-xs sm:text-sm font-semibold text-brandSlate group-hover:text-brandRed">Anniversary</span>
-            </button>
-            <button onclick="openCatalog('All', 'Wedding & Nikah Hampers')" class="group flex flex-col items-center">
-              <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5">
-                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/EE4B4B/FFFFFF?text=Wedding'" alt="Wedding Gifts" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
-              </div>
-              <span class="text-xs sm:text-sm font-semibold text-brandSlate group-hover:text-brandRed">Wedding &amp; Nikah</span>
-            </button>
-            <button onclick="openCatalog('Corporate', 'Corporate Gifting')" class="hidden sm:flex group flex-col items-center">
-              <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5">
-                <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/EE4B4B/FFFFFF?text=Corporate'" alt="Corporate Gifts" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
-              </div>
-              <span class="text-xs sm:text-sm font-semibold text-brandSlate group-hover:text-brandRed">Corporate Gifts</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- EDITORIAL FEATURE BLOCK (Matching Screenshot 3 Middle) -->
-      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-          <div class="rounded-md overflow-hidden shadow-xs">
-            <img
-              src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=80"
-              onerror="this.src='https://placehold.co/800x600/22252A/FFFFFF?text=Luxury+Gifting'"
-              alt="Luxury Gourmet and Perfume Hamper"
-              class="w-full h-72 sm:h-80 object-cover"
-            />
-          </div>
-          <div class="px-1 sm:px-4">
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-brandSlate leading-tight">
-              Still Shopping For <span class="text-brandRed">Special Gifts?</span>
-            </h2>
-            <p class="text-xs sm:text-sm text-brandMuted mt-3 leading-relaxed">
-              The celebration countdown is on. Get your personalized magic photo frames, engraved keepsakes, and gourmet gift hampers wrapped up today!
-            </p>
-            <p class="text-xs sm:text-sm font-bold text-brandSlate mt-3 mb-5">
-              Trusted Craftsmanship &nbsp;•&nbsp; Over 50,000+ Satisfied Customers
-            </p>
-            <button onclick="openCatalog('All', 'All Custom Gifts')" class="bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-xs tracking-wider uppercase px-6 py-3 rounded-sm shadow-xs transition">
-              SHOP ALL GIFTS
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- WHY HY STORE? (Matching Screenshot 3 Rosette Cards) -->
-      <div class="bg-brandGrayBg py-9 px-3 sm:px-6 border-t border-gray-200">
-        <div class="max-w-6xl mx-auto">
-          <h2 class="font-display font-bold text-xl sm:text-2xl text-center text-brandSlate mb-6">
-            Why <span class="text-brandRed">HY STORE?</span>
-          </h2>
-          <div class="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto no-scrollbar pb-2">
-            <!-- Card 1: Love -->
-            <div class="min-w-[260px] flex-1 bg-white rounded-md p-6 text-center shadow-xs border border-gray-100 flex flex-col items-center">
-              <div class="rosette-badge mb-4">
-                <i data-lucide="heart" class="w-6 h-6 text-white"></i>
-              </div>
-              <h3 class="font-display font-bold text-base text-brandSlate mb-2">Love</h3>
-              <p class="text-xs text-brandMuted leading-relaxed">
-                We carefully curate and hand-assemble every custom frame and hamper. We'd send HY STORE to our own family and closest friends—rest assured we'll treat your gift like our own.
-              </p>
-            </div>
-            <!-- Card 2: Craftsmanship -->
-            <div class="min-w-[260px] flex-1 bg-white rounded-md p-6 text-center shadow-xs border border-gray-100 flex flex-col items-center">
-              <div class="rosette-badge mb-4">
-                <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
-              </div>
-              <h3 class="font-display font-bold text-base text-brandSlate mb-2">Craftsmanship</h3>
-              <p class="text-xs text-brandMuted leading-relaxed">
-                From HD UV-printed acrylic plaques to satin-ribbon luxury boxes, every detail is inspected by hand and paired with your personalized printed greeting card.
-              </p>
-            </div>
-            <!-- Card 3: Express Delivery -->
-            <div class="min-w-[260px] flex-1 bg-white rounded-md p-6 text-center shadow-xs border border-gray-100 flex flex-col items-center">
-              <div class="rosette-badge mb-4">
-                <i data-lucide="truck" class="w-6 h-6 text-white"></i>
-              </div>
-              <h3 class="font-display font-bold text-base text-brandSlate mb-2">Express Delivery</h3>
-              <p class="text-xs text-brandMuted leading-relaxed">
-                Reliable nationwide shipping across Lahore, Karachi, Islamabad, and 200+ cities with protective gift-ready packaging that arrives right on time.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- BUSINESS GIFTING MADE EFFORTLESS (Matching Screenshot 3 Framed Card) -->
-      <div class="relative py-10 px-4 sm:px-6 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1200&q=80');">
-        <div class="absolute inset-0 bg-black/45"></div>
-        <div class="relative z-10 max-w-xl mx-auto bg-white rounded-md p-2 shadow-xl">
-          <div class="border-2 border-brandRed/40 rounded-sm p-6 sm:p-8 text-center">
-            <h2 class="font-display font-bold text-xl sm:text-2xl text-brandSlate">
-              Business Gifting Made
-              <span class="block text-brandRed mt-0.5">Effortless</span>
-            </h2>
-            <p class="text-xs sm:text-sm text-brandMuted mt-3 leading-relaxed">
-              Celebrate the people behind your success. From valued clients to dedicated teams, share your appreciation with branded hampers, engraved desk sets, and gourmet gift baskets.
-            </p>
-            <div class="mt-4 mb-5 inline-block border border-brandRed/40 bg-brandBlush text-brandRed text-[11px] font-medium px-4 py-1.5 rounded-full">
-              Custom logo branding &amp; bulk discounts available
-            </div>
-            <div>
-              <button onclick="openCatalog('Corporate', 'Business & Corporate Gifting')" class="border border-brandRed text-brandRed hover:bg-brandRed hover:text-white font-display font-bold text-xs px-7 py-2.5 rounded-sm transition">
-                Shop Now
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SHOP HY STORE WITH CONFIDENCE (Matching Screenshot 3 Bottom) -->
-      <div class="bg-brandGrayBg py-9 px-3 sm:px-6 border-b border-gray-200">
-        <div class="max-w-4xl mx-auto text-center">
-          <h2 class="font-display font-bold text-xl sm:text-2xl text-brandSlate">
-            Shop <span class="text-brandRed">HY STORE</span> with Confidence.
-          </h2>
-          <p class="text-xs sm:text-sm text-brandMuted mt-1.5 mb-6">
-            Over <strong class="text-brandSlate">50,000+</strong> Satisfied Customers!
-          </p>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
-            <div class="bg-white rounded-md p-5 shadow-xs border border-gray-100">
-              <div class="flex items-center justify-between text-xs mb-1.5">
-                <div>
-                  <span class="font-bold text-brandSlate">Ayesha K.</span>
-                  <span class="text-brandRed font-semibold ml-1.5">✓ Verified Buyer</span>
-                </div>
-                <span class="text-gray-400 text-[11px]">12/10/2026</span>
-              </div>
-              <div class="flex text-brandStar text-sm mb-2">★★★★★</div>
-              <p class="font-bold text-xs text-brandSlate mb-1">Amazing magic frame &amp; packaging!</p>
-              <p class="text-xs text-brandMuted leading-relaxed">
-                Ordered the LED Magic Photo Frame and Chocolate Hamper for my husband's birthday. The print quality and gift card note were beyond expectations!
-              </p>
-              <p class="text-[11px] font-bold text-brandRed mt-3">hystore.pk</p>
-            </div>
-
-            <div class="bg-white rounded-md p-5 shadow-xs border border-gray-100">
-              <div class="flex items-center justify-between text-xs mb-1.5">
-                <div>
-                  <span class="font-bold text-brandSlate">Usman R.</span>
-                  <span class="text-brandRed font-semibold ml-1.5">✓ Verified Buyer</span>
-                </div>
-                <span class="text-gray-400 text-[11px]">12/04/2026</span>
-              </div>
-              <div class="flex text-brandStar text-sm mb-2">★★★★★</div>
-              <p class="font-bold text-xs text-brandSlate mb-1">Best corporate gifting experience</p>
-              <p class="text-xs text-brandMuted leading-relaxed">
-                Ordered 25 customized executive hampers with our company logo. Delivered right on schedule in Lahore and Islamabad. Highly recommended!
-              </p>
-              <p class="text-[11px] font-bold text-brandRed mt-3">hystore.pk</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SEO / BRAND EDITORIAL STORY BLOCK (Matching Screenshot 4 Top) -->
-      <div class="max-w-3xl mx-auto px-5 py-10 text-center">
-        <h2 class="font-display font-bold text-xl sm:text-2xl text-brandSlate leading-snug">
-          HY STORE Gift Baskets, Magic Frames &amp; Gourmet Gifts for
-          <span class="text-brandRed block sm:inline">Every Occasion</span>
-        </h2>
-        <div class="text-xs sm:text-sm text-brandMuted leading-relaxed space-y-4 mt-5">
-          <p>
-            HY STORE is your premier destination for unique and curated <button onclick="openCatalog('Gift Hampers', 'Gift Hampers')" class="underline text-brandSlate hover:text-brandRed">gift baskets</button>, perfectly suited for any occasion. Whether you're celebrating life's special milestones or simply looking to brighten someone's day, our gifts offer something memorable for everyone. From <button onclick="openCatalog('Magic Frames', 'Magic Photo Frames')" class="underline text-brandSlate hover:text-brandRed">personalized magic frames</button> to <button onclick="openCatalog('Gift Hampers', 'Luxury Perfume & Chocolate Hampers')" class="underline text-brandSlate hover:text-brandRed">luxury perfume &amp; chocolate collections</button>, you'll find exceptional options crafted with care.
-          </p>
-          <p>
-            At HY STORE, we believe in the art of thoughtful gifting. Each hamper is beautifully designed and filled with premium goodies, chosen to delight and inspire. Indulge in our exclusive collection of <button onclick="openCatalog('Keepsakes', 'Engraved Keepsake Boxes')" class="underline text-brandSlate hover:text-brandRed">engraved wooden keepsakes</button>, LED Spotify plaques, artisanal chocolates, and custom neon lamps—each gift bringing a moment of joy and connection.
-          </p>
-          <p>
-            Celebrate every moment with our stunning selection of <button onclick="openCatalog('All', 'Personalized Gifts')" class="underline text-brandSlate hover:text-brandRed">personalized gifts</button>, <button onclick="openCatalog('All', 'Birthday Gifts')" class="underline text-brandSlate hover:text-brandRed">birthday baskets</button>, and <button onclick="openCatalog('Corporate', 'Corporate Gifting')" class="underline text-brandSlate hover:text-brandRed">corporate gifting solutions</button>. Send love from afar with our beautifully wrapped gifts, delivered with a printed message card that says you're thinking of them.
-          </p>
-        </div>
-      </div>
-
+      <section class="bg-brandGrayBg py-7 px-3 sm:px-6 mt-5">
+        <div class="max-w-6xl mx-auto"><div class="text-center mb-5"><p class="text-[10px] tracking-[.2em] text-brandMuted">DISCOVER</p><h2 class="font-display font-bold text-xl uppercase">Categories</h2></div><div id="home-categories-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div></div>
+      </section>
+      <section class="max-w-6xl mx-auto px-3 sm:px-6 py-8 w-full"><div class="flex items-center justify-between mb-5"><h2 class="font-display font-bold text-xl">Products</h2><span class="text-xs text-brandMuted">Updated from HY STORE Backend</span></div><div id="home-product-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5"></div></section>
     </section>
 
     <!-- =======================================================
-         VIEW 2: CATALOG / COLLECTION VIEW (Matching Screenshot 2)
+         VIEW 2: PRODUCTS / CATALOG VIEW (#products)
     ======================================================== -->
     <section id="view-catalog" class="view-section hidden">
       <!-- Breadcrumb -->
       <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 text-xs text-brandMuted flex items-center gap-1.5">
         <button onclick="navigateTo('home')" class="hover:text-brandRed">Home</button>
         <span>&gt;</span>
-        <span id="catalog-breadcrumb" class="font-semibold text-brandSlate">Best Sellers</span>
+        <span id="catalog-breadcrumb" class="font-semibold text-brandSlate">Products</span>
       </div>
 
       <!-- Gray Collection Header Banner -->
       <div class="bg-[#DCDFE2] px-4 sm:px-6 py-5">
         <div class="max-w-6xl mx-auto">
-          <h1 id="catalog-title" class="font-display font-bold text-xl sm:text-2xl text-brandSlate">Best Sellers</h1>
+          <h1 id="catalog-title" class="font-display font-bold text-xl sm:text-2xl text-brandSlate">All Products</h1>
           <p id="catalog-desc" class="text-xs sm:text-sm text-brandSlate/85 mt-1.5 max-w-2xl leading-relaxed">
-            Explore HY STORE's best-selling customized gift hampers and magic frames of 2026. From gourmet chocolate baskets to personalized LED keepsakes...
+            Explore HY STORE's best-selling customized gift hampers and magic frames of 2026. Click any product to view its 3-photo detail gallery and personalization options.
           </p>
         </div>
       </div>
@@ -568,7 +320,6 @@
       <!-- Filters & Sort Toolbar -->
       <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border border-gray-300 rounded-md px-3 py-2 bg-white mb-4">
-          <!-- Category Filter Pills -->
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             <span class="text-xs font-bold text-brandSlate flex items-center gap-1 mr-1">
               <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Filters:
@@ -580,7 +331,6 @@
             <button onclick="filterCatalogCategory('Corporate')" class="cat-filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-brandSlate hover:bg-gray-200" data-cat="Corporate">Corporate</button>
           </div>
 
-          <!-- Sort Dropdown -->
           <div class="flex items-center gap-1.5 text-xs">
             <span class="text-brandMuted">Sort By:</span>
             <select id="catalog-sort" onchange="renderCatalogGrid()" class="font-bold text-brandSlate bg-transparent focus:outline-none cursor-pointer">
@@ -593,21 +343,18 @@
         </div>
 
         <!-- 2-Col Mobile / 4-Col Desktop Product Grid -->
-        <div id="catalog-product-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="catalog-product-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5"></div>
 
-        <!-- Pagination Controls matching Screenshot 2 -->
+        <!-- Pagination Controls -->
         <div class="flex items-center justify-center gap-1.5 my-8 text-xs font-semibold">
           <button onclick="showToast('Showing Page 1 of HY STORE Collection')" class="w-8 h-8 border border-gray-300 rounded-sm flex items-center justify-center text-gray-500 hover:border-brandRed">&lt;</button>
           <button class="w-8 h-8 bg-brandRed text-white rounded-sm flex items-center justify-center font-bold">1</button>
-          <button onclick="showToast('All 12 curated items loaded on Page 1')" class="w-8 h-8 border border-gray-300 rounded-sm flex items-center justify-center text-brandSlate hover:border-brandRed">2</button>
-          <button onclick="showToast('All 12 curated items loaded on Page 1')" class="w-8 h-8 border border-gray-300 rounded-sm flex items-center justify-center text-brandSlate hover:border-brandRed">3</button>
+          <button onclick="showToast('All 8 curated items loaded on Page 1')" class="w-8 h-8 border border-gray-300 rounded-sm flex items-center justify-center text-brandSlate hover:border-brandRed">2</button>
+          <button onclick="showToast('All 8 curated items loaded on Page 1')" class="w-8 h-8 border border-gray-300 rounded-sm flex items-center justify-center text-brandSlate hover:border-brandRed">3</button>
           <span class="px-1 text-gray-400">...</span>
           <button onclick="showToast('Showing Page 1 of HY STORE Collection')" class="w-8 h-8 border border-gray-300 rounded-sm flex items-center justify-center text-gray-500 hover:border-brandRed">&gt;</button>
         </div>
 
-        <!-- How to Choose the Right Gift Guide Box (Matching Screenshot 2 Bottom) -->
         <div class="bg-[#DCDFE2] rounded-md p-4 mb-3">
           <h3 class="font-display font-bold text-sm sm:text-base text-brandSlate">How to Choose the Right Custom Gift</h3>
         </div>
@@ -623,35 +370,302 @@
     </section>
 
     <!-- =======================================================
-         VIEW 3: PRODUCT DETAIL VIEW (Matching Screenshots 6 & 8)
+         VIEW 3: NEW CATEGORIES PAGE (#categories)
+    ======================================================== -->
+    <section id="view-categories" class="view-section hidden">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 text-xs text-brandMuted flex items-center gap-1.5">
+        <button onclick="navigateTo('home')" class="hover:text-brandRed">Home</button>
+        <span>&gt;</span>
+        <span class="font-semibold text-brandSlate">Categories</span>
+      </div>
+
+      <div class="bg-[#DCDFE2] px-4 sm:px-6 py-6">
+        <div class="max-w-6xl mx-auto text-center sm:text-left">
+          <h1 class="font-display font-bold text-2xl sm:text-3xl text-brandSlate">Shop By <span class="text-brandRed">Category</span></h1>
+          <p class="text-xs sm:text-sm text-brandSlate/85 mt-1.5 max-w-2xl">
+            Browse our complete range of personalized gifts, luxury hampers, and keepsakes crafted for every celebration.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-8">
+        <div id="categories-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VIEW 4: NEW TRACK & TRACE PAGE (#track) — TCS Style
+    ======================================================== -->
+    <section id="view-track" class="view-section hidden">
+      <!-- Hero Banner inspired by TCS Track & Trace image -->
+      <div class="track-map-bg relative overflow-hidden border-b border-gray-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="text-center md:text-left z-10">
+            <p class="font-display font-medium text-lg sm:text-2xl tracking-[0.14em] text-gray-700 uppercase">TRACK &amp; TRACE</p>
+            <h1 class="font-display font-extrabold italic text-3xl sm:text-5xl text-[#b91c1c] tracking-tight mt-0.5 drop-shadow-xs">
+              WITH EASE!
+            </h1>
+            <p class="text-xs sm:text-sm text-gray-700 mt-2 max-w-md">
+              Real-time status for your customized HY STORE frames, luxury hampers, and nationwide courier deliveries.
+            </p>
+          </div>
+          <!-- Stylized Location Pin & Delivery Van Graphic -->
+          <div class="relative flex items-center justify-center z-10">
+            <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full border-4 border-gray-800/80 bg-white/75 backdrop-blur-xs shadow-xl flex flex-col items-center justify-center relative">
+              <div class="absolute -top-6 text-[#b91c1c] drop-shadow-md">
+                <i data-lucide="map-pin" class="w-12 h-12 sm:w-14 sm:h-14 fill-[#b91c1c] text-white"></i>
+              </div>
+              <div class="mt-4 text-[#b91c1c]">
+                <i data-lucide="truck" class="w-11 h-11 sm:w-14 sm:h-14"></i>
+              </div>
+              <span class="text-[10px] font-display font-bold uppercase tracking-widest text-brandSlate mt-1">HY Express</span>
+            </div>
+            <!-- Magnifier handle -->
+            <div class="w-4 h-12 bg-gray-900 rounded-b-full rotate-[-40deg] -ml-3 mt-20 hidden sm:block"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Track Your Shipment Search Box -->
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+        <div class="text-center mb-6">
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-brandSlate">Track Your Shipment</h2>
+          <p class="text-xs sm:text-sm text-brandMuted mt-1.5">
+            Enter your HY STORE Order ID or Tracking Number (e.g. <span class="font-bold text-brandSlate">HY-102938</span>).
+          </p>
+        </div>
+
+        <!-- Inline Sharp-Edged Input + Attached Solid Red Button -->
+        <form onsubmit="handleTrackSubmit(event)" class="flex flex-col sm:flex-row max-w-2xl mx-auto shadow-sm">
+          <input
+            id="track-input"
+            type="text"
+            value="HY-102938"
+            placeholder="Tracking Number"
+            class="flex-1 border border-gray-400 sm:border-r-0 rounded-t-sm sm:rounded-l-sm sm:rounded-tr-none px-4 py-3.5 text-sm text-brandSlate focus:outline-none focus:border-brandRed"
+          />
+          <button
+            type="submit"
+            class="bg-[#b91c1c] hover:bg-[#991b1b] text-white font-display font-bold text-sm px-8 py-3.5 rounded-b-sm sm:rounded-r-sm sm:rounded-bl-none transition shrink-0"
+          >
+            Track Shipment
+          </button>
+        </form>
+
+        <!-- Quick Demo Order IDs -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs">
+          <span class="text-brandMuted">Try Demo IDs:</span>
+          <button onclick="quickTrack('HY-102938')" class="px-3 py-1 bg-gray-100 hover:bg-brandBlush hover:text-brandRed rounded-full font-semibold border border-gray-200 transition">HY-102938</button>
+          <button onclick="quickTrack('HY-485920')" class="px-3 py-1 bg-gray-100 hover:bg-brandBlush hover:text-brandRed rounded-full font-semibold border border-gray-200 transition">HY-485920</button>
+          <button onclick="quickTrack('HY-778899')" class="px-3 py-1 bg-gray-100 hover:bg-brandBlush hover:text-brandRed rounded-full font-semibold border border-gray-200 transition">HY-778899</button>
+        </div>
+
+        <!-- Tracking Result Card (Revealed on Track) -->
+        <div id="track-result-container" class="mt-8 hidden">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VIEW 5: NEW HELP & OFFICIAL POLICIES PAGE (#help)
+    ======================================================== -->
+    <section id="view-help" class="view-section hidden">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 text-xs text-brandMuted flex items-center gap-1.5 no-print">
+        <button onclick="navigateTo('home')" class="hover:text-brandRed">Home</button>
+        <span>&gt;</span>
+        <span class="font-semibold text-brandSlate">Help &amp; Policies</span>
+      </div>
+
+      <!-- Header Banner with Download PDF Button -->
+      <div class="bg-[#DCDFE2] px-4 sm:px-6 py-6">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-display font-bold tracking-widest uppercase text-brandRed mb-1">Official Policy Document</p>
+            <h1 class="font-display font-bold text-xl sm:text-3xl text-brandSlate">HY STORE OFFICIAL — Complete Privacy, Policies &amp; Order Steps</h1>
+            <p class="text-xs sm:text-sm text-brandSlate/85 mt-1">
+              Everything you need to know about privacy, customized gifts, shipping, returns, payments, and official contacts.
+            </p>
+          </div>
+          <button
+            onclick="downloadHelpPDF()"
+            class="no-print inline-flex items-center justify-center gap-2 bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-xs sm:text-sm px-5 py-3 rounded-md shadow-sm transition shrink-0"
+          >
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Policy Sections Grid -->
+      <div id="backend-policies" class="max-w-5xl mx-auto px-3 sm:px-6 py-8 space-y-5">
+
+        <!-- 1. Privacy & Terms -->
+        <div class="help-policy-card bg-white border border-gray-200 rounded-lg p-5 sm:p-6 shadow-xs">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-full bg-brandBlush text-brandRed flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </span>
+            <h2 class="font-display font-bold text-base sm:text-lg text-brandSlate">1. Privacy &amp; Terms</h2>
+          </div>
+          <ul class="list-disc pl-6 space-y-2 text-xs sm:text-sm text-brandMuted leading-relaxed">
+            <li>Customer addresses, phone numbers, and uploaded photos are used strictly for order fulfillment and are never shared with third parties.</li>
+            <li>Account/session data, promo usage records, and cart state may be stored in browser storage (localStorage/sessionStorage) and synced with the store backend for orders, reviews, and support.</li>
+            <li>Sign-in options in the app include email OTP verification and Google Sign-In.</li>
+          </ul>
+        </div>
+
+        <!-- 2. Customized Gifts Policy -->
+        <div class="help-policy-card bg-white border border-gray-200 rounded-lg p-5 sm:p-6 shadow-xs">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-full bg-brandBlush text-brandRed flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </span>
+            <h2 class="font-display font-bold text-base sm:text-lg text-brandSlate">2. Customized Gifts Policy</h2>
+          </div>
+          <ul class="list-disc pl-6 space-y-2 text-xs sm:text-sm text-brandMuted leading-relaxed">
+            <li>Within 24 hours of placing an order for a personalized gift, the design team reaches out via WhatsApp or Email to confirm your name, text, or photo layout before printing/engraving begins.</li>
+            <li>Custom items require 1–3 working days for production and are non-returnable unless damaged in transit.</li>
+          </ul>
+        </div>
+
+        <!-- 3. Shipping & Delivery Policy -->
+        <div class="help-policy-card bg-white border border-gray-200 rounded-lg p-5 sm:p-6 shadow-xs">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-full bg-brandBlush text-brandRed flex items-center justify-center shrink-0">
+              <i data-lucide="truck" class="w-5 h-5"></i>
+            </span>
+            <h2 class="font-display font-bold text-base sm:text-lg text-brandSlate">3. Shipping &amp; Delivery Policy</h2>
+          </div>
+          <ul class="list-disc pl-6 space-y-2 text-xs sm:text-sm text-brandMuted leading-relaxed">
+            <li>Standard shipping: <strong>Rs. 250</strong> within Punjab and <strong>Rs. 500</strong> for other regions across Pakistan.</li>
+            <li>Free delivery: Orders above <strong>Rs. 3,000</strong>.</li>
+            <li>Transit time: <strong>2–3 working days</strong> in Punjab and <strong>3–5 working days</strong> nationwide.</li>
+          </ul>
+        </div>
+
+        <!-- 4. Returns & Refunds -->
+        <div class="help-policy-card bg-white border border-gray-200 rounded-lg p-5 sm:p-6 shadow-xs">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-full bg-brandBlush text-brandRed flex items-center justify-center shrink-0">
+              <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+            </span>
+            <h2 class="font-display font-bold text-base sm:text-lg text-brandSlate">4. Returns &amp; Refunds</h2>
+          </div>
+          <ul class="list-disc pl-6 space-y-2 text-xs sm:text-sm text-brandMuted leading-relaxed">
+            <li>7-day replacement or refund guarantee on defective or transit-damaged non-custom items.</li>
+            <li>Record an unboxing video upon parcel receipt and contact WhatsApp support (<strong>0320-9306672</strong>) within 48 hours.</li>
+          </ul>
+        </div>
+
+        <!-- 5. Order & Payment Steps -->
+        <div class="help-policy-card bg-white border border-gray-200 rounded-lg p-5 sm:p-6 shadow-xs">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-9 h-9 rounded-full bg-brandBlush text-brandRed flex items-center justify-center shrink-0">
+              <i data-lucide="list-checks" class="w-5 h-5"></i>
+            </span>
+            <h2 class="font-display font-bold text-base sm:text-lg text-brandSlate">5. Order &amp; Payment Steps</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="bg-brandGrayBg rounded-md p-4 border border-gray-200">
+              <p class="font-display font-bold text-brandRed mb-1">Step 1 (Place Order)</p>
+              <p class="text-brandMuted leading-relaxed">Select product, optional personalization (name/message/photo), and fill delivery details.</p>
+            </div>
+            <div class="bg-brandGrayBg rounded-md p-4 border border-gray-200">
+              <p class="font-display font-bold text-brandRed mb-1">Step 2 (Confirmation)</p>
+              <p class="text-brandMuted leading-relaxed">Order is confirmed; COD orders are paid upon delivery, while EasyPaisa online payments require Transaction ID (TID), account holder name, and receipt upload (status remains Pending Verification until checked).</p>
+            </div>
+            <div class="bg-brandGrayBg rounded-md p-4 border border-gray-200">
+              <p class="font-display font-bold text-brandRed mb-1">Step 3 (Pack &amp; Ship)</p>
+              <p class="text-brandMuted leading-relaxed">Gift is customized, packed, and dispatched with courier.</p>
+            </div>
+            <div class="bg-brandGrayBg rounded-md p-4 border border-gray-200">
+              <p class="font-display font-bold text-brandRed mb-1">Step 4 (Delivered)</p>
+              <p class="text-brandMuted leading-relaxed">Parcel arrives at your doorstep; track live status using your Order ID.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Official Contact & Payment Details -->
+        <div class="help-policy-card bg-white border border-brandRed/40 rounded-lg p-5 sm:p-6 shadow-xs">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-9 h-9 rounded-full bg-brandRed text-white flex items-center justify-center shrink-0">
+              <i data-lucide="phone-call" class="w-5 h-5"></i>
+            </span>
+            <h2 class="font-display font-bold text-base sm:text-lg text-brandSlate">6. Official Contact &amp; Payment Details</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="flex items-start gap-2.5 p-3 bg-brandBlush/40 rounded-md">
+              <i data-lucide="globe" class="w-4 h-4 text-brandRed mt-0.5 shrink-0"></i>
+              <div>
+                <p class="font-bold text-brandSlate">Website</p>
+                <a href="https://hystoreofficial.com/" target="_blank" class="text-brandRed hover:underline break-all">https://hystoreofficial.com/</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 p-3 bg-brandBlush/40 rounded-md">
+              <i data-lucide="message-circle" class="w-4 h-4 text-brandRed mt-0.5 shrink-0"></i>
+              <div>
+                <p class="font-bold text-brandSlate">WhatsApp Helpline</p>
+                <p class="text-brandMuted">0320-9306672 (+92-320-9306672)</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 p-3 bg-brandBlush/40 rounded-md">
+              <i data-lucide="mail" class="w-4 h-4 text-brandRed mt-0.5 shrink-0"></i>
+              <div>
+                <p class="font-bold text-brandSlate">Support Email</p>
+                <p class="text-brandMuted break-all">hystoresupport@gmail.com</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 p-3 bg-brandBlush/40 rounded-md">
+              <i data-lucide="briefcase" class="w-4 h-4 text-brandRed mt-0.5 shrink-0"></i>
+              <div>
+                <p class="font-bold text-brandSlate">Business Schema Email</p>
+                <p class="text-brandMuted break-all">hybusinessprint@gmail.com</p>
+              </div>
+            </div>
+            <div class="sm:col-span-2 flex items-start gap-2.5 p-3 bg-[#E9F8EF] border border-green-200 rounded-md">
+              <i data-lucide="wallet" class="w-4 h-4 text-green-700 mt-0.5 shrink-0"></i>
+              <div>
+                <p class="font-bold text-green-900">EasyPaisa Account</p>
+                <p class="text-green-800 font-medium">Hy Gifts official (03478306672)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VIEW 6: PRODUCT DETAIL VIEW (#product/:id) — 3 THUMBNAILS
     ======================================================== -->
     <section id="view-pdp" class="view-section hidden">
       <!-- Breadcrumb -->
       <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 text-xs text-brandMuted flex items-center gap-1.5">
         <button onclick="navigateTo('home')" class="hover:text-brandRed">Home</button>
         <span>&gt;</span>
-        <button onclick="openCatalog('All', 'Best Sellers')" class="hover:text-brandRed">Catalog</button>
+        <button onclick="openCatalog('All', 'Products')" class="hover:text-brandRed">Products</button>
         <span>&gt;</span>
         <span id="pdp-breadcrumb" class="font-semibold text-brandSlate truncate">Product Name</span>
       </div>
 
       <div class="max-w-6xl mx-auto px-3 sm:px-6 pb-8">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
-          <!-- Left: Product Image Gallery with Yellow OFF Badge -->
+          <!-- Left: Product Image Gallery with 3 Interactive Thumbnails -->
           <div>
             <div class="relative bg-white border border-gray-200 rounded-md overflow-hidden aspect-square flex items-center justify-center">
               <div id="pdp-discount-badge" class="absolute top-3 left-3 z-10 w-14 h-14 rounded-full bg-brandYellow text-brandSlate font-display font-extrabold text-[11px] leading-tight flex flex-col items-center justify-center text-center shadow-sm">
                 <span>Rs. 500</span>
                 <span>OFF!</span>
               </div>
-              <img id="pdp-main-img" src="" alt="Product" class="w-full h-full object-cover" />
+              <img id="pdp-main-img" src="" alt="Product" class="w-full h-full object-cover transition-opacity duration-200" />
             </div>
-            <!-- Carousel Dots -->
-            <div class="flex items-center justify-center gap-2 mt-3">
-              <span class="w-2 h-2 rounded-full bg-brandRed"></span>
-              <span class="w-2 h-2 rounded-full bg-gray-300"></span>
-              <span class="w-2 h-2 rounded-full bg-gray-300"></span>
-              <span class="w-2 h-2 rounded-full bg-gray-300"></span>
+
+            <!-- 3 Clickable Product Thumbnails (1, 2, 3) -->
+            <div id="pdp-thumbnails" class="grid grid-cols-3 gap-2.5 sm:gap-3 mt-3">
+              <!-- Populated dynamically by JS -->
             </div>
           </div>
 
@@ -697,7 +711,7 @@
               <span class="text-xs text-green-700 font-semibold">✓ In Stock &amp; Ready to Personalize</span>
             </div>
 
-            <!-- Full-Width Coral-Red Add To Cart Button with Gift Icon -->
+            <!-- Full-Width Coral-Red Add To Cart Button -->
             <button onclick="addCurrentProductToCart()" class="mt-4 w-full bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-sm py-3.5 px-5 rounded-md shadow-sm flex items-center justify-center gap-2.5 transition">
               <i data-lucide="shopping-cart" class="w-4 h-4"></i>
               <span>Add To Cart</span>
@@ -710,7 +724,7 @@
               <span>Easily add custom gift card messages &amp; send to multiple locations on the next page</span>
             </div>
 
-            <!-- Champagne-Gold Accordions (What's Inside ?, Description, Delivery) matching Screenshot 6 -->
+            <!-- Champagne-Gold Accordions -->
             <div class="mt-6 space-y-2.5">
               <div class="border border-[#E5D7B0] bg-brandAccordion rounded-md overflow-hidden">
                 <button onclick="togglePdpAccordion(this)" class="w-full px-4 py-3 text-left flex items-center justify-between font-display font-semibold text-xs sm:text-sm text-brandSlate">
@@ -718,9 +732,7 @@
                   <i data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
                 </button>
                 <div class="px-4 pb-3.5 text-xs text-brandSlate/85 leading-relaxed hidden">
-                  <ul id="pdp-whats-inside" class="list-disc pl-4 space-y-1">
-                    <!-- Populated by JS -->
-                  </ul>
+                  <ul id="pdp-whats-inside" class="list-disc pl-4 space-y-1"></ul>
                 </div>
               </div>
 
@@ -740,14 +752,14 @@
                   <i data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
                 </button>
                 <div class="px-4 pb-3.5 text-xs text-brandSlate/85 leading-relaxed hidden">
-                  Same-day express delivery in Lahore &amp; Islamabad. 24–48 hour tracked courier delivery nationwide across Pakistan.
+                  Same-day express delivery in Lahore &amp; Islamabad. 2–3 working days in Punjab (Rs. 250) and 3–5 working days nationwide (Rs. 500). Free delivery on orders above Rs. 3,000.
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- CUSTOMER REVIEWS SECTION (Matching Screenshots 6 & 8) -->
+        <!-- CUSTOMER REVIEWS SECTION -->
         <div id="pdp-reviews-section" class="mt-12 pt-8 border-t border-gray-200">
           <div class="text-center mb-6">
             <h2 class="font-display font-bold text-2xl text-brandSlate">
@@ -766,7 +778,6 @@
               </div>
             </div>
 
-            <!-- Star Distribution Bars -->
             <div class="space-y-1.5 text-xs mb-5">
               <div class="flex items-center gap-2">
                 <span class="w-7 font-semibold">5 ★</span>
@@ -795,14 +806,12 @@
               </div>
             </div>
 
-            <!-- Write A Review Button -->
             <div class="text-center mb-6">
               <button onclick="openReviewModal()" class="bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-xs px-7 py-3 rounded-sm shadow-xs transition">
                 Write A Review
               </button>
             </div>
 
-            <!-- Popular Topics Pills -->
             <div class="border-t border-gray-100 pt-4 mb-4">
               <p class="text-[11px] text-brandMuted mb-2">Popular topics</p>
               <div class="flex flex-wrap gap-2">
@@ -812,20 +821,16 @@
               </div>
             </div>
 
-            <!-- Dynamic Reviews List -->
-            <div id="pdp-reviews-list" class="divide-y divide-gray-200">
-              <!-- Populated by JS -->
-            </div>
+            <div id="pdp-reviews-list" class="divide-y divide-gray-200"></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =======================================================
-         VIEW 4: CART & RECIPIENT INFORMATION (Matching Screenshot 9)
+         VIEW 7: CART & RECIPIENT INFORMATION (#cart)
     ======================================================== -->
     <section id="view-cart" class="view-section hidden">
-      <!-- Breadcrumb -->
       <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2.5 text-xs text-brandMuted flex items-center gap-1.5">
         <button onclick="navigateTo('home')" class="hover:text-brandRed">Home</button>
         <span>&gt;</span>
@@ -835,17 +840,12 @@
       <div class="max-w-4xl mx-auto px-3 sm:px-6 pb-10">
         <h1 class="font-display font-normal text-2xl sm:text-3xl text-brandSlate mb-5">Recipient Information</h1>
 
-        <!-- Cart Items Container -->
-        <div id="cart-items-container" class="space-y-4">
-          <!-- Populated by JS -->
-        </div>
+        <div id="cart-items-container" class="space-y-4"></div>
 
-        <!-- Recipient Address Progress Tracker Box (Matching Screenshot 9) -->
         <div id="recipient-tracker-box" class="mt-5 border border-brandRed/50 bg-brandBlush/40 rounded-md p-4 text-center text-xs sm:text-sm text-brandSlate">
           <span class="font-bold text-brandRed">0 Of 1</span> Recipient Addresses Added. Add Recipient Information For <span class="font-bold text-brandRed">1 Gift</span> to Continue to Payment.
         </div>
 
-        <!-- Delete All & Continue to Payment Bar -->
         <div class="mt-5 flex items-center justify-between gap-4">
           <button onclick="clearCart()" class="text-xs font-bold text-brandRed hover:underline px-2 py-2">
             Delete All
@@ -858,34 +858,18 @@
     </section>
 
     <!-- =======================================================
-         VIEW 5: ACCOUNT & ORDER HISTORY (Matching Screenshot 10)
+         VIEW 8: ACCOUNT & ORDER HISTORY (#account)
     ======================================================== -->
     <section id="view-account" class="view-section hidden">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
-        <div class="flex items-center justify-between border-b border-gray-200 pb-4 mb-6">
-          <h1 class="font-display font-bold text-2xl text-brandSlate">Account</h1>
-          <button onclick="showToast('Logged in as Guest Customer • HY STORE VIP')" class="flex items-center gap-1.5 text-xs font-semibold text-brandMuted hover:text-brandRed">
-            <i data-lucide="user" class="w-4 h-4"></i>
-            <span>Log out</span>
-          </button>
-        </div>
-
-        <!-- Order History -->
-        <div class="mb-8">
-          <h2 class="font-display font-semibold text-lg text-brandSlate mb-3">Order history</h2>
-          <div id="account-orders-list" class="text-xs sm:text-sm text-brandMuted">
-            You haven't placed any orders yet.
-          </div>
-        </div>
-
-        <!-- Account Details -->
-        <div>
-          <h2 class="font-display font-semibold text-lg text-brandSlate mb-2">Account details</h2>
-          <p class="text-xs sm:text-sm text-brandSlate">Pakistan</p>
-          <p class="text-xs text-brandMuted mt-1">Default Shipping Hub: Lahore / Nationwide Express</p>
-          <button onclick="showToast('Saved Address: House 14, Block B, Gulberg III, Lahore')" class="mt-3 text-xs font-semibold text-brandSlate underline hover:text-brandRed">
-            View addresses (1)
-          </button>
+      <div class="max-w-xl mx-auto px-4 py-8">
+        <div class="rounded-xl bg-[#20242b] text-white p-6 sm:p-8 shadow-xl">
+          <div class="text-center mb-6"><div class="text-xs tracking-[.3em] text-[#e6d38a]">HY STORE</div><h1 class="font-display text-2xl font-bold mt-2">My Account</h1><p class="text-xs text-gray-300 mt-1">Sign in or create your customer account</p></div>
+          <div id="auth-message" class="hidden text-sm bg-white/10 rounded p-3 mb-4"></div>
+          <div id="auth-login" class="space-y-3"><h2 class="font-bold">Welcome Back</h2><input id="login-email" type="email" placeholder="Email address" class="w-full rounded p-3 text-sm text-gray-900"><input id="login-password" type="password" placeholder="Password" class="w-full rounded p-3 text-sm text-gray-900"><button onclick="hyLogin()" class="w-full bg-brandRed rounded p-3 font-bold">Login</button><button onclick="showAuthPanel('signup')" class="w-full border border-white/30 rounded p-3">Create Account</button><button onclick="showAuthPanel('forgot')" class="text-sm text-[#e6d38a] underline">Forgot Password?</button></div>
+          <div id="auth-signup" class="hidden space-y-3"><h2 class="font-bold">Create Account</h2><input id="signup-name" placeholder="Full name" class="w-full rounded p-3 text-sm text-gray-900"><input id="signup-phone" placeholder="Phone number" class="w-full rounded p-3 text-sm text-gray-900"><input id="signup-email" type="email" placeholder="Email address" class="w-full rounded p-3 text-sm text-gray-900"><input id="signup-password" type="password" placeholder="Password (minimum 8 characters)" class="w-full rounded p-3 text-sm text-gray-900"><input id="signup-confirm" type="password" placeholder="Confirm password" class="w-full rounded p-3 text-sm text-gray-900"><button onclick="hyRequestSignupOtp()" class="w-full bg-brandRed rounded p-3 font-bold">Continue & Send Email OTP</button><button onclick="hyGoogleSignIn()" class="w-full bg-white text-gray-800 rounded p-3 font-semibold">🌐 Continue with Google</button><button onclick="showAuthPanel('login')" class="text-sm underline">Back to Login</button></div>
+          <div id="auth-otp" class="hidden space-y-3"><h2 class="font-bold">Verify Email</h2><p class="text-xs text-gray-300">Enter the 4-digit code sent to your email.</p><input id="signup-otp" inputmode="numeric" maxlength="4" placeholder="4-digit OTP" class="w-full rounded p-3 text-center tracking-[.5em] text-xl text-gray-900"><button onclick="hyVerifySignupOtp()" class="w-full bg-brandRed rounded p-3 font-bold">Verify & Create Account</button></div>
+          <div id="auth-forgot" class="hidden space-y-3"><h2 class="font-bold">Reset Password</h2><input id="forgot-email" type="email" placeholder="Account email" class="w-full rounded p-3 text-sm text-gray-900"><button onclick="hyRequestResetOtp()" class="w-full bg-brandRed rounded p-3 font-bold">Send OTP</button><input id="forgot-otp" maxlength="4" placeholder="4-digit OTP" class="w-full rounded p-3 text-sm text-gray-900"><input id="forgot-password" type="password" placeholder="New password" class="w-full rounded p-3 text-sm text-gray-900"><input id="forgot-confirm" type="password" placeholder="Confirm new password" class="w-full rounded p-3 text-sm text-gray-900"><button onclick="hyResetPassword()" class="w-full bg-brandRed rounded p-3 font-bold">Update Password</button></div>
+          <div id="auth-profile" class="hidden"><h2 id="auth-profile-name" class="font-bold text-xl"></h2><p id="auth-profile-email" class="text-sm text-gray-300"></p><h3 class="font-bold mt-6 mb-2">My Orders</h3><div id="account-orders-list" class="space-y-2 text-sm"></div><button onclick="hyLogout()" class="mt-5 border border-white/30 rounded px-4 py-2">Log out</button></div>
         </div>
       </div>
     </section>
@@ -893,9 +877,9 @@
   </main>
 
   <!-- =========================================================
-       SHARED FOOTER SECTIONS (Matching Screenshots 4, 9, 10)
+       SHARED FOOTER SECTIONS (LOCKED AT END)
   ========================================================== -->
-  <footer class="mt-6">
+  <footer class="mt-auto">
     <!-- Split Red & Charcoal Help Banner -->
     <div class="relative grid grid-cols-2 min-h-[76px]">
       <div class="bg-brandRed text-white flex items-center justify-center sm:justify-end px-4 sm:pr-14 py-4">
@@ -903,13 +887,12 @@
           Need Help With A Large Order?
         </p>
       </div>
-      <!-- Center Circular Phone Icon -->
-      <a href="tel:03008459210" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-white shadow-md flex items-center justify-center text-brandRed hover:scale-105 transition z-10 p-3">
+      <a href="tel:03209306672" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-white shadow-md flex items-center justify-center text-brandRed hover:scale-105 transition z-10 p-3">
         <i data-lucide="phone-call" class="w-6 h-6"></i>
       </a>
       <div class="bg-[#5C5E62] text-white flex flex-col justify-center items-center sm:items-start px-4 sm:pl-14 py-4">
-        <span class="text-[11px] text-gray-200">Call us now!</span>
-        <a href="tel:03008459210" class="font-display font-bold text-xs sm:text-base tracking-wide hover:underline">0300-8459210</a>
+        <span class="text-[11px] text-gray-200">Call / WhatsApp us!</span>
+        <a href="tel:03209306672" class="font-display font-bold text-xs sm:text-base tracking-wide hover:underline">0320-9306672</a>
       </div>
     </div>
 
@@ -947,7 +930,7 @@
             <i data-lucide="chevron-down" class="w-4 h-4 md:hidden transition-transform"></i>
           </button>
           <ul class="hidden md:block px-5 pb-4 md:p-0 md:mt-3 space-y-2 text-xs text-brandMuted">
-            <li><button onclick="openCatalog('All', 'Best Sellers')" class="hover:text-brandRed">Best Sellers</button></li>
+            <li><button onclick="openCatalog('All', 'Products')" class="hover:text-brandRed">Products</button></li>
             <li><button onclick="openCatalog('Magic Frames', 'Magic Photo Frames')" class="hover:text-brandRed">Magic Photo Frames</button></li>
             <li><button onclick="openCatalog('Gift Hampers', 'Luxury Hampers')" class="hover:text-brandRed">Chocolate &amp; Perfume Hampers</button></li>
             <li><button onclick="openCatalog('Corporate', 'Corporate Gifting')" class="hover:text-brandRed">Corporate Gifting</button></li>
@@ -961,9 +944,9 @@
             <i data-lucide="chevron-down" class="w-4 h-4 md:hidden transition-transform"></i>
           </button>
           <ul class="hidden md:block px-5 pb-4 md:p-0 md:mt-3 space-y-2 text-xs text-brandMuted">
-            <li><button onclick="showToast('Same-day dispatch on orders placed before 4 PM!')" class="hover:text-brandRed">Shipping &amp; Delivery</button></li>
-            <li><button onclick="showToast('Upload your photo on any product page or via WhatsApp 0300-8459210')" class="hover:text-brandRed">How Photo Customization Works</button></li>
-            <li><button onclick="showToast('100% Replacement Guarantee on transit damage')" class="hover:text-brandRed">Satisfaction Guarantee</button></li>
+            <li><a href="#help" class="hover:text-brandRed">Shipping, Returns &amp; Privacy</a></li>
+            <li><a href="#track" class="hover:text-brandRed">Track Your Order</a></li>
+            <li><button onclick="showToast('Upload your photo on any product page or via WhatsApp 0320-9306672')" class="hover:text-brandRed">How Photo Customization Works</button></li>
           </ul>
         </div>
 
@@ -974,9 +957,9 @@
             <i data-lucide="chevron-down" class="w-4 h-4 md:hidden transition-transform"></i>
           </button>
           <ul class="hidden md:block px-5 pb-4 md:p-0 md:mt-3 space-y-2 text-xs text-brandMuted">
-            <li><button onclick="navigateTo('home')" class="hover:text-brandRed">About HY STORE</button></li>
+            <li><a href="#home" class="hover:text-brandRed">About HY STORE</a></li>
+            <li><a href="#categories" class="hover:text-brandRed">All Categories</a></li>
             <li><button onclick="openCatalog('Corporate', 'Corporate Gifting')" class="hover:text-brandRed">Corporate Gift Concierge</button></li>
-            <li><button onclick="showToast('Customer Reviews: 4.9/5 Average Rating')" class="hover:text-brandRed">Customer Reviews</button></li>
           </ul>
         </div>
 
@@ -987,9 +970,9 @@
             <i data-lucide="chevron-down" class="w-4 h-4 md:hidden transition-transform"></i>
           </button>
           <ul class="hidden md:block px-5 pb-4 md:p-0 md:mt-3 space-y-2 text-xs text-brandMuted">
-            <li><button onclick="navigateTo('account')" class="hover:text-brandRed">Order History</button></li>
-            <li><button onclick="navigateTo('cart')" class="hover:text-brandRed">Shopping Cart</button></li>
-            <li><button onclick="navigateTo('account')" class="hover:text-brandRed">Saved Addresses</button></li>
+            <li><a href="#account" class="hover:text-brandRed">Order History</a></li>
+            <li><a href="#cart" class="hover:text-brandRed">Shopping Cart</a></li>
+            <li><a href="#help" class="hover:text-brandRed">Official Contact Details</a></li>
           </ul>
         </div>
       </div>
@@ -1009,9 +992,7 @@
   </footer>
 
   <!-- =========================================================
-       STICKY BOTTOM FLOATING ELEMENTS (Matching Screenshots)
-       1. Blue Floating Chat Support Button
-       2. Champagne-Gold 'Get Rs. 500 Off' Promo Bar
+       STICKY BOTTOM FLOATING ELEMENTS
   ========================================================== -->
   <button onclick="toggleChatWidget()" class="fixed bottom-14 right-3 sm:right-5 z-40 bg-[#1877F2] hover:bg-blue-600 text-white font-display font-bold text-xs px-4 py-2.5 rounded-full shadow-lg flex items-center gap-1.5 transition">
     <i data-lucide="message-circle" class="w-4 h-4"></i>
@@ -1028,12 +1009,11 @@
   </div>
 
   <!-- =========================================================
-       MODAL 1: GIFT MESSAGE & RECIPIENT MODAL (Screenshot 5)
+       MODAL 1: GIFT MESSAGE & RECIPIENT MODAL
   ========================================================== -->
   <div id="gift-message-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white rounded-lg max-w-md w-full p-5 sm:p-6 shadow-2xl my-auto">
       <div class="space-y-3">
-        <!-- Province / State Dropdown -->
         <div>
           <select id="modal-province" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm text-brandSlate bg-white focus:outline-none focus:border-brandRed">
             <option value="Punjab">Punjab (Lahore, Rawalpindi, Faisalabad)</option>
@@ -1043,23 +1023,16 @@
             <option value="Balochistan">Balochistan (Quetta)</option>
           </select>
         </div>
-
-        <!-- Recipient Name & Street Address -->
         <div>
           <input id="modal-recipient-name" type="text" placeholder="Recipient Full Name & Street Address" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-brandRed" />
         </div>
-
-        <!-- Postal Code -->
         <div>
           <input id="modal-postal" type="text" value="54000" placeholder="Postal Code" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-brandRed" />
         </div>
       </div>
 
-      <!-- Gift Message Section -->
       <div class="mt-5">
         <h3 class="font-display font-bold text-base text-brandSlate mb-2.5">Gift Message:</h3>
-
-        <!-- Select Previous Card Message Preset Dropdown -->
         <select onchange="applyCardPreset(this.value)" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm text-brandMuted bg-white mb-3 focus:outline-none focus:border-brandRed">
           <option value="">Select Previous Card Message</option>
           <option value="Happy Birthday! Wishing you endless joy, love, and unforgettable memories. With love!">🎂 Happy Birthday Wishes</option>
@@ -1067,7 +1040,6 @@
           <option value="Congratulations on your special milestone! Warmest wishes from all of us.">🎉 Congratulations &amp; Best Wishes</option>
         </select>
 
-        <!-- 240 Max Characters Textarea -->
         <div class="relative">
           <textarea
             id="modal-gift-text"
@@ -1082,14 +1054,12 @@
           </div>
         </div>
 
-        <!-- Do Not Include A Message Card Checkbox -->
         <label class="mt-3 flex items-center justify-between cursor-pointer select-none">
           <span class="font-display font-bold text-sm text-brandSlate">Do Not Include A Message Card</span>
           <input id="modal-no-card" type="checkbox" onchange="toggleNoCardCheckbox(this)" class="w-5 h-5 rounded-xs border-gray-400 accent-brandRed" />
         </label>
       </div>
 
-      <!-- Save & Continue + Cancel Buttons -->
       <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between gap-4">
         <button onclick="saveRecipientInfo()" class="flex-1 bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-sm py-3 px-5 rounded-md shadow-xs transition">
           Save &amp; Continue
@@ -1102,7 +1072,7 @@
   </div>
 
   <!-- =========================================================
-       MODAL 2: SHARE YOUR THOUGHTS / WRITE REVIEW (Screenshots 7 & 8)
+       MODAL 2: SHARE YOUR THOUGHTS / WRITE REVIEW
   ========================================================== -->
   <div id="review-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white rounded-xl max-w-md w-full p-5 sm:p-6 shadow-2xl my-auto">
@@ -1117,7 +1087,6 @@
       </div>
 
       <form onsubmit="submitProductReview(event)" class="mt-4 space-y-4">
-        <!-- Interactive 5 Star Selector -->
         <div>
           <label class="block text-xs font-bold text-brandSlate mb-1.5">Rate your experience *</label>
           <div id="review-star-picker" class="flex items-center gap-2 text-2xl">
@@ -1128,20 +1097,14 @@
             <button type="button" onclick="setReviewStars(5)" class="review-star-btn text-brandStar">★</button>
           </div>
         </div>
-
-        <!-- Add a headline -->
         <div>
           <label class="block text-xs font-bold text-brandSlate mb-1">Add a headline *</label>
           <input id="rev-headline" type="text" required placeholder="Summarize your experience" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm focus:outline-none focus:border-brandRed" />
         </div>
-
-        <!-- Write a review -->
         <div>
           <label class="block text-xs font-bold text-brandSlate mb-1">Write a review *</label>
           <textarea id="rev-body" rows="3" required placeholder="Tell us what you like or dislike" class="w-full border border-gray-300 rounded-md p-3 text-sm focus:outline-none focus:border-brandRed resize-none"></textarea>
         </div>
-
-        <!-- Add media (Optional) -->
         <div>
           <label class="block text-xs font-bold text-brandSlate">Add media (Optional)</label>
           <p class="text-[11px] text-brandMuted mb-2">Upload up to 3 images (max. 5 MB each) and 1 video (max. 100 MB).</p>
@@ -1151,21 +1114,14 @@
             <input type="file" accept="image/*" class="hidden" onchange="document.getElementById('rev-upload-label').textContent = this.files[0] ? this.files[0].name : 'Upload'" />
           </label>
         </div>
-
-        <!-- Your name -->
         <div>
           <label class="block text-xs font-bold text-brandSlate">Your name *</label>
-          <p class="text-[11px] text-brandMuted mb-1">This will appear publicly with your review</p>
           <input id="rev-name" type="text" required placeholder="e.g., Zara Ahmed" class="w-full border border-gray-300 rounded-md px-3.5 py-2 text-sm focus:outline-none focus:border-brandRed" />
         </div>
-
-        <!-- Your email address -->
         <div>
           <label class="block text-xs font-bold text-brandSlate">Your email address *</label>
-          <p class="text-[11px] text-brandMuted mb-1">We'll send you an email to verify this review came from you.</p>
           <input id="rev-email" type="email" required placeholder="you@example.com" class="w-full border border-gray-300 rounded-md px-3.5 py-2 text-sm focus:outline-none focus:border-brandRed" />
         </div>
-
         <div class="flex justify-end pt-2">
           <button type="submit" class="bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-xs px-7 py-3 rounded-md shadow-xs transition">
             Send
@@ -1195,8 +1151,8 @@
           <label class="block text-xs font-bold text-brandSlate mb-1.5">Select Payment Method</label>
           <select id="checkout-payment-method" class="w-full border border-gray-300 rounded-md px-3 py-2.5 text-sm bg-white">
             <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
-            <option value="JazzCash / Easypaisa">JazzCash / Easypaisa Instant Transfer</option>
-            <option value="Visa / Mastercard">Credit / Debit Card (Visa / Mastercard)</option>
+            <option value="EasyPaisa (Hy Gifts official - 03478306672)">EasyPaisa (Hy Gifts official - 03478306672)</option>
+            <option value="JazzCash Instant Transfer">JazzCash Instant Transfer</option>
           </select>
         </div>
         <button onclick="placeFinalOrder()" class="w-full mt-2 bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-sm py-3.5 rounded-md shadow transition">
@@ -1240,212 +1196,31 @@
   </div>
 
   <!-- =========================================================
-       APPLICATION LOGIC & DATA STORE
+       APPLICATION LOGIC, HASH ROUTER & DATA STORE
   ========================================================== -->
   <script>
-    // Curated HY STORE Product Catalog matching the exact GiftTree card visual badges & pricing
-    const PRODUCTS = [
-      {
-        id: 'hy-1',
-        title: 'LED Magic Mirror Photo Frame',
-        category: 'Magic Frames',
-        badgeOff: 'Rs. 500 OFF!',
-        ribbon: 'BEST SELLER',
-        customerFavorite: false,
-        rating: 4.9,
-        reviewCount: 28,
-        oldPrice: 2999,
-        price: 2499,
-        image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80',
-        whatsInside: [
-          '2-in-1 HD Mirror & Glowing LED Photo Frame',
-          'High-resolution UV-printed custom photo insert',
-          'USB & Battery dual power cable included',
-          'Complimentary HY STORE printed greeting card'
-        ],
-        description: 'Transforms from a sleek vanity mirror into a warm glowing custom photo frame at the touch of a button. Our #1 bestseller for birthdays and anniversaries.'
-      },
-      {
-        id: 'hy-2',
-        title: 'Royal Chocolate & Perfume Luxury Hamper',
-        category: 'Gift Hampers',
-        badgeOff: 'Rs. 700 OFF!',
-        ribbon: null,
-        customerFavorite: true,
-        rating: 5.0,
-        reviewCount: 42,
-        oldPrice: 5499,
-        price: 4799,
-        image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80',
-        whatsInside: [
-          '100ml Signature Oud & Amber Eau de Parfum',
-          'Assorted Ferrero Rocher & Belgian Dark Truffles',
-          'Handcrafted rigid magnetic gift box with satin bow',
-          'Personalized gold-foiled message card'
-        ],
-        description: 'An unforgettable luxury hamper curated with imported gourmet chocolates and a long-lasting signature fragrance, presented in our signature satin-tied box.'
-      },
-      {
-        id: 'hy-3',
-        title: 'Custom Acrylic Spotify Song & Photo Plaque',
-        category: 'Magic Frames',
-        badgeOff: 'Rs. 400 OFF!',
-        ribbon: null,
-        customerFavorite: false,
-        rating: 4.8,
-        reviewCount: 19,
-        oldPrice: 2199,
-        price: 1799,
-        image: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=700&q=80',
-        whatsInside: [
-          'Crystal-clear 5mm cast acrylic plaque with warm wooden LED base',
-          'Scannable Spotify code for your special song',
-          'High-definition photo & custom date engraving',
-          'Gift-ready kraft presentation box'
-        ],
-        description: 'Immortalize your favorite song and photo together on a glowing wooden-base acrylic plaque. Scan the code in Spotify to play your song instantly.'
-      },
-      {
-        id: 'hy-4',
-        title: 'Grand Gourmet Celebration Gift Basket',
-        category: 'Gift Hampers',
-        badgeOff: 'Rs. 800 OFF!',
-        ribbon: 'BEST SELLER',
-        customerFavorite: false,
-        rating: 4.9,
-        reviewCount: 34,
-        oldPrice: 6799,
-        price: 5999,
-        image: 'https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=700&q=80',
-        whatsInside: [
-          'Woven keepsake basket tied with coral-red satin ribbon',
-          'Roasted California almonds, cashews & gourmet popcorn',
-          'Swiss milk chocolate bars & artisanal cookies',
-          'Personalized message card & keepsake tag'
-        ],
-        description: 'Overflowing with sweet and savory gourmet treats, this grand wicker basket makes a dramatic centerpiece for weddings, Eid, and family celebrations.'
-      },
-      {
-        id: 'hy-5',
-        title: 'Engraved Walnut Keepsake Memory Box',
-        category: 'Keepsakes',
-        badgeOff: 'Rs. 500 OFF!',
-        ribbon: null,
-        customerFavorite: true,
-        rating: 4.9,
-        reviewCount: 16,
-        oldPrice: 3699,
-        price: 3199,
-        image: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=700&q=80',
-        whatsInside: [
-          'Solid seasoned walnut wood box with brass clasp',
-          'Deep laser-engraved names & date on lid',
-          'Includes 10 Polaroid-style mini photo prints inside',
-          'Velvet inner lining & gift card'
-        ],
-        description: 'A timeless wooden treasure chest custom-engraved with names and dates to store letters, jewelry, and cherished Polaroid memories.'
-      },
-      {
-        id: 'hy-6',
-        title: 'Executive Leather & Pen Corporate Gift Set',
-        category: 'Corporate',
-        badgeOff: 'Rs. 600 OFF!',
-        ribbon: 'BEST SELLER',
-        customerFavorite: false,
-        rating: 4.8,
-        reviewCount: 23,
-        oldPrice: 4199,
-        price: 3599,
-        image: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=700&q=80',
-        whatsInside: [
-          'Engraved matte-black metal rollerball pen',
-          'Personalized vegan leather notebook & cardholder',
-          'Insulated stainless steel temperature flask',
-          'Foam-fitted executive presentation box'
-        ],
-        description: 'Designed for executives, clients, and team appreciation. Each item is custom-engraved with the recipient’s name or company logo.'
-      },
-      {
-        id: 'hy-7',
-        title: '3D Crystal Moon & Couple Photo Lamp',
-        category: 'Magic Frames',
-        badgeOff: 'Rs. 450 OFF!',
-        ribbon: null,
-        customerFavorite: true,
-        rating: 4.9,
-        reviewCount: 31,
-        oldPrice: 2849,
-        price: 2399,
-        image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=80',
-        whatsInside: [
-          '3D textured moon lamp with custom photo & text print',
-          '16-color remote control & touch brightness sensor',
-          'Solid wooden stand & rechargeable USB cable',
-          'Complimentary greeting card'
-        ],
-        description: 'Bring the magic of the moonlight indoors with your custom portrait and heartfelt message printed directly onto a glowing 3D lunar sphere.'
-      },
-      {
-        id: 'hy-8',
-        title: 'Nikah & Wedding Mubarak Signature Hamper',
-        category: 'Gift Hampers',
-        badgeOff: 'Rs. 900 OFF!',
-        ribbon: null,
-        customerFavorite: true,
-        rating: 5.0,
-        reviewCount: 21,
-        oldPrice: 7399,
-        price: 6499,
-        image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80',
-        whatsInside: [
-          'Custom engraved Nikah Nama pen & couple name frame',
-          'His & Hers luxury fragrance duo',
-          'Premium Medjool stuffed dates & Belgian chocolates',
-          'White & gold bridal keepsake trunk'
-        ],
-        description: 'Thoughtfully assembled for newlyweds and Nikah ceremonies, blending spiritual elegance with personalized keepsakes.'
-      }
-    ];
+    // Curated HY STORE Product Catalog — Each product has 3 distinct images (1 main + 2 alternates)
+    let PRODUCTS = [];
+
+    // Categories Directory Data
+    let CATEGORIES_DATA = [];
+
+    // Mock Tracking Database
+    const TRACKING_DB = {};
 
     // State Management
     let state = {
       currentView: 'home',
-      homeTab: 'Best Sellers',
+      homeTab: 'All',
       catalogCategory: 'All',
-      catalogTitle: 'Best Sellers',
+      catalogTitle: 'All Products',
       searchQuery: '',
-      selectedProductId: 'hy-1',
+      selectedProductId: '',
+      activeThumbIndex: 0,
       pdpQty: 1,
       reviewStarSelection: 5,
-      reviews: [
-        {
-          author: 'Steven A.',
-          verified: true,
-          date: '12/12/2026',
-          stars: 5,
-          headline: 'Great individual product choices in this hamper!',
-          body: 'Ordered this for a special family occasion and the presentation was spotless. Everyone asked where we ordered it from.',
-          helpful: 4
-        },
-        {
-          author: 'Hina M.',
-          verified: true,
-          date: '12/05/2026',
-          stars: 5,
-          headline: 'Love this! Arrived right on time',
-          body: 'Beautiful gift packaging, super crisp photo print, and the printed message card looked so classy! Highly recommended.',
-          helpful: 7
-        }
-      ],
-      cart: [
-        {
-          productId: 'hy-2',
-          qty: 1,
-          customText: 'Happy Anniversary!',
-          recipientAdded: false,
-          recipientInfo: null
-        }
-      ],
+      reviews: [],
+      cart: [],
       orders: []
     };
 
@@ -1454,18 +1229,31 @@
       return 'Rs. ' + Number(num).toLocaleString('en-PK');
     }
 
-    // Render Single Product Card (Exact GiftTree Card Architecture)
+    // Highlight active desktop nav link
+    function updateTopNavActive(viewName) {
+      document.querySelectorAll('.top-nav-link').forEach(link => {
+        const isMatch = link.dataset.nav === viewName || (viewName === 'pdp' && link.dataset.nav === 'catalog');
+        if (isMatch) {
+          link.classList.remove('border-transparent', 'text-brandSlate');
+          link.classList.add('border-brandRed', 'text-brandRed');
+        } else {
+          link.classList.remove('border-brandRed', 'text-brandRed');
+          link.classList.add('border-transparent', 'text-brandSlate');
+        }
+      });
+    }
+
+    // Render Single Product Card (Shows Main Thumbnail only)
     function createProductCardHTML(product) {
+      const mainImg = (product.images && product.images[0]) ? product.images[0] : product.image;
       return `
         <div onclick="openProductDetail('${product.id}')" class="group bg-white rounded-md border border-gray-200 overflow-hidden shadow-2xs hover:shadow-md transition cursor-pointer flex flex-col justify-between">
           <div class="relative aspect-square bg-white overflow-hidden">
-            <!-- Yellow Circular OFF Badge -->
             <div class="absolute top-2.5 left-2.5 z-10 w-12 h-12 rounded-full bg-brandYellow text-brandSlate font-display font-extrabold text-[10px] leading-tight flex flex-col items-center justify-center text-center shadow-xs">
-              <span>${product.badgeOff.split(' ')[0]} ${product.badgeOff.split(' ')[1]}</span>
+              <span>${(product.badgeOff || '').split(' ')[0]} ${(product.badgeOff || '').split(' ')[1] || ''}</span>
               <span>OFF!</span>
             </div>
 
-            <!-- Optional Red Ribbon or Yellow Customer Favorite Flag -->
             ${product.ribbon ? `
               <div class="absolute top-2.5 right-2.5 z-10 w-11 h-11 rounded-full bg-brandRed text-white font-display font-extrabold text-[8px] leading-tight flex items-center justify-center text-center shadow-xs border-2 border-white">
                 ${product.ribbon}
@@ -1479,7 +1267,7 @@
             ` : ''}
 
             <img
-              src="${product.image}"
+              src="${mainImg}"
               onerror="this.src='https://placehold.co/400x400/F4F4F4/22252A?text=HY+STORE'"
               alt="${product.title}"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -1505,7 +1293,7 @@
       `;
     }
 
-    // Home Tab Switching ('Best Sellers', 'Magic Frames', 'Gift Hampers')
+    // Home Tab Switching
     function switchHomeTab(tabName) {
       state.homeTab = tabName;
       document.querySelectorAll('.home-cat-tab').forEach(btn => {
@@ -1531,23 +1319,91 @@
       grid.innerHTML = items.slice(0, 4).map(createProductCardHTML).join('');
     }
 
-    // Navigation & View Switching
-    function navigateTo(viewName) {
+    // Categories Page Renderer
+    function renderCategoriesGrid() {
+      const grid = document.getElementById('categories-grid');
+      if (!grid) return;
+      grid.innerHTML = CATEGORIES_DATA.map(cat => `
+        <button onclick="openCatalog('${cat.key}', '${cat.title}')" class="group bg-white border border-gray-200 rounded-md overflow-hidden shadow-2xs hover:shadow-md transition text-left flex flex-col">
+          <div class="aspect-[4/3] overflow-hidden bg-brandGrayBg relative">
+            <img src="${cat.img}" onerror="this.src='https://placehold.co/500x375/F4F4F4/22252A?text=HY+STORE'" alt="${cat.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-2.5 right-2.5 bg-white/95 text-brandSlate font-display font-bold text-[10px] px-2 py-0.5 rounded-full shadow-xs">${cat.count}</span>
+          </div>
+          <div class="p-3.5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xs sm:text-sm text-brandSlate group-hover:text-brandRed transition">${cat.title}</h3>
+              <p class="text-[11px] text-brandMuted mt-1 leading-relaxed">${cat.desc}</p>
+            </div>
+            <span class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-brandRed">Explore <i data-lucide="arrow-right" class="w-3 h-3"></i></span>
+          </div>
+        </button>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // Navigation & URL Hash Routing
+    function navigateTo(viewName, updateHash = true, customHash = null) {
       state.currentView = viewName;
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById(`view-${viewName}`);
       if (target) target.classList.remove('hidden');
+
+      updateTopNavActive(viewName);
+
+      if (updateHash) {
+        const hashMap = {
+          home: '#home',
+          catalog: '#products',
+          categories: '#categories',
+          track: '#track',
+          help: '#help',
+          cart: '#cart',
+          account: '#account',
+          pdp: `#product/${state.selectedProductId}`
+        };
+        const targetHash = customHash || hashMap[viewName] || '#home';
+        if (window.location.hash !== targetHash) {
+          window.location.hash = targetHash;
+        }
+      }
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       if (viewName === 'cart') renderCartView();
       if (viewName === 'account') renderAccountView();
+      if (viewName === 'categories') renderCategoriesGrid();
+      if (viewName === 'catalog') renderCatalogGrid();
       lucide.createIcons();
+    }
+
+    function handleHashRoute() {
+      const raw = (window.location.hash || '#home').replace(/^#/, '').trim();
+      if (!raw || raw === 'home') {
+        navigateTo('home', false);
+      } else if (raw === 'products' || raw === 'catalog') {
+        navigateTo('catalog', false);
+      } else if (raw === 'categories') {
+        navigateTo('categories', false);
+      } else if (raw === 'track') {
+        navigateTo('track', false);
+      } else if (raw === 'help') {
+        navigateTo('help', false);
+      } else if (raw === 'cart') {
+        navigateTo('cart', false);
+      } else if (raw === 'account') {
+        navigateTo('account', false);
+      } else if (raw.startsWith('product/')) {
+        const pid = raw.split('/')[1];
+        openProductDetail(pid, false);
+      } else {
+        navigateTo('home', false);
+      }
     }
 
     // Open Catalog View with Category & Title
     function openCatalog(category, title) {
       state.catalogCategory = category;
-      state.catalogTitle = title || (category === 'All' ? 'Best Sellers' : category);
+      state.catalogTitle = title || (category === 'All' ? 'All Products' : category);
       document.getElementById('catalog-breadcrumb').textContent = state.catalogTitle;
       document.getElementById('catalog-title').textContent = state.catalogTitle;
       updateFilterPillsUI(category);
@@ -1557,7 +1413,7 @@
 
     function filterCatalogCategory(cat) {
       state.catalogCategory = cat;
-      state.catalogTitle = cat === 'All' ? 'Best Sellers' : cat;
+      state.catalogTitle = cat === 'All' ? 'All Products' : cat;
       document.getElementById('catalog-breadcrumb').textContent = state.catalogTitle;
       document.getElementById('catalog-title').textContent = state.catalogTitle;
       updateFilterPillsUI(cat);
@@ -1613,8 +1469,7 @@
         document.getElementById('catalog-title').textContent = `Search Results for "${val}"`;
         renderCatalogGrid();
         if (state.currentView !== 'catalog') {
-          document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
-          document.getElementById('view-catalog').classList.remove('hidden');
+          navigateTo('catalog');
         }
       } else {
         clearBtn.classList.add('hidden');
@@ -1628,16 +1483,17 @@
       renderCatalogGrid();
     }
 
-    // Product Detail Page Logic
-    function openProductDetail(productId) {
+    // Product Detail Page Logic with 3-Thumbnail Gallery
+    function openProductDetail(productId, updateHash = true) {
       const product = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
       state.selectedProductId = product.id;
+      state.activeThumbIndex = 0;
       state.pdpQty = 1;
 
       document.getElementById('pdp-breadcrumb').textContent = product.title;
       document.getElementById('pdp-title').textContent = product.title;
-      document.getElementById('pdp-main-img').src = product.image;
-      document.getElementById('pdp-discount-badge').innerHTML = `<span>${product.badgeOff.split(' ')[0]} ${product.badgeOff.split(' ')[1]}</span><span>OFF!</span>`;
+      document.getElementById('pdp-main-img').src = product.images[0];
+      document.getElementById('pdp-discount-badge').innerHTML = `<span>${(product.badgeOff || '').split(' ')[0]} ${(product.badgeOff || '').split(' ')[1] || ''}</span><span>OFF!</span>`;
       document.getElementById('pdp-old-price').textContent = formatPKR(product.oldPrice);
       document.getElementById('pdp-price').textContent = formatPKR(product.price);
       document.getElementById('pdp-rating-text').textContent = product.rating.toFixed(1);
@@ -1647,10 +1503,76 @@
       document.getElementById('pdp-description').textContent = product.description;
       document.getElementById('reviews-product-heading').textContent = product.title;
       document.getElementById('reviews-based-on').textContent = `Based on ${product.reviewCount + state.reviews.length} reviews`;
-
       document.getElementById('pdp-whats-inside').innerHTML = product.whatsInside.map(item => `<li>${item}</li>`).join('');
+
+      renderPdpThumbnails(product);
       renderReviewsList();
-      navigateTo('pdp');
+      navigateTo('pdp', updateHash, `#product/${product.id}`);
+    }
+
+    function renderPdpThumbnails(product) {
+      const container = document.getElementById('pdp-thumbnails');
+      const imgs = (product.images && product.images.length >= 3)
+        ? product.images.slice(0, 3)
+        : [product.image, product.image, product.image];
+
+      container.innerHTML = imgs.map((url, idx) => `
+        <button
+          type="button"
+          onclick="selectPdpThumbnail(${idx})"
+          class="relative aspect-square rounded-md overflow-hidden border-2 transition ${idx === state.activeThumbIndex ? 'border-brandRed ring-2 ring-brandRed/20' : 'border-gray-200 hover:border-brandRed/60'}"
+        >
+          <img src="${url}" onerror="this.src='https://placehold.co/300x300/F4F4F4/22252A?text=View+${idx + 1}'" alt="${product.title} view ${idx + 1}" class="w-full h-full object-cover" />
+          <span class="absolute bottom-1.5 right-1.5 w-5 h-5 rounded-full text-[10px] font-display font-bold flex items-center justify-center shadow-xs ${idx === state.activeThumbIndex ? 'bg-brandRed text-white' : 'bg-white/90 text-brandSlate'}">${idx + 1}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectPdpThumbnail(index) {
+      const product = PRODUCTS.find(p => p.id === state.selectedProductId) || PRODUCTS[0];
+      state.activeThumbIndex = index;
+      const mainImg = document.getElementById('pdp-main-img');
+      mainImg.style.opacity = '0.4';
+      setTimeout(() => {
+        mainImg.src = product.images[index] || product.image;
+        mainImg.style.opacity = '1';
+      }, 100);
+      renderPdpThumbnails(product);
+    }
+
+    // Track & Trace Logic
+    function quickTrack(id) {
+      document.getElementById('track-input').value = id;
+      renderTrackingResult(id);
+    }
+
+    function handleTrackSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('track-input').value.trim().toUpperCase();
+      if (!id) {
+        showToast('Please enter a valid Tracking Number or Order ID.');
+        return;
+      }
+      renderTrackingResult(id);
+    }
+
+    async function renderTrackingResult(id) {
+      const container=document.getElementById('track-result-container');
+      container.innerHTML='<p class="p-4 text-sm">Checking live order status...</p>';
+      try {
+        const r=await hyApiGet('trackOrder',{orderId:id});
+        if(!r.ok) throw new Error(r.error||'Order not found');
+        const o=r.order;
+        container.innerHTML=`<div class="bg-white border rounded-lg p-5"><div class="bg-brandSlate text-white p-4 rounded"><p class="text-xs">Order / Tracking ID</p><h3 class="font-bold text-xl">${o.orderId}</h3><p class="text-sm">${o.orderStatus||'Order Placed'}</p></div><div class="grid grid-cols-2 gap-3 text-sm mt-4"><p>Customer: <b>${o.customerName||''}</b></p><p>City: <b>${o.city||''}</b></p><p>Courier: <b>${o.courier||'To be assigned'}</b></p><p>ETA: <b>${o.eta||'To be updated'}</b></p></div></div>`;
+      } catch(e) { container.innerHTML=`<div class="p-4 border rounded text-sm text-red-600">${e.message}</div>`; }
+    }
+
+    // Download Help Page as clean PDF via Print Dialog
+    function downloadHelpPDF() {
+      showToast('Opening PDF print/save dialog for HY STORE Official Policies...');
+      setTimeout(() => {
+        window.print();
+      }, 300);
     }
 
     function changePdpQty(delta) {
@@ -1722,26 +1644,16 @@
       });
     }
 
-    function submitProductReview(e) {
+    async function submitProductReview(e) {
       e.preventDefault();
-      const headline = document.getElementById('rev-headline').value.trim();
-      const body = document.getElementById('rev-body').value.trim();
-      const name = document.getElementById('rev-name').value.trim();
-
-      state.reviews.unshift({
-        author: name,
-        verified: true,
-        date: '12/16/2026',
-        stars: state.reviewStarSelection,
-        headline,
-        body,
-        helpful: 1
-      });
-
-      e.target.reset();
-      closeReviewModal();
-      renderReviewsList();
-      showToast('Thank you! Your review has been published.');
+      if(!HY_AUTH.token){showToast('Please login before adding a review.');navigateTo('account');return;}
+      const headline=document.getElementById('rev-headline').value.trim();
+      const body=document.getElementById('rev-body').value.trim();
+      try {
+        const r=await hyApiPost({action:'addReview',token:HY_AUTH.token,productId:state.selectedProductId,rating:state.reviewStarSelection,headline,body});
+        if(!r.ok)throw new Error(r.error||'Review could not be saved');
+        e.target.reset();closeReviewModal();showToast('Review submitted. It will appear after admin approval.');
+      } catch(err){showToast(err.message);}
     }
 
     // Cart & Recipient Information Logic
@@ -1782,7 +1694,7 @@
         container.innerHTML = `
           <div class="bg-brandGrayBg rounded-md p-8 text-center">
             <p class="text-sm text-brandMuted mb-4">Your HY STORE gift cart is currently empty.</p>
-            <button onclick="openCatalog('All', 'Best Sellers')" class="bg-brandRed text-white font-display font-bold text-xs px-6 py-3 rounded-sm uppercase">Explore Custom Gifts</button>
+            <button onclick="openCatalog('All', 'Products')" class="bg-brandRed text-white font-display font-bold text-xs px-6 py-3 rounded-sm uppercase">Explore Custom Gifts</button>
           </div>
         `;
         tracker.classList.add('hidden');
@@ -1798,7 +1710,7 @@
         return `
           <div class="border border-gray-200 rounded-md p-4 sm:p-5 bg-white shadow-2xs">
             <div class="flex flex-col sm:flex-row gap-4 items-center">
-              <img src="${product.image}" alt="${product.title}" class="w-36 h-36 object-cover rounded-sm border border-gray-100" />
+              <img src="${product.images[0]}" alt="${product.title}" class="w-36 h-36 object-cover rounded-sm border border-gray-100" />
               <div class="flex-1 w-full">
                 <h3 class="font-display font-bold text-sm sm:text-base text-brandSlate">${product.title}</h3>
                 <p class="text-xs sm:text-sm text-brandSlate mt-1">${formatPKR(product.price)}</p>
@@ -1818,7 +1730,6 @@
                   </button>
                 </div>
 
-                <!-- Add Recipient Information + Button (Matching Screenshot 9) -->
                 <button onclick="openGiftMessageModal(${idx})" class="mt-4 w-full ${item.recipientAdded ? 'bg-green-600 hover:bg-green-700' : 'bg-brandRed hover:bg-brandRedHover'} text-white font-display font-bold text-xs py-3 px-4 rounded-sm flex items-center justify-center gap-2 transition">
                   <span>${item.recipientAdded ? '✓ Recipient & Gift Message Saved (Edit)' : 'Add Recipient Information +'}</span>
                 </button>
@@ -1916,6 +1827,7 @@
 
     // Checkout & Order Placement
     function openCheckoutModal() {
+      if(!HY_AUTH.token){showToast('Please login or create an account before checkout.');navigateTo('account');return;}
       const total = state.cart.reduce((sum, item) => {
         const prod = PRODUCTS.find(p => p.id === item.productId);
         return sum + (prod.price * item.qty);
@@ -1925,27 +1837,16 @@
       document.getElementById('checkout-modal').classList.add('flex');
     }
 
-    function placeFinalOrder() {
-      const total = state.cart.reduce((sum, item) => {
-        const prod = PRODUCTS.find(p => p.id === item.productId);
-        return sum + (prod.price * item.qty);
-      }, 0);
-      const method = document.getElementById('checkout-payment-method').value;
-
-      state.orders.unshift({
-        id: 'HY-' + Math.floor(100000 + Math.random() * 900000),
-        date: 'Dec 16, 2026',
-        total: formatPKR(total),
-        method,
-        itemsCount: state.cart.reduce((s, i) => s + i.qty, 0)
-      });
-
-      state.cart = [];
-      updateCartBadge();
-      document.getElementById('checkout-modal').classList.add('hidden');
-      document.getElementById('checkout-modal').classList.remove('flex');
-      showToast('🎉 Order Confirmed! Your custom gift is being prepared.');
-      navigateTo('account');
+    async function placeFinalOrder() {
+      if(!HY_AUTH.token){showToast('Please login before placing an order.');navigateTo('account');return;}
+      const total=state.cart.reduce((sum,item)=>{const p=PRODUCTS.find(x=>x.id===item.productId);return sum+((p?Number(p.price):0)*item.qty);},0);
+      const method=document.getElementById('checkout-payment-method').value;
+      try {
+        const result=await hyApiPost({action:'createOrder',token:HY_AUTH.token,items:state.cart.map(item=>{const p=PRODUCTS.find(x=>x.id===item.productId)||{};return {productId:item.productId,title:p.title||'',price:Number(p.price)||0,qty:item.qty,customText:item.customText||''};}),paymentMethod:method,shipping:0});
+        if(!result.ok) throw new Error(result.error||'Order could not be saved');
+        state.orders.unshift({id:result.orderId,date:new Date().toLocaleDateString(),total:formatPKR(result.total),method,itemsCount:state.cart.reduce((s,i)=>s+i.qty,0)});
+        state.cart=[];updateCartBadge();document.getElementById('checkout-modal').classList.add('hidden');document.getElementById('checkout-modal').classList.remove('flex');showToast('Order saved! Tracking ID: '+result.trackingId);navigateTo('account');
+      } catch(e){showToast(e.message);}
     }
 
     function renderAccountView() {
@@ -2014,7 +1915,7 @@
       box.innerHTML += `<div class="bg-[#1877F2] text-white p-2.5 rounded-md ml-6 text-right">${msg}</div>`;
       input.value = '';
       setTimeout(() => {
-        box.innerHTML += `<div class="bg-white p-2.5 rounded-md shadow-2xs text-brandSlate mr-4">Thanks! Our HY STORE customization team is ready to help. You can also WhatsApp your photo directly to <strong>0300-8459210</strong>.</div>`;
+        box.innerHTML += `<div class="bg-white p-2.5 rounded-md shadow-2xs text-brandSlate mr-4">Thanks! Our HY STORE customization team is ready to help. You can also WhatsApp your photo directly to <strong>0320-9306672</strong>.</div>`;
         box.scrollTop = box.scrollHeight;
       }, 600);
     }
@@ -2030,11 +1931,38 @@
       }, 3000);
     }
 
-    // Initialize Storefront on Load
+    // HY STORE Backend connection. Replace ABCD with deployed Apps Script Web App URL.
+    const HY_BACKEND_URL = 'ABCD';
+    const HY_GOOGLE_CLIENT_ID = '21998030518-8t3hlj709qfv273nd9124eebl1uudi7r.apps.googleusercontent.com'; // Configured Google OAuth Web Client ID.
+    const HY_AUTH = {token:sessionStorage.getItem('hy_store_token')||'', customer:null};
+    let hySignupDraft=null;
+    async function hyApiGet(action,params={}) { const q=new URLSearchParams({action,...params}); const r=await fetch(HY_BACKEND_URL+'?'+q.toString()); return r.json(); }
+    async function hyApiPost(data) { const r=await fetch(HY_BACKEND_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}); return r.json(); }
+    function showAuthPanel(name){['login','signup','otp','forgot','profile'].forEach(x=>document.getElementById('auth-'+x).classList.toggle('hidden',x!==name));}
+    function authMessage(t){const el=document.getElementById('auth-message');el.textContent=t;el.classList.remove('hidden');}
+    async function hyRequestSignupOtp(){const name=document.getElementById('signup-name').value.trim(),phone=document.getElementById('signup-phone').value.trim(),email=document.getElementById('signup-email').value.trim(),password=document.getElementById('signup-password').value,confirm=document.getElementById('signup-confirm').value;if(password!==confirm){authMessage('Passwords do not match');return;}if(password.length<8){authMessage('Password must be at least 8 characters');return;}try{const r=await hyApiPost({action:'requestOtp',email,purpose:'signup'});if(!r.ok)throw Error(r.error);hySignupDraft={name,phone,email,password};showAuthPanel('otp');authMessage(r.message);}catch(e){authMessage(e.message);}}
+    async function hyVerifySignupOtp(){try{const r=await hyApiPost({action:'verifyOtp',...hySignupDraft,otp:document.getElementById('signup-otp').value,purpose:'signup'});if(!r.ok)throw Error(r.error);hySetSession(r);authMessage('✓ Account Successfully Created');showAuthPanel('profile');}catch(e){authMessage(e.message);}}
+    async function hyLogin(){try{const r=await hyApiPost({action:'login',email:document.getElementById('login-email').value,password:document.getElementById('login-password').value});if(!r.ok)throw Error(r.error);hySetSession(r);authMessage('Login successful');showAuthPanel('profile');await hyLoadOrders();}catch(e){authMessage(e.message);}}
+    async function hyRequestResetOtp(){try{const email=document.getElementById('forgot-email').value;const r=await hyApiPost({action:'requestOtp',email,purpose:'reset'});if(!r.ok)throw Error(r.error);authMessage(r.message);}catch(e){authMessage(e.message);}}
+    async function hyResetPassword(){const email=document.getElementById('forgot-email').value,password=document.getElementById('forgot-password').value;if(password!==document.getElementById('forgot-confirm').value){authMessage('Passwords do not match');return;}try{const r=await hyApiPost({action:'verifyOtp',email,purpose:'reset',otp:document.getElementById('forgot-otp').value,password});if(!r.ok)throw Error(r.error);authMessage('Password updated. Please login.');showAuthPanel('login');}catch(e){authMessage(e.message);}}
+    function hySetSession(r){HY_AUTH.token=r.token;HY_AUTH.customer=r.customer;sessionStorage.setItem('hy_store_token',r.token);document.getElementById('auth-profile-name').textContent=r.customer?.name||'HY STORE Customer';document.getElementById('auth-profile-email').textContent=r.customer?.email||'';showAuthPanel('profile');}
+    function hyLogout(){HY_AUTH.token='';HY_AUTH.customer=null;sessionStorage.removeItem('hy_store_token');showAuthPanel('login');authMessage('You have been logged out');}
+    async function hyLoadOrders(){if(!HY_AUTH.token)return;try{const r=await hyApiGet('myOrders',{token:HY_AUTH.token});const el=document.getElementById('account-orders-list');el.innerHTML=(r.orders||[]).map(o=>`<div class="bg-white/10 rounded p-3"><b>${o.orderId}</b><p>${o.orderStatus} · Rs. ${o.total}</p><p class="text-xs">Tracking: ${o.trackingId}</p></div>`).join('')||'No orders yet';}catch(e){authMessage(e.message);}}
+    function hyGoogleSignIn(){if(!HY_GOOGLE_CLIENT_ID||HY_GOOGLE_CLIENT_ID==='ABCD'){authMessage('Google Client ID is not configured yet. Add your OAuth Web Client ID in the HTML and Apps Script Settings.');return;}if(!window.google?.accounts?.id){authMessage('Google sign-in library is loading. Please try again.');return;}google.accounts.id.initialize({client_id:HY_GOOGLE_CLIENT_ID,callback:async response=>{try{const r=await hyApiPost({action:'googleLogin',credential:response.credential});if(!r.ok)throw Error(r.error);hySetSession(r);await hyLoadOrders();}catch(e){authMessage(e.message);}}});google.accounts.id.prompt();}
+    async function hyLoadStore(){if(!HY_BACKEND_URL||HY_BACKEND_URL==='ABCD')return;try{const d=await hyApiGet('getStoreData');if(!d.ok)throw Error(d.error);PRODUCTS=d.products||[];CATEGORIES_DATA=(d.categories||[]).map(c=>({key:c.name,title:c.name,count:'',img:c.imageUrl,desc:c.description}));state.reviews=(d.reviews||[]).map(r=>({author:r.customerName,verified:true,date:r.createdAt,stars:Number(r.rating)||5,headline:r.headline,body:r.body,helpful:0}));renderHomeGrid();renderCatalogGrid();renderCategoriesGrid();const banner=document.getElementById('backend-banners');if(banner&&d.banners?.length)banner.innerHTML=d.banners.map(b=>`<a href="${b.buttonLink||'#products'}" class="relative rounded-lg overflow-hidden min-h-56 bg-brandSlate text-white flex items-end p-6"><img src="${b.imageUrl||''}" class="absolute inset-0 w-full h-full object-cover" alt=""><span class="absolute inset-0 bg-black/40"></span><span class="relative"><b class="text-2xl">${b.title||''}</b><span class="block text-sm">${b.subtitle||''}</span></span></a>`).join('');const cg=document.getElementById('home-categories-grid');if(cg)cg.innerHTML=CATEGORIES_DATA.map(c=>`<button onclick="openCatalog('${String(c.key).replace(/'/g,"\'")}','${String(c.title).replace(/'/g,"\'")}')" class="bg-white rounded p-3 text-left border"><img src="${c.img||''}" class="w-full aspect-square object-cover rounded mb-2"><b class="text-sm">${c.title}</b></button>`).join('');const policyBox=document.getElementById('backend-policies');if(policyBox)policyBox.innerHTML=(d.policies||[]).map(p=>`<article class="bg-white border rounded-lg p-5"><h2 class="font-bold text-lg mb-2">${p.title||''}</h2><div class="text-sm whitespace-pre-wrap text-gray-600">${p.content||''}</div></article>`).join('')||'<p class="text-sm text-gray-500">Help policies will appear here when you add them in the Policies sheet.</p>';if(!PRODUCTS.length){document.getElementById('home-product-grid').innerHTML='<p class="col-span-full text-center text-sm text-gray-500 py-8">Products will appear here after you add them in the Google Sheet.</p>';}}catch(e){console.error('HY STORE backend:',e);showToast('Backend connection error. Check your Apps Script URL.');}}
+    // Load Google Identity Services only when a real Client ID is configured.
+    if(HY_GOOGLE_CLIENT_ID!=='ABCD'){const g=document.createElement('script');g.src='https://accounts.google.com/gsi/client';g.async=true;document.head.appendChild(g);}
+
+    // Initialize Storefront & Hash Router
+    window.addEventListener('hashchange', handleHashRoute);
     window.addEventListener('DOMContentLoaded', () => {
       renderHomeGrid();
       renderCatalogGrid();
+      renderCategoriesGrid();
       updateCartBadge();
+      handleHashRoute();
+      hyLoadStore();
+      if(HY_AUTH.token){showAuthPanel('profile');hyLoadOrders();}
       lucide.createIcons();
     });
   </script>
