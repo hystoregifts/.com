@@ -129,6 +129,17 @@
       }
     }
   </style>
+<style id="hy-product-loading-shimmer">.hy-product-loading{position:relative;overflow:hidden;background:#f3f4f6}.hy-product-loading:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:hyshine 1.25s infinite}@keyframes hyshine{100%{transform:translateX(100%)}}</style>
+<style id="hy-auth-desktop-layout">
+@media (min-width:768px){
+  #hy-auth-modal{background:rgba(18,22,28,.58)!important;backdrop-filter:blur(7px)}
+  #hy-auth-modal .hy-auth-shell{display:grid;grid-template-columns:minmax(300px,.88fr) minmax(420px,1.12fr);width:min(920px,94vw);max-width:920px;height:auto;max-height:90vh;border-radius:24px;overflow:hidden;box-shadow:0 28px 90px rgba(0,0,0,.28)}
+  #hy-auth-modal .hy-auth-brandhead{height:auto;min-height:560px;padding:54px 42px 46px;justify-content:center}
+  #hy-auth-modal .hy-auth-body{min-height:560px;padding:56px 58px 48px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto}
+  #hy-auth-modal .hy-auth-shell>button{color:#333!important;background:#f3f4f6;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;right:16px;top:16px}
+  #hy-auth-modal .hy-auth-head-title{font-size:34px;line-height:1.1}
+}
+</style>
 </head>
 <body class="bg-white text-brandSlate antialiased min-h-screen flex flex-col pb-14">
 
@@ -203,9 +214,9 @@
     <!-- Coral-Red Holiday / Gifting Countdown Ticker -->
     <div class="bg-brandRed text-white py-1.5 overflow-hidden select-none">
       <div class="animate-marquee text-[11px] sm:text-xs font-display font-bold tracking-wider uppercase">
-        <span class="mx-6">🎁 CUSTOM GIFTING COUNTDOWN IS HERE! ❄️ Rs. 500 OFF Rs. 3,000+ &nbsp;|&nbsp; USE CODE: HYGIFT26</span>
+        <span class="mx-6">🎁 CUSTOM GIFTING COUNTDOWN IS HERE! ❄️ EXCLUSIVE GIFTS &amp; PERSONALIZED SURPRISES</span>
         <span class="mx-6">✨ FREE GIFT CARD MESSAGE WITH EVERY ORDER &nbsp;|&nbsp; SAME-DAY DISPATCH AVAILABLE</span>
-        <span class="mx-6">🎁 CUSTOM GIFTING COUNTDOWN IS HERE! ❄️ Rs. 500 OFF Rs. 3,000+ &nbsp;|&nbsp; USE CODE: HYGIFT26</span>
+        <span class="mx-6">🎁 CUSTOM GIFTING COUNTDOWN IS HERE! ❄️ EXCLUSIVE GIFTS &amp; PERSONALIZED SURPRISES</span>
         <span class="mx-6">✨ FREE GIFT CARD MESSAGE WITH EVERY ORDER &nbsp;|&nbsp; SAME-DAY DISPATCH AVAILABLE</span>
       </div>
     </div>
@@ -249,48 +260,8 @@
         <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
       </a>
 
-      <!-- Quick Shop Categories -->
-      <div class="bg-gray-50 px-5 py-2 text-[10px] font-display font-bold tracking-widest uppercase text-brandMuted">Quick Collections</div>
-      <button onclick="openCatalog('All', 'Best Sellers'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
-        <span class="font-semibold text-brandRed">Best Sellers</span>
-        <i data-lucide="chevron-right" class="w-4 h-4 text-brandRed"></i>
-      </button>
-      <button onclick="openCatalog('Magic Frames', 'Magic Photo Frames'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
-        <span>Magic Photo Frames &amp; LED Lamps</span>
-        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
-      </button>
-      <button onclick="openCatalog('Gift Hampers', 'Luxury Gift Hampers'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
-        <span>Chocolate &amp; Perfume Hampers</span>
-        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
-      </button>
-      <button onclick="openCatalog('Keepsakes', 'Engraved Keepsakes'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
-        <span>Engraved Wooden Boxes &amp; Mugs</span>
-        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
-      </button>
-      <button onclick="openCatalog('Corporate', 'Corporate & Business Gifts'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
-        <span>Business &amp; Corporate Gifting</span>
-        <i data-lucide="briefcase" class="w-4 h-4 text-gray-400"></i>
-      </button>
-      <button onclick="navigateTo('account'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
-        <span>My Account &amp; Orders</span>
-        <i data-lucide="user" class="w-4 h-4 text-gray-400"></i>
-      </button>
     </nav>
-    <div class="p-4 bg-brandGrayBg border-t border-gray-200 text-xs text-brandMuted">
-      <p class="font-semibold text-brandSlate mb-1">Need Custom Bulk Orders?</p>
-      <p>WhatsApp Helpline: <span class="font-bold text-brandRed">0320-9306672</span></p>
-    </div>
   </aside>
-
-  <!-- =========================================================
-       MAIN VIEW CONTAINER (SPA MULTI-PAGE ROUTER)
-  ========================================================== -->
-  <main id="app-main" class="flex-1">
-
-    <!-- =======================================================
-         VIEW 1: HOME VIEW (100% INTACT ORIGINAL SECTIONS)
-    ======================================================== -->
-    <section id="view-home" class="view-section">
 
       <!-- HERO SPLIT / CAROUSEL BANNER -->
       <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-3 pb-4">
@@ -743,7 +714,7 @@
         <div class="text-center mb-6">
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-brandSlate">Track Your Shipment</h2>
           <p class="text-xs sm:text-sm text-brandMuted mt-1.5">
-            Enter your HY STORE Order ID or Tracking Number (e.g. <span class="font-bold text-brandSlate">HY-102938</span>).
+            Enter your HY STORE Order ID or Tracking Number.
           </p>
         </div>
 
@@ -752,7 +723,6 @@
           <input
             id="track-input"
             type="text"
-            value="HY-102938"
             placeholder="Tracking Number"
             class="flex-1 border border-gray-400 sm:border-r-0 rounded-t-sm sm:rounded-l-sm sm:rounded-tr-none px-4 py-3.5 text-sm text-brandSlate focus:outline-none focus:border-brandRed"
           />
@@ -763,15 +733,6 @@
             Track Shipment
           </button>
         </form>
-
-        <!-- Quick Demo Order IDs -->
-        <div class="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs">
-          <span class="text-brandMuted">Try Demo IDs:</span>
-          <button onclick="quickTrack('HY-102938')" class="px-3 py-1 bg-gray-100 hover:bg-brandBlush hover:text-brandRed rounded-full font-semibold border border-gray-200 transition">HY-102938</button>
-          <button onclick="quickTrack('HY-485920')" class="px-3 py-1 bg-gray-100 hover:bg-brandBlush hover:text-brandRed rounded-full font-semibold border border-gray-200 transition">HY-485920</button>
-          <button onclick="quickTrack('HY-778899')" class="px-3 py-1 bg-gray-100 hover:bg-brandBlush hover:text-brandRed rounded-full font-semibold border border-gray-200 transition">HY-778899</button>
-        </div>
-
         <!-- Tracking Result Card (Revealed on Track) -->
         <div id="track-result-container" class="mt-8 hidden">
           <!-- Populated dynamically by JS -->
@@ -1189,11 +1150,9 @@
 
         <div>
           <h2 class="font-display font-semibold text-lg text-brandSlate mb-2">Account details</h2>
-          <p class="text-xs sm:text-sm text-brandSlate">Pakistan</p>
-          <p class="text-xs text-brandMuted mt-1">Default Shipping Hub: Lahore / Nationwide Express</p>
-          <button onclick="showToast('Saved Address: House 14, Block B, Gulberg III, Lahore')" class="mt-3 text-xs font-semibold text-brandSlate underline hover:text-brandRed">
-            View addresses (1)
-          </button>
+          <p id="account-user-name" class="text-xs sm:text-sm text-brandSlate"></p>
+          <p id="account-user-email" class="text-xs text-brandMuted mt-1"></p>
+          <p id="account-user-phone" class="text-xs text-brandMuted mt-1"></p>
         </div>
       </div>
     </section>
@@ -1226,10 +1185,11 @@
         <h3 class="font-display font-bold text-lg sm:text-xl text-brandSlate">
           Sign Up <span class="text-brandRed">for Emails</span>
         </h3>
-        <p class="text-xs sm:text-sm text-brandMuted mt-1 mb-4">
+        <p class="text-xs sm:text-sm text-brandMuted mt-1 mb-2">
           Receive Exclusive Offers, Sneak Peeks &amp; More!
         </p>
-        <form onsubmit="handleNewsletterSubmit(event)" class="space-y-2.5">
+        <p class="text-[11px] font-bold text-brandRed mb-4">HY STORE Subscribers: <span id="newsletter-count">0</span></p>
+        <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="space-y-2.5">
           <input
             id="newsletter-email"
             type="email"
@@ -1238,7 +1198,7 @@
             class="w-full border border-gray-400 rounded-sm px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-brandRed"
           />
           <button type="submit" class="w-full bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-xs sm:text-sm py-3 rounded-sm shadow-xs transition">
-            Send Me Exclusive Promos
+            Subscribe &amp; Join HY STORE
           </button>
         </form>
       </div>
@@ -1325,7 +1285,7 @@
 
   <div id="sticky-promo-bar" class="fixed bottom-2 left-3 right-3 sm:left-auto sm:right-5 sm:w-80 z-40 bg-brandChampagne text-brandSlate rounded-md shadow-xl border border-[#cbb66b] px-4 py-2.5 flex items-center justify-between">
     <button onclick="claimPromoCode()" class="flex-1 text-center font-display font-bold text-xs sm:text-sm tracking-wide">
-      Get Rs. 500 Off
+      Get 3% Discount Code
     </button>
     <button onclick="document.getElementById('sticky-promo-bar').classList.add('hidden')" aria-label="Close promo" class="text-brandSlate/70 hover:text-brandSlate p-0.5">
       <i data-lucide="x" class="w-4 h-4"></i>
@@ -1471,6 +1431,12 @@
           <span>Order Total (Includes Free Gift Card):</span>
           <span id="checkout-modal-total" class="text-brandRed">Rs. 2,499</span>
         </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="block text-xs font-bold text-brandSlate mb-1">Contact number *</label><input id="checkout-phone" type="tel" required placeholder="03XX-XXXXXXX" class="w-full border border-gray-300 rounded-md px-3 py-2.5 text-sm"></div>
+          <div><label class="block text-xs font-bold text-brandSlate mb-1">City *</label><input id="checkout-city" required placeholder="Your city" class="w-full border border-gray-300 rounded-md px-3 py-2.5 text-sm"></div>
+        </div>
+        <div><label class="block text-xs font-bold text-brandSlate mb-1">Complete delivery address *</label><textarea id="checkout-address" rows="2" required placeholder="House, street, area, landmark" class="w-full border border-gray-300 rounded-md px-3 py-2.5 text-sm"></textarea></div>
+        <div class="border border-dashed border-gray-300 rounded-md p-3 bg-gray-50"><label class="block text-xs font-bold text-brandSlate mb-1">Apply promo code</label><div class="flex gap-2"><input id="checkout-promo" placeholder="Enter 4-digit code" maxlength="4" inputmode="numeric" class="min-w-0 flex-1 border border-gray-300 rounded-md px-3 py-2 text-sm"><button type="button" onclick="hyApplyPromoCode()" class="bg-brandSlate text-white rounded-md px-4 text-xs font-bold">Apply</button></div><p id="checkout-promo-note" class="text-[11px] text-brandMuted mt-1">Subscribers can request their one-time 3% code by email.</p></div>
         <div>
           <label class="block text-xs font-bold text-brandSlate mb-1.5">Select Payment Method</label>
           <select id="checkout-payment-method" class="w-full border border-gray-300 rounded-md px-3 py-2.5 text-sm bg-white">
@@ -1479,6 +1445,7 @@
             <option value="JazzCash Instant Transfer">JazzCash Instant Transfer</option>
           </select>
         </div>
+        <p class="text-[11px] text-brandMuted">After placing your order, open the order card in Account to submit Transaction ID, account holder name and payment receipt for online payments.</p>
         <button onclick="placeFinalOrder()" class="w-full mt-2 bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-sm py-3.5 rounded-md shadow transition">
           Place Custom Gift Order
         </button>
@@ -1513,10 +1480,8 @@
   <!-- =========================================================
        TOAST NOTIFICATION BANNER
   ========================================================== -->
-  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-3">
-    <div id="toast-message" class="bg-brandSlate text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full shadow-lg flex items-center gap-2">
-      <span>Notification</span>
-    </div>
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] pointer-events-auto transition-all duration-300 opacity-0 -translate-y-3 w-[min(92vw,430px)]">
+    <div class="bg-[#22252A] text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center">✓</span><span id="toast-message" class="flex-1">Notification</span><button type="button" onclick="hideHyToast()" aria-label="Close notification" class="text-white/80 hover:text-white text-lg leading-none">×</button></div>
   </div>
 
 
@@ -1835,40 +1800,6 @@
       }
     ];
 
-    // Mock Tracking Database
-    const TRACKING_DB = {
-      'HY-102938': {
-        id: 'HY-102938',
-        city: 'Lahore, Punjab',
-        courier: 'TCS Express',
-        status: 'In Transit — Out for Delivery',
-        eta: 'Dec 19, 2026',
-        step: 3,
-        product: 'LED Magic Mirror Photo Frame',
-        timestamps: ['Dec 16, 10:20 AM', 'Dec 16, 04:45 PM', 'Dec 18, 08:15 AM', 'Expected Dec 19']
-      },
-      'HY-485920': {
-        id: 'HY-485920',
-        city: 'Karachi, Sindh',
-        courier: 'Leopards Courier',
-        status: 'Customized & Confirmed',
-        eta: 'Dec 21, 2026',
-        step: 2,
-        product: 'Royal Chocolate & Perfume Luxury Hamper',
-        timestamps: ['Dec 17, 01:10 PM', 'Dec 18, 11:00 AM', 'Pending Dispatch', 'Expected Dec 21']
-      },
-      'HY-778899': {
-        id: 'HY-778899',
-        city: 'Islamabad, ICT',
-        courier: 'HY Express Direct',
-        status: 'Delivered',
-        eta: 'Delivered on Dec 17, 2026',
-        step: 4,
-        product: 'Nikah & Wedding Mubarak Signature Hamper',
-        timestamps: ['Dec 14, 09:30 AM', 'Dec 14, 06:00 PM', 'Dec 16, 07:45 AM', 'Dec 17, 03:22 PM']
-      }
-    };
-
     window.CATEGORIES_DATA = CATEGORIES_DATA;
     window.renderCategoriesGrid = renderCategoriesGrid;
 
@@ -1883,35 +1814,8 @@
       activeThumbIndex: 0,
       pdpQty: 1,
       reviewStarSelection: 5,
-      reviews: [
-        {
-          author: 'Steven A.',
-          verified: true,
-          date: '12/12/2026',
-          stars: 5,
-          headline: 'Great individual product choices in this hamper!',
-          body: 'Ordered this for a special family occasion and the presentation was spotless. Everyone asked where we ordered it from.',
-          helpful: 4
-        },
-        {
-          author: 'Hina M.',
-          verified: true,
-          date: '12/05/2026',
-          stars: 5,
-          headline: 'Love this! Arrived right on time',
-          body: 'Beautiful gift packaging, super crisp photo print, and the printed message card looked so classy! Highly recommended.',
-          helpful: 7
-        }
-      ],
-      cart: [
-        {
-          productId: 'hy-2',
-          qty: 1,
-          customText: 'Happy Anniversary!',
-          recipientAdded: false,
-          recipientInfo: null
-        }
-      ],
+      reviews: [],
+      cart: [],
       orders: []
     };
 
@@ -2232,10 +2136,7 @@
     }
 
     // Track & Trace Logic
-    function quickTrack(id) {
-      document.getElementById('track-input').value = id;
-      renderTrackingResult(id);
-    }
+    function quickTrack(id) { const input=document.getElementById('track-input'); if(input)input.value=id; }
 
     function handleTrackSubmit(e) {
       e.preventDefault();
@@ -2247,80 +2148,7 @@
       renderTrackingResult(id);
     }
 
-    function renderTrackingResult(id) {
-      const container = document.getElementById('track-result-container');
-      const data = TRACKING_DB[id] || {
-        id: id,
-        city: 'Lahore, Punjab',
-        courier: 'TCS Express',
-        status: 'Customized & Confirmed',
-        eta: '3–5 Working Days',
-        step: 2,
-        product: 'HY STORE Custom Gift Order',
-        timestamps: ['Order Received', 'In Personalization Queue', 'Pending Dispatch', 'Pending Delivery']
-      };
-
-      const steps = [
-        { num: 1, title: 'Order Placed', icon: 'shopping-bag', time: data.timestamps[0] },
-        { num: 2, title: 'Customized & Confirmed', icon: 'sparkles', time: data.timestamps[1] },
-        { num: 3, title: 'Packed & Shipped', icon: 'truck', time: data.timestamps[2] },
-        { num: 4, title: 'Delivered', icon: 'check-circle-2', time: data.timestamps[3] }
-      ];
-
-      container.innerHTML = `
-        <div class="bg-white border border-gray-200 rounded-lg shadow-md overflow-hidden">
-          <div class="bg-brandSlate text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              <p class="text-[10px] tracking-widest uppercase text-gray-300">Order / Tracking ID</p>
-              <h3 class="font-display font-bold text-lg sm:text-xl">${data.id}</h3>
-              <p class="text-xs text-gray-300 mt-0.5">${data.product}</p>
-            </div>
-            <div class="sm:text-right">
-              <span class="inline-block bg-brandRed text-white text-xs font-bold px-3 py-1 rounded-full">${data.status}</span>
-              <p class="text-xs text-gray-200 mt-1.5">Est. Delivery: <strong>${data.eta}</strong></p>
-            </div>
-          </div>
-
-          <div class="p-4 sm:p-6">
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs bg-brandGrayBg rounded-md p-3.5 mb-6 border border-gray-200">
-              <div>
-                <p class="text-brandMuted">Courier Partner</p>
-                <p class="font-bold text-brandSlate mt-0.5">${data.courier}</p>
-              </div>
-              <div>
-                <p class="text-brandMuted">Recipient City</p>
-                <p class="font-bold text-brandSlate mt-0.5">${data.city}</p>
-              </div>
-              <div class="col-span-2 sm:col-span-1">
-                <p class="text-brandMuted">Current Stage</p>
-                <p class="font-bold text-brandRed mt-0.5">Step ${data.step} of 4</p>
-              </div>
-            </div>
-
-            <!-- 4-Step Responsive Progress Stepper -->
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 relative">
-              ${steps.map(s => {
-                const done = s.num <= data.step;
-                const active = s.num === data.step;
-                return `
-                  <div class="flex sm:flex-col items-start sm:items-center gap-3 sm:gap-2 sm:text-center p-2 sm:p-0 rounded-md ${active ? 'bg-brandBlush/60 sm:bg-transparent' : ''}">
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 border-2 ${done ? (active ? 'bg-brandRed border-brandRed text-white shadow-md' : 'bg-green-600 border-green-600 text-white') : 'bg-gray-100 border-gray-300 text-gray-400'}">
-                      <i data-lucide="${s.icon}" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                      <p class="font-display font-bold text-xs ${done ? 'text-brandSlate' : 'text-gray-400'}">${s.num}. ${s.title}</p>
-                      <p class="text-[11px] ${done ? 'text-brandMuted' : 'text-gray-400'} mt-0.5">${s.time}</p>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-      container.classList.remove('hidden');
-      lucide.createIcons();
-    }
+    function renderTrackingResult(id) { const c=document.getElementById('track-result-container'); if(c)c.classList.add('hidden'); }
 
     // Download Help Page as clean PDF via Print Dialog
     function downloadHelpPDF() {
@@ -2596,7 +2424,7 @@
         const prod = PRODUCTS.find(p => p.id === item.productId);
         return sum + (prod.price * item.qty);
       }, 0);
-      document.getElementById('checkout-modal-total').textContent = formatPKR(total);
+      document.getElementById('checkout-modal-total').textContent = formatPKR(total); if(typeof hyUser!=='undefined'&&hyUser?.phone&&!document.getElementById('checkout-phone').value)document.getElementById('checkout-phone').value=hyUser.phone;
       document.getElementById('checkout-modal').classList.remove('hidden');
       document.getElementById('checkout-modal').classList.add('flex');
     }
@@ -2626,26 +2454,20 @@
 
     function renderAccountView() {
       const list = document.getElementById('account-orders-list');
-      if (state.orders.length === 0) {
-        list.innerHTML = `<p class="text-xs sm:text-sm text-brandMuted">You haven't placed any orders yet.</p>`;
-        return;
-      }
-      list.innerHTML = `
-        <div class="space-y-3">
-          ${state.orders.map(o => `
-            <div class="border border-gray-200 rounded-md p-4 bg-brandGrayBg flex items-center justify-between">
-              <div>
-                <p class="font-display font-bold text-sm text-brandSlate">Order #${o.id}</p>
-                <p class="text-xs text-brandMuted">${o.date} • ${o.itemsCount} Custom Gift(s) • ${o.method}</p>
-              </div>
-              <div class="text-right">
-                <p class="font-display font-bold text-sm text-brandRed">${o.total}</p>
-                <span class="inline-block bg-green-100 text-green-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Confirmed</span>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
+      const nm=document.getElementById('account-user-name'),em=document.getElementById('account-user-email'),ph=document.getElementById('account-user-phone');
+      if(nm)nm.textContent=hyUser?.name||''; if(em)em.textContent=hyUser?.email||''; if(ph)ph.textContent=hyUser?.phone||'';
+      if (!state.orders.length) { list.innerHTML = `<p class="text-xs sm:text-sm text-brandMuted">You haven't placed any orders yet.</p>`; return; }
+      list.innerHTML = `<div class="space-y-4">${state.orders.map((o,i)=>{
+        const paid=String(o.paymentStatus||'Unpaid').toLowerCase()==='paid';
+        const cod=String(o.method||'').toLowerCase().includes('cod');
+        const items=(o.items||[]).map(it=>`${hyEscape(it.title)} × ${hyEscape(it.qty)}`).join('<br>');
+        return `<article class="border border-gray-200 rounded-xl p-4 sm:p-5 bg-white shadow-sm">
+          <div class="flex flex-wrap items-start justify-between gap-3"><div><p class="font-display font-bold text-sm text-brandSlate">Order #${hyEscape(o.id)}</p><p class="text-xs text-brandMuted mt-1">${hyEscape(o.date)} · ${hyEscape(o.itemsCount)} item(s)</p></div><div class="text-right"><p class="font-display font-bold text-base text-brandRed">${hyEscape(o.total)}</p><span class="inline-block rounded-full px-2.5 py-1 text-[10px] font-bold bg-blue-50 text-blue-700">Order: ${hyEscape(o.status)}</span><span class="inline-block rounded-full px-2.5 py-1 text-[10px] font-bold ml-1 ${paid?'bg-green-50 text-green-700':'bg-amber-50 text-amber-800'}">${paid?'✓ Payment Approved':`Payment: ${hyEscape(o.paymentStatus||'Unpaid')}`}</span></div></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4 text-xs"><div class="bg-gray-50 rounded-lg p-3"><b>Delivery details</b><p class="mt-1">${hyEscape(o.customerName)} · ${hyEscape(o.phone)}</p><p>${hyEscape(o.address)}</p><p>${hyEscape(o.city)}</p></div><div class="bg-gray-50 rounded-lg p-3"><b>Order items</b><p class="mt-1">${items||'Order items'}</p><p class="mt-1 text-brandMuted">${hyEscape(o.method)}</p>${o.discountPercent?`<p class="text-green-700 mt-1">${hyEscape(o.discountPercent)}% promo applied (${hyEscape(o.promoCode)})</p>`:''}</div></div>
+          ${!cod?`<div class="mt-4 border border-gray-200 rounded-lg p-3"><div class="flex items-center justify-between gap-2"><b class="text-xs">Payment details</b><span class="text-[10px] font-bold ${paid?'text-green-700':'text-amber-700'}">${paid?'✓ APPROVED':'PENDING VERIFICATION'}</span></div>${o.transactionId?`<p class="text-xs mt-2">Transaction ID: <b>${hyEscape(o.transactionId)}</b></p><p class="text-xs">Account holder: ${hyEscape(o.accountTitle)}</p>${o.screenshotURL?`<a class="text-xs text-blue-700 underline" href="${hyEscape(o.screenshotURL)}" target="_blank" rel="noopener">View uploaded receipt</a>`:''}`:''}<div class="mt-2 rounded-md bg-blue-50 p-3 text-xs text-blue-900">${String(o.method||'').toLowerCase().includes('jazzcash')?'<b>HY STORE payment account</b><p class="mt-1">JazzCash details: please confirm the active account number with HY STORE support before transfer.</p>':'<b>HY STORE payment account</b><p class="mt-1">EasyPaisa: <b>03478306672</b> · Account title: <b>HY Gifts Official</b></p>'}<p class="mt-1">Transfer the order amount shown above, then submit your transaction details and receipt below.</p></div>${!paid?`<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3"><input id="pay-title-${i}" placeholder="Account holder name" class="border rounded-md px-3 py-2 text-xs"><input id="pay-tid-${i}" placeholder="Transaction ID" class="border rounded-md px-3 py-2 text-xs"></div><label class="block mt-2 text-xs text-brandMuted">Upload payment receipt <input id="pay-file-${i}" type="file" accept="image/*,.pdf" class="block mt-1 text-xs" /></label><button onclick="hySubmitPayment('${hyEscape(o.id)}',${i})" class="mt-3 bg-brandRed text-white rounded-md px-4 py-2 text-xs font-bold">Submit Payment Details</button>`:''}</div>`:''}
+          <div class="flex justify-end mt-3"><button onclick="hyTrackOrder('${hyEscape(o.id)}')" class="text-xs font-bold text-brandRed underline">Track this order</button></div>
+        </article>`;
+      }).join('')}</div>`;
     }
 
     // Drawer, Promo, Newsletter, Chat & Toast Helpers
@@ -2661,15 +2483,7 @@
       }
     }
 
-    function claimPromoCode() {
-      const tempInput = document.createElement('input');
-      tempInput.value = 'HYGIFT26';
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-      showToast('🎉 Promo Code HYGIFT26 (Rs. 500 Off) copied!');
-    }
+    function claimPromoCode() { const email=document.getElementById('newsletter-email')?.value.trim()||localStorage.getItem('hy_subscriber_email')||''; if(!email){showToast('Enter your subscribed email in the newsletter box first.');document.getElementById('newsletter-email')?.focus();return;} window.hyRequestPromoCode?.(email); }
 
     function handleNewsletterSubmit(e) {
       e.preventDefault();
@@ -2724,7 +2538,7 @@
     ========================================================== */
     const HY_CONFIG = window.HY_CONFIG = {
       API_URL: 'https://script.google.com/macros/s/AKfycbxj3u2PN6WkpD9ell5CUyd6ZSvqtgfDT0daf-jsmHgHv8i6oQNXwLlbPpngRBeog7TV/exec', // Paste deployed Apps Script /exec URL here
-      GOOGLE_CLIENT_ID: 'PASTE_GOOGLE_OAUTH_WEB_CLIENT_ID_HERE'
+      GOOGLE_CLIENT_ID: 'PASTE_YOUR_ACTUAL_WEB_CLIENT_ID_HERE'
     };
     let hyUser = null;
     let hyToken = localStorage.getItem('hy_session') || '';
@@ -2786,15 +2600,17 @@
     async function hyForgotStart(){try{hyPendingEmail=document.getElementById('ha-email').value.trim().toLowerCase();await hyApi('forgotStart',{email:hyPendingEmail});hyAuthMode='reset';renderAuthScreen();authNotice('OTP sent to your email.');}catch(e){authNotice(e.message,true);}}
     async function hyResetPassword(){try{const otp=hyGetOtp(),password=document.getElementById('ha-pass').value,confirm=document.getElementById('ha-confirm').value;if(password.length<8||password!==confirm)return authNotice('Passwords must match and be at least 8 characters.',true);await hyApi('resetPassword',{email:hyPendingEmail,otp,password});hyAuthMode='login';renderAuthScreen();authNotice('Password changed successfully. Please login.');}catch(e){authNotice(e.message,true);}}
     function loadGoogleButton(){
-      if(!HY_CONFIG.GOOGLE_CLIENT_ID.startsWith('数字') && HY_CONFIG.GOOGLE_CLIENT_ID.includes('.apps.googleusercontent.com') && window.google?.accounts?.id){
+      if(HY_CONFIG.GOOGLE_CLIENT_ID && HY_CONFIG.GOOGLE_CLIENT_ID.includes('.apps.googleusercontent.com') && window.google?.accounts?.id){
         google.accounts.id.initialize({client_id:HY_CONFIG.GOOGLE_CLIENT_ID,callback:async r=>{try{const d=await hyApi('googleLogin',{credential:r.credential});hyToken=d.token;hyUser=d.user;localStorage.setItem('hy_session',hyToken);closeAuth();await hyLoadOrders();renderAccountView();}catch(e){authNotice(e.message,true);}}});
         google.accounts.id.renderButton(document.getElementById('hy-google-btn'),{theme:'outline',size:'large',width:300,text:'continue_with'});
       } else document.getElementById('hy-google-btn').innerHTML='<button onclick="authNotice(\'Google sign-in needs your OAuth Client ID configured.\',true)" class="border rounded-md px-4 py-2 text-xs">🌐 Continue with Google</button>';
     }
     async function hyLoadProducts(){
-      try{const rows=await hyApi('getProducts');if(Array.isArray(rows)&&rows.length){PRODUCTS=rows.map(p=>({...p,id:String(p.id),price:Number(p.price||0),oldPrice:Number(p.oldPrice||p.price||0),rating:Number(p.rating||0),reviewCount:Number(p.reviewCount||0),images:[p.image1,p.image2,p.image3].filter(Boolean),image:p.image1||p.image||'',badgeOff:p.badgeOff||'',whatsInside:String(p.whatsInside||'').split('|').filter(Boolean),description:p.description||'',ribbon:p.ribbon||null})).filter(p=>p.id&&p.title);renderHomeGrid();renderCatalogGrid();renderCategoriesGrid();}}catch(e){console.warn('Products backend:',e.message);}
+      const skeleton='<div class="hy-product-loading rounded-lg aspect-[4/5]"></div>';
+      ['home-product-grid','catalog-product-grid'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=Array(4).fill(skeleton).join('');});
+      try{const rows=await hyApi('getProducts');if(Array.isArray(rows)&&rows.length){PRODUCTS=rows.map(p=>({...p,id:String(p.id),price:Number(p.price||0),oldPrice:Number(p.oldPrice||p.price||0),rating:Number(p.rating||0),reviewCount:Number(p.reviewCount||0),images:[p.image1,p.image2,p.image3].filter(Boolean),image:p.image1||p.image||'',badgeOff:p.badgeOff||'',whatsInside:String(p.whatsInside||'').split('|').filter(Boolean),description:p.description||'',ribbon:p.ribbon||null})).filter(p=>p.id&&p.title);renderHomeGrid();renderCatalogGrid();renderCategoriesGrid();}else{['home-product-grid','catalog-product-grid'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<p class="col-span-full text-center text-xs text-brandMuted py-8">No active products are available right now.</p>';});}}catch(e){console.warn('Products backend:',e.message);['home-product-grid','catalog-product-grid'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<p class="col-span-full text-center text-xs text-brandMuted py-8">Products could not be loaded. Please refresh shortly.</p>';});}
     }
-    async function hyLoadOrders(){if(!hyToken)return;try{state.orders=await hyApi('myOrders');}catch(e){console.warn(e.message);}}
+    async function hyLoadOrders(){if(!hyToken)return;try{state.orders=await hyApi('myOrders');if(typeof renderAccountView==='function'&&document.getElementById('view-account')&&!document.getElementById('view-account').classList.contains('hidden'))renderAccountView();}catch(e){console.warn(e.message);}}
     async function hyLoadReviews(){try{const rows=await hyApi('getReviews',{productId:state.selectedProductId});if(rows)state.reviews=rows;renderReviewsList();}catch(e){console.warn(e.message);}}
     const hyOriginalOpenProductDetail=openProductDetail;
     openProductDetail=async function(id,updateHash=true){hyOriginalOpenProductDetail(id,updateHash);await hyLoadReviews();};
@@ -2844,7 +2660,7 @@
   window.hyLoadSiteContent=async function(){
     if(!window.HY_CONFIG?.API_URL?.startsWith('https://script.google.com/')) return;
     try{const d=await window.hyApi('getSiteConfig');
-      if(d?.content) applySiteContent(d.content);
+      if(d?.content) applySiteContent(d.content); const countEl=document.getElementById('newsletter-count'); if(countEl&&d?.subscriberCount!==undefined)countEl.textContent=String(d.subscriberCount);
       const setText=(selector,value)=>{if(!selector||value===undefined||value===null)return;try{document.querySelectorAll(selector).forEach(el=>el.textContent=String(value))}catch(e){}};
       const setImage=(selector,url)=>{if(!selector||!url)return;try{document.querySelectorAll(selector).forEach(el=>{if(el.tagName==='IMG')el.src=url;else el.style.backgroundImage=`url("${String(url).replace(/"/g,'%22')}")`})}catch(e){}};
       const applyBanners=(items)=>{(items||[]).forEach(b=>{if(String(b.Active).toLowerCase()==='false')return;setImage(b.ImageSelector,b.ImageURL);setImage(b.MobileImageSelector,b.MobileImageURL||b.ImageURL);setText(b.TitleSelector,b.Title);setText(b.SubtitleSelector,b.Subtitle||b.Description);if(b.ButtonSelector){try{document.querySelectorAll(b.ButtonSelector).forEach(el=>{if(b.ButtonText)el.textContent=b.ButtonText;if(b.ButtonURL)el.href=b.ButtonURL})}catch(e){}}})};
@@ -2864,14 +2680,34 @@
   };
   window.handleNewsletterSubmit=async function(e){
     e.preventDefault(); const field=document.getElementById('newsletter-email'); const email=field?.value?.trim();
-    if(!email) return; await window.hySubscribeNewsletter(email); if(field) field.value='';
+    if(!email) return; localStorage.setItem('hy_subscriber_email',email); await window.hySubscribeNewsletter(email);
   };
   window.hySubscribeNewsletter=async function(email){
     if(!email) return;
-    try{await window.hyApi('subscribeNewsletter',{email}); window.showToast?.('Thank you for subscribing!');}
+    try{const r=await window.hyApi('subscribeNewsletter',{email}); const countEl=document.getElementById('newsletter-count'); if(countEl)countEl.textContent=String(r.subscriberCount||0); window.showToast?.('Thank you for subscribing! Now tap Get 3% Discount Code.');}
     catch(e){window.showToast?.(e.message||'Subscription could not be saved.')}
   };
   document.addEventListener('DOMContentLoaded',()=>{setTimeout(()=>window.hyLoadSiteContent?.(),700);});
+})();
+</script>
+
+
+<script id="hy-orders-payments-promos">
+(function(){
+  const $=id=>document.getElementById(id); const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let toastT=null, appliedPromo='';
+  window.hideHyToast=function(){const c=$('toast-container');if(c)c.classList.add('opacity-0','-translate-y-3');};
+  window.showToast=function(msg){const c=$('toast-container'),m=$('toast-message');if(!c||!m)return; m.textContent=msg;c.classList.remove('opacity-0','-translate-y-3');clearTimeout(toastT);toastT=setTimeout(window.hideHyToast,3000);};
+  window.hyRequestPromoCode=async function(email){try{await hyApi('requestPromoCode',{email});showToast('Your 3% promo code has been sent to your subscribed email.');}catch(e){showToast(e.message);}};
+  window.hyApplyPromoCode=function(){const v=$('checkout-promo')?.value.trim();if(!/^\d{4}$/.test(v||'')){showToast('Enter your 4-digit promo code.');return;}appliedPromo=v;$('checkout-promo-note').textContent='Code entered. It will be verified against your account at order placement.';showToast('Promo code added.');};
+  window.hySubmitPayment=async function(orderId,index){try{const title=$('pay-title-'+index)?.value.trim(),tid=$('pay-tid-'+index)?.value.trim(),file=$('pay-file-'+index)?.files?.[0];if(!title||!tid||!file){showToast('Enter account holder, transaction ID and upload receipt.');return;}if(file.size>5*1024*1024){showToast('Receipt must be 5 MB or smaller.');return;}const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file);});await hyApi('submitPayment',{orderId,accountTitle:title,transactionId:tid,receiptBase64:data,receiptMimeType:file.type,receiptName:file.name});await hyLoadOrders();renderAccountView();showToast('Payment details submitted. Awaiting verification.');}catch(e){showToast(e.message||'Payment submission failed.');}};
+  window.hyTrackOrder=async function(id){try{const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,name:d.name,city:d.city,address:d.address,paymentStatus:d.paymentStatus,courier:d.courier,status:d.status,eta:d.eta,step:d.step,product:d.product,timestamps:d.timestamps||[],events:d.events||[]});navigateTo('track');$('track-input').value=id;}catch(e){showToast(e.message);}};
+  window.handleTrackSubmit=async function(e){e.preventDefault();const id=$('track-input').value.trim().toUpperCase();if(!id)return showToast('Enter your order number.');try{const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,name:d.name,city:d.city,address:d.address,paymentStatus:d.paymentStatus,courier:d.courier,status:d.status,eta:d.eta,step:d.step,product:d.product,timestamps:d.timestamps||[],events:d.events||[]});}catch(err){showToast(err.message);}};
+  window.renderTrackingResult=function(data){const c=$('track-result-container');if(!data||!data.id){c.classList.add('hidden');return;}const ev=data.events||[];const steps=['Pending','Confirmed','Processing','Shipped','Delivered'];const current=String(data.status||'Pending');const idx=Math.max(0,steps.findIndex(s=>s.toLowerCase()===current.toLowerCase()));c.innerHTML=`<div class="bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden"><div class="bg-[#22252A] text-white p-5"><div class="flex flex-wrap justify-between gap-3"><div><p class="text-[10px] uppercase tracking-widest text-white/60">Order number</p><h3 class="text-xl font-bold">${esc(data.id)}</h3><p class="text-sm text-white/80 mt-1">Customer: ${esc(data.name||'')}</p><p class="text-xs text-white/70 mt-1">${esc(data.product||'')}</p></div><div class="text-right"><span class="inline-block bg-white/15 rounded-full px-3 py-1 text-xs font-bold">${esc(current)}</span><p class="text-xs text-white/70 mt-2">Payment: ${esc(data.paymentStatus||'')}</p></div></div></div><div class="p-4 sm:p-5 grid sm:grid-cols-2 gap-3 text-xs"><div class="bg-gray-50 rounded-lg p-3"><b>Delivery city</b><p class="mt-1">${esc(data.city||'Not provided')}</p></div><div class="bg-gray-50 rounded-lg p-3"><b>Courier / ETA</b><p class="mt-1">${esc(data.courier||'To be assigned')} · ${esc(data.eta||'To be updated')}</p></div><div class="sm:col-span-2 bg-gray-50 rounded-lg p-3"><b>Delivery address</b><p class="mt-1">${esc(data.address||'')}</p></div></div><div class="px-4 pb-5"><h4 class="font-bold text-sm mb-3">Live order updates</h4>${ev.length?ev.map(x=>`<div class="flex gap-3 border-l-2 border-gray-200 pl-3 pb-4 ml-2"><span class="w-2.5 h-2.5 rounded-full bg-brandRed -ml-[19px] mt-1"></span><div><b class="text-xs">${esc(x.status)}</b><p class="text-xs text-brandMuted">${esc(x.details)} ${esc(x.location)}</p><p class="text-[10px] text-gray-400">${esc(x.date)}</p></div></div>`).join(''):`<p class="text-xs text-brandMuted">Your order has been received. Updates will appear here when the order status changes.</p>`}</div></div>`;c.classList.remove('hidden');window.lucide?.createIcons?.();};
+  const oldPlace=window.placeFinalOrder;
+  window.placeFinalOrder=async function(){try{if(!hyToken){openAuth('login');return;}const method=$('checkout-payment-method').value,items=state.cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.productId);return {productId:i.productId,title:p.title,price:p.price,qty:i.qty,customText:i.customText||'',recipientInfo:i.recipientInfo||{}};});const d=await hyApi('placeOrder',{items,paymentMethod:method,phone:$('checkout-phone').value.trim(),city:$('checkout-city').value.trim(),address:$('checkout-address').value.trim(),promoCode:appliedPromo||$('checkout-promo')?.value.trim()||''});state.cart=[];appliedPromo='';updateCartBadge();$('checkout-modal').classList.add('hidden');$('checkout-modal').classList.remove('flex');showToast('Order placed successfully: '+d.id);await hyLoadOrders();renderAccountView();navigateTo('account');}catch(e){showToast(e.message);}};
+  // Poll real backend status while Account or Tracking is open.
+  setInterval(async()=>{if(!hyToken)return;try{const account=$('view-account'),track=$('view-track');if(account&&!account.classList.contains('hidden')){state.orders=await hyApi('myOrders');renderAccountView();}if(track&&!track.classList.contains('hidden')){const id=$('track-input')?.value.trim();if(id){const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,name:d.name,city:d.city,address:d.address,paymentStatus:d.paymentStatus,courier:d.courier,status:d.status,eta:d.eta,step:d.step,product:d.product,events:d.events||[]});}}}catch(e){console.warn('HY live status refresh:',e.message);}},15000);
 })();
 </script>
 
