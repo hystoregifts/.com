@@ -2718,7 +2718,7 @@
   };
   window.hySubscribeNewsletter=async function(email){
     if(!email) return;
-    try{const r=await window.hyApi('subscribeNewsletter',{email}); const countEl=document.getElementById('newsletter-count'); if(countEl)countEl.textContent=String(r.subscriberCount||0); window.showToast?.('Thank you for subscribing! Now tap Get 3% Discount Code.');}
+    try{const r=await window.hyApi('subscribeNewsletter',{email}); const countEl=document.getElementById('newsletter-count'); if(countEl)countEl.textContent=String(r.subscriberCount||0); window.showToast?.(r.promoSent ? 'Subscribed! Your 3% promo code has been emailed. Check Inbox or Spam.' : 'Subscription saved.');}
     catch(e){window.showToast?.(e.message||'Subscription could not be saved.')}
   };
   document.addEventListener('DOMContentLoaded',()=>{setTimeout(()=>window.hyLoadSiteContent?.(),700);});
@@ -2732,7 +2732,7 @@
   let toastT=null, appliedPromo='';
   window.hideHyToast=function(){const c=$('toast-container');if(c)c.classList.add('opacity-0','-translate-y-3');};
   window.showToast=function(msg){const c=$('toast-container'),m=$('toast-message');if(!c||!m)return; m.textContent=msg;c.classList.remove('opacity-0','-translate-y-3');clearTimeout(toastT);toastT=setTimeout(window.hideHyToast,3000);};
-  window.hyRequestPromoCode=async function(email){try{await hyApi('requestPromoCode',{email});showToast('Your 3% promo code has been sent to your subscribed email.');}catch(e){showToast(e.message);}};
+  window.hyRequestPromoCode=async function(email){try{const r=await hyApi('requestPromoCode',{email});showToast(r.alreadySent?'Your promo code was already sent. Please check Inbox or Spam.':'Your 3% promo code has been emailed.');}catch(e){showToast(e.message);}};
   window.hyApplyPromoCode=function(){const v=$('checkout-promo')?.value.trim();if(!/^\d{4}$/.test(v||'')){showToast('Enter your 4-digit promo code.');return;}appliedPromo=v;$('checkout-promo-note').textContent='Code entered. It will be verified against your account at order placement.';showToast('Promo code added.');};
   window.hySubmitPayment=async function(orderId,index){try{const title=$('pay-title-'+index)?.value.trim(),tid=$('pay-tid-'+index)?.value.trim(),file=$('pay-file-'+index)?.files?.[0];if(!title||!tid||!file){showToast('Enter account holder, transaction ID and upload receipt.');return;}if(file.size>5*1024*1024){showToast('Receipt must be 5 MB or smaller.');return;}const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file);});await hyApi('submitPayment',{orderId,accountTitle:title,transactionId:tid,receiptBase64:data,receiptMimeType:file.type,receiptName:file.name});await hyLoadOrders();renderAccountView();showToast('Payment details submitted. Awaiting verification.');}catch(e){showToast(e.message||'Payment submission failed.');}};
   window.hyTrackOrder=async function(id){try{const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,name:d.name,city:d.city,address:d.address,paymentStatus:d.paymentStatus,courier:d.courier,status:d.status,eta:d.eta,step:d.step,product:d.product,timestamps:d.timestamps||[],events:d.events||[]});navigateTo('track');$('track-input').value=id;}catch(e){showToast(e.message);}};
