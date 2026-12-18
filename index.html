@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
@@ -128,76 +129,13 @@
       }
     }
   </style>
-  <style id="hy-auth-reference-style">
-    #view-account { background:#f0f0f0; min-height:calc(100vh - 64px); }
-    .hy-auth-wrap { min-height:calc(100vh - 64px); display:flex; align-items:center; justify-content:center; padding:28px 14px 42px; }
-    .hy-auth-card { width:100%; max-width:430px; min-height:650px; background:#fff; border-radius:28px; overflow:hidden; box-shadow:0 18px 42px rgba(0,0,0,.13); display:flex; flex-direction:column; color:#252525; }
-    .hy-auth-hero { min-height:270px; padding:30px 24px 28px; color:#fff; background:linear-gradient(145deg,#c91f2e 0%,#c91f2e 58%,#e43d25 100%); position:relative; display:flex; flex-direction:column; justify-content:flex-end; }
-    .hy-auth-hero:before { content:""; position:absolute; inset:0; background:linear-gradient(140deg,transparent 0 48%,rgba(255,110,35,.12) 48% 100%); pointer-events:none; }
-    .hy-auth-logo { position:absolute; z-index:1; top:30px; left:50%; transform:translateX(-50%); width:112px; height:88px; object-fit:contain; }
-    .hy-auth-heading { position:relative; z-index:1; font-size:30px; line-height:1.18; font-weight:750; letter-spacing:-.5px; margin-top:105px; }
-    .hy-auth-subtitle { position:relative; z-index:1; margin-top:7px; font-size:14px; color:rgba(255,255,255,.88); }
-    .hy-auth-content { flex:1; padding:28px 22px 24px; }
-    .hy-auth-label { display:block; font-size:13px; font-weight:600; color:#303030; margin:0 0 -5px; }
-    .hy-auth-input { width:100%; min-height:49px; border:1px solid #ededed; border-radius:13px; padding:0 14px; color:#222; background:#fff; font-size:13px; outline:none; box-shadow:0 3px 9px rgba(0,0,0,.07); }
-    .hy-auth-input:focus,.hy-otp-digit:focus { border-color:#c91f2e; box-shadow:0 0 0 3px rgba(201,31,46,.10); }
-    .hy-auth-primary { display:block; width:78%; min-height:46px; margin:26px auto 0; border:0; border-radius:11px; background:#c91f2e; color:#fff; font-size:13px; font-weight:700; box-shadow:0 4px 8px rgba(130,0,0,.13); }
-    .hy-auth-primary:hover { background:#ae1927; }
-    .hy-auth-secondary { display:block; width:78%; min-height:44px; margin:10px auto 0; border:1px solid #c91f2e; border-radius:11px; color:#c91f2e; font-size:13px; font-weight:700; }
-    .hy-auth-link { display:block; margin:13px auto 0; color:#9e3942; font-size:13px; }
-    .hy-auth-google { display:block; width:100%; min-height:44px; margin:18px auto 0; border:1px solid #e8e8e8; border-radius:11px; background:#fff; color:#333; font-size:13px; font-weight:600; }
-    .hy-auth-message { background:#fff3f3; border:1px solid #f1c6ca; color:#92202b; border-radius:10px; padding:10px 12px; margin-bottom:16px; font-size:13px; }
-    .hy-auth-otp-instruction { font-size:14px; font-weight:600; color:#333; padding:24px 0 10px; }
-    .hy-otp-boxes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:8px 0 22px; }
-    .hy-otp-digit { width:100%; height:54px; border:1px solid #eee; border-radius:12px; box-shadow:0 3px 9px rgba(0,0,0,.07); text-align:center; font-size:20px; font-weight:700; color:#222; outline:none; }
-    .hy-auth-footer { color:#999; text-align:center; font-size:10px; padding:15px 12px 30px; }
-    .hy-auth-profile { color:#333; }
-    @media(max-width:480px) { .hy-auth-wrap{padding:18px 10px 30px}.hy-auth-card{min-height:calc(100vh - 110px);border-radius:25px}.hy-auth-hero{min-height:255px;padding-left:22px;padding-right:22px}.hy-auth-content{padding:25px 20px 20px} }
-    /* Keep the shared footer at the real end of every page and add a slim HY red page accent. */
-    html, body { min-height:100%; }
-    body { min-height:100vh; }
-    #app-main { flex:1 0 auto; width:100%; display:flex; flex-direction:column; }
-    #app-main::before { content:""; display:block; flex:0 0 5px; width:100%; background:linear-gradient(90deg,#b91525 0%,#d92732 55%,#ef542f 100%); }
-    #app-main > .view-section:not(.hidden) { flex:1 0 auto; }
-    body > footer { flex-shrink:0; width:100%; margin-top:auto; }
-    /* Mobile: keep the full storefront header on Home only. Other pages use the full screen. */
-    @media(max-width:767px) {
-      body.mobile-inner-page #store-main-header { display:none !important; }
-      body.mobile-inner-page #view-account { min-height:100vh; }
-      body.mobile-inner-page #view-account .hy-auth-wrap { min-height:100vh; padding-top:62px; }
-      body.mobile-inner-page .view-section:not(#view-account) > :first-child { padding-top:58px; }
-    }
-  
-    /* Reference-style HY STORE notifications: compact white alert card with red status icon. */
-    .hy-toast-wrap{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translateX(-50%) translateY(-12px);width:calc(100% - 28px);max-width:650px;z-index:10050;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s}
-    .hy-toast-wrap.is-visible{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);pointer-events:auto}
-    .hy-toast-wrap.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-    .hy-toast-card{position:relative;display:flex;align-items:center;gap:14px;min-height:104px;padding:18px 18px 20px 20px;background:#fff;border:1px solid #e5e7eb;border-radius:25px;box-shadow:0 12px 34px rgba(20,20,30,.18);overflow:hidden;color:#27272a}
-    .hy-toast-icon{width:54px;height:54px;min-width:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#d20b20;color:#fff}
-    .hy-toast-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-    .hy-toast-copy{flex:1;min-width:0}
-    .hy-toast-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:7px}
-    .hy-toast-meta strong{font-size:14px;line-height:1;font-weight:800;letter-spacing:.02em;color:#c81022}
-    .hy-toast-meta span{font-size:12px;color:#9ca3af;white-space:nowrap}
-    .hy-toast-text{font-size:15px;line-height:1.45;font-weight:500;color:#3f3f46;overflow-wrap:anywhere}
-    .hy-toast-close{width:42px;height:42px;min-width:42px;border:0;border-radius:50%;background:#f5f5f5;color:#111827;align-items:center;justify-content:center;font-size:23px;line-height:1;cursor:pointer}
-    .hy-toast-progress{position:absolute;bottom:0;left:0;height:3px;width:100%;background:#f3d5d9;transform-origin:left;animation:hyToastProgress 3.2s linear forwards}
-    .hy-toast-wrap.is-success .hy-toast-icon{background:#169447}
-    .hy-toast-wrap.is-success .hy-toast-meta strong{color:#16813f}
-    .hy-toast-wrap.is-success .hy-toast-progress{background:#ccebd7}
-    .hy-toast-wrap.is-info .hy-toast-icon{background:#c81022}
-    @keyframes hyToastProgress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-    body.auth-no-footer > footer{display:none!important}
-    @media(max-width:480px){.hy-toast-wrap{top:calc(env(safe-area-inset-top,0px) + 10px);width:calc(100% - 24px)}.hy-toast-card{min-height:94px;padding:15px 12px 17px 14px;gap:11px;border-radius:22px}.hy-toast-icon{width:48px;height:48px;min-width:48px}.hy-toast-icon svg{width:23px;height:23px}.hy-toast-meta strong{font-size:12px}.hy-toast-text{font-size:13px}.hy-toast-close{width:36px;height:36px;min-width:36px}}
-</style>
-
 </head>
-<body class="bg-white text-brandSlate antialiased min-h-screen flex flex-col pb-20 md:pb-14">
+<body class="bg-white text-brandSlate antialiased min-h-screen flex flex-col pb-14">
 
   <!-- =========================================================
        1. TOP STICKY HEADER, DESKTOP NAV & SEARCH BAR
   ========================================================== -->
-  <header id="store-main-header" class="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-xs">
+  <header class="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-xs">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between">
       <!-- Hamburger Menu Button -->
       <button onclick="toggleDrawer(true)" aria-label="Open Navigation Menu" class="p-2 -ml-2 text-brandSlate hover:text-brandRed transition flex items-center gap-2">
@@ -265,10 +203,10 @@
     <!-- Coral-Red Holiday / Gifting Countdown Ticker -->
     <div class="bg-brandRed text-white py-1.5 overflow-hidden select-none">
       <div class="animate-marquee text-[11px] sm:text-xs font-display font-bold tracking-wider uppercase">
-        <span class="mx-6">HY STORE • PERSONALIZED GIFTS</span>
-        <span class="mx-6">SHOP ONLINE • TRACK YOUR ORDER</span>
-        <span class="mx-6">HY STORE • PERSONALIZED GIFTS</span>
-        <span class="mx-6">SHOP ONLINE • TRACK YOUR ORDER</span>
+        <span class="mx-6">🎁 CUSTOM GIFTING COUNTDOWN IS HERE! ❄️ Rs. 500 OFF Rs. 3,000+ &nbsp;|&nbsp; USE CODE: HYGIFT26</span>
+        <span class="mx-6">✨ FREE GIFT CARD MESSAGE WITH EVERY ORDER &nbsp;|&nbsp; SAME-DAY DISPATCH AVAILABLE</span>
+        <span class="mx-6">🎁 CUSTOM GIFTING COUNTDOWN IS HERE! ❄️ Rs. 500 OFF Rs. 3,000+ &nbsp;|&nbsp; USE CODE: HYGIFT26</span>
+        <span class="mx-6">✨ FREE GIFT CARD MESSAGE WITH EVERY ORDER &nbsp;|&nbsp; SAME-DAY DISPATCH AVAILABLE</span>
       </div>
     </div>
   </header>
@@ -311,9 +249,31 @@
         <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
       </a>
 
-      <button onclick="navigateTo('account'); toggleDrawer(false);" class="w-full px-5 py-3.5 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed font-display font-bold text-xs tracking-wider uppercase">
-        <span class="flex items-center gap-2.5"><i data-lucide="user" class="w-4 h-4"></i> MY ACCOUNT &amp; ORDERS</span>
+      <!-- Quick Shop Categories -->
+      <div class="bg-gray-50 px-5 py-2 text-[10px] font-display font-bold tracking-widest uppercase text-brandMuted">Quick Collections</div>
+      <button onclick="openCatalog('All', 'Best Sellers'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
+        <span class="font-semibold text-brandRed">Best Sellers</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-brandRed"></i>
+      </button>
+      <button onclick="openCatalog('Magic Frames', 'Magic Photo Frames'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
+        <span>Magic Photo Frames &amp; LED Lamps</span>
         <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+      </button>
+      <button onclick="openCatalog('Gift Hampers', 'Luxury Gift Hampers'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
+        <span>Chocolate &amp; Perfume Hampers</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+      </button>
+      <button onclick="openCatalog('Keepsakes', 'Engraved Keepsakes'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
+        <span>Engraved Wooden Boxes &amp; Mugs</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+      </button>
+      <button onclick="openCatalog('Corporate', 'Corporate & Business Gifts'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
+        <span>Business &amp; Corporate Gifting</span>
+        <i data-lucide="briefcase" class="w-4 h-4 text-gray-400"></i>
+      </button>
+      <button onclick="navigateTo('account'); toggleDrawer(false);" class="w-full px-5 py-3 text-left flex items-center justify-between hover:bg-brandBlush hover:text-brandRed text-xs">
+        <span>My Account &amp; Orders</span>
+        <i data-lucide="user" class="w-4 h-4 text-gray-400"></i>
       </button>
     </nav>
     <div class="p-4 bg-brandGrayBg border-t border-gray-200 text-xs text-brandMuted">
@@ -331,13 +291,319 @@
          VIEW 1: HOME VIEW (100% INTACT ORIGINAL SECTIONS)
     ======================================================== -->
     <section id="view-home" class="view-section">
-      <div id="backend-banners" class="max-w-6xl mx-auto px-3 sm:px-6 pt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div class="rounded-lg bg-brandSlate text-white p-8 min-h-56 flex items-center justify-center text-center">HY STORE</div>
+
+      <!-- HERO SPLIT / CAROUSEL BANNER -->
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-3 pb-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Left Coral-Red Promo Card -->
+          <div class="bg-brandRed text-white rounded-md p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-sm min-h-[240px] sm:min-h-[300px]">
+            <div class="mb-3 opacity-95">
+              <svg class="w-11 h-11 mx-auto stroke-white fill-none" stroke-width="1.6" viewBox="0 0 24 24">
+                <rect x="3" y="8" width="18" height="4" rx="1"/>
+                <path d="M12 8v13"/>
+                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+                <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+              </svg>
+            </div>
+            <h1 class="font-display font-bold text-xl sm:text-2xl leading-snug max-w-xs">
+              Customized Favorites Are Going Fast
+            </h1>
+            <p class="text-xs sm:text-sm text-white/90 mt-2 mb-5">
+              Order Now for Best Selection &amp; Personalization
+            </p>
+            <button onclick="openCatalog('All', 'Best Sellers')" class="border-2 border-white bg-white text-brandRed hover:bg-transparent hover:text-white font-display font-bold text-xs tracking-wider uppercase px-6 py-2.5 rounded-sm transition">
+              SHOP THOUGHTFUL GIFTS
+            </button>
+          </div>
+
+          <!-- Right Lifestyle Luxury Hamper & Frame Hero Banner -->
+          <div class="relative rounded-md overflow-hidden min-h-[240px] sm:min-h-[300px] flex items-center justify-center text-center shadow-sm group">
+            <img
+              src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/800x500/22252A/FFFFFF?text=HY+STORE+Luxury+Hampers'"
+              alt="Customized Frames and Luxury Hampers"
+              class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/45 to-black/30"></div>
+            <div class="relative z-10 p-6 sm:p-8 text-white max-w-sm">
+              <h2 class="font-display font-bold text-xl sm:text-2xl leading-snug drop-shadow">
+                Fine Custom Frames &amp; Gourmet Gift Hampers
+              </h2>
+              <p class="text-xs sm:text-sm text-gray-200 mt-2 mb-5">
+                Over 50,000+ Custom Gifts Delivered Across Pakistan
+              </p>
+              <button onclick="openCatalog('Gift Hampers', 'Luxury Gift Hampers')" class="bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-xs tracking-wider uppercase px-6 py-2.5 rounded-sm shadow transition">
+                SHOP NOW
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-      <section class="bg-brandGrayBg py-7 px-3 sm:px-6 mt-5">
-        <div class="max-w-6xl mx-auto"><div class="text-center mb-5"><p class="text-[10px] tracking-[.2em] text-brandMuted">DISCOVER</p><h2 class="font-display font-bold text-xl uppercase">Categories</h2></div><div id="home-categories-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div></div>
-      </section>
-      <section class="max-w-6xl mx-auto px-3 sm:px-6 py-8 w-full"><div class="flex items-center justify-between mb-5"><h2 class="font-display font-bold text-xl">Products</h2><span class="text-xs text-brandMuted">Updated from HY STORE Backend</span></div><div id="home-product-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5"></div></section>
+
+      <!-- CURATED CATEGORY SECTION -->
+      <div class="bg-brandGrayBg py-7 px-3 sm:px-6 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-4">
+            <p class="text-[10px] font-display font-bold tracking-[0.2em] text-brandMuted uppercase">CURATED</p>
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl tracking-wide text-brandSlate uppercase">CATEGORY</h2>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="bg-white rounded-md shadow-xs p-1.5 grid grid-cols-3 gap-1 max-w-lg mx-auto mb-6 border border-gray-200">
+            <button onclick="switchHomeTab('Best Sellers')" id="tab-Best Sellers" class="home-cat-tab py-2.5 px-2 rounded-sm flex flex-col items-center justify-center border-b-2 border-brandRed text-brandRed font-display font-bold text-[11px] sm:text-xs transition">
+              <i data-lucide="award" class="w-4 h-4 mb-1"></i>
+              <span>Best Sellers</span>
+            </button>
+            <button onclick="switchHomeTab('Magic Frames')" id="tab-Magic Frames" class="home-cat-tab py-2.5 px-2 rounded-sm flex flex-col items-center justify-center border-b-2 border-transparent text-brandMuted hover:text-brandSlate font-display font-semibold text-[11px] sm:text-xs transition">
+              <i data-lucide="sparkles" class="w-4 h-4 mb-1"></i>
+              <span>Magic Frames</span>
+            </button>
+            <button onclick="switchHomeTab('Gift Hampers')" id="tab-Gift Hampers" class="home-cat-tab py-2.5 px-2 rounded-sm flex flex-col items-center justify-center border-b-2 border-transparent text-brandMuted hover:text-brandSlate font-display font-semibold text-[11px] sm:text-xs transition">
+              <i data-lucide="gift" class="w-4 h-4 mb-1"></i>
+              <span>Gift Hampers</span>
+            </button>
+          </div>
+
+          <!-- 2-Col Mobile / 4-Col Desktop Product Grid -->
+          <div id="home-product-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
+            <!-- Dynamically populated by JS -->
+          </div>
+
+          <!-- View All Best Sellers CTA -->
+          <div class="text-center mt-6">
+            <button onclick="openCatalog('All', 'Best Sellers')" class="bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-xs tracking-wider uppercase px-7 py-3 rounded-sm shadow-sm transition">
+              View All Best Sellers
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAVINGS EXTENDED PROMO BLOCK -->
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-7">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center bg-white rounded-md">
+          <div class="rounded-md overflow-hidden shadow-xs">
+            <img
+              src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/800x500/F4F4F4/22252A?text=Savings+Extended'"
+              alt="Happy couple exchanging gift box"
+              class="w-full h-64 sm:h-80 object-cover"
+            />
+          </div>
+          <div class="px-1 sm:px-4">
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-brandRed tracking-wide uppercase">
+              SAVINGS EXTENDED
+            </h2>
+            <p class="font-display font-bold text-xs sm:text-sm text-brandSlate uppercase mt-1 mb-3">
+              SAVE UP TO 25% OFF YOUR GIFT!
+            </p>
+            <ul class="text-xs sm:text-sm text-brandSlate space-y-1.5 mb-4">
+              <li><span class="font-bold">10% OFF</span> Rs. 2,500+ | Use Code: <span class="font-display font-bold text-brandRed">HY10</span></li>
+              <li><span class="font-bold">15% OFF</span> Rs. 4,500+ | Use Code: <span class="font-display font-bold text-brandRed">HY15</span></li>
+              <li><span class="font-bold">25% OFF</span> Rs. 7,500+ | Use Code: <span class="font-display font-bold text-brandRed">HY25</span></li>
+            </ul>
+            <p class="text-xs text-brandMuted mb-5">
+              Get Your Custom Photo Frames &amp; Hampers Wrapped Up Today! 🎁
+            </p>
+            <button onclick="openCatalog('All', 'Holiday & Special Deals')" class="bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-xs tracking-wider uppercase px-6 py-3 rounded-sm shadow-xs transition">
+              SHOP CUSTOM GIFTS
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHOP BY OCCASION -->
+      <div class="bg-brandGrayBg py-8 px-3 sm:px-6 border-y border-gray-200">
+        <div class="max-w-6xl mx-auto text-center">
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-brandSlate mb-6">
+            Shop By <span class="text-brandRed">Occasion</span>
+          </h2>
+          <div class="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-6 max-w-3xl mx-auto">
+            <button onclick="openCatalog('All', 'Birthday Gifts')" class="group flex flex-col items-center">
+              <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5">
+                <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/EE4B4B/FFFFFF?text=Birthday'" alt="Birthday Gifts" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+              </div>
+              <span class="text-xs sm:text-sm font-semibold text-brandSlate group-hover:text-brandRed">Birthday Gifts</span>
+            </button>
+            <button onclick="openCatalog('All', 'Anniversary & Couple Gifts')" class="group flex flex-col items-center">
+              <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5">
+                <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/EE4B4B/FFFFFF?text=Anniversary'" alt="Anniversary Gifts" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+              </div>
+              <span class="text-xs sm:text-sm font-semibold text-brandSlate group-hover:text-brandRed">Anniversary</span>
+            </button>
+            <button onclick="openCatalog('All', 'Wedding & Nikah Hampers')" class="group flex flex-col items-center">
+              <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/EE4B4B/FFFFFF?text=Wedding'" alt="Wedding Gifts" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+              </div>
+              <span class="text-xs sm:text-sm font-semibold text-brandSlate group-hover:text-brandRed">Wedding &amp; Nikah</span>
+            </button>
+            <button onclick="openCatalog('Corporate', 'Corporate Gifting')" class="hidden sm:flex group flex-col items-center">
+              <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5">
+                <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/EE4B4B/FFFFFF?text=Corporate'" alt="Corporate Gifts" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+              </div>
+              <span class="text-xs sm:text-sm font-semibold text-brandSlate group-hover:text-brandRed">Corporate Gifts</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDITORIAL FEATURE BLOCK -->
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div class="rounded-md overflow-hidden shadow-xs">
+            <img
+              src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/800x600/22252A/FFFFFF?text=Luxury+Gifting'"
+              alt="Luxury Gourmet and Perfume Hamper"
+              class="w-full h-72 sm:h-80 object-cover"
+            />
+          </div>
+          <div class="px-1 sm:px-4">
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-brandSlate leading-tight">
+              Still Shopping For <span class="text-brandRed">Special Gifts?</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-brandMuted mt-3 leading-relaxed">
+              The celebration countdown is on. Get your personalized magic photo frames, engraved keepsakes, and gourmet gift hampers wrapped up today!
+            </p>
+            <p class="text-xs sm:text-sm font-bold text-brandSlate mt-3 mb-5">
+              Trusted Craftsmanship &nbsp;•&nbsp; Over 50,000+ Satisfied Customers
+            </p>
+            <button onclick="openCatalog('All', 'All Custom Gifts')" class="bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-xs tracking-wider uppercase px-6 py-3 rounded-sm shadow-xs transition">
+              SHOP ALL GIFTS
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHY HY STORE? -->
+      <div class="bg-brandGrayBg py-9 px-3 sm:px-6 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-center text-brandSlate mb-6">
+            Why <span class="text-brandRed">HY STORE?</span>
+          </h2>
+          <div class="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto no-scrollbar pb-2">
+            <!-- Card 1: Love -->
+            <div class="min-w-[260px] flex-1 bg-white rounded-md p-6 text-center shadow-xs border border-gray-100 flex flex-col items-center">
+              <div class="rosette-badge mb-4">
+                <i data-lucide="heart" class="w-6 h-6 text-white"></i>
+              </div>
+              <h3 class="font-display font-bold text-base text-brandSlate mb-2">Love</h3>
+              <p class="text-xs text-brandMuted leading-relaxed">
+                We carefully curate and hand-assemble every custom frame and hamper. We'd send HY STORE to our own family and closest friends—rest assured we'll treat your gift like our own.
+              </p>
+            </div>
+            <!-- Card 2: Craftsmanship -->
+            <div class="min-w-[260px] flex-1 bg-white rounded-md p-6 text-center shadow-xs border border-gray-100 flex flex-col items-center">
+              <div class="rosette-badge mb-4">
+                <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
+              </div>
+              <h3 class="font-display font-bold text-base text-brandSlate mb-2">Craftsmanship</h3>
+              <p class="text-xs text-brandMuted leading-relaxed">
+                From HD UV-printed acrylic plaques to satin-ribbon luxury boxes, every detail is inspected by hand and paired with your personalized printed greeting card.
+              </p>
+            </div>
+            <!-- Card 3: Express Delivery -->
+            <div class="min-w-[260px] flex-1 bg-white rounded-md p-6 text-center shadow-xs border border-gray-100 flex flex-col items-center">
+              <div class="rosette-badge mb-4">
+                <i data-lucide="truck" class="w-6 h-6 text-white"></i>
+              </div>
+              <h3 class="font-display font-bold text-base text-brandSlate mb-2">Express Delivery</h3>
+              <p class="text-xs text-brandMuted leading-relaxed">
+                Reliable nationwide shipping across Lahore, Karachi, Islamabad, and 200+ cities with protective gift-ready packaging that arrives right on time.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUSINESS GIFTING MADE EFFORTLESS -->
+      <div class="relative py-10 px-4 sm:px-6 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1200&q=80');">
+        <div class="absolute inset-0 bg-black/45"></div>
+        <div class="relative z-10 max-w-xl mx-auto bg-white rounded-md p-2 shadow-xl">
+          <div class="border-2 border-brandRed/40 rounded-sm p-6 sm:p-8 text-center">
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-brandSlate">
+              Business Gifting Made
+              <span class="block text-brandRed mt-0.5">Effortless</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-brandMuted mt-3 leading-relaxed">
+              Celebrate the people behind your success. From valued clients to dedicated teams, share your appreciation with branded hampers, engraved desk sets, and gourmet gift baskets.
+            </p>
+            <div class="mt-4 mb-5 inline-block border border-brandRed/40 bg-brandBlush text-brandRed text-[11px] font-medium px-4 py-1.5 rounded-full">
+              Custom logo branding &amp; bulk discounts available
+            </div>
+            <div>
+              <button onclick="openCatalog('Corporate', 'Business & Corporate Gifting')" class="border border-brandRed text-brandRed hover:bg-brandRed hover:text-white font-display font-bold text-xs px-7 py-2.5 rounded-sm transition">
+                Shop Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHOP HY STORE WITH CONFIDENCE -->
+      <div class="bg-brandGrayBg py-9 px-3 sm:px-6 border-b border-gray-200">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-brandSlate">
+            Shop <span class="text-brandRed">HY STORE</span> with Confidence.
+          </h2>
+          <p class="text-xs sm:text-sm text-brandMuted mt-1.5 mb-6">
+            Over <strong class="text-brandSlate">50,000+</strong> Satisfied Customers!
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+            <div class="bg-white rounded-md p-5 shadow-xs border border-gray-100">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <div>
+                  <span class="font-bold text-brandSlate">Ayesha K.</span>
+                  <span class="text-brandRed font-semibold ml-1.5">✓ Verified Buyer</span>
+                </div>
+                <span class="text-gray-400 text-[11px]">12/10/2026</span>
+              </div>
+              <div class="flex text-brandStar text-sm mb-2">★★★★★</div>
+              <p class="font-bold text-xs text-brandSlate mb-1">Amazing magic frame &amp; packaging!</p>
+              <p class="text-xs text-brandMuted leading-relaxed">
+                Ordered the LED Magic Photo Frame and Chocolate Hamper for my husband's birthday. The print quality and gift card note were beyond expectations!
+              </p>
+              <p class="text-[11px] font-bold text-brandRed mt-3">hystoreofficial.com</p>
+            </div>
+
+            <div class="bg-white rounded-md p-5 shadow-xs border border-gray-100">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <div>
+                  <span class="font-bold text-brandSlate">Usman R.</span>
+                  <span class="text-brandRed font-semibold ml-1.5">✓ Verified Buyer</span>
+                </div>
+                <span class="text-gray-400 text-[11px]">12/04/2026</span>
+              </div>
+              <div class="flex text-brandStar text-sm mb-2">★★★★★</div>
+              <p class="font-bold text-xs text-brandSlate mb-1">Best corporate gifting experience</p>
+              <p class="text-xs text-brandMuted leading-relaxed">
+                Ordered 25 customized executive hampers with our company logo. Delivered right on schedule in Lahore and Islamabad. Highly recommended!
+              </p>
+              <p class="text-[11px] font-bold text-brandRed mt-3">hystoreofficial.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEO / BRAND EDITORIAL STORY BLOCK -->
+      <div class="max-w-3xl mx-auto px-5 py-10 text-center">
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-brandSlate leading-snug">
+          HY STORE Gift Baskets, Magic Frames &amp; Gourmet Gifts for
+          <span class="text-brandRed block sm:inline">Every Occasion</span>
+        </h2>
+        <div class="text-xs sm:text-sm text-brandMuted leading-relaxed space-y-4 mt-5">
+          <p>
+            HY STORE is your premier destination for unique and curated <button onclick="openCatalog('Gift Hampers', 'Gift Hampers')" class="underline text-brandSlate hover:text-brandRed">gift baskets</button>, perfectly suited for any occasion. Whether you're celebrating life's special milestones or simply looking to brighten someone's day, our gifts offer something memorable for everyone. From <button onclick="openCatalog('Magic Frames', 'Magic Photo Frames')" class="underline text-brandSlate hover:text-brandRed">personalized magic frames</button> to <button onclick="openCatalog('Gift Hampers', 'Luxury Perfume & Chocolate Hampers')" class="underline text-brandSlate hover:text-brandRed">luxury perfume &amp; chocolate collections</button>, you'll find exceptional options crafted with care.
+          </p>
+          <p>
+            At HY STORE, we believe in the art of thoughtful gifting. Each hamper is beautifully designed and filled with premium goodies, chosen to delight and inspire. Indulge in our exclusive collection of <button onclick="openCatalog('Keepsakes', 'Engraved Keepsake Boxes')" class="underline text-brandSlate hover:text-brandRed">engraved wooden keepsakes</button>, LED Spotify plaques, artisanal chocolates, and custom neon lamps—each gift bringing a moment of joy and connection.
+          </p>
+          <p>
+            Celebrate every moment with our stunning selection of <button onclick="openCatalog('All', 'Personalized Gifts')" class="underline text-brandSlate hover:text-brandRed">personalized gifts</button>, <button onclick="openCatalog('All', 'Birthday Gifts')" class="underline text-brandSlate hover:text-brandRed">birthday baskets</button>, and <button onclick="openCatalog('Corporate', 'Corporate Gifting')" class="underline text-brandSlate hover:text-brandRed">corporate gifting solutions</button>. Send love from afar with our beautifully wrapped gifts, delivered with a printed message card that says you're thinking of them.
+          </p>
+        </div>
+      </div>
+
     </section>
 
     <!-- =======================================================
@@ -348,13 +614,13 @@
       <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 text-xs text-brandMuted flex items-center gap-1.5">
         <button onclick="navigateTo('home')" class="hover:text-brandRed">Home</button>
         <span>&gt;</span>
-        <span id="catalog-breadcrumb" class="font-semibold text-brandSlate">Products</span>
+        <span id="catalog-breadcrumb" class="font-semibold text-brandSlate">Best Sellers</span>
       </div>
 
       <!-- Gray Collection Header Banner -->
       <div class="bg-[#DCDFE2] px-4 sm:px-6 py-5">
         <div class="max-w-6xl mx-auto">
-          <h1 id="catalog-title" class="font-display font-bold text-xl sm:text-2xl text-brandSlate">All Products</h1>
+          <h1 id="catalog-title" class="font-display font-bold text-xl sm:text-2xl text-brandSlate">All Products &amp; Best Sellers</h1>
           <p id="catalog-desc" class="text-xs sm:text-sm text-brandSlate/85 mt-1.5 max-w-2xl leading-relaxed">
             Explore HY STORE's best-selling customized gift hampers and magic frames of 2026. Click any product to view its 3-photo detail gallery and personalization options.
           </p>
@@ -544,7 +810,7 @@
       </div>
 
       <!-- Policy Sections Grid -->
-      <div id="backend-policies" class="max-w-5xl mx-auto px-3 sm:px-6 py-8 space-y-5">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 py-8 space-y-5">
 
         <!-- 1. Privacy & Terms -->
         <div class="help-policy-card bg-white border border-gray-200 rounded-lg p-5 sm:p-6 shadow-xs">
@@ -690,7 +956,7 @@
       <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 text-xs text-brandMuted flex items-center gap-1.5">
         <button onclick="navigateTo('home')" class="hover:text-brandRed">Home</button>
         <span>&gt;</span>
-        <button onclick="openCatalog('All', 'Products')" class="hover:text-brandRed">Products</button>
+        <button onclick="openCatalog('All', 'Best Sellers')" class="hover:text-brandRed">Products</button>
         <span>&gt;</span>
         <span id="pdp-breadcrumb" class="font-semibold text-brandSlate truncate">Product Name</span>
       </div>
@@ -905,93 +1171,34 @@
          VIEW 8: ACCOUNT & ORDER HISTORY (#account)
     ======================================================== -->
     <section id="view-account" class="view-section hidden">
-      <div class="hy-auth-wrap">
-        <div class="hy-auth-card">
-          <div class="hy-auth-hero">
-            <img class="hy-auth-logo" src="./logo.png" alt="HY STORE Logo" onerror="this.style.display='none'">
-            <div class="hy-auth-heading" id="auth-heading">Login</div>
-            <p class="hy-auth-subtitle" id="auth-subtitle">Please sign in to continue</p>
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+        <div class="flex items-center justify-between border-b border-gray-200 pb-4 mb-6">
+          <h1 class="font-display font-bold text-2xl text-brandSlate">Account</h1>
+          <button onclick="hyLogout()" class="flex items-center gap-1.5 text-xs font-semibold text-brandMuted hover:text-brandRed">
+            <i data-lucide="user" class="w-4 h-4"></i>
+            <span>Log out</span>
+          </button>
+        </div>
+
+        <div class="mb-8">
+          <h2 class="font-display font-semibold text-lg text-brandSlate mb-3">Order history</h2>
+          <div id="account-orders-list" class="text-xs sm:text-sm text-brandMuted">
+            You haven't placed any orders yet.
           </div>
-          <div class="hy-auth-content">
-            <div id="auth-message" class="hidden hy-auth-message"></div>
-            <div id="auth-login" class="space-y-3">
-              <label class="hy-auth-label" for="login-email">Email Address</label>
-              <input id="login-email" type="email" autocomplete="email" placeholder="Enter your email address" class="hy-auth-input">
-              <label class="hy-auth-label" for="login-password">Password</label>
-              <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" class="hy-auth-input">
-              <button onclick="hyLogin()" class="hy-auth-primary">LOGIN</button>
-              <button onclick="showAuthPanel('signup')" class="hy-auth-secondary">CREATE ACCOUNT</button>
-              <button onclick="showAuthPanel('forgot')" class="hy-auth-link">Forgot Password?</button>
-              <button onclick="hyGoogleSignIn()" class="hy-auth-google">Continue with Google</button>
-            </div>
-            <div id="auth-signup" class="hidden space-y-3">
-              <label class="hy-auth-label" for="signup-name">Name</label>
-              <input id="signup-name" autocomplete="name" placeholder="Enter your full name" class="hy-auth-input">
-              <label class="hy-auth-label" for="signup-email">Email</label>
-              <input id="signup-email" type="email" autocomplete="email" placeholder="Enter your email address" class="hy-auth-input">
-              <label class="hy-auth-label" for="signup-phone">Phone Number</label>
-              <input id="signup-phone" type="tel" autocomplete="tel" placeholder="Enter your phone number" class="hy-auth-input">
-              <label class="hy-auth-label" for="signup-password">Password</label>
-              <input id="signup-password" type="password" autocomplete="new-password" placeholder="Enter your new password" class="hy-auth-input">
-              <label class="hy-auth-label" for="signup-confirm">Confirm Password</label>
-              <input id="signup-confirm" type="password" autocomplete="new-password" placeholder="Confirm your password" class="hy-auth-input">
-              <button onclick="hyRequestSignupOtp()" class="hy-auth-primary">SIGN UP</button>
-              <button onclick="showAuthPanel('login')" class="hy-auth-link">Back to Login</button>
-            </div>
-            <div id="auth-otp" class="hidden space-y-3">
-              <p class="hy-auth-otp-instruction">Enter the 4 digit OTP sent to your email address.</p>
-              <div class="hy-otp-boxes" aria-label="Four digit verification code">
-                <input class="hy-otp-digit" inputmode="numeric" maxlength="1" aria-label="OTP digit 1">
-                <input class="hy-otp-digit" inputmode="numeric" maxlength="1" aria-label="OTP digit 2">
-                <input class="hy-otp-digit" inputmode="numeric" maxlength="1" aria-label="OTP digit 3">
-                <input class="hy-otp-digit" inputmode="numeric" maxlength="1" aria-label="OTP digit 4">
-              </div>
-              <input id="signup-otp" type="hidden">
-              <button onclick="hyVerifySignupOtp()" class="hy-auth-primary">SUBMIT</button>
-              <button onclick="hyRequestSignupOtp()" class="hy-auth-link">Resend OTP</button>
-            </div>
-            <div id="auth-forgot" class="hidden space-y-3">
-              <label class="hy-auth-label" for="forgot-email">Email Address</label><input id="forgot-email" type="email" autocomplete="email" placeholder="Enter your account email" class="hy-auth-input">
-              <button onclick="hyRequestResetOtp()" class="hy-auth-primary">SEND OTP</button>
-              <button onclick="showAuthPanel('login')" class="hy-auth-link">Back to Login</button>
-            </div>
-            <div id="auth-forgot-otp" class="hidden space-y-3">
-              <p class="hy-auth-otp-instruction">Enter the 4 digit OTP sent to your email.</p>
-              <input id="forgot-otp" maxlength="4" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter 4 digit OTP" class="hy-auth-input">
-              <button onclick="continueResetWithOtp()" class="hy-auth-primary">VERIFY OTP</button>
-              <button onclick="hyRequestResetOtp()" class="hy-auth-link">Resend OTP</button>
-            </div>
-            <div id="auth-forgot-password" class="hidden space-y-3">
-              <label class="hy-auth-label" for="forgot-password">New Password</label><input id="forgot-password" type="password" autocomplete="new-password" placeholder="Enter new password" class="hy-auth-input">
-              <label class="hy-auth-label" for="forgot-confirm">Confirm Password</label><input id="forgot-confirm" type="password" autocomplete="new-password" placeholder="Confirm new password" class="hy-auth-input">
-              <button onclick="hyResetPassword()" class="hy-auth-primary">UPDATE PASSWORD</button>
-            </div>
-            <div id="auth-profile" class="hidden hy-auth-profile">
-              <h2 id="auth-profile-name" class="font-bold text-xl"></h2><p id="auth-profile-email" class="text-sm text-gray-600"></p>
-              <h3 class="font-bold mt-6 mb-2">My Orders</h3><div id="account-orders-list" class="space-y-2 text-sm"></div>
-              <button onclick="hyLogout()" class="hy-auth-primary">LOG OUT</button>
-            </div>
-          </div>
-          <div class="hy-auth-footer">© 2026 HY STORE. All Rights Reserved</div>
+        </div>
+
+        <div>
+          <h2 class="font-display font-semibold text-lg text-brandSlate mb-2">Account details</h2>
+          <p class="text-xs sm:text-sm text-brandSlate">Pakistan</p>
+          <p class="text-xs text-brandMuted mt-1">Default Shipping Hub: Lahore / Nationwide Express</p>
+          <button onclick="showToast('Saved Address: House 14, Block B, Gulberg III, Lahore')" class="mt-3 text-xs font-semibold text-brandSlate underline hover:text-brandRed">
+            View addresses (1)
+          </button>
         </div>
       </div>
     </section>
 
   </main>
-
-  <!-- Mobile inner-page back control -->
-  <button id="mobile-back-button" onclick="goBackPage()" aria-label="Go back" class="hidden fixed top-3 left-3 z-[60] bg-white/95 border border-gray-200 shadow-md rounded-full w-10 h-10 items-center justify-center text-brandRed">
-    <i data-lucide="arrow-left" class="w-5 h-5"></i>
-  </button>
-
-  <!-- Mobile bottom navigation -->
-  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 shadow-[0_-4px_16px_rgba(0,0,0,.08)] grid grid-cols-5 h-[62px]">
-    <button onclick="navigateTo('home')" class="flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-brandSlate"><i data-lucide="home" class="w-5 h-5"></i>Home</button>
-    <button onclick="navigateTo('catalog')" class="flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-brandSlate"><i data-lucide="shopping-bag" class="w-5 h-5"></i>Products</button>
-    <button onclick="navigateTo('track')" class="flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-brandRed"><i data-lucide="map-pin" class="w-5 h-5"></i>Track</button>
-    <button onclick="navigateTo('account')" class="flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-brandSlate"><i data-lucide="user" class="w-5 h-5"></i>Account</button>
-    <button onclick="navigateTo('account'); if(HY_AUTH.token){showAuthPanel('profile');}" class="relative flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-brandSlate"><i data-lucide="package" class="w-5 h-5"></i><span>Orders</span><span id="mobile-orders-count" class="absolute top-1 right-4 min-w-4 h-4 px-1 rounded-full bg-brandRed text-white text-[9px] flex items-center justify-center">0</span></button>
-  </nav>
 
   <!-- =========================================================
        SHARED FOOTER SECTIONS (LOCKED AT END)
@@ -1010,18 +1217,6 @@
       <div class="bg-[#5C5E62] text-white flex flex-col justify-center items-center sm:items-start px-4 sm:pl-14 py-4">
         <span class="text-[11px] text-gray-200">Call / WhatsApp us!</span>
         <a href="tel:03209306672" class="font-display font-bold text-xs sm:text-base tracking-wide hover:underline">0320-9306672</a>
-      </div>
-    </div>
-
-    <!-- Live subscriber count -->
-    <div id="subscriber-count-section" class="bg-brandBlush border-y border-red-100 px-4 py-5 text-center">
-      <div class="max-w-4xl mx-auto">
-        <p class="text-[10px] uppercase tracking-[.22em] font-bold text-brandRed">HY STORE Community</p>
-        <div class="mt-1 flex items-center justify-center gap-2">
-          <span id="subscriber-count" class="font-display text-3xl font-extrabold text-brandSlate">0</span>
-          <span class="text-sm font-semibold text-brandSlate">Subscribers</span>
-        </div>
-        <p class="text-xs text-brandMuted mt-1">Join our community for exclusive offers and updates.</p>
       </div>
     </div>
 
@@ -1059,7 +1254,7 @@
             <i data-lucide="chevron-down" class="w-4 h-4 md:hidden transition-transform"></i>
           </button>
           <ul class="hidden md:block px-5 pb-4 md:p-0 md:mt-3 space-y-2 text-xs text-brandMuted">
-            <li><button onclick="openCatalog('All', 'Products')" class="hover:text-brandRed">Products</button></li>
+            <li><button onclick="openCatalog('All', 'Best Sellers')" class="hover:text-brandRed">Best Sellers</button></li>
             <li><button onclick="openCatalog('Magic Frames', 'Magic Photo Frames')" class="hover:text-brandRed">Magic Photo Frames</button></li>
             <li><button onclick="openCatalog('Gift Hampers', 'Luxury Hampers')" class="hover:text-brandRed">Chocolate &amp; Perfume Hampers</button></li>
             <li><button onclick="openCatalog('Corporate', 'Corporate Gifting')" class="hover:text-brandRed">Corporate Gifting</button></li>
@@ -1130,34 +1325,11 @@
 
   <div id="sticky-promo-bar" class="fixed bottom-2 left-3 right-3 sm:left-auto sm:right-5 sm:w-80 z-40 bg-brandChampagne text-brandSlate rounded-md shadow-xl border border-[#cbb66b] px-4 py-2.5 flex items-center justify-between">
     <button onclick="claimPromoCode()" class="flex-1 text-center font-display font-bold text-xs sm:text-sm tracking-wide">
-      Get 5% OFF
+      Get Rs. 500 Off
     </button>
     <button onclick="document.getElementById('sticky-promo-bar').classList.add('hidden')" aria-label="Close promo" class="text-brandSlate/70 hover:text-brandSlate p-0.5">
       <i data-lucide="x" class="w-4 h-4"></i>
     </button>
-  </div>
-
-  <!-- Subscribe to unlock a personal 5% promo code -->
-  <div id="subscribe-promo-modal" class="fixed inset-0 bg-black/60 z-[70] hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <div class="flex items-start justify-between gap-3">
-        <div><p class="text-[10px] tracking-widest uppercase font-bold text-brandRed">HY STORE VIP</p><h3 class="font-display font-bold text-xl mt-1">Unlock Your 5% Discount</h3></div>
-        <button onclick="closeSubscribePromo()" class="text-gray-400"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-      <p class="text-sm text-brandMuted mt-2">Subscribe with your email to receive a personal promo code. It can only be used once with the same email address.</p>
-      <div id="promo-subscribe-form" class="mt-5 space-y-3">
-        <label class="block text-xs font-bold">Email Address</label>
-        <input id="promo-subscribe-email" type="email" placeholder="Enter your email address" class="w-full border border-gray-300 rounded-lg px-3 py-3 text-sm">
-        <button onclick="submitPromoSubscription()" class="w-full bg-brandRed hover:bg-brandRedHover text-white font-bold py-3 rounded-lg">SUBSCRIBE &amp; GET CODE</button>
-      </div>
-      <div id="promo-code-result" class="hidden mt-5 rounded-xl bg-brandBlush border border-red-100 p-4 text-center">
-        <p id="promo-result-message" class="text-sm font-semibold text-brandSlate"></p>
-        <p class="text-xs text-brandMuted mt-3">Your personal code</p>
-        <div class="flex items-center gap-2 mt-1"><code id="promo-generated-code" class="flex-1 bg-white border border-dashed border-brandRed rounded-lg p-3 text-lg font-extrabold tracking-widest text-brandRed"></code><button onclick="copyPersonalPromo()" class="bg-brandRed text-white rounded-lg px-3 py-3 text-xs font-bold">COPY</button></div>
-        <p class="text-[11px] text-brandMuted mt-3">5% off one order. Bound to this email only.</p>
-      </div>
-      <p id="promo-subscribe-message" class="text-xs text-brandRed mt-3"></p>
-    </div>
   </div>
 
   <!-- =========================================================
@@ -1299,12 +1471,6 @@
           <span>Order Total (Includes Free Gift Card):</span>
           <span id="checkout-modal-total" class="text-brandRed">Rs. 2,499</span>
         </div>
-        <div id="checkout-promo-wrap" class="hidden rounded-lg border border-red-100 bg-brandBlush p-3 space-y-2">
-          <label class="block text-xs font-bold text-brandSlate">Your subscriber promo code</label>
-          <div class="flex gap-2"><input id="checkout-promo-code" type="text" readonly class="min-w-0 flex-1 border border-gray-300 rounded-md px-3 py-2 text-sm bg-white"><button onclick="applyCheckoutPromo()" class="bg-brandRed text-white px-3 rounded-md text-xs font-bold">APPLY</button></div>
-          <p id="checkout-promo-message" class="text-[11px] text-brandMuted"></p>
-          <div id="checkout-discount-row" class="hidden flex justify-between text-xs font-bold text-green-700"><span>5% Subscriber Discount</span><span id="checkout-discount-amount"></span></div>
-        </div>
         <div>
           <label class="block text-xs font-bold text-brandSlate mb-1.5">Select Payment Method</label>
           <select id="checkout-payment-method" class="w-full border border-gray-300 rounded-md px-3 py-2.5 text-sm bg-white">
@@ -1347,46 +1513,405 @@
   <!-- =========================================================
        TOAST NOTIFICATION BANNER
   ========================================================== -->
-  <div id="toast-container" class="hy-toast-wrap is-hidden" role="status" aria-live="polite" aria-atomic="true">
-    <div class="hy-toast-card">
-      <div id="toast-icon" class="hy-toast-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </div>
-      <div class="hy-toast-copy">
-        <div class="hy-toast-meta"><strong id="toast-title">ALERT</strong><span id="toast-time">Now</span></div>
-        <div id="toast-message" class="hy-toast-text">Notification</div>
-      </div>
-      <button id="toast-close" class="hy-toast-close" type="button" aria-label="Dismiss notification" onclick="hideToast()">×</button>
-      <div class="hy-toast-progress"></div>
+  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-3">
+    <div id="toast-message" class="bg-brandSlate text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+      <span>Notification</span>
     </div>
   </div>
 
+
+
+  <style id="hy-desktop-account-polish">
+    @media (min-width: 768px) {
+      #view-account > div { max-width: 1120px !important; padding: 38px 34px 54px !important; }
+      #view-account > div > .flex.items-center.justify-between { background: linear-gradient(120deg,#22252A,#3a3d43); color:#fff; border:0; border-radius:18px; padding:24px 28px; margin-bottom:28px; box-shadow:0 12px 28px rgba(34,37,42,.12); }
+      #view-account > div > .flex.items-center.justify-between h1 { color:#fff !important; font-size:30px; letter-spacing:-.7px; }
+      #view-account > div > .flex.items-center.justify-between button { color:#fff !important; border:1px solid rgba(255,255,255,.3); border-radius:999px; padding:10px 16px; }
+      #view-account > div > .mb-8 { display:inline-block; vertical-align:top; width:65%; min-height:230px; margin:0 2.5% 0 0; padding:26px; border:1px solid #ececec; border-radius:18px; background:#fff; box-shadow:0 8px 24px rgba(20,20,20,.045); }
+      #view-account > div > .mb-8 h2, #view-account > div > div:last-child h2 { font-size:18px; margin-bottom:18px; color:#22252A; }
+      #view-account > div > div:last-child { display:inline-block; vertical-align:top; width:32%; min-height:230px; padding:26px; border:1px solid #ececec; border-radius:18px; background:#fff; box-shadow:0 8px 24px rgba(20,20,20,.045); }
+      #account-orders-list > div > div { border-radius:13px !important; background:#fafafa !important; padding:17px !important; transition:transform .2s,box-shadow .2s; }
+      #account-orders-list > div > div:hover { transform:translateY(-2px); box-shadow:0 8px 18px rgba(0,0,0,.06); }
+    }
+  </style>
+
+  <!-- HY STORE secure account screens -->
+  <div id="hy-auth-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#eeeeee] p-0 sm:p-4">
+    <div class="hy-auth-shell relative w-full h-full sm:h-auto sm:max-w-[390px] sm:max-h-[94vh] overflow-y-auto bg-white sm:rounded-[30px] shadow-2xl">
+      <button onclick="closeAuth()" class="absolute right-4 top-4 z-20 text-white/80 hover:text-white text-xl" aria-label="Close">✕</button>
+      <div class="hy-auth-brandhead">
+        <div class="hy-auth-logo">HY <span>STORE</span></div>
+        <div id="hy-auth-head-title" class="hy-auth-head-title">Login</div>
+        <p id="hy-auth-head-sub" class="hy-auth-head-sub">Please sign in to continue</p>
+      </div>
+      <div class="hy-auth-body"><div id="hy-auth-content"></div></div>
+      <div class="hy-auth-footer">© 2026 HY STORE. All Rights Reserved</div>
+    </div>
+  </div>
+  <style>
+    .hy-auth-shell{font-family:Arial,sans-serif;color:#242424}
+    .hy-auth-brandhead{height:285px;padding:48px 24px 26px;background:linear-gradient(145deg,#c91d2c 0%,#d20b1b 58%,#f0442d 100%);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+    .hy-auth-brandhead:before{content:"";position:absolute;width:270px;height:190px;border-radius:50%;background:linear-gradient(120deg,rgba(255,255,255,.08),rgba(255,255,255,0));right:-120px;top:65px;transform:rotate(-25deg)}
+    .hy-auth-logo{position:absolute;top:42px;left:0;right:0;text-align:center;font-size:27px;font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 2px 5px #8c101b}
+    .hy-auth-logo span{font-weight:500;letter-spacing:1px}
+    .hy-auth-head-title{font-size:30px;line-height:1.2;font-weight:750;position:relative}
+    .hy-auth-head-sub{font-size:14px;margin-top:8px;color:#ffe5e5;position:relative}
+    .hy-auth-body{padding:24px 22px 30px;min-height:350px;background:#fff}
+    .hy-auth-body label{display:block;font-size:13px;font-weight:600;margin:0 0 16px}
+    .hy-auth-body input{display:block;width:100%;height:49px;margin-top:8px;border:1px solid #eee;border-radius:13px;padding:0 14px;font-size:14px;outline:none;box-shadow:0 3px 12px rgba(0,0,0,.07);background:#fff}
+    .hy-auth-body input:focus{border-color:#d21b2a;box-shadow:0 0 0 2px rgba(210,27,42,.1)}
+    .hy-auth-btn{width: min(100%,235px);height:46px;display:block;margin:24px auto 0;border-radius:11px;background:#c91d2c;color:#fff;font-weight:700;font-size:13px;box-shadow:0 3px 7px rgba(0,0,0,.12)}
+    .hy-auth-link{color:#a62a37;font-weight:600}
+    .hy-auth-footer{text-align:center;color:#999;font-size:10px;padding:18px 10px 30px;background:#fff}
+    .hy-otp-row{display:flex;gap:10px;justify-content:space-between;margin:22px 0 28px}
+    .hy-otp-row input{width:25%!important;height:54px!important;text-align:center;font-size:20px!important;font-weight:700;padding:0!important;margin:0!important}
+    @media(min-width:640px){.hy-auth-shell{height:auto}.hy-auth-brandhead{height:285px}.hy-auth-body{min-height:350px}}
+  </style>
   <!-- =========================================================
        APPLICATION LOGIC, HASH ROUTER & DATA STORE
   ========================================================== -->
   <script>
     // Curated HY STORE Product Catalog — Each product has 3 distinct images (1 main + 2 alternates)
-    let PRODUCTS = [];
+    let PRODUCTS = [
+      {
+        id: 'hy-1',
+        title: 'LED Magic Mirror Photo Frame',
+        category: 'Magic Frames',
+        badgeOff: 'Rs. 500 OFF!',
+        ribbon: 'BEST SELLER',
+        customerFavorite: false,
+        rating: 4.9,
+        reviewCount: 28,
+        oldPrice: 2999,
+        price: 2499,
+        image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80',
+        images: [
+          'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80'
+        ],
+        whatsInside: [
+          '2-in-1 HD Mirror & Glowing LED Photo Frame',
+          'High-resolution UV-printed custom photo insert',
+          'USB & Battery dual power cable included',
+          'Complimentary HY STORE printed greeting card'
+        ],
+        description: 'Transforms from a sleek vanity mirror into a warm glowing custom photo frame at the touch of a button. Our #1 bestseller for birthdays and anniversaries.'
+      },
+      {
+        id: 'hy-2',
+        title: 'Royal Chocolate & Perfume Luxury Hamper',
+        category: 'Gift Hampers',
+        badgeOff: 'Rs. 700 OFF!',
+        ribbon: null,
+        customerFavorite: true,
+        rating: 5.0,
+        reviewCount: 42,
+        oldPrice: 5499,
+        price: 4799,
+        image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80',
+        images: [
+          'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=700&q=80'
+        ],
+        whatsInside: [
+          '100ml Signature Oud & Amber Eau de Parfum',
+          'Assorted Ferrero Rocher & Belgian Dark Truffles',
+          'Handcrafted rigid magnetic gift box with satin bow',
+          'Personalized gold-foiled message card'
+        ],
+        description: 'An unforgettable luxury hamper curated with imported gourmet chocolates and a long-lasting signature fragrance, presented in our signature satin-tied box.'
+      },
+      {
+        id: 'hy-3',
+        title: 'Custom Acrylic Spotify Song & Photo Plaque',
+        category: 'Magic Frames',
+        badgeOff: 'Rs. 400 OFF!',
+        ribbon: null,
+        customerFavorite: false,
+        rating: 4.8,
+        reviewCount: 19,
+        oldPrice: 2199,
+        price: 1799,
+        image: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=700&q=80',
+        images: [
+          'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=80'
+        ],
+        whatsInside: [
+          'Crystal-clear 5mm cast acrylic plaque with warm wooden LED base',
+          'Scannable Spotify code for your special song',
+          'High-definition photo & custom date engraving',
+          'Gift-ready kraft presentation box'
+        ],
+        description: 'Immortalize your favorite song and photo together on a glowing wooden-base acrylic plaque. Scan the code in Spotify to play your song instantly.'
+      },
+      {
+        id: 'hy-4',
+        title: 'Grand Gourmet Celebration Gift Basket',
+        category: 'Gift Hampers',
+        badgeOff: 'Rs. 800 OFF!',
+        ribbon: 'BEST SELLER',
+        customerFavorite: false,
+        rating: 4.9,
+        reviewCount: 34,
+        oldPrice: 6799,
+        price: 5999,
+        image: 'https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=700&q=80',
+        images: [
+          'https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80'
+        ],
+        whatsInside: [
+          'Woven keepsake basket tied with coral-red satin ribbon',
+          'Roasted California almonds, cashews & gourmet popcorn',
+          'Swiss milk chocolate bars & artisanal cookies',
+          'Personalized message card & keepsake tag'
+        ],
+        description: 'Overflowing with sweet and savory gourmet treats, this grand wicker basket makes a dramatic centerpiece for weddings, Eid, and family celebrations.'
+      },
+      {
+        id: 'hy-5',
+        title: 'Engraved Walnut Keepsake Memory Box',
+        category: 'Keepsakes',
+        badgeOff: 'Rs. 500 OFF!',
+        ribbon: null,
+        customerFavorite: true,
+        rating: 4.9,
+        reviewCount: 16,
+        oldPrice: 3699,
+        price: 3199,
+        image: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=700&q=80',
+        images: [
+          'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80'
+        ],
+        whatsInside: [
+          'Solid seasoned walnut wood box with brass clasp',
+          'Deep laser-engraved names & date on lid',
+          'Includes 10 Polaroid-style mini photo prints inside',
+          'Velvet inner lining & gift card'
+        ],
+        description: 'A timeless wooden treasure chest custom-engraved with names and dates to store letters, jewelry, and cherished Polaroid memories.'
+      },
+      {
+        id: 'hy-6',
+        title: 'Executive Leather & Pen Corporate Gift Set',
+        category: 'Corporate',
+        badgeOff: 'Rs. 600 OFF!',
+        ribbon: 'BEST SELLER',
+        customerFavorite: false,
+        rating: 4.8,
+        reviewCount: 23,
+        oldPrice: 4199,
+        price: 3599,
+        image: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=700&q=80',
+        images: [
+          'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=700&q=80'
+        ],
+        whatsInside: [
+          'Engraved matte-black metal rollerball pen',
+          'Personalized vegan leather notebook & cardholder',
+          'Insulated stainless steel temperature flask',
+          'Foam-fitted executive presentation box'
+        ],
+        description: 'Designed for executives, clients, and team appreciation. Each item is custom-engraved with the recipient’s name or company logo.'
+      },
+      {
+        id: 'hy-7',
+        title: '3D Crystal Moon & Couple Photo Lamp',
+        category: 'Magic Frames',
+        badgeOff: 'Rs. 450 OFF!',
+        ribbon: null,
+        customerFavorite: true,
+        rating: 4.9,
+        reviewCount: 31,
+        oldPrice: 2849,
+        price: 2399,
+        image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=80',
+        images: [
+          'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80'
+        ],
+        whatsInside: [
+          '3D textured moon lamp with custom photo & text print',
+          '16-color remote control & touch brightness sensor',
+          'Solid wooden stand & rechargeable USB cable',
+          'Complimentary greeting card'
+        ],
+        description: 'Bring the magic of the moonlight indoors with your custom portrait and heartfelt message printed directly onto a glowing 3D lunar sphere.'
+      },
+      {
+        id: 'hy-8',
+        title: 'Nikah & Wedding Mubarak Signature Hamper',
+        category: 'Gift Hampers',
+        badgeOff: 'Rs. 900 OFF!',
+        ribbon: null,
+        customerFavorite: true,
+        rating: 5.0,
+        reviewCount: 21,
+        oldPrice: 7399,
+        price: 6499,
+        image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80',
+        images: [
+          'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80',
+          'https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=700&q=80'
+        ],
+        whatsInside: [
+          'Custom engraved Nikah Nama pen & couple name frame',
+          'His & Hers luxury fragrance duo',
+          'Premium Medjool stuffed dates & Belgian chocolates',
+          'White & gold bridal keepsake trunk'
+        ],
+        description: 'Thoughtfully assembled for newlyweds and Nikah ceremonies, blending spiritual elegance with personalized keepsakes.'
+      }
+    ];
 
     // Categories Directory Data
-    let CATEGORIES_DATA = [];
+    const CATEGORIES_DATA = [
+      {
+        key: 'Magic Frames',
+        title: 'Magic Frames & LED Lamps',
+        count: '3 Items',
+        img: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80',
+        desc: 'Glowing mirror frames, Spotify plaques & 3D moon lamps.'
+      },
+      {
+        key: 'Gift Hampers',
+        title: 'Luxury Gift Hampers',
+        count: '3 Items',
+        img: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80',
+        desc: 'Chocolates, fragrances & satin-tied celebration baskets.'
+      },
+      {
+        key: 'Keepsakes',
+        title: 'Engraved Keepsakes',
+        count: '1 Item',
+        img: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=600&q=80',
+        desc: 'Solid walnut memory boxes & custom engraved treasures.'
+      },
+      {
+        key: 'Corporate',
+        title: 'Corporate Gifting',
+        count: '1 Item',
+        img: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=600&q=80',
+        desc: 'Executive leather sets & logo-branded bulk orders.'
+      },
+      {
+        key: 'All',
+        title: 'Birthday Gifts',
+        count: '8 Items',
+        img: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80',
+        desc: 'Memorable personalized surprises for every age.'
+      },
+      {
+        key: 'All',
+        title: 'Anniversary Gifts',
+        count: '8 Items',
+        img: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80',
+        desc: 'Romantic frames, plaques & luxury couple hampers.'
+      },
+      {
+        key: 'Gift Hampers',
+        title: 'Wedding & Nikah',
+        count: '3 Items',
+        img: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80',
+        desc: 'Elegant bridal trunks & Nikah Mubarak gift sets.'
+      },
+      {
+        key: 'All',
+        title: 'All Custom Gifts',
+        count: '8 Items',
+        img: 'https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=600&q=80',
+        desc: 'Explore the complete HY STORE curated collection.'
+      }
+    ];
 
     // Mock Tracking Database
-    const TRACKING_DB = {};
+    const TRACKING_DB = {
+      'HY-102938': {
+        id: 'HY-102938',
+        city: 'Lahore, Punjab',
+        courier: 'TCS Express',
+        status: 'In Transit — Out for Delivery',
+        eta: 'Dec 19, 2026',
+        step: 3,
+        product: 'LED Magic Mirror Photo Frame',
+        timestamps: ['Dec 16, 10:20 AM', 'Dec 16, 04:45 PM', 'Dec 18, 08:15 AM', 'Expected Dec 19']
+      },
+      'HY-485920': {
+        id: 'HY-485920',
+        city: 'Karachi, Sindh',
+        courier: 'Leopards Courier',
+        status: 'Customized & Confirmed',
+        eta: 'Dec 21, 2026',
+        step: 2,
+        product: 'Royal Chocolate & Perfume Luxury Hamper',
+        timestamps: ['Dec 17, 01:10 PM', 'Dec 18, 11:00 AM', 'Pending Dispatch', 'Expected Dec 21']
+      },
+      'HY-778899': {
+        id: 'HY-778899',
+        city: 'Islamabad, ICT',
+        courier: 'HY Express Direct',
+        status: 'Delivered',
+        eta: 'Delivered on Dec 17, 2026',
+        step: 4,
+        product: 'Nikah & Wedding Mubarak Signature Hamper',
+        timestamps: ['Dec 14, 09:30 AM', 'Dec 14, 06:00 PM', 'Dec 16, 07:45 AM', 'Dec 17, 03:22 PM']
+      }
+    };
+
+    window.CATEGORIES_DATA = CATEGORIES_DATA;
+    window.renderCategoriesGrid = renderCategoriesGrid;
 
     // State Management
     let state = {
       currentView: 'home',
-      homeTab: 'All',
+      homeTab: 'Best Sellers',
       catalogCategory: 'All',
-      catalogTitle: 'All Products',
+      catalogTitle: 'All Products & Best Sellers',
       searchQuery: '',
-      selectedProductId: '',
+      selectedProductId: 'hy-1',
       activeThumbIndex: 0,
       pdpQty: 1,
       reviewStarSelection: 5,
-      reviews: [],
-      cart: [],
+      reviews: [
+        {
+          author: 'Steven A.',
+          verified: true,
+          date: '12/12/2026',
+          stars: 5,
+          headline: 'Great individual product choices in this hamper!',
+          body: 'Ordered this for a special family occasion and the presentation was spotless. Everyone asked where we ordered it from.',
+          helpful: 4
+        },
+        {
+          author: 'Hina M.',
+          verified: true,
+          date: '12/05/2026',
+          stars: 5,
+          headline: 'Love this! Arrived right on time',
+          body: 'Beautiful gift packaging, super crisp photo print, and the printed message card looked so classy! Highly recommended.',
+          helpful: 7
+        }
+      ],
+      cart: [
+        {
+          productId: 'hy-2',
+          qty: 1,
+          customText: 'Happy Anniversary!',
+          recipientAdded: false,
+          recipientInfo: null
+        }
+      ],
       orders: []
     };
 
@@ -1411,12 +1936,12 @@
 
     // Render Single Product Card (Shows Main Thumbnail only)
     function createProductCardHTML(product) {
-      const mainImg = (product.images && product.images[0]) ? product.images[0] : (product.image || 'https://placehold.co/400x400/F4F4F4/22252A?text=HY+STORE');
+      const mainImg = (product.images && product.images[0]) ? product.images[0] : product.image;
       return `
         <div onclick="openProductDetail('${product.id}')" class="group bg-white rounded-md border border-gray-200 overflow-hidden shadow-2xs hover:shadow-md transition cursor-pointer flex flex-col justify-between">
           <div class="relative aspect-square bg-white overflow-hidden">
             <div class="absolute top-2.5 left-2.5 z-10 w-12 h-12 rounded-full bg-brandYellow text-brandSlate font-display font-extrabold text-[10px] leading-tight flex flex-col items-center justify-center text-center shadow-xs">
-              <span>${(product.badgeOff || '').split(' ')[0]} ${(product.badgeOff || '').split(' ')[1] || ''}</span>
+              <span>${product.badgeOff.split(' ')[0]} ${product.badgeOff.split(' ')[1]}</span>
               <span>OFF!</span>
             </div>
 
@@ -1447,7 +1972,7 @@
             <div class="mt-2">
               <div class="flex items-center justify-center gap-1 text-xs">
                 <span class="text-brandStar tracking-tighter">★★★★★</span>
-                <span class="font-bold text-brandSlate text-[11px]">${(Number(product.rating) || 0).toFixed(1)}</span>
+                <span class="font-bold text-brandSlate text-[11px]">${product.rating.toFixed(1)}</span>
               </div>
               <div class="mt-1 flex items-center justify-center gap-1.5">
                 <span class="text-[11px] text-gray-400 line-through">${formatPKR(product.oldPrice)}</span>
@@ -1482,7 +2007,7 @@
       } else if (state.homeTab === 'Gift Hampers') {
         items = PRODUCTS.filter(p => p.category === 'Gift Hampers' || p.category === 'Corporate');
       }
-      grid.innerHTML = renderProductsWithSections(items, 'home');
+      grid.innerHTML = items.slice(0, 4).map(createProductCardHTML).join('');
     }
 
     // Categories Page Renderer
@@ -1510,12 +2035,6 @@
     // Navigation & URL Hash Routing
     function navigateTo(viewName, updateHash = true, customHash = null) {
       state.currentView = viewName;
-      document.body.classList.toggle('auth-no-footer', viewName === 'account');
-      const mainHeader = document.getElementById('store-main-header');
-      if (mainHeader) {
-        const isMobile = window.matchMedia('(max-width: 767px)').matches;
-        document.body.classList.toggle('mobile-inner-page', isMobile && viewName !== 'home');
-      }
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById(`view-${viewName}`);
       if (target) target.classList.remove('hidden');
@@ -1539,11 +2058,6 @@
         }
       }
 
-      const backBtn = document.getElementById('mobile-back-button');
-      if (backBtn) { backBtn.classList.toggle('hidden', viewName === 'home'); backBtn.classList.toggle('flex', viewName !== 'home'); }
-      const mobileNav = document.getElementById('mobile-bottom-nav');
-      if (mobileNav) mobileNav.classList.remove('hidden');
-      document.querySelectorAll('#mobile-bottom-nav button').forEach((b,i)=>{ b.classList.toggle('text-brandRed', ['home','catalog','track','account','orders'][i] === (viewName === 'pdp' ? 'catalog' : viewName)); });
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       if (viewName === 'cart') renderCartView();
@@ -1553,19 +2067,6 @@
       lucide.createIcons();
     }
 
-    window.addEventListener('resize', () => {
-      const mainHeader = document.getElementById('store-main-header');
-      if (mainHeader) {
-        const isMobile = window.matchMedia('(max-width: 767px)').matches;
-        document.body.classList.toggle('mobile-inner-page', isMobile && state.currentView !== 'home');
-      }
-    });
-
-    function goBackPage() {
-      const fallback = window.__hyPreviousView && window.__hyPreviousView !== state.currentView ? window.__hyPreviousView : 'home';
-      if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin) history.back();
-      else navigateTo(fallback);
-    }
     function handleHashRoute() {
       const raw = (window.location.hash || '#home').replace(/^#/, '').trim();
       if (!raw || raw === 'home') {
@@ -1593,7 +2094,7 @@
     // Open Catalog View with Category & Title
     function openCatalog(category, title) {
       state.catalogCategory = category;
-      state.catalogTitle = title || (category === 'All' ? 'All Products' : category);
+      state.catalogTitle = title || (category === 'All' ? 'All Products & Best Sellers' : category);
       document.getElementById('catalog-breadcrumb').textContent = state.catalogTitle;
       document.getElementById('catalog-title').textContent = state.catalogTitle;
       updateFilterPillsUI(category);
@@ -1603,7 +2104,7 @@
 
     function filterCatalogCategory(cat) {
       state.catalogCategory = cat;
-      state.catalogTitle = cat === 'All' ? 'All Products' : cat;
+      state.catalogTitle = cat === 'All' ? 'All Products & Best Sellers' : cat;
       document.getElementById('catalog-breadcrumb').textContent = state.catalogTitle;
       document.getElementById('catalog-title').textContent = state.catalogTitle;
       updateFilterPillsUI(cat);
@@ -1644,7 +2145,7 @@
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-brandMuted">No gifts matched your search. <button onclick="clearSearch()" class="text-brandRed font-bold underline">Reset Filters</button></div>`;
       } else {
-        grid.innerHTML = renderProductsWithSections(filtered, 'catalog');
+        grid.innerHTML = filtered.map(createProductCardHTML).join('');
       }
     }
 
@@ -1682,18 +2183,18 @@
 
       document.getElementById('pdp-breadcrumb').textContent = product.title;
       document.getElementById('pdp-title').textContent = product.title;
-      document.getElementById('pdp-main-img').src = (product.images && product.images[0]) || product.image || 'https://placehold.co/600x600/F4F4F4/22252A?text=HY+STORE';
-      document.getElementById('pdp-discount-badge').innerHTML = `<span>${(product.badgeOff || '').split(' ')[0]} ${(product.badgeOff || '').split(' ')[1] || ''}</span><span>OFF!</span>`;
+      document.getElementById('pdp-main-img').src = product.images[0];
+      document.getElementById('pdp-discount-badge').innerHTML = `<span>${product.badgeOff.split(' ')[0]} ${product.badgeOff.split(' ')[1]}</span><span>OFF!</span>`;
       document.getElementById('pdp-old-price').textContent = formatPKR(product.oldPrice);
       document.getElementById('pdp-price').textContent = formatPKR(product.price);
-      document.getElementById('pdp-rating-text').textContent = (Number(product.rating) || 0).toFixed(1);
-      document.getElementById('pdp-review-count-link').textContent = `(${(Number(product.reviewCount) || 0) + state.reviews.filter(r => r.productId === product.id).length} Reviews)`;
+      document.getElementById('pdp-rating-text').textContent = product.rating.toFixed(1);
+      document.getElementById('pdp-review-count-link').textContent = `(${product.reviewCount + state.reviews.length} Reviews)`;
       document.getElementById('pdp-qty').textContent = '1';
       document.getElementById('pdp-custom-text').value = '';
       document.getElementById('pdp-description').textContent = product.description;
       document.getElementById('reviews-product-heading').textContent = product.title;
-      document.getElementById('reviews-based-on').textContent = `Based on ${(Number(product.reviewCount) || 0) + state.reviews.filter(r => r.productId === product.id).length} reviews`;
-      document.getElementById('pdp-whats-inside').innerHTML = (product.whatsInside || []).map(item => `<li>${item}</li>`).join('');
+      document.getElementById('reviews-based-on').textContent = `Based on ${product.reviewCount + state.reviews.length} reviews`;
+      document.getElementById('pdp-whats-inside').innerHTML = product.whatsInside.map(item => `<li>${item}</li>`).join('');
 
       renderPdpThumbnails(product);
       renderReviewsList();
@@ -1746,15 +2247,79 @@
       renderTrackingResult(id);
     }
 
-    async function renderTrackingResult(id) {
-      const container=document.getElementById('track-result-container');
-      container.innerHTML='<p class="p-4 text-sm">Checking live order status...</p>';
-      try {
-        const r=await hyApiGet('trackOrder',{orderId:id});
-        if(!r.ok) throw new Error(r.error||'Order not found');
-        const o=r.order;
-        container.innerHTML=`<div class="bg-white border rounded-lg p-5"><div class="bg-brandSlate text-white p-4 rounded"><p class="text-xs">Order / Tracking ID</p><h3 class="font-bold text-xl">${o.orderId}</h3><p class="text-sm">${o.orderStatus||'Order Placed'}</p></div><div class="grid grid-cols-2 gap-3 text-sm mt-4"><p>Customer: <b>${o.customerName||''}</b></p><p>City: <b>${o.city||''}</b></p><p>Courier: <b>${o.courier||'To be assigned'}</b></p><p>ETA: <b>${o.eta||'To be updated'}</b></p></div></div>`;
-      } catch(e) { container.innerHTML=`<div class="p-4 border rounded text-sm text-red-600">${e.message}</div>`; }
+    function renderTrackingResult(id) {
+      const container = document.getElementById('track-result-container');
+      const data = TRACKING_DB[id] || {
+        id: id,
+        city: 'Lahore, Punjab',
+        courier: 'TCS Express',
+        status: 'Customized & Confirmed',
+        eta: '3–5 Working Days',
+        step: 2,
+        product: 'HY STORE Custom Gift Order',
+        timestamps: ['Order Received', 'In Personalization Queue', 'Pending Dispatch', 'Pending Delivery']
+      };
+
+      const steps = [
+        { num: 1, title: 'Order Placed', icon: 'shopping-bag', time: data.timestamps[0] },
+        { num: 2, title: 'Customized & Confirmed', icon: 'sparkles', time: data.timestamps[1] },
+        { num: 3, title: 'Packed & Shipped', icon: 'truck', time: data.timestamps[2] },
+        { num: 4, title: 'Delivered', icon: 'check-circle-2', time: data.timestamps[3] }
+      ];
+
+      container.innerHTML = `
+        <div class="bg-white border border-gray-200 rounded-lg shadow-md overflow-hidden">
+          <div class="bg-brandSlate text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <p class="text-[10px] tracking-widest uppercase text-gray-300">Order / Tracking ID</p>
+              <h3 class="font-display font-bold text-lg sm:text-xl">${data.id}</h3>
+              <p class="text-xs text-gray-300 mt-0.5">${data.product}</p>
+            </div>
+            <div class="sm:text-right">
+              <span class="inline-block bg-brandRed text-white text-xs font-bold px-3 py-1 rounded-full">${data.status}</span>
+              <p class="text-xs text-gray-200 mt-1.5">Est. Delivery: <strong>${data.eta}</strong></p>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-6">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs bg-brandGrayBg rounded-md p-3.5 mb-6 border border-gray-200">
+              <div>
+                <p class="text-brandMuted">Courier Partner</p>
+                <p class="font-bold text-brandSlate mt-0.5">${data.courier}</p>
+              </div>
+              <div>
+                <p class="text-brandMuted">Recipient City</p>
+                <p class="font-bold text-brandSlate mt-0.5">${data.city}</p>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <p class="text-brandMuted">Current Stage</p>
+                <p class="font-bold text-brandRed mt-0.5">Step ${data.step} of 4</p>
+              </div>
+            </div>
+
+            <!-- 4-Step Responsive Progress Stepper -->
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 relative">
+              ${steps.map(s => {
+                const done = s.num <= data.step;
+                const active = s.num === data.step;
+                return `
+                  <div class="flex sm:flex-col items-start sm:items-center gap-3 sm:gap-2 sm:text-center p-2 sm:p-0 rounded-md ${active ? 'bg-brandBlush/60 sm:bg-transparent' : ''}">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 border-2 ${done ? (active ? 'bg-brandRed border-brandRed text-white shadow-md' : 'bg-green-600 border-green-600 text-white') : 'bg-gray-100 border-gray-300 text-gray-400'}">
+                      <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <p class="font-display font-bold text-xs ${done ? 'text-brandSlate' : 'text-gray-400'}">${s.num}. ${s.title}</p>
+                      <p class="text-[11px] ${done ? 'text-brandMuted' : 'text-gray-400'} mt-0.5">${s.time}</p>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      container.classList.remove('hidden');
+      lucide.createIcons();
     }
 
     // Download Help Page as clean PDF via Print Dialog
@@ -1834,16 +2399,26 @@
       });
     }
 
-    async function submitProductReview(e) {
+    function submitProductReview(e) {
       e.preventDefault();
-      if(!HY_AUTH.token){showToast('Please login before adding a review.');navigateTo('account');return;}
-      const headline=document.getElementById('rev-headline').value.trim();
-      const body=document.getElementById('rev-body').value.trim();
-      try {
-        const r=await hyApiPost({action:'addReview',token:HY_AUTH.token,productId:state.selectedProductId,rating:state.reviewStarSelection,headline,body});
-        if(!r.ok)throw new Error(r.error||'Review could not be saved');
-        e.target.reset();closeReviewModal();showToast('Review submitted. It will appear after admin approval.');
-      } catch(err){showToast(err.message);}
+      const headline = document.getElementById('rev-headline').value.trim();
+      const body = document.getElementById('rev-body').value.trim();
+      const name = document.getElementById('rev-name').value.trim();
+
+      state.reviews.unshift({
+        author: name,
+        verified: true,
+        date: '12/18/2026',
+        stars: state.reviewStarSelection,
+        headline,
+        body,
+        helpful: 1
+      });
+
+      e.target.reset();
+      closeReviewModal();
+      renderReviewsList();
+      showToast('Thank you! Your review has been published.');
     }
 
     // Cart & Recipient Information Logic
@@ -1884,7 +2459,7 @@
         container.innerHTML = `
           <div class="bg-brandGrayBg rounded-md p-8 text-center">
             <p class="text-sm text-brandMuted mb-4">Your HY STORE gift cart is currently empty.</p>
-            <button onclick="openCatalog('All', 'Products')" class="bg-brandRed text-white font-display font-bold text-xs px-6 py-3 rounded-sm uppercase">Explore Custom Gifts</button>
+            <button onclick="openCatalog('All', 'Best Sellers')" class="bg-brandRed text-white font-display font-bold text-xs px-6 py-3 rounded-sm uppercase">Explore Custom Gifts</button>
           </div>
         `;
         tracker.classList.add('hidden');
@@ -1900,7 +2475,7 @@
         return `
           <div class="border border-gray-200 rounded-md p-4 sm:p-5 bg-white shadow-2xs">
             <div class="flex flex-col sm:flex-row gap-4 items-center">
-              <img src="${(product.images && product.images[0]) || product.image || 'https://placehold.co/300x300/F4F4F4/22252A?text=HY+STORE'}" alt="${product.title}" class="w-36 h-36 object-cover rounded-sm border border-gray-100" />
+              <img src="${product.images[0]}" alt="${product.title}" class="w-36 h-36 object-cover rounded-sm border border-gray-100" />
               <div class="flex-1 w-full">
                 <h3 class="font-display font-bold text-sm sm:text-base text-brandSlate">${product.title}</h3>
                 <p class="text-xs sm:text-sm text-brandSlate mt-1">${formatPKR(product.price)}</p>
@@ -2017,42 +2592,60 @@
 
     // Checkout & Order Placement
     function openCheckoutModal() {
-      if(!HY_AUTH.token){showToast('Please login or create an account before checkout.');navigateTo('account');return;}
       const total = state.cart.reduce((sum, item) => {
         const prod = PRODUCTS.find(p => p.id === item.productId);
         return sum + (prod.price * item.qty);
       }, 0);
       document.getElementById('checkout-modal-total').textContent = formatPKR(total);
-      document.getElementById('checkout-promo-wrap').classList.add('hidden');
-      document.getElementById('checkout-discount-row').classList.add('hidden');
-      hyApiGet('promoStatus',{token:HY_AUTH.token}).then(p=>{if(p.ok&&p.subscribed&&!p.used&&p.promoCode){document.getElementById('checkout-promo-wrap').classList.remove('hidden');document.getElementById('checkout-promo-code').value=p.promoCode;document.getElementById('checkout-promo-message').textContent='Personal code for '+(p.email||'your account')+'. Apply to get 5% off.';}}).catch(()=>{});
       document.getElementById('checkout-modal').classList.remove('hidden');
       document.getElementById('checkout-modal').classList.add('flex');
     }
 
-    let HY_APPLIED_PROMO = '';
-    async function applyCheckoutPromo(){const code=document.getElementById('checkout-promo-code').value.trim();try{const r=await hyApiPost({action:'validatePromo',token:HY_AUTH.token,promoCode:code});if(!r.ok)throw Error(r.error);HY_APPLIED_PROMO=code;const subtotal=state.cart.reduce((s,it)=>{const p=PRODUCTS.find(x=>x.id===it.productId);return s+(p?Number(p.price)*it.qty:0);},0);document.getElementById('checkout-discount-amount').textContent='-'+formatPKR(Math.round(subtotal*.05));document.getElementById('checkout-discount-row').classList.remove('hidden');document.getElementById('checkout-promo-message').textContent=r.message;}catch(e){HY_APPLIED_PROMO='';document.getElementById('checkout-promo-message').textContent=e.message;}}
-    async function placeFinalOrder() {
-      if(!HY_AUTH.token){showToast('Please login before placing an order.');navigateTo('account');return;}
-      const total=state.cart.reduce((sum,item)=>{const p=PRODUCTS.find(x=>x.id===item.productId);return sum+((p?Number(p.price):0)*item.qty);},0);
-      const method=document.getElementById('checkout-payment-method').value;
-      try {
-        const result=await hyApiPost({action:'createOrder',token:HY_AUTH.token,items:state.cart.map(item=>{const p=PRODUCTS.find(x=>x.id===item.productId)||{};return {productId:item.productId,title:p.title||'',price:Number(p.price)||0,qty:item.qty,customText:item.customText||''};}),paymentMethod:method,shipping:0,promoCode:HY_APPLIED_PROMO});
-        if(!result.ok) throw new Error(result.error||'Order could not be saved');
-        state.orders.unshift({id:result.orderId,date:new Date().toLocaleDateString(),total:formatPKR(result.total),method,itemsCount:state.cart.reduce((s,i)=>s+i.qty,0)});
-        state.cart=[];HY_APPLIED_PROMO='';updateCartBadge();document.getElementById('checkout-modal').classList.add('hidden');document.getElementById('checkout-modal').classList.remove('flex');showToast('Order saved! Tracking ID: '+result.trackingId);navigateTo('account');
-      } catch(e){showToast(e.message);}
+    function placeFinalOrder() {
+      const total = state.cart.reduce((sum, item) => {
+        const prod = PRODUCTS.find(p => p.id === item.productId);
+        return sum + (prod.price * item.qty);
+      }, 0);
+      const method = document.getElementById('checkout-payment-method').value;
+
+      state.orders.unshift({
+        id: 'HY-' + Math.floor(100000 + Math.random() * 900000),
+        date: 'Dec 18, 2026',
+        total: formatPKR(total),
+        method,
+        itemsCount: state.cart.reduce((s, i) => s + i.qty, 0)
+      });
+
+      state.cart = [];
+      updateCartBadge();
+      document.getElementById('checkout-modal').classList.add('hidden');
+      document.getElementById('checkout-modal').classList.remove('flex');
+      showToast('🎉 Order Confirmed! Your custom gift is being prepared.');
+      navigateTo('account');
     }
 
     function renderAccountView() {
       const list = document.getElementById('account-orders-list');
-      if (!list) return;
-      if (!HY_AUTH.token) {
-        list.innerHTML = '<p class="text-xs text-brandMuted">Please log in to view your order details.</p>';
+      if (state.orders.length === 0) {
+        list.innerHTML = `<p class="text-xs sm:text-sm text-brandMuted">You haven't placed any orders yet.</p>`;
         return;
       }
-      list.innerHTML = '<div class="rounded-xl border border-gray-100 bg-white p-4 text-sm text-brandMuted">Loading your order details…</div>';
-      hyLoadOrders();
+      list.innerHTML = `
+        <div class="space-y-3">
+          ${state.orders.map(o => `
+            <div class="border border-gray-200 rounded-md p-4 bg-brandGrayBg flex items-center justify-between">
+              <div>
+                <p class="font-display font-bold text-sm text-brandSlate">Order #${o.id}</p>
+                <p class="text-xs text-brandMuted">${o.date} • ${o.itemsCount} Custom Gift(s) • ${o.method}</p>
+              </div>
+              <div class="text-right">
+                <p class="font-display font-bold text-sm text-brandRed">${o.total}</p>
+                <span class="inline-block bg-green-100 text-green-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Confirmed</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
     }
 
     // Drawer, Promo, Newsletter, Chat & Toast Helpers
@@ -2069,31 +2662,21 @@
     }
 
     function claimPromoCode() {
-      const modal=document.getElementById('subscribe-promo-modal');
-      modal.classList.remove('hidden');modal.classList.add('flex');
-      document.getElementById('promo-subscribe-email').value=HY_AUTH.customer?.email||'';
-      document.getElementById('promo-code-result').classList.add('hidden');
-      document.getElementById('promo-subscribe-message').textContent='';
-      lucide.createIcons();
+      const tempInput = document.createElement('input');
+      tempInput.value = 'HYGIFT26';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('🎉 Promo Code HYGIFT26 (Rs. 500 Off) copied!');
     }
-    function closeSubscribePromo(){const m=document.getElementById('subscribe-promo-modal');m.classList.add('hidden');m.classList.remove('flex');}
-    async function submitPromoSubscription(){
-      const email=document.getElementById('promo-subscribe-email').value.trim();
-      const msg=document.getElementById('promo-subscribe-message');msg.textContent='Please wait…';
-      try{const r=await hyApiPost({action:'subscribe',email});if(!r.ok)throw Error(r.error||'Subscription failed');
-        document.getElementById('promo-result-message').textContent=r.message||'Your code is ready.';
-        document.getElementById('promo-generated-code').textContent=r.promoCode||'';
-        document.getElementById('promo-code-result').classList.remove('hidden');msg.textContent='';
-        hyApiGet('getStoreData').then(data=>{const n=document.getElementById('subscriber-count');if(n&&data.ok)n.textContent=Number(data.subscriberCount)||0;}).catch(()=>{});
-      }catch(e){msg.textContent=e.message;}
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      document.getElementById('newsletter-email').value = '';
+      showToast('Welcome to HY STORE VIP! Check your inbox for Rs. 500 Off.');
     }
-    function copyPersonalPromo(){const code=document.getElementById('promo-generated-code').textContent;if(code&&navigator.clipboard)navigator.clipboard.writeText(code).then(()=>showToast('Promo code copied.'));else showToast('Please copy your promo code.');}
-    async function handleNewsletterSubmit(e) {
-      e.preventDefault();const input=document.getElementById('newsletter-email');
-      try{const r=await hyApiPost({action:'subscribe',email:input.value.trim()});if(!r.ok)throw Error(r.error);showToast(r.message+' Code: '+r.promoCode);input.value='';
-        hyApiGet('getStoreData').then(data=>{const n=document.getElementById('subscriber-count');if(n&&data.ok)n.textContent=Number(data.subscriberCount)||0;}).catch(()=>{});}
-      catch(err){showToast(err.message);}
-    }
+
     function toggleChatWidget() {
       document.getElementById('chat-widget').classList.toggle('hidden');
     }
@@ -2113,178 +2696,16 @@
     }
 
     let toastTimer;
-    function hideToast() {
+    function showToast(text) {
       const container = document.getElementById('toast-container');
-      if (!container) return;
-      container.classList.add('is-hidden');
-      container.classList.remove('is-visible');
+      document.getElementById('toast-message').textContent = text;
+      container.classList.remove('opacity-0', '-translate-y-3');
       clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        container.classList.add('opacity-0', '-translate-y-3');
+      }, 3000);
     }
-    function showToast(text, kind) {
-      const container = document.getElementById('toast-container');
-      const message = document.getElementById('toast-message');
-      const title = document.getElementById('toast-title');
-      const icon = document.getElementById('toast-icon');
-      const close = document.getElementById('toast-close');
-      if (!container || !message || !title || !icon) return;
-      const value = String(text == null ? 'Notification' : text);
-      const inferred = /success|added|updated|saved|placed|confirmed|verified|welcome|thank you|thanks|copied|subscribed|applied|sent successfully/i.test(value) ? 'success' :
-        /error|failed|invalid|not found|unable|wrong|expired|already exists|please verify|denied/i.test(value) ? 'alert' : 'info';
-      const type = kind || inferred;
-      container.classList.remove('is-hidden', 'is-success', 'is-alert', 'is-info');
-      container.classList.add('is-visible', type === 'success' ? 'is-success' : type === 'alert' ? 'is-alert' : 'is-info');
-      title.textContent = type === 'success' ? 'SUCCESS' : type === 'alert' ? 'ALERT' : 'NOTICE';
-      message.textContent = value;
-      icon.innerHTML = type === 'success'
-        ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>'
-        : type === 'info'
-          ? '<svg viewBox="0 0 24 24"><path d="M12 7.5h.01M11 11h1v6h1"/></svg>'
-          : '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-      close.style.display = type === 'success' ? 'none' : 'flex';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(hideToast, 3200);
-    }
-
-    // HY STORE Backend connection. Paste the NEW deployment URL below.
-    const HY_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbz0Ur48aSU9z1CdrFdwRmWyCqwYrV9Zqtr2Inwn3M4aJy2pGKvLSbvFvqDHus1lAsKU/exec';
-    const HY_GOOGLE_CLIENT_ID = '21998030518-8t3hlj709qfv273nd9124eebl1uudi7r.apps.googleusercontent.com';
-    const HY_AUTH = {token:sessionStorage.getItem('hy_store_token')||'', customer:null};
-    let hySignupDraft=null;
-    let HY_SECTIONS=[];
-    // Apps Script ContentService can redirect cross-origin fetch requests.
-    // Use JSONP for public GET requests so product/category data can load reliably.
-    function hyApiGet(action,params={}) {
-      return new Promise((resolve,reject)=>{
-        const callback='hyJsonp_'+Date.now()+'_'+Math.floor(Math.random()*100000);
-        const q=new URLSearchParams({action,...params,callback});
-        const script=document.createElement('script');
-        let settled=false;
-        const cleanup=()=>{
-          if(settled)return;
-          settled=true;
-          clearTimeout(timer);
-          script.remove();
-          try{delete window[callback];}catch(_){window[callback]=undefined;}
-        };
-        const timer=setTimeout(()=>{cleanup();reject(Error('Backend request timed out. Check Apps Script deployment access and URL.'));},20000);
-        window[callback]=(data)=>{cleanup();resolve(data);};
-        script.onerror=()=>{cleanup();reject(Error('Could not reach backend. Check the Apps Script Web App URL and access setting.'));};
-        script.src=HY_BACKEND_URL+'?'+q.toString();
-        document.head.appendChild(script);
-      });
-    }
-    async function hyApiPost(data) {
-      const r=await fetch(HY_BACKEND_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
-      if(!r.ok) throw Error('Backend HTTP '+r.status);
-      return r.json();
-    }
-    function showAuthPanel(name){['login','signup','otp','forgot','forgot-otp','forgot-password','profile'].forEach(x=>{const el=document.getElementById('auth-'+x);if(el)el.classList.toggle('hidden',x!==name);});const h=document.getElementById('auth-heading'),sub=document.getElementById('auth-subtitle');const copy={login:['Login','Please sign in to continue'],signup:['Sign Up','Please enter your details to create an account'],otp:['Signup Verification','We have sent an OTP to your email address'],forgot:['Forgot Password','Enter your account email'], 'forgot-otp':['Verify OTP','Enter the code sent to your email'], 'forgot-password':['New Password','Create a new password'],profile:['My Account','Your account details and orders']};if(copy[name]){h.textContent=copy[name][0];sub.textContent=copy[name][1];}}
-    document.addEventListener('DOMContentLoaded',()=>{const digits=[...document.querySelectorAll('.hy-otp-digit')];digits.forEach((el,i)=>{el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(0,1);document.getElementById('signup-otp').value=digits.map(x=>x.value).join('');if(el.value&&digits[i+1])digits[i+1].focus();});el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&digits[i-1])digits[i-1].focus();});el.addEventListener('paste',e=>{const v=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,4);if(v){e.preventDefault();digits.forEach((d,j)=>d.value=v[j]||'');document.getElementById('signup-otp').value=v;digits[Math.min(v.length,3)].focus();}});});});
-
-    function authMessage(t){const el=document.getElementById('auth-message');el.textContent=t;el.classList.remove('hidden');}
-    async function hyRequestSignupOtp(){const name=document.getElementById('signup-name').value.trim(),phone=document.getElementById('signup-phone').value.trim(),email=document.getElementById('signup-email').value.trim(),password=document.getElementById('signup-password').value,confirm=document.getElementById('signup-confirm').value;if(password!==confirm){authMessage('Passwords do not match');return;}if(password.length<8){authMessage('Password must be at least 8 characters');return;}try{const r=await hyApiPost({action:'requestOtp',email,purpose:'signup'});if(!r.ok)throw Error(r.error);hySignupDraft={name,phone,email,password};showAuthPanel('otp');authMessage(r.message);}catch(e){authMessage(e.message);}}
-    async function hyVerifySignupOtp(){try{const r=await hyApiPost({action:'verifyOtp',...hySignupDraft,otp:document.getElementById('signup-otp').value,purpose:'signup'});if(!r.ok)throw Error(r.error);hySetSession(r);authMessage('Account Successfully Created');showAuthPanel('profile');await hyLoadOrders();}catch(e){authMessage(e.message);}}
-    async function hyLogin(){try{const r=await hyApiPost({action:'login',email:document.getElementById('login-email').value,password:document.getElementById('login-password').value});if(!r.ok)throw Error(r.error);hySetSession(r);authMessage('Login successful');showAuthPanel('profile');await hyLoadOrders();}catch(e){authMessage(e.message);}}
-    async function hyRequestResetOtp(){try{const email=document.getElementById('forgot-email').value.trim();const r=await hyApiPost({action:'requestOtp',email,purpose:'reset'});if(!r.ok)throw Error(r.error);showAuthPanel('forgot-otp');authMessage(r.message);}catch(e){authMessage(e.message);}}
-    async function continueResetWithOtp(){const otp=document.getElementById('forgot-otp').value.trim();if(!/^\d{4}$/.test(otp)){authMessage('Please enter the 4 digit OTP.');return;}try{const email=document.getElementById('forgot-email').value.trim();const r=await hyApiPost({action:'checkResetOtp',email,otp});if(!r.ok)throw Error(r.error);showAuthPanel('forgot-password');authMessage('OTP verified. Create your new password.');}catch(e){authMessage(e.message);}}
-    async function hyResetPassword(){const email=document.getElementById('forgot-email').value,password=document.getElementById('forgot-password').value;if(password!==document.getElementById('forgot-confirm').value){authMessage('Passwords do not match');return;}try{const r=await hyApiPost({action:'verifyOtp',email,purpose:'reset',otp:document.getElementById('forgot-otp').value,password});if(!r.ok)throw Error(r.error);authMessage('Password updated. Please login.');showAuthPanel('login');}catch(e){authMessage(e.message);}}
-    function hySetSession(r){HY_AUTH.token=r.token;HY_AUTH.customer=r.customer;sessionStorage.setItem('hy_store_token',r.token);document.getElementById('auth-profile-name').textContent=r.customer?.name||'HY STORE Customer';document.getElementById('auth-profile-email').textContent=r.customer?.email||'';showAuthPanel('profile');}
-    function hyLogout(){HY_AUTH.token='';HY_AUTH.customer=null;sessionStorage.removeItem('hy_store_token');showAuthPanel('login');authMessage('You have been logged out');}
-    async function hyLoadOrders(){
-      if(!HY_AUTH.token)return;
-      const el=document.getElementById('account-orders-list'); if(!el)return;
-      try{
-        const r=await hyApiGet('myOrders',{token:HY_AUTH.token}); if(!r.ok)throw Error(r.error||'Could not load orders');
-        const orders=r.orders||[];
-        const orderBadge=document.getElementById('mobile-orders-count');if(orderBadge)orderBadge.textContent=String(orders.length);
-        if(!orders.length){el.innerHTML='<div class="rounded-xl border border-dashed border-gray-300 bg-white p-5 text-center text-sm text-brandMuted">You have not placed any orders yet.</div>';return;}
-        el.innerHTML=orders.map(o=>{
-          let items=[]; try{items=Array.isArray(o.itemsJson)?o.itemsJson:JSON.parse(o.itemsJson||'[]');}catch(_){items=[];}
-          const itemNames=items.map(i=>`${hyEscapeHtml(i.title||i.name||'Product')} × ${Number(i.qty)||1}`).join(', ');
-          const date=o.createdAt?new Date(o.createdAt).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'Date unavailable';
-          const status=hyEscapeHtml(o.orderStatus||'Order Placed');
-          const payment=hyEscapeHtml(o.paymentMethod||'COD');
-          const total=Number(o.total)||0;
-          return `<article class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 bg-gradient-to-r from-red-50 to-white px-4 py-3">
-              <div><p class="text-[10px] font-bold uppercase tracking-wider text-brandRed">Order ID</p><h4 class="font-display text-sm font-extrabold text-brandSlate">${hyEscapeHtml(o.orderId||'')}</h4></div>
-              <span class="rounded-full bg-red-50 px-3 py-1 text-[10px] font-bold text-brandRed">${status}</span>
-            </div>
-            <div class="space-y-3 p-4">
-              <div class="flex items-center justify-between gap-3 text-xs"><span class="text-brandMuted">Order Date</span><strong class="text-brandSlate">${date}</strong></div>
-              <div class="flex items-center justify-between gap-3 text-xs"><span class="text-brandMuted">Payment</span><strong class="text-brandSlate">${payment} · ${hyEscapeHtml(o.paymentStatus||'Pending')}</strong></div>
-              ${itemNames?`<div class="border-t border-gray-100 pt-3 text-xs leading-relaxed"><p class="mb-1 font-bold text-brandSlate">Items</p><p class="text-brandMuted">${itemNames}</p></div>`:''}
-              ${Number(o.discount)>0?`<div class="flex items-center justify-between text-xs text-green-700"><span>Promo ${hyEscapeHtml(o.promoCode||'')}</span><strong>- Rs. ${Number(o.discount).toLocaleString('en-PK')}</strong></div>`:''}
-              <div class="flex items-center justify-between border-t border-gray-100 pt-3"><span class="text-xs font-semibold text-brandMuted">Total Amount</span><strong class="font-display text-lg font-extrabold text-brandRed">Rs. ${total.toLocaleString('en-PK')}</strong></div>
-              <div class="rounded-lg bg-gray-50 px-3 py-2 text-xs"><span class="font-semibold text-brandSlate">Tracking ID:</span> <span class="font-bold text-brandRed">${hyEscapeHtml(o.trackingId||o.orderId||'Pending')}</span>${o.courier?`<span class="ml-2 text-brandMuted">· ${hyEscapeHtml(o.courier)}</span>`:''}${o.eta?`<p class="mt-1 text-brandMuted">Estimated delivery: ${hyEscapeHtml(o.eta)}</p>`:''}</div>
-            </div>
-          </article>`;
-        }).join('');
-      }catch(e){el.innerHTML=`<div class="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700">${hyEscapeHtml(e.message)}</div>`;}
-    }
-    function hyGoogleSignIn(){if(!HY_GOOGLE_CLIENT_ID||HY_GOOGLE_CLIENT_ID==='ABCD'){authMessage('Google Client ID is not configured.');return;}if(!window.google?.accounts?.id){authMessage('Google sign-in library is loading. Please try again.');return;}google.accounts.id.initialize({client_id:HY_GOOGLE_CLIENT_ID,callback:async response=>{try{const r=await hyApiPost({action:'googleLogin',credential:response.credential});if(!r.ok)throw Error(r.error);hySetSession(r);await hyLoadOrders();}catch(e){authMessage(e.message);}}});google.accounts.id.prompt();}
-
-    function hyEscapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
-    function hySafeCustomHtml(html){
-      const template=document.createElement('template'); template.innerHTML=String(html||'');
-      template.content.querySelectorAll('script,iframe,object,embed,form').forEach(n=>n.remove());
-      template.content.querySelectorAll('*').forEach(el=>{
-        [...el.attributes].forEach(a=>{
-          if(/^on/i.test(a.name)) el.removeAttribute(a.name);
-          if((a.name==='href'||a.name==='src') && /^\s*javascript:/i.test(a.value)) el.removeAttribute(a.name);
-        });
-      });
-      return template.innerHTML;
-    }
-    function hyRenderSection(section){
-      const title=hyEscapeHtml(section.title||''), desc=hyEscapeHtml(section.description||''), img=hyEscapeHtml(section.imageUrl||''), button=hyEscapeHtml(section.buttonText||'Shop Now'), link=hyEscapeHtml(section.buttonLink||'#products');
-      const image=img?`<img src="${img}" alt="${title}" loading="lazy" class="w-full h-full object-cover">`:'';
-      const imageFirst=String(section.imagePosition||'left').toLowerCase()!=='right';
-      const content=`<div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center p-4 sm:p-6"><div class="${imageFirst?'md:order-1':'md:order-2'} min-h-40 md:min-h-56 bg-gray-100 rounded overflow-hidden">${image}</div><div class="${imageFirst?'md:order-2':'md:order-1'} py-3"><h3 class="font-display font-bold text-xl sm:text-2xl text-brandSlate">${title}</h3><p class="text-sm text-brandMuted mt-2 whitespace-pre-wrap">${desc}</p>${section.buttonText||section.buttonLink?`<a href="${link}" class="inline-flex mt-4 bg-brandRed text-white font-bold text-xs tracking-wider uppercase px-5 py-3 rounded-sm">${button}</a>`:''}</div></div>`;
-      const custom=section.customHtml?hySafeCustomHtml(section.customHtml):'';
-      return `<section class="hy-custom-section my-6 border border-gray-200 rounded-md overflow-hidden bg-white" data-section-id="${hyEscapeHtml(section.sectionId||'')}">${custom||content}</section>`;
-    }
-    function renderProductsWithSections(items,page){
-      const sections=HY_SECTIONS.filter(s=>{
-        const target=String(s.page||'both').toLowerCase();
-        return target==='both'||target===page;
-      });
-      const output=[]; const before=sections.filter(s=>String(s.position||'after').toLowerCase()==='before');
-      before.forEach(s=>output.push(hyRenderSection(s)));
-      items.forEach((product,index)=>{
-        output.push(createProductCardHTML(product));
-        sections.filter(s=>String(s.position||'after').toLowerCase()==='after' && Number(s.afterProductCount)===index+1).forEach(s=>output.push(hyRenderSection(s)));
-      });
-      sections.filter(s=>String(s.position||'after').toLowerCase()==='end' || (String(s.position||'after').toLowerCase()==='after' && Number(s.afterProductCount)>items.length)).forEach(s=>output.push(hyRenderSection(s)));
-      return output.join('');
-    }
-    async function hyLoadStore(){
-      if(!HY_BACKEND_URL||HY_BACKEND_URL==='https://script.google.com/macros/s/AKfycbyomfYiL7xs6IaDb73z6qqrfqxBL2pYBlh3PZt3hObTQ1rIWFRXQMSqQvOLxmsFgJyt/exec'){console.warn('HY_STORE: Set HY_BACKEND_URL to the latest Apps Script Web App URL.');return;}
-      try{
-        const d=await hyApiGet('getStoreData'); if(!d.ok)throw Error(d.error||'Could not load store data');
-        const subCount=document.getElementById('subscriber-count');if(subCount)subCount.textContent=Number(d.subscriberCount)||0;
-        PRODUCTS=(Array.isArray(d.products)?d.products:[]).map((p,i)=>{const title=String(p.title||p.productName||p.name||p.product||'').trim();const id=String(p.id||p.productId||p.sku||p.code||('product-'+(i+1)));const images=Array.isArray(p.images)?p.images.filter(Boolean):[p.image,p.image1,p.imageUrl,p.photo,p.productImage].filter(Boolean);return {...p,id,title,description:String(p.description||p.details||''),category:String(p.category||p.categoryName||p.type||''),price:Number(p.price||p.salePrice||p.productPrice)||0,oldPrice:Number(p.oldPrice||p.originalPrice||0)||0,images,image:images[0]||'',rating:Number(p.rating)||0,reviewCount:Number(p.reviewCount)||0,whatsInside:p.whatsInside||[]};}).filter(p=>p.title);
-        CATEGORIES_DATA=(Array.isArray(d.categories)?d.categories:[]).map((c,i)=>{const title=String(c.name||c.title||c.categoryName||c.category||'').trim();return {...c,key:String(c.key||c.categoryId||c.id||title||('category-'+(i+1))),title,count:c.count||'',img:c.imageUrl||c.image||c.categoryImage||'',desc:c.description||c.details||''};}).filter(c=>c.title);
-        HY_SECTIONS=d.sections||[];
-        state.reviews=(d.reviews||[]).map(r=>({productId:r.productId,author:r.customerName,verified:true,date:r.createdAt,stars:Number(r.rating)||5,headline:r.headline,body:r.body,helpful:0}));
-        renderHomeGrid(); renderCatalogGrid(); renderCategoriesGrid();
-        const banner=document.getElementById('backend-banners');
-        if(banner) banner.innerHTML=(d.banners||[]).length?(d.banners||[]).map(b=>`<a href="${hyEscapeHtml(b.buttonLink||'#products')}" class="relative rounded-lg overflow-hidden min-h-56 bg-brandSlate text-white flex items-end p-6"><img src="${hyEscapeHtml(b.imageUrl||'')}" class="absolute inset-0 w-full h-full object-cover" alt="" loading="lazy"><span class="absolute inset-0 bg-black/40"></span><span class="relative"><b class="text-2xl">${hyEscapeHtml(b.title||'')}</b><span class="block text-sm">${hyEscapeHtml(b.subtitle||'')}</span></span></a>`).join(''):'<div class="rounded-lg bg-brandSlate text-white p-8 min-h-40 flex items-center justify-center text-center">HY STORE</div>';
-        const cg=document.getElementById('home-categories-grid');
-        if(cg)cg.innerHTML=CATEGORIES_DATA.map(c=>`<button onclick="openCatalog('${String(c.key).replace(/\\/g,'\\\\').replace(/'/g,"\\'")}','${String(c.title).replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')" class="bg-white rounded p-3 text-left border"><img src="${hyEscapeHtml(c.img||'')}" class="w-full aspect-square object-cover rounded mb-2" alt="" loading="lazy"><b class="text-sm">${hyEscapeHtml(c.title)}</b></button>`).join('');
-        const policyBox=document.getElementById('backend-policies');
-        if(policyBox)policyBox.innerHTML=(d.policies||[]).map(p=>`<article class="bg-white border rounded-lg p-5"><h2 class="font-bold text-lg mb-2">${hyEscapeHtml(p.title||'')}</h2><div class="text-sm whitespace-pre-wrap text-gray-600">${hyEscapeHtml(p.content||'')}</div></article>`).join('')||'<p class="text-sm text-gray-500">Help policies will appear here when you add them in the Policies sheet.</p>';
-        if(!PRODUCTS.length){const empty='<p class="col-span-full text-center text-sm text-gray-500 py-8">Products will appear here after you add them in the Google Sheet.</p>';document.getElementById('home-product-grid').innerHTML=empty;document.getElementById('catalog-product-grid').innerHTML=empty;}
-        console.info('HY STORE loaded', {products:PRODUCTS.length,categories:CATEGORIES_DATA.length,banners:(d.banners||[]).length,sections:HY_SECTIONS.length});
-      }catch(e){
-        console.error('HY STORE backend:',e);
-        const msg='<div class="col-span-full rounded-lg border border-red-200 bg-red-50 p-4 text-center text-sm text-red-700">Store data could not load: '+hyEscapeHtml(e.message)+'<br><span class="text-xs">Check the Apps Script deployment and URL.</span></div>';
-        ['home-product-grid','catalog-product-grid','home-categories-grid','categories-grid'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=msg;});
-        showToast('Backend load failed: '+e.message);
-      }
-    }
-    // Load Google Identity Services only when a real Client ID is configured.
-    if(HY_GOOGLE_CLIENT_ID!=='ABCD'){const g=document.createElement('script');g.src='https://accounts.google.com/gsi/client';g.async=true;document.head.appendChild(g);}
+    window.showToast = showToast;
 
     // Initialize Storefront & Hash Router
     window.addEventListener('hashchange', handleHashRoute);
@@ -2294,10 +2715,165 @@
       renderCategoriesGrid();
       updateCartBadge();
       handleHashRoute();
-      hyLoadStore();
-      if(HY_AUTH.token){showAuthPanel('profile');hyLoadOrders();}
       lucide.createIcons();
     });
-  </script>
+  
+    /* =========================================================
+       HY STORE LIVE BACKEND INTEGRATION
+       Configure API_URL and GOOGLE_CLIENT_ID before publishing.
+    ========================================================== */
+    const HY_CONFIG = window.HY_CONFIG = {
+      API_URL: 'https://script.google.com/macros/s/AKfycbxj3u2PN6WkpD9ell5CUyd6ZSvqtgfDT0daf-jsmHgHv8i6oQNXwLlbPpngRBeog7TV/exec', // Paste deployed Apps Script /exec URL here
+      GOOGLE_CLIENT_ID: 'PASTE_GOOGLE_OAUTH_WEB_CLIENT_ID_HERE'
+    };
+    let hyUser = null;
+    let hyToken = localStorage.getItem('hy_session') || '';
+    let hyPendingEmail = '';
+    let hyAuthMode = 'login';
+
+    async function hyApi(action, payload={}) {
+      if (!HY_CONFIG.API_URL.startsWith('https://script.google.com/')) throw new Error('Google Sheets backend URL is not configured yet.');
+      const response = await fetch(HY_CONFIG.API_URL, {
+        method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action, token:hyToken, ...payload})
+      });
+      const result = await response.json();
+      if (!result.ok) throw new Error(result.error || 'Request failed');
+      return result.data;
+    }
+    window.hyApi = hyApi;
+    function hyEscape(v) { return String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function openAuth(mode='login') {
+      hyAuthMode=mode;
+      document.getElementById('hy-auth-modal').classList.remove('hidden');
+      document.getElementById('hy-auth-modal').classList.add('flex');
+      renderAuthScreen();
+    }
+    function closeAuth() {
+      document.getElementById('hy-auth-modal').classList.add('hidden');
+      document.getElementById('hy-auth-modal').classList.remove('flex');
+    }
+    function authNotice(msg, bad=false) {
+      const n=document.getElementById('hy-auth-notice'); if(n){n.textContent=msg;n.className='text-xs mt-3 '+(bad?'text-red-600':'text-green-700');}
+    }
+    function renderAuthScreen() {
+      const root=document.getElementById('hy-auth-content');
+      const titles={login:['Login','Please sign in to continue'],signup:['Sign Up','Please sign up to continue'],verify:['Signup Verification','We have sent a 4 digit OTP to your email'],forgot:['Forgot Password','Enter your registered email address'],reset:['Reset Password','Enter OTP and choose a new password']};
+      const head=titles[hyAuthMode]||titles.login;
+      document.getElementById('hy-auth-head-title').textContent=head[0];
+      document.getElementById('hy-auth-head-sub').textContent=head[1];
+      const field=(id,label,type='text',extra='')=>`<label>${label}<input id="${id}" type="${type}" ${extra} placeholder="Enter ${label.toLowerCase()}" required></label>`;
+      const otpFields=()=>`<p class="text-sm font-semibold mt-2">Enter the 4 digit OTP number</p><div class="hy-otp-row">${[0,1,2,3].map(i=>`<input class="hy-otp-digit" id="ha-otp-${i}" inputmode="numeric" maxlength="1" aria-label="OTP digit ${i+1}" oninput="hyOtpMove(this,${i})">`).join('')}</div>`;
+      let body='';
+      if(hyAuthMode==='signup') body=`${field('ha-name','Full name')}${field('ha-phone','Mobile number','tel')}${field('ha-email','Email address','email')}${field('ha-pass','Password','password','minlength="8"')}${field('ha-confirm','Confirm password','password')}<button onclick="hySignup()" class="hy-auth-btn">SIGN UP</button><p class="mt-5 text-center text-sm">Already have an account? <a class="hy-auth-link" href="#" onclick="hyAuthMode='login';renderAuthScreen();return false">Login</a></p>`;
+      else if(hyAuthMode==='verify') body=`${otpFields()}<button onclick="hyVerifyOtp()" class="hy-auth-btn">SUBMIT</button><button onclick="hyResendOtp()" class="block mx-auto mt-6 text-sm hy-auth-link">Resend OTP</button>`;
+      else if(hyAuthMode==='forgot') body=`${field('ha-email','Registered email','email')}<button onclick="hyForgotStart()" class="hy-auth-btn">SEND OTP</button><p class="mt-5 text-center text-sm"><a class="hy-auth-link" href="#" onclick="hyAuthMode='login';renderAuthScreen();return false">Back to Login</a></p>`;
+      else if(hyAuthMode==='reset') body=`${otpFields()}${field('ha-pass','New password','password','minlength="8"')}${field('ha-confirm','Confirm password','password')}<button onclick="hyResetPassword()" class="hy-auth-btn">RESET PASSWORD</button>`;
+      else body=`${field('ha-email','Email address','email')}${field('ha-pass','Password','password')}<div class="text-right -mt-2"><a href="#" class="text-xs hy-auth-link" onclick="hyAuthMode='forgot';renderAuthScreen();return false">Forgot Password?</a></div><button onclick="hyLogin()" class="hy-auth-btn">LOGIN</button><div class="my-5 text-center text-xs text-gray-400">OR</div><div id="hy-google-btn" class="flex justify-center"></div><p class="mt-5 text-center text-sm">New to HY STORE? <a href="#" class="hy-auth-link" onclick="hyAuthMode='signup';renderAuthScreen();return false">Sign Up</a></p>`;
+      root.innerHTML=body+'<p id="hy-auth-notice" class="text-xs text-center mt-4"></p>';
+      if(hyAuthMode==='login') loadGoogleButton();
+    }
+    function hyOtpMove(el,index){el.value=el.value.replace(/\D/g,'').slice(0,1);if(el.value&&index<3)document.getElementById('ha-otp-'+(index+1)).focus();}
+    function hyGetOtp(){return [0,1,2,3].map(i=>document.getElementById('ha-otp-'+i)?.value||'').join('');}
+    async function hySignup(){
+      const name=document.getElementById('ha-name').value.trim(), phone=document.getElementById('ha-phone').value.trim(), email=document.getElementById('ha-email').value.trim().toLowerCase(), password=document.getElementById('ha-pass').value, confirm=document.getElementById('ha-confirm').value;
+      if(!name||!phone||!email||password.length<8||password!==confirm)return authNotice('Please complete all fields; passwords must match and be at least 8 characters.',true);
+      try{await hyApi('signup',{name,phone,email,password});hyPendingEmail=email;hyAuthMode='verify';renderAuthScreen();authNotice('OTP sent. Check your email.');}catch(e){authNotice(e.message,true);}
+    }
+    async function hyVerifyOtp(){try{const otp=hyGetOtp();if(otp.length!==4)return authNotice('Please enter all 4 OTP digits.',true);const d=await hyApi('verifySignup',{email:hyPendingEmail,otp});hyToken=d.token;hyUser=d.user;localStorage.setItem('hy_session',hyToken);closeAuth();showToast('✓ Account successfully created');renderAccountView();}catch(e){authNotice(e.message,true);}}
+    async function hyResendOtp(){try{await hyApi('resendOtp',{email:hyPendingEmail});authNotice('A new OTP has been sent.');}catch(e){authNotice(e.message,true);}}
+    async function hyLogin(){try{const email=document.getElementById('ha-email').value.trim().toLowerCase(),password=document.getElementById('ha-pass').value;const d=await hyApi('login',{email,password});hyToken=d.token;hyUser=d.user;localStorage.setItem('hy_session',hyToken);closeAuth();showToast('Login successful');await hyLoadOrders();renderAccountView();}catch(e){authNotice(e.message,true);}}
+    async function hyForgotStart(){try{hyPendingEmail=document.getElementById('ha-email').value.trim().toLowerCase();await hyApi('forgotStart',{email:hyPendingEmail});hyAuthMode='reset';renderAuthScreen();authNotice('OTP sent to your email.');}catch(e){authNotice(e.message,true);}}
+    async function hyResetPassword(){try{const otp=hyGetOtp(),password=document.getElementById('ha-pass').value,confirm=document.getElementById('ha-confirm').value;if(password.length<8||password!==confirm)return authNotice('Passwords must match and be at least 8 characters.',true);await hyApi('resetPassword',{email:hyPendingEmail,otp,password});hyAuthMode='login';renderAuthScreen();authNotice('Password changed successfully. Please login.');}catch(e){authNotice(e.message,true);}}
+    function loadGoogleButton(){
+      if(!HY_CONFIG.GOOGLE_CLIENT_ID.startsWith('数字') && HY_CONFIG.GOOGLE_CLIENT_ID.includes('.apps.googleusercontent.com') && window.google?.accounts?.id){
+        google.accounts.id.initialize({client_id:HY_CONFIG.GOOGLE_CLIENT_ID,callback:async r=>{try{const d=await hyApi('googleLogin',{credential:r.credential});hyToken=d.token;hyUser=d.user;localStorage.setItem('hy_session',hyToken);closeAuth();await hyLoadOrders();renderAccountView();}catch(e){authNotice(e.message,true);}}});
+        google.accounts.id.renderButton(document.getElementById('hy-google-btn'),{theme:'outline',size:'large',width:300,text:'continue_with'});
+      } else document.getElementById('hy-google-btn').innerHTML='<button onclick="authNotice(\'Google sign-in needs your OAuth Client ID configured.\',true)" class="border rounded-md px-4 py-2 text-xs">🌐 Continue with Google</button>';
+    }
+    async function hyLoadProducts(){
+      try{const rows=await hyApi('getProducts');if(Array.isArray(rows)&&rows.length){PRODUCTS=rows.map(p=>({...p,id:String(p.id),price:Number(p.price||0),oldPrice:Number(p.oldPrice||p.price||0),rating:Number(p.rating||0),reviewCount:Number(p.reviewCount||0),images:[p.image1,p.image2,p.image3].filter(Boolean),image:p.image1||p.image||'',badgeOff:p.badgeOff||'',whatsInside:String(p.whatsInside||'').split('|').filter(Boolean),description:p.description||'',ribbon:p.ribbon||null})).filter(p=>p.id&&p.title);renderHomeGrid();renderCatalogGrid();renderCategoriesGrid();}}catch(e){console.warn('Products backend:',e.message);}
+    }
+    async function hyLoadOrders(){if(!hyToken)return;try{state.orders=await hyApi('myOrders');}catch(e){console.warn(e.message);}}
+    async function hyLoadReviews(){try{const rows=await hyApi('getReviews',{productId:state.selectedProductId});if(rows)state.reviews=rows;renderReviewsList();}catch(e){console.warn(e.message);}}
+    const hyOriginalOpenProductDetail=openProductDetail;
+    openProductDetail=async function(id,updateHash=true){hyOriginalOpenProductDetail(id,updateHash);await hyLoadReviews();};
+    const hyOriginalRenderAccountView=renderAccountView;
+    renderAccountView=function(){if(!hyToken||!hyUser){openAuth('login');return;}hyOriginalRenderAccountView();};
+    const hyOriginalNavigateTo=navigateTo;
+    navigateTo=function(view,updateHash=true){if((view==='cart'||view==='account')&&!hyToken){openAuth('login');return;}return hyOriginalNavigateTo(view,updateHash);};
+    const hyOriginalPlaceFinalOrder=placeFinalOrder;
+    placeFinalOrder=async function(){
+      if(!hyToken){openAuth('login');return;}
+      try{
+        const method=document.getElementById('checkout-payment-method').value;
+        const items=state.cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.productId);return {productId:i.productId,title:p.title,price:p.price,qty:i.qty,customText:i.customText||'',recipientInfo:i.recipientInfo||{}};});
+        const d=await hyApi('placeOrder',{items,paymentMethod:method});
+        state.cart=[];updateCartBadge();document.getElementById('checkout-modal').classList.add('hidden');document.getElementById('checkout-modal').classList.remove('flex');
+        showToast('Order placed: '+d.id);await hyLoadOrders();navigateTo('account');
+      }catch(e){showToast(e.message);}
+    };
+    handleTrackSubmit=async function(e){e.preventDefault();const id=document.getElementById('track-input').value.trim().toUpperCase();if(!id)return showToast('Enter your order number.');try{const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,city:d.city||'',courier:d.courier||'HY STORE',status:d.status,eta:d.eta||'To be updated',step:d.step||1,product:d.product||'HY STORE Order',timestamps:d.timestamps||[d.date||'Order received','','','']});}catch(err){showToast(err.message);}};
+    const hyOriginalSubmitReview=submitProductReview;
+    submitProductReview=async function(e){e.preventDefault();if(!hyToken){closeReviewModal();openAuth('login');return;}try{const review={productId:state.selectedProductId,headline:document.getElementById('rev-headline').value.trim(),body:document.getElementById('rev-body').value.trim(),stars:state.reviewStarSelection};await hyApi('addReview',{review});e.target.reset();closeReviewModal();await hyLoadReviews();showToast('Review submitted for approval.');}catch(err){showToast(err.message);}};
+    const hyOriginalSaveRecipientInfo=saveRecipientInfo;
+    saveRecipientInfo=function(){if(!hyToken){closeGiftMessageModal();openAuth('login');return;}hyOriginalSaveRecipientInfo();};
+    function hyLogout(){hyToken='';hyUser=null;localStorage.removeItem('hy_session');state.orders=[];showToast('Logged out');openAuth('login');}
+    async function hyRestoreSession(){if(!hyToken)return;try{const d=await hyApi('me');hyUser=d.user;await hyLoadOrders();}catch(e){hyToken='';localStorage.removeItem('hy_session');}}
+    window.addEventListener('DOMContentLoaded',async()=>{await hyRestoreSession();await hyLoadProducts();});
+
+</script>
+
+<script id="hy-sheets-content-bridge">
+/* HY STORE Sheets content bridge. Uses the same Apps Script endpoint as account/orders. */
+(function(){
+  const safe=(v)=>String(v??'');
+  function applySiteContent(rows){
+    (rows||[]).forEach(r=>{
+      if(String(r.Active).toLowerCase()==='false' || !r.Selector) return;
+      let nodes=[]; try{nodes=document.querySelectorAll(r.Selector)}catch(e){return}
+      nodes.forEach(el=>{const prop=String(r.Property||'textContent').trim(); const val=safe(r.Value);
+        if(prop==='textContent') el.textContent=val;
+        else if(prop==='innerHTML') el.textContent=val;
+        else if(['src','href','alt','title','placeholder','aria-label'].includes(prop)) el.setAttribute(prop,val);
+        else if(prop==='backgroundImage') el.style.backgroundImage=val?`url("${val.replace(/"/g,'%22')}")`:'';
+        else if(prop.startsWith('data-')) el.setAttribute(prop,val);
+      });
+    });
+  }
+  window.hyLoadSiteContent=async function(){
+    if(!window.HY_CONFIG?.API_URL?.startsWith('https://script.google.com/')) return;
+    try{const d=await window.hyApi('getSiteConfig');
+      if(d?.content) applySiteContent(d.content);
+      const setText=(selector,value)=>{if(!selector||value===undefined||value===null)return;try{document.querySelectorAll(selector).forEach(el=>el.textContent=String(value))}catch(e){}};
+      const setImage=(selector,url)=>{if(!selector||!url)return;try{document.querySelectorAll(selector).forEach(el=>{if(el.tagName==='IMG')el.src=url;else el.style.backgroundImage=`url("${String(url).replace(/"/g,'%22')}")`})}catch(e){}};
+      const applyBanners=(items)=>{(items||[]).forEach(b=>{if(String(b.Active).toLowerCase()==='false')return;setImage(b.ImageSelector,b.ImageURL);setImage(b.MobileImageSelector,b.MobileImageURL||b.ImageURL);setText(b.TitleSelector,b.Title);setText(b.SubtitleSelector,b.Subtitle||b.Description);if(b.ButtonSelector){try{document.querySelectorAll(b.ButtonSelector).forEach(el=>{if(b.ButtonText)el.textContent=b.ButtonText;if(b.ButtonURL)el.href=b.ButtonURL})}catch(e){}}})};
+      applyBanners(d?.banners); applyBanners(d?.offers);
+      if(Array.isArray(d?.categories)&&d.categories.length&&Array.isArray(window.CATEGORIES_DATA)){window.CATEGORIES_DATA.splice(0,window.CATEGORIES_DATA.length,...d.categories.map(c=>({key:c.Slug||c.ID,title:c.Name,count:'',img:c.ImageURL||'',desc:c.Description||''})));window.renderCategoriesGrid?.();}
+      if(d?.settings?.store_name) document.title=d.settings.store_name+' | Customized Gifts & Luxury Hampers';}
+    catch(e){console.warn('HY Store content sync:',e.message)}
+  };
+  const oldSendChat=window.sendChatMessage;
+  window.sendChatMessage=async function(e){
+    e.preventDefault(); const input=document.getElementById('chat-input'); const message=input?.value?.trim(); if(!message)return;
+    const box=document.getElementById('chat-messages');
+    if(box){const bubble=document.createElement('div');bubble.className='bg-[#1877F2] text-white p-2.5 rounded-md ml-6 text-right';bubble.textContent=message;box.appendChild(bubble);}
+    input.value='';
+    try{await window.hyApi('sendSupportMessage',{name:'',email:'',message});}catch(err){console.warn(err.message);}
+    if(box){const reply=document.createElement('div');reply.className='bg-white p-2.5 rounded-md shadow-2xs text-brandSlate mr-4';reply.textContent='Thanks! Your message has been received by HY STORE.';box.appendChild(reply);box.scrollTop=box.scrollHeight;}
+  };
+  window.handleNewsletterSubmit=async function(e){
+    e.preventDefault(); const field=document.getElementById('newsletter-email'); const email=field?.value?.trim();
+    if(!email) return; await window.hySubscribeNewsletter(email); if(field) field.value='';
+  };
+  window.hySubscribeNewsletter=async function(email){
+    if(!email) return;
+    try{await window.hyApi('subscribeNewsletter',{email}); window.showToast?.('Thank you for subscribing!');}
+    catch(e){window.showToast?.(e.message||'Subscription could not be saved.')}
+  };
+  document.addEventListener('DOMContentLoaded',()=>{setTimeout(()=>window.hyLoadSiteContent?.(),700);});
+})();
+</script>
+
 </body>
 </html>
