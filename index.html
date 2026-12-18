@@ -2151,11 +2151,27 @@
     const HY_AUTH = {token:sessionStorage.getItem('hy_store_token')||'', customer:null};
     let hySignupDraft=null;
     let HY_SECTIONS=[];
-    async function hyApiGet(action,params={}) {
-      const q=new URLSearchParams({action,...params});
-      const r=await fetch(HY_BACKEND_URL+'?'+q.toString(),{cache:'no-store'});
-      if(!r.ok) throw Error('Backend HTTP '+r.status);
-      return r.json();
+    // Apps Script ContentService can redirect cross-origin fetch requests.
+    // Use JSONP for public GET requests so product/category data can load reliably.
+    function hyApiGet(action,params={}) {
+      return new Promise((resolve,reject)=>{
+        const callback='hyJsonp_'+Date.now()+'_'+Math.floor(Math.random()*100000);
+        const q=new URLSearchParams({action,...params,callback});
+        const script=document.createElement('script');
+        let settled=false;
+        const cleanup=()=>{
+          if(settled)return;
+          settled=true;
+          clearTimeout(timer);
+          script.remove();
+          try{delete window[callback];}catch(_){window[callback]=undefined;}
+        };
+        const timer=setTimeout(()=>{cleanup();reject(Error('Backend request timed out. Check Apps Script deployment access and URL.'));},20000);
+        window[callback]=(data)=>{cleanup();resolve(data);};
+        script.onerror=()=>{cleanup();reject(Error('Could not reach backend. Check the Apps Script Web App URL and access setting.'));};
+        script.src=HY_BACKEND_URL+'?'+q.toString();
+        document.head.appendChild(script);
+      });
     }
     async function hyApiPost(data) {
       const r=await fetch(HY_BACKEND_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
@@ -2260,7 +2276,12 @@
         if(policyBox)policyBox.innerHTML=(d.policies||[]).map(p=>`<article class="bg-white border rounded-lg p-5"><h2 class="font-bold text-lg mb-2">${hyEscapeHtml(p.title||'')}</h2><div class="text-sm whitespace-pre-wrap text-gray-600">${hyEscapeHtml(p.content||'')}</div></article>`).join('')||'<p class="text-sm text-gray-500">Help policies will appear here when you add them in the Policies sheet.</p>';
         if(!PRODUCTS.length){const empty='<p class="col-span-full text-center text-sm text-gray-500 py-8">Products will appear here after you add them in the Google Sheet.</p>';document.getElementById('home-product-grid').innerHTML=empty;document.getElementById('catalog-product-grid').innerHTML=empty;}
         console.info('HY STORE loaded', {products:PRODUCTS.length,categories:CATEGORIES_DATA.length,banners:(d.banners||[]).length,sections:HY_SECTIONS.length});
-      }catch(e){console.error('HY STORE backend:',e);showToast('Backend load failed: '+e.message);}
+      }catch(e){
+        console.error('HY STORE backend:',e);
+        const msg='<div class="col-span-full rounded-lg border border-red-200 bg-red-50 p-4 text-center text-sm text-red-700">Store data could not load: '+hyEscapeHtml(e.message)+'<br><span class="text-xs">Check the Apps Script deployment and URL.</span></div>';
+        ['home-product-grid','catalog-product-grid','home-categories-grid','categories-grid'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=msg;});
+        showToast('Backend load failed: '+e.message);
+      }
     }
     // Load Google Identity Services only when a real Client ID is configured.
     if(HY_GOOGLE_CLIENT_ID!=='ABCD'){const g=document.createElement('script');g.src='https://accounts.google.com/gsi/client';g.async=true;document.head.appendChild(g);}
