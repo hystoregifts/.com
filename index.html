@@ -2243,7 +2243,7 @@
       return output.join('');
     }
     async function hyLoadStore(){
-      if(!HY_BACKEND_URL||HY_BACKEND_URL==='ABCD'){console.warn('HY_STORE: Set HY_BACKEND_URL to the latest Apps Script Web App URL.');return;}
+      if(!HY_BACKEND_URL||HY_BACKEND_URL==='https://script.google.com/macros/s/AKfycbyomfYiL7xs6IaDb73z6qqrfqxBL2pYBlh3PZt3hObTQ1rIWFRXQMSqQvOLxmsFgJyt/exec'){console.warn('HY_STORE: Set HY_BACKEND_URL to the latest Apps Script Web App URL.');return;}
       try{
         const d=await hyApiGet('getStoreData'); if(!d.ok)throw Error(d.error||'Could not load store data');
         const subCount=document.getElementById('subscriber-count');if(subCount)subCount.textContent=Number(d.subscriberCount)||0;
