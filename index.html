@@ -2146,7 +2146,7 @@
     }
 
     // HY STORE Backend connection. Paste the NEW deployment URL below.
-    const HY_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbz26smMftCYxbHDebCmRLzYLxlN79LG-nB39x_RM-4-gzmXdgnGLX2GhpcD-YBNLJsj9w/exec';
+    const HY_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbz0Ur48aSU9z1CdrFdwRmWyCqwYrV9Zqtr2Inwn3M4aJy2pGKvLSbvFvqDHus1lAsKU/exec';
     const HY_GOOGLE_CLIENT_ID = '21998030518-8t3hlj709qfv273nd9124eebl1uudi7r.apps.googleusercontent.com';
     const HY_AUTH = {token:sessionStorage.getItem('hy_store_token')||'', customer:null};
     let hySignupDraft=null;
@@ -2247,8 +2247,8 @@
       try{
         const d=await hyApiGet('getStoreData'); if(!d.ok)throw Error(d.error||'Could not load store data');
         const subCount=document.getElementById('subscriber-count');if(subCount)subCount.textContent=Number(d.subscriberCount)||0;
-        PRODUCTS=(d.products||[]).map(p=>({...p,id:String(p.id||p.productId||''),title:String(p.title||''),description:String(p.description||''),category:String(p.category||''),price:Number(p.price)||0,oldPrice:Number(p.oldPrice)||0,images:(p.images||[p.image]).filter(Boolean),image:p.image||p.image1||'',rating:Number(p.rating)||0,reviewCount:Number(p.reviewCount)||0,whatsInside:p.whatsInside||[]})).filter(p=>p.id&&p.title);
-        CATEGORIES_DATA=(d.categories||[]).map(c=>({key:c.name,title:c.name,count:'',img:c.imageUrl,desc:c.description}));
+        PRODUCTS=(Array.isArray(d.products)?d.products:[]).map((p,i)=>{const title=String(p.title||p.productName||p.name||p.product||'').trim();const id=String(p.id||p.productId||p.sku||p.code||('product-'+(i+1)));const images=Array.isArray(p.images)?p.images.filter(Boolean):[p.image,p.image1,p.imageUrl,p.photo,p.productImage].filter(Boolean);return {...p,id,title,description:String(p.description||p.details||''),category:String(p.category||p.categoryName||p.type||''),price:Number(p.price||p.salePrice||p.productPrice)||0,oldPrice:Number(p.oldPrice||p.originalPrice||0)||0,images,image:images[0]||'',rating:Number(p.rating)||0,reviewCount:Number(p.reviewCount)||0,whatsInside:p.whatsInside||[]};}).filter(p=>p.title);
+        CATEGORIES_DATA=(Array.isArray(d.categories)?d.categories:[]).map((c,i)=>{const title=String(c.name||c.title||c.categoryName||c.category||'').trim();return {...c,key:String(c.key||c.categoryId||c.id||title||('category-'+(i+1))),title,count:c.count||'',img:c.imageUrl||c.image||c.categoryImage||'',desc:c.description||c.details||''};}).filter(c=>c.title);
         HY_SECTIONS=d.sections||[];
         state.reviews=(d.reviews||[]).map(r=>({productId:r.productId,author:r.customerName,verified:true,date:r.createdAt,stars:Number(r.rating)||5,headline:r.headline,body:r.body,helpful:0}));
         renderHomeGrid(); renderCatalogGrid(); renderCategoriesGrid();
