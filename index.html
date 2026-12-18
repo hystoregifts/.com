@@ -128,6 +128,15 @@
         border: 1px solid #d1d5db !important;
       }
     }
+    /* HY STORE navigation safety: exactly one view visible on desktop and mobile */
+    .view-section[aria-hidden="true"] { display: none !important; }
+    .view-section[aria-hidden="false"] { display: block !important; }
+    @media (max-width: 767px) {
+      html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+      .view-section { min-width: 0; }
+      #view-pdp, #view-catalog, #view-categories { width: 100%; }
+      #catalog-product-grid, #home-product-grid, #categories-grid { min-width: 0; }
+    }
   </style>
 <style id="hy-product-loading-shimmer">.hy-product-loading{position:relative;overflow:hidden;background:#f3f4f6}.hy-product-loading:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:hyshine 1.25s infinite}@keyframes hyshine{100%{transform:translateX(100%)}}</style>
 <style id="hy-auth-desktop-layout">
@@ -263,6 +272,7 @@
     </nav>
   </aside>
 
+    <section id="view-home" class="view-section" aria-hidden="false">
       <!-- HERO SPLIT / CAROUSEL BANNER -->
       <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-3 pb-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1938,37 +1948,47 @@
 
     // Navigation & URL Hash Routing
     function navigateTo(viewName, updateHash = true, customHash = null) {
+      const allowedViews = ['home','catalog','categories','track','help','cart','account','pdp'];
+      if (!allowedViews.includes(viewName)) viewName = 'home';
       state.currentView = viewName;
-      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+
+      // Use both Tailwind's hidden class and explicit display styles. This avoids
+      // multiple views appearing together when the CDN stylesheet loads late.
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.add('hidden');
+        sec.style.display = 'none';
+        sec.setAttribute('aria-hidden', 'true');
+      });
       const target = document.getElementById(`view-${viewName}`);
-      if (target) target.classList.remove('hidden');
-
-      updateTopNavActive(viewName);
-
-      if (updateHash) {
-        const hashMap = {
-          home: '#home',
-          catalog: '#products',
-          categories: '#categories',
-          track: '#track',
-          help: '#help',
-          cart: '#cart',
-          account: '#account',
-          pdp: `#product/${state.selectedProductId}`
-        };
-        const targetHash = customHash || hashMap[viewName] || '#home';
-        if (window.location.hash !== targetHash) {
-          window.location.hash = targetHash;
-        }
+      if (target) {
+        target.classList.remove('hidden');
+        target.style.display = 'block';
+        target.setAttribute('aria-hidden', 'false');
       }
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateTopNavActive(viewName);
+      if (updateHash) {
+        const hashMap = {
+          home: '#home', catalog: '#products', categories: '#categories',
+          track: '#track', help: '#help', cart: '#cart', account: '#account',
+          pdp: `#product/${encodeURIComponent(state.selectedProductId || '')}`
+        };
+        const targetHash = customHash || hashMap[viewName] || '#home';
+        if (window.location.hash !== targetHash) window.location.hash = targetHash;
+      }
 
       if (viewName === 'cart') renderCartView();
       if (viewName === 'account') renderAccountView();
       if (viewName === 'categories') renderCategoriesGrid();
       if (viewName === 'catalog') renderCatalogGrid();
-      lucide.createIcons();
+      if (viewName === 'pdp' && target) {
+        // Product details must begin at the top of the page, never below the footer.
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' }));
+      } else {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      }
+      if (window.lucide) lucide.createIcons();
     }
 
     function handleHashRoute() {
@@ -1988,7 +2008,7 @@
       } else if (raw === 'account') {
         navigateTo('account', false);
       } else if (raw.startsWith('product/')) {
-        const pid = raw.split('/')[1];
+        const pid = decodeURIComponent(raw.slice('product/'.length));
         openProductDetail(pid, false);
       } else {
         navigateTo('home', false);
@@ -1997,11 +2017,18 @@
 
     // Open Catalog View with Category & Title
     function openCatalog(category, title) {
-      state.catalogCategory = category;
-      state.catalogTitle = title || (category === 'All' ? 'All Products & Best Sellers' : category);
-      document.getElementById('catalog-breadcrumb').textContent = state.catalogTitle;
-      document.getElementById('catalog-title').textContent = state.catalogTitle;
-      updateFilterPillsUI(category);
+      state.catalogCategory = category || 'All';
+      state.searchQuery = '';
+      const searchBox = document.getElementById('global-search-input');
+      if (searchBox) searchBox.value = '';
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) clearBtn.classList.add('hidden');
+      state.catalogTitle = title || (state.catalogCategory === 'All' ? 'All Products & Best Sellers' : state.catalogCategory);
+      const crumb = document.getElementById('catalog-breadcrumb');
+      const heading = document.getElementById('catalog-title');
+      if (crumb) crumb.textContent = state.catalogTitle;
+      if (heading) heading.textContent = state.catalogTitle;
+      updateFilterPillsUI(state.catalogCategory);
       renderCatalogGrid();
       navigateTo('catalog');
     }
@@ -2030,7 +2057,12 @@
       let filtered = [...PRODUCTS];
 
       if (state.catalogCategory !== 'All') {
-        filtered = filtered.filter(p => p.category === state.catalogCategory);
+        const norm = v => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const wanted = norm(state.catalogCategory);
+        filtered = filtered.filter(p => {
+          const actual = norm(p.category);
+          return !!actual && (actual === wanted || actual.includes(wanted) || wanted.includes(actual));
+        });
       }
       if (state.searchQuery.trim() !== '') {
         const q = state.searchQuery.toLowerCase();
@@ -2080,7 +2112,8 @@
 
     // Product Detail Page Logic with 3-Thumbnail Gallery
     function openProductDetail(productId, updateHash = true) {
-      const product = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
+      const product = PRODUCTS.find(p => String(p.id) === String(productId));
+      if (!product) { showToast('This product is currently unavailable. Please refresh the products.'); return; }
       state.selectedProductId = product.id;
       state.activeThumbIndex = 0;
       state.pdpQty = 1;
@@ -2088,7 +2121,8 @@
       document.getElementById('pdp-breadcrumb').textContent = product.title;
       document.getElementById('pdp-title').textContent = product.title;
       document.getElementById('pdp-main-img').src = product.images[0];
-      document.getElementById('pdp-discount-badge').innerHTML = `<span>${product.badgeOff.split(' ')[0]} ${product.badgeOff.split(' ')[1]}</span><span>OFF!</span>`;
+      const badgeParts = String(product.badgeOff || '').trim().split(/\s+/).filter(Boolean);
+      document.getElementById('pdp-discount-badge').innerHTML = badgeParts.length ? `<span>${badgeParts.join(' ')}</span><span>OFF!</span>` : '<span>Special</span><span>Gift</span>'; 
       document.getElementById('pdp-old-price').textContent = formatPKR(product.oldPrice);
       document.getElementById('pdp-price').textContent = formatPKR(product.price);
       document.getElementById('pdp-rating-text').textContent = product.rating.toFixed(1);
@@ -2102,7 +2136,7 @@
 
       renderPdpThumbnails(product);
       renderReviewsList();
-      navigateTo('pdp', updateHash, `#product/${product.id}`);
+      navigateTo('pdp', updateHash, `#product/${encodeURIComponent(product.id)}`);
     }
 
     function renderPdpThumbnails(product) {
@@ -2538,7 +2572,7 @@
     ========================================================== */
     const HY_CONFIG = window.HY_CONFIG = {
       API_URL: 'https://script.google.com/macros/s/AKfycbxj3u2PN6WkpD9ell5CUyd6ZSvqtgfDT0daf-jsmHgHv8i6oQNXwLlbPpngRBeog7TV/exec', // Paste deployed Apps Script /exec URL here
-      GOOGLE_CLIENT_ID: 'PASTE_YOUR_ACTUAL_WEB_CLIENT_ID_HERE'
+      GOOGLE_CLIENT_ID: '21998030518-8t3hlj709qfv273nd9124eebl1uudi7r.apps.googleusercontent.com'
     };
     let hyUser = null;
     let hyToken = localStorage.getItem('hy_session') || '';
