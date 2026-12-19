@@ -559,6 +559,19 @@
   }
 </style>
 
+
+<style id="hy-toast-top-layer-fix">
+  #toast-container {
+    position: fixed !important;
+    top: max(12px, env(safe-area-inset-top, 0px)) !important;
+    z-index: 50000 !important;
+    pointer-events: none !important;
+    isolation: isolate !important;
+  }
+  #toast-container > div { pointer-events: auto !important; }
+  #toast-container button { pointer-events: auto !important; touch-action: manipulation !important; }
+</style>
+
 </head>
 <body class="bg-white text-brandSlate antialiased min-h-screen flex flex-col pb-14">
 
@@ -1867,7 +1880,7 @@
           </select>
         </div>
         <p class="text-[11px] text-brandMuted">After placing your order, open the order card in Account to submit Transaction ID, account holder name and payment receipt for online payments.</p>
-        <button onclick="placeFinalOrder()" class="w-full mt-2 bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-sm py-3.5 rounded-md shadow transition">
+        <button type="button" onclick="placeFinalOrder()" class="w-full mt-2 bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-sm py-3.5 rounded-md shadow transition">
           Place Custom Gift Order
         </button>
       </div>
@@ -1901,7 +1914,7 @@
   <!-- =========================================================
        TOAST NOTIFICATION BANNER
   ========================================================== -->
-  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] pointer-events-auto transition-all duration-300 opacity-0 -translate-y-3 w-[min(92vw,430px)]">
+  <div id="toast-container" role="status" aria-live="polite" class="fixed top-3 left-1/2 -translate-x-1/2 z-[50000] pointer-events-none transition-all duration-300 opacity-0 -translate-y-3 w-[min(92vw,430px)]">
     <div class="bg-[#111827] text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center">✓</span><span id="toast-message" class="flex-1">Notification</span><button type="button" onclick="hideHyToast()" aria-label="Close notification" class="text-white/80 hover:text-white text-lg leading-none">×</button></div>
   </div>
 
@@ -2989,7 +3002,12 @@
       }
     }
 
-    function claimPromoCode() { const email=document.getElementById('newsletter-email')?.value.trim()||localStorage.getItem('hy_subscriber_email')||''; if(!email){showToast('Enter your subscribed email in the newsletter box first.');document.getElementById('newsletter-email')?.focus();return;} window.hyRequestPromoCode?.(email); }
+    function claimPromoCode() {
+      const row=document.getElementById('newsletter-form') || document.querySelector('#newsletter-email')?.closest('.bg-white');
+      if(!row){showToast('Newsletter subscription section is not available.');return;}
+      row.scrollIntoView({behavior:'smooth',block:'center'});
+      window.setTimeout(()=>document.getElementById('newsletter-email')?.focus({preventScroll:true}),450);
+    }
 
     function handleNewsletterSubmit(e) {
       e.preventDefault();
@@ -3023,7 +3041,7 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         container.classList.add('opacity-0', '-translate-y-3');
-      }, 3000);
+      }, 5000);
     }
     window.showToast = showToast;
 
@@ -3052,13 +3070,27 @@
     let hyAuthMode = 'login';
 
     async function hyApi(action, payload={}) {
-      if (!HY_CONFIG.API_URL.startsWith('https://script.google.com/')) throw new Error('Google Sheets backend URL is not configured yet.');
-      const response = await fetch(HY_CONFIG.API_URL, {
-        method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body:JSON.stringify({action, token:hyToken, ...payload})
-      });
-      const result = await response.json();
-      if (!result.ok) throw new Error(result.error || 'Request failed');
+      if (!HY_CONFIG.API_URL || !HY_CONFIG.API_URL.startsWith('https://script.google.com/')) {
+        throw new Error('Google Sheets backend URL is not configured.');
+      }
+      let response;
+      try {
+        response = await fetch(HY_CONFIG.API_URL, {
+          method:'POST',
+          headers:{'Content-Type':'text/plain;charset=utf-8'},
+          body:JSON.stringify({action, token:hyToken, ...payload})
+        });
+      } catch (networkError) {
+        throw new Error('Could not connect to the HY STORE order server. Check your internet connection and try again.');
+      }
+      const raw = await response.text();
+      let result;
+      try { result = JSON.parse(raw); }
+      catch (_) {
+        throw new Error('The HY STORE server returned an invalid response. Please check that the Apps Script deployment is active.');
+      }
+      if (!response.ok) throw new Error(result.error || ('Server error (' + response.status + '). Please try again.'));
+      if (!result || result.ok !== true) throw new Error(result?.error || 'The server could not process this request.');
       return result.data;
     }
     window.hyApi = hyApi;
@@ -3185,8 +3217,19 @@
     if(box){const reply=document.createElement('div');reply.className='bg-white p-2.5 rounded-md shadow-2xs text-brandSlate mr-4';reply.textContent='Thanks! Your message has been received by HY STORE.';box.appendChild(reply);box.scrollTop=box.scrollHeight;}
   };
   window.handleNewsletterSubmit=async function(e){
-    e.preventDefault(); const field=document.getElementById('newsletter-email'); const email=field?.value?.trim();
-    if(!email) return; localStorage.setItem('hy_subscriber_email',email); await window.hySubscribeNewsletter(email);
+    e.preventDefault();
+    const field=document.getElementById('newsletter-email');
+    const email=field?.value?.trim();
+    if(!email) return;
+    const submit=e.submitter || document.querySelector('#newsletter-form button[type="submit"]');
+    if(submit){submit.disabled=true;submit.textContent='Subscribing…';}
+    try {
+      await window.hySubscribeNewsletter(email);
+      localStorage.setItem('hy_subscriber_email',email);
+      if(field) field.value='';
+    } finally {
+      if(submit){submit.disabled=false;submit.textContent='Subscribe & Join HY STORE';}
+    }
   };
   window.hySubscribeNewsletter=async function(email){
     if(!email) return;
@@ -3203,7 +3246,7 @@
   const $=id=>document.getElementById(id); const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let toastT=null, appliedPromo='';
   window.hideHyToast=function(){const c=$('toast-container');if(c)c.classList.add('opacity-0','-translate-y-3');};
-  window.showToast=function(msg){const c=$('toast-container'),m=$('toast-message');if(!c||!m)return; m.textContent=msg;c.classList.remove('opacity-0','-translate-y-3');clearTimeout(toastT);toastT=setTimeout(window.hideHyToast,3000);};
+  window.showToast=function(msg){const c=$('toast-container'),m=$('toast-message');if(!c||!m)return; m.textContent=msg;c.classList.remove('opacity-0','-translate-y-3');clearTimeout(toastT);toastT=setTimeout(window.hideHyToast,5000);};
   window.hyRequestPromoCode=async function(email){try{const r=await hyApi('requestPromoCode',{email});showToast(r.alreadySent?'Your promo code was already sent. Please check Inbox or Spam.':'Your 3% promo code has been emailed.');}catch(e){showToast(e.message);}};
   window.hyApplyPromoCode=function(){const v=$('checkout-promo')?.value.trim();if(!/^\d{4}$/.test(v||'')){showToast('Enter your 4-digit promo code.');return;}appliedPromo=v;$('checkout-promo-note').textContent='Code entered. It will be verified against your account at order placement.';showToast('Promo code added.');};
   window.hySubmitPayment=async function(orderId,index){try{const title=$('pay-title-'+index)?.value.trim(),tid=$('pay-tid-'+index)?.value.trim(),file=$('pay-file-'+index)?.files?.[0];if(!title||!tid||!file){showToast('Enter account holder, transaction ID and upload receipt.');return;}if(file.size>5*1024*1024){showToast('Receipt must be 5 MB or smaller.');return;}const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file);});await hyApi('submitPayment',{orderId,accountTitle:title,transactionId:tid,receiptBase64:data,receiptMimeType:file.type,receiptName:file.name});await hyLoadOrders();renderAccountView();showToast('Payment details submitted. Awaiting verification.');}catch(e){showToast(e.message||'Payment submission failed.');}};
@@ -3211,7 +3254,91 @@
   window.handleTrackSubmit=async function(e){e.preventDefault();const id=$('track-input').value.trim().toUpperCase();if(!id)return showToast('Enter your order number.');try{const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,name:d.name,city:d.city,address:d.address,paymentStatus:d.paymentStatus,courier:d.courier,status:d.status,eta:d.eta,step:d.step,product:d.product,timestamps:d.timestamps||[],events:d.events||[]});}catch(err){showToast(err.message);}};
   window.renderTrackingResult=function(data){const c=$('track-result-container');if(!data||!data.id){c.classList.add('hidden');return;}const ev=data.events||[];const steps=['Pending','Confirmed','Processing','Shipped','Delivered'];const current=String(data.status||'Pending');const idx=Math.max(0,steps.findIndex(s=>s.toLowerCase()===current.toLowerCase()));c.innerHTML=`<div class="bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden"><div class="bg-[#111827] text-white p-5"><div class="flex flex-wrap justify-between gap-3"><div><p class="text-[10px] uppercase tracking-widest text-white/60">Order number</p><h3 class="text-xl font-bold">${esc(data.id)}</h3><p class="text-sm text-white/80 mt-1">Customer: ${esc(data.name||'')}</p><p class="text-xs text-white/70 mt-1">${esc(data.product||'')}</p></div><div class="text-right"><span class="inline-block bg-white/15 rounded-full px-3 py-1 text-xs font-bold">${esc(current)}</span><p class="text-xs text-white/70 mt-2">Payment: ${esc(data.paymentStatus||'')}</p></div></div></div><div class="p-4 sm:p-5 grid sm:grid-cols-2 gap-3 text-xs"><div class="bg-gray-50 rounded-lg p-3"><b>Delivery city</b><p class="mt-1">${esc(data.city||'Not provided')}</p></div><div class="bg-gray-50 rounded-lg p-3"><b>Courier / ETA</b><p class="mt-1">${esc(data.courier||'To be assigned')} · ${esc(data.eta||'To be updated')}</p></div><div class="sm:col-span-2 bg-gray-50 rounded-lg p-3"><b>Delivery address</b><p class="mt-1">${esc(data.address||'')}</p></div></div><div class="px-4 pb-5"><h4 class="font-bold text-sm mb-3">Live order updates</h4>${ev.length?ev.map(x=>`<div class="flex gap-3 border-l-2 border-gray-200 pl-3 pb-4 ml-2"><span class="w-2.5 h-2.5 rounded-full bg-brandRed -ml-[19px] mt-1"></span><div><b class="text-xs">${esc(x.status)}</b><p class="text-xs text-brandMuted">${esc(x.details)} ${esc(x.location)}</p><p class="text-[10px] text-gray-400">${esc(x.date)}</p></div></div>`).join(''):`<p class="text-xs text-brandMuted">Your order has been received. Updates will appear here when the order status changes.</p>`}</div></div>`;c.classList.remove('hidden');window.lucide?.createIcons?.();};
   const oldPlace=window.placeFinalOrder;
-  window.placeFinalOrder=async function(){try{if(!hyToken){openAuth('login');return;}const method=$('checkout-payment-method').value,items=state.cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.productId);return {productId:i.productId,title:p.title,price:p.price,qty:i.qty,customText:i.customText||'',recipientInfo:i.recipientInfo||{}};});const d=await hyApi('placeOrder',{items,paymentMethod:method,phone:$('checkout-phone').value.trim(),city:$('checkout-city').value.trim(),address:$('checkout-address').value.trim(),promoCode:appliedPromo||$('checkout-promo')?.value.trim()||''});state.cart=[];appliedPromo='';updateCartBadge();$('checkout-modal').classList.add('hidden');$('checkout-modal').classList.remove('flex');showToast('Order placed successfully: '+d.id);await hyLoadOrders();renderAccountView();navigateTo('account');}catch(e){showToast(e.message);}};
+  let hyOrderSubmitting = false;
+  window.placeFinalOrder = async function () {
+    if (hyOrderSubmitting) return;
+    if (!hyToken || !hyUser) {
+      showToast('Please log in before placing your order.');
+      openAuth('login');
+      return;
+    }
+
+    const phone = $('checkout-phone')?.value.trim() || '';
+    const city = $('checkout-city')?.value.trim() || '';
+    const address = $('checkout-address')?.value.trim() || '';
+    const method = $('checkout-payment-method')?.value || '';
+    if (!state.cart || !state.cart.length) {
+      showToast('Your cart is empty. Add a product before checkout.');
+      return;
+    }
+    if (!phone || !city || !address) {
+      showToast('Please enter your contact number, city and complete delivery address.');
+      const firstMissing = !phone ? $('checkout-phone') : (!city ? $('checkout-city') : $('checkout-address'));
+      firstMissing?.focus();
+      return;
+    }
+
+    const items = [];
+    for (const cartItem of state.cart) {
+      const product = PRODUCTS.find(p => String(p.id) === String(cartItem.productId));
+      if (!product) {
+        showToast('A product in your cart is no longer available. Refresh the products and try again.');
+        return;
+      }
+      items.push({
+        productId: product.id,
+        title: product.title,
+        price: Number(product.price || 0),
+        qty: Number(cartItem.qty || 1),
+        customText: cartItem.customText || '',
+        recipientInfo: cartItem.recipientInfo || {}
+      });
+    }
+    if (items.some(item => !Number.isFinite(item.price) || item.price < 0 || !Number.isFinite(item.qty) || item.qty < 1)) {
+      showToast('One of the cart items has invalid price or quantity. Please update your cart.');
+      return;
+    }
+
+    const button = $('checkout-modal')?.querySelector('button[onclick="placeFinalOrder()"]');
+    const originalLabel = button?.textContent;
+    hyOrderSubmitting = true;
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Placing Order…';
+      button.classList.add('opacity-70', 'cursor-not-allowed');
+    }
+    try {
+      const payload = {
+        items,
+        paymentMethod: method,
+        phone,
+        city,
+        address,
+        promoCode: appliedPromo || $('checkout-promo')?.value.trim() || ''
+      };
+      const result = await hyApi('placeOrder', payload);
+      if (!result || !result.id) {
+        throw new Error('The server did not return an order number. Your order may not have been saved; please contact HY STORE before retrying.');
+      }
+      state.cart = [];
+      appliedPromo = '';
+      updateCartBadge();
+      $('checkout-modal')?.classList.add('hidden');
+      $('checkout-modal')?.classList.remove('flex');
+      showToast('Order placed successfully. Order #: ' + result.id);
+      await hyLoadOrders();
+      navigateTo('account');
+    } catch (error) {
+      showToast(error?.message || 'Order could not be placed. Please try again.');
+    } finally {
+      hyOrderSubmitting = false;
+      if (button) {
+        button.disabled = false;
+        button.textContent = originalLabel || 'Place Custom Gift Order';
+        button.classList.remove('opacity-70', 'cursor-not-allowed');
+      }
+    }
+  };
   // Poll real backend status while Account or Tracking is open.
   setInterval(async()=>{if(!hyToken)return;try{const account=$('view-account'),track=$('view-track');if(account&&!account.classList.contains('hidden')){state.orders=await hyApi('myOrders');renderAccountView();}if(track&&!track.classList.contains('hidden')){const id=$('track-input')?.value.trim();if(id){const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,name:d.name,city:d.city,address:d.address,paymentStatus:d.paymentStatus,courier:d.courier,status:d.status,eta:d.eta,step:d.step,product:d.product,events:d.events||[]});}}}catch(e){console.warn('HY live status refresh:',e.message);}},15000);
 })();
