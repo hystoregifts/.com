@@ -22,16 +22,19 @@
             display: ['"Bricolage Grotesque"', '"Plus Jakarta Sans"', 'sans-serif'],
           },
           colors: {
-            brandRed: '#D90B0B',
-            brandRedHover: '#B90909',
-            brandSlate: '#111827',
-            brandMuted: '#55585E',
-            brandGrayBg: '#F4F4F5',
-            brandYellow: '#F5D130',
-            brandStar: '#F5B915',
-            brandChampagne: '#E6D38A',
-            brandAccordion: '#F7EED3',
-            brandBlush: '#FDF2F2',
+            brandRed: '#0B2545',
+            brandRedHover: '#133B6E',
+            brandSlate: '#0F223D',
+            brandMuted: '#4A5D7A',
+            brandGrayBg: '#F4F6FA',
+            brandYellow: '#E6BF49',
+            brandStar: '#D3AC37',
+            brandChampagne: '#DCB540',
+            brandAccordion: '#FBF5E1',
+            brandBlush: '#EFF4FB',
+            brandGold: '#D3AC37',
+            brandGoldLight: '#E6BF49',
+            brandGoldDark: '#C19926',
           }
         }
       }
@@ -45,7 +48,7 @@
     }
     body {
       background-color: #FFFFFF;
-      color: #111827;
+      color: #0F223D;
       overflow-x: hidden;
     }
     h1, h2, h3, .font-display {
@@ -69,19 +72,19 @@
       position: relative;
       width: 56px;
       height: 56px;
-      background: #D90B0B;
+      background: #0B2545;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(238, 75, 75, 0.25);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
     }
     .rosette-badge::before,
     .rosette-badge::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: #D90B0B;
+      background: #0B2545;
       border-radius: 14px;
       z-index: 0;
     }
@@ -104,7 +107,7 @@
       background-image:
         linear-gradient(rgba(255,255,255,0.45) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,0.45) 1px, transparent 1px),
-        radial-gradient(circle at 75% 45%, rgba(238,75,75,0.16) 0%, transparent 40%),
+        radial-gradient(circle at 75% 45%, rgba(212,175,55,0.22) 0%, transparent 40%),
         linear-gradient(125deg, #b8bec4 0%, #e5e7eb 50%, #c8cdd2 100%);
       background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100%;
     }
@@ -159,7 +162,7 @@
     header { position: sticky !important; top: 0 !important; z-index: 200 !important; isolation: isolate; }
     #hy-header-menu, #hy-header-home, #hy-header-account, #hy-header-cart {
       position: relative !important; z-index: 201 !important; pointer-events: auto !important;
-      touch-action: manipulation !important; -webkit-tap-highlight-color: rgba(210,11,27,.18);
+      touch-action: manipulation !important; -webkit-tap-highlight-color: rgba(212,175,55,.25);
     }
   }
 </style>
@@ -188,10 +191,10 @@
 
 <style id="hy-store-pro-upgrade">
   :root {
-    --hy-red: #D90B0B;
-    --hy-red-deep: #B90909;
-    --hy-ink: #111827;
-    --hy-muted: #55585E;
+    --hy-red: #0B2545;
+    --hy-red-deep: #133B6E;
+    --hy-ink: #0F223D;
+    --hy-muted: #122645;
     --hy-surface: #FFFFFF;
     --hy-soft: #F4F4F5;
   }
@@ -228,7 +231,7 @@
     position: absolute;
     inset: 0;
     transform: translateX(-100%);
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.85), rgba(217,11,11,0.06), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.85), rgba(212,175,55,0.14), transparent);
     animation: hyShimmerSlide 1.3s ease-in-out infinite;
   }
   @keyframes hyShimmerSlide {
@@ -238,7 +241,7 @@
 
   /* Auth modal: solid red brand header (no red-grey gradient) + Logo.PNG image support */
   #hy-auth-modal .hy-auth-brandhead {
-    background: #D90B0B !important;
+    background: #0B2545 !important;
     background-image: none !important;
   }
   #hy-auth-modal .hy-auth-brandhead::before {
@@ -261,10 +264,10 @@
     filter: drop-shadow(0 2px 8px rgba(0,0,0,0.22));
   }
   .hy-auth-btn {
-    background: #D90B0B !important;
+    background: #0B2545 !important;
   }
   .hy-auth-btn:hover {
-    background: #B90909 !important;
+    background: #133B6E !important;
   }
 
   /* Get 3% Discount button: slightly higher on left edge, sleek pro tab peeking out */
@@ -275,19 +278,19 @@
     bottom: 84px !important;
     width: auto !important;
     z-index: 45 !important;
-    background: #D90B0B !important;
+    background: #0B2545 !important;
     color: #FFFFFF !important;
     border: 1px solid rgba(255,255,255,0.22) !important;
     border-left: none !important;
     border-radius: 0 999px 999px 0 !important;
     padding: 4px 10px 4px 4px !important;
-    box-shadow: 0 10px 26px rgba(185, 7, 7, 0.34) !important;
+    box-shadow: 0 10px 26px rgba(11, 37, 69, 0.38) !important;
     transform: translateX(-8px);
     transition: transform 0.22s ease, background-color 0.2s ease;
   }
   #sticky-promo-bar:hover {
     transform: translateX(0);
-    background: #B90909 !important;
+    background: #133B6E !important;
   }
   #sticky-promo-bar > button:first-child {
     color: #FFFFFF !important;
@@ -351,10 +354,10 @@
     font-weight: 600;
     color: #4B5563;
     transition: color 0.18s ease;
-    -webkit-tap-highlight-color: rgba(217, 11, 11, 0.12);
+    -webkit-tap-highlight-color: rgba(212, 175, 55, 0.18);
   }
   .hy-bnav-btn.is-active {
-    color: #D90B0B;
+    color: #0B2545;
     font-weight: 700;
   }
   .hy-bnav-badge {
@@ -365,7 +368,7 @@
     height: 16px;
     padding: 0 4px;
     border-radius: 999px;
-    background: #D90B0B;
+    background: #0B2545;
     color: #FFFFFF;
     font-size: 9px;
     font-weight: 800;
@@ -407,15 +410,15 @@
     transition: all 0.25s ease;
   }
   .hy-step-node.is-done .hy-step-circle {
-    background: #D90B0B;
-    border-color: #D90B0B;
+    background: #0B2545;
+    border-color: #0B2545;
     color: #FFFFFF;
   }
   .hy-step-node.is-current .hy-step-circle {
-    background: #111827;
-    border-color: #D90B0B;
+    background: #0F223D;
+    border-color: #0B2545;
     color: #FFFFFF;
-    box-shadow: 0 0 0 4px rgba(217, 11, 11, 0.16);
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.28);
   }
   .hy-step-label {
     margin-top: 6px;
@@ -426,7 +429,146 @@
   }
   .hy-step-node.is-done .hy-step-label,
   .hy-step-node.is-current .hy-step-label {
-    color: #111827;
+    color: #0F223D;
+  }
+</style>
+
+
+<style id="hy-blue-gold-gradient-theme">
+  :root {
+    --hy-blue: #0B2545;
+    --hy-blue-mid: #133B6E;
+    --hy-blue-deep: #071930;
+    --hy-gold-1: #E6BF49;
+    --hy-gold-2: #DCB540;
+    --hy-gold-3: #D3AC37;
+    --hy-gold-4: #CAA22E;
+    --hy-gold-5: #C19926;
+    --hy-gold-grad: linear-gradient(180deg, #E6BF49 0%, #DCB540 25%, #D3AC37 50%, #CAA22E 75%, #C19926 100%);
+    --hy-blue-grad: linear-gradient(135deg, #071930 0%, #0B2545 50%, #17447A 100%);
+  }
+
+  /* Utility classes for golden gradient text & borders */
+  .hy-gold-text {
+    background: var(--hy-gold-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Header top accent line in golden gradient */
+  header {
+    border-top: 3px solid transparent;
+    border-image: var(--hy-gold-grad) 1;
+  }
+
+  /* Ticker bar: Royal blue gradient with golden-gradient accent border */
+  header .bg-brandRed {
+    background: var(--hy-blue-grad) !important;
+    border-top: 1px solid #D3AC37;
+    border-bottom: 2px solid #D3AC37;
+    color: #E6BF49 !important;
+  }
+
+  /* Primary buttons (bg-brandRed): Golden gradient sheen on royal blue */
+  .bg-brandRed {
+    background-image: linear-gradient(135deg, #0B2545 0%, #133B6E 65%, #0B2545 100%) !important;
+    border-color: #D3AC37 !important;
+  }
+  .bg-brandRed:hover,
+  .hover\:bg-brandRedHover:hover {
+    background-image: var(--hy-gold-grad) !important;
+    color: #071930 !important;
+  }
+
+  /* Rosette badges: Golden gradient! */
+  .rosette-badge,
+  .rosette-badge::before,
+  .rosette-badge::after {
+    background: var(--hy-gold-grad) !important;
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.45) !important;
+  }
+  .rosette-badge i,
+  .rosette-badge svg {
+    color: #071930 !important;
+    stroke: #071930 !important;
+  }
+
+  /* Discount yellow badges -> Golden gradient */
+  .bg-brandYellow {
+    background: var(--hy-gold-grad) !important;
+    color: #071930 !important;
+  }
+
+  /* Sticky promo bar -> Golden gradient tab with deep blue text */
+  #sticky-promo-bar {
+    background: var(--hy-gold-grad) !important;
+    color: #071930 !important;
+    border-color: #0B2545 !important;
+  }
+  #sticky-promo-bar > button:first-child {
+    color: #071930 !important;
+    font-weight: 800 !important;
+  }
+  #sticky-promo-bar > button:last-child {
+    color: #071930 !important;
+  }
+
+  /* Auth modal header -> Royal blue gradient with golden border */
+  #hy-auth-modal .hy-auth-brandhead {
+    background: var(--hy-blue-grad) !important;
+    background-image: var(--hy-blue-grad) !important;
+    border-bottom: 3px solid #D3AC37;
+  }
+  .hy-auth-head-title {
+    background: var(--hy-gold-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hy-auth-btn {
+    background: var(--hy-blue-grad) !important;
+    border: 1px solid #D3AC37 !important;
+  }
+  .hy-auth-btn:hover {
+    background: var(--hy-gold-grad) !important;
+    color: #071930 !important;
+  }
+
+  /* Footer dark bar -> Royal blue gradient with golden top border */
+  footer > div:last-child {
+    background: var(--hy-blue-grad) !important;
+    border-top: 2px solid #D3AC37;
+  }
+
+  /* 5-step tracker active circles */
+  .hy-step-node.is-done .hy-step-circle {
+    background: var(--hy-gold-grad) !important;
+    border-color: #C19926 !important;
+    color: #071930 !important;
+  }
+  .hy-step-node.is-current .hy-step-circle {
+    background: #0B2545 !important;
+    border-color: #D3AC37 !important;
+    color: #E6BF49 !important;
+  }
+
+  /* Mobile bottom nav active indicator */
+  .hy-bnav-btn.is-active {
+    color: #0B2545 !important;
+  }
+  .hy-bnav-btn.is-active svg {
+    color: #C19926 !important;
+  }
+  .hy-bnav-badge {
+    background: var(--hy-gold-grad) !important;
+    color: #071930 !important;
+  }
+
+  /* Toast notification bar */
+  #toast-container > div {
+    background: var(--hy-blue-grad) !important;
+    border: 1px solid #D3AC37 !important;
   }
 </style>
 
@@ -447,17 +589,14 @@
         <span class="hidden md:inline text-xs font-semibold tracking-wider uppercase">Menu</span>
       </button>
 
-      <!-- Centered Brand Logo -->
+      <!-- Centered Brand Logo (gold.png) -->
       <button onclick="navigateTo('home')" class="flex flex-col items-center justify-center group focus:outline-none">
-        <div class="flex items-center gap-1.5">
-          <span class="font-display font-bold text-lg sm:text-xl tracking-[0.14em] text-brandSlate">HY</span>
-          <span class="w-7 h-7 rounded-full border-2 border-brandRed flex items-center justify-center text-brandRed group-hover:scale-105 transition-transform">
-            <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="2">
-              <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke-linecap="round"/>
-              <circle cx="12" cy="12" r="3" fill="#D90B0B"/>
-            </svg>
-          </span>
-          <span class="font-display font-bold text-lg sm:text-xl tracking-[0.14em] text-brandSlate">STORE</span>
+        <div class="flex items-center gap-2">
+          <img src="gold.png" alt="HY STORE" class="h-10 sm:h-11 w-auto max-w-[160px] object-contain group-hover:scale-105 transition-transform drop-shadow-sm" onerror="this.style.display='none';document.getElementById('hy-header-logo-fallback').classList.remove('hidden');" />
+          <div id="hy-header-logo-fallback" class="hidden flex items-center gap-1.5">
+            <span class="font-display font-bold text-lg sm:text-xl tracking-[0.14em] hy-gold-text">HY</span>
+            <span class="font-display font-bold text-lg sm:text-xl tracking-[0.14em] text-brandSlate">STORE</span>
+          </div>
         </div>
         <span class="text-[9px] sm:text-[10px] tracking-[0.08em] text-brandMuted font-medium -mt-0.5">Customized Gifts &amp; Luxury Hampers</span>
       </button>
@@ -883,7 +1022,7 @@
       </div>
 
       <!-- Gray Collection Header Banner -->
-      <div class="bg-[#DCDFE2] px-4 sm:px-6 py-5">
+      <div class="bg-[#E6ECF5] px-4 sm:px-6 py-5">
         <div class="max-w-6xl mx-auto">
           <h1 id="catalog-title" class="font-display font-bold text-xl sm:text-2xl text-brandSlate">All Products &amp; Best Sellers</h1>
           <p id="catalog-desc" class="text-xs sm:text-sm text-brandSlate/85 mt-1.5 max-w-2xl leading-relaxed">
@@ -930,7 +1069,7 @@
           <button onclick="showToast('Showing Page 1 of HY STORE Collection')" class="w-8 h-8 border border-gray-300 rounded-sm flex items-center justify-center text-gray-500 hover:border-brandRed">&gt;</button>
         </div>
 
-        <div class="bg-[#DCDFE2] rounded-md p-4 mb-3">
+        <div class="bg-[#E6ECF5] rounded-md p-4 mb-3">
           <h3 class="font-display font-bold text-sm sm:text-base text-brandSlate">How to Choose the Right Custom Gift</h3>
         </div>
         <div class="bg-brandGrayBg rounded-md p-5 text-xs sm:text-sm text-brandMuted leading-relaxed mb-6">
@@ -954,7 +1093,7 @@
         <span class="font-semibold text-brandSlate">Categories</span>
       </div>
 
-      <div class="bg-[#DCDFE2] px-4 sm:px-6 py-6">
+      <div class="bg-[#E6ECF5] px-4 sm:px-6 py-6">
         <div class="max-w-6xl mx-auto text-center sm:text-left">
           <h1 class="font-display font-bold text-2xl sm:text-3xl text-brandSlate">Shop By <span class="text-brandRed">Category</span></h1>
           <p class="text-xs sm:text-sm text-brandSlate/85 mt-1.5 max-w-2xl">
@@ -979,7 +1118,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 flex flex-col md:flex-row items-center justify-between gap-6">
           <div class="text-center md:text-left z-10">
             <p class="font-display font-medium text-lg sm:text-2xl tracking-[0.14em] text-gray-700 uppercase">TRACK &amp; TRACE</p>
-            <h1 class="font-display font-extrabold italic text-3xl sm:text-5xl text-[#D90B0B] tracking-tight mt-0.5 drop-shadow-xs">
+            <h1 class="font-display font-extrabold italic text-3xl sm:text-5xl text-[#0B2545] tracking-tight mt-0.5 drop-shadow-xs">
               WITH EASE!
             </h1>
             <p class="text-xs sm:text-sm text-gray-700 mt-2 max-w-md">
@@ -989,10 +1128,10 @@
           <!-- Stylized Location Pin & Delivery Van Graphic -->
           <div class="relative flex items-center justify-center z-10">
             <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full border-4 border-gray-800/80 bg-white/75 backdrop-blur-xs shadow-xl flex flex-col items-center justify-center relative">
-              <div class="absolute -top-6 text-[#D90B0B] drop-shadow-md">
-                <i data-lucide="map-pin" class="w-12 h-12 sm:w-14 sm:h-14 fill-[#D90B0B] text-white"></i>
+              <div class="absolute -top-6 text-[#0B2545] drop-shadow-md">
+                <i data-lucide="map-pin" class="w-12 h-12 sm:w-14 sm:h-14 fill-[#0B2545] text-white"></i>
               </div>
-              <div class="mt-4 text-[#D90B0B]">
+              <div class="mt-4 text-[#0B2545]">
                 <i data-lucide="truck" class="w-11 h-11 sm:w-14 sm:h-14"></i>
               </div>
               <span class="text-[10px] font-display font-bold uppercase tracking-widest text-brandSlate mt-1">HY Express</span>
@@ -1022,7 +1161,7 @@
           />
           <button
             type="submit"
-            class="bg-[#D90B0B] hover:bg-[#B90909] text-white font-display font-bold text-sm px-8 py-3.5 rounded-b-sm sm:rounded-r-sm sm:rounded-bl-none transition shrink-0"
+            class="bg-[#0B2545] hover:bg-[#133B6E] text-white font-display font-bold text-sm px-8 py-3.5 rounded-b-sm sm:rounded-r-sm sm:rounded-bl-none transition shrink-0"
           >
             Track Shipment
           </button>
@@ -1045,7 +1184,7 @@
       </div>
 
       <!-- Header Banner with Download PDF Button -->
-      <div class="bg-[#DCDFE2] px-4 sm:px-6 py-6">
+      <div class="bg-[#E6ECF5] px-4 sm:px-6 py-6">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <p class="text-[11px] font-display font-bold tracking-widest uppercase text-brandRed mb-1">Official Policy Document</p>
@@ -1415,7 +1554,7 @@
           <button onclick="clearCart()" class="text-xs font-bold text-brandRed hover:underline px-2 py-2">
             Delete All
           </button>
-          <button id="continue-payment-btn" onclick="openCheckoutModal()" disabled class="flex-1 max-w-md bg-[#F3A6A6] text-white font-display font-bold text-xs sm:text-sm py-3.5 px-6 rounded-sm text-center transition cursor-not-allowed">
+          <button id="continue-payment-btn" onclick="openCheckoutModal()" disabled class="flex-1 max-w-md bg-[#B8C7DC] text-white font-display font-bold text-xs sm:text-sm py-3.5 px-6 rounded-sm text-center transition cursor-not-allowed">
             Continue to Payment
           </button>
         </div>
@@ -1467,7 +1606,7 @@
       <a href="tel:03209306672" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-white shadow-md flex items-center justify-center text-brandRed hover:scale-105 transition z-10 p-3">
         <i data-lucide="phone-call" class="w-6 h-6"></i>
       </a>
-      <div class="bg-[#55585E] text-white flex flex-col justify-center items-center sm:items-start px-4 sm:pl-14 py-4">
+      <div class="bg-[#122645] text-white flex flex-col justify-center items-center sm:items-start px-4 sm:pl-14 py-4">
         <span class="text-[11px] text-gray-200">Call / WhatsApp us!</span>
         <a href="tel:03209306672" class="font-display font-bold text-xs sm:text-base tracking-wide hover:underline">0320-9306672</a>
       </div>
@@ -1499,7 +1638,7 @@
     </div>
 
     <!-- Expandable Footer Accordions (Mobile) / Multi-Col Links (Desktop) -->
-    <div class="bg-[#EAEBEC] text-brandSlate">
+    <div class="bg-[#EBF0F7] text-brandSlate">
       <div class="max-w-6xl mx-auto divide-y divide-gray-300 md:divide-y-0 md:grid md:grid-cols-4 md:gap-6 md:py-8 md:px-6">
         <!-- Col 1 -->
         <div>
@@ -1557,7 +1696,7 @@
     </div>
 
     <!-- Dark Bottom Bar with Payment Badges -->
-    <div class="bg-[#55585E] text-white py-5 px-4 text-center">
+    <div class="bg-[#122645] text-white py-5 px-4 text-center">
       <p class="text-[11px] text-gray-200 mb-3">© 2026, HY STORE. All Rights Reserved.</p>
       <div class="flex flex-wrap items-center justify-center gap-2 text-[10px] font-bold">
         <span class="bg-white text-[#1A1F71] px-2 py-1 rounded-xs">VISA</span>
@@ -1775,7 +1914,7 @@
        TOAST NOTIFICATION BANNER
   ========================================================== -->
   <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] pointer-events-auto transition-all duration-300 opacity-0 -translate-y-3 w-[min(92vw,430px)]">
-    <div class="bg-[#111827] text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center">✓</span><span id="toast-message" class="flex-1">Notification</span><button type="button" onclick="hideHyToast()" aria-label="Close notification" class="text-white/80 hover:text-white text-lg leading-none">×</button></div>
+    <div class="bg-[#0F223D] text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center">✓</span><span id="toast-message" class="flex-1">Notification</span><button type="button" onclick="hideHyToast()" aria-label="Close notification" class="text-white/80 hover:text-white text-lg leading-none">×</button></div>
   </div>
 
 
@@ -1783,11 +1922,11 @@
   <style id="hy-desktop-account-polish">
     @media (min-width: 768px) {
       #view-account > div { max-width: 1120px !important; padding: 38px 34px 54px !important; }
-      #view-account > div > .flex.items-center.justify-between { background: linear-gradient(120deg,#111827,#1F2937); color:#fff; border:0; border-radius:18px; padding:24px 28px; margin-bottom:28px; box-shadow:0 12px 28px rgba(34,37,42,.12); }
+      #view-account > div > .flex.items-center.justify-between { background: linear-gradient(120deg,#0F223D,#1B3A63); color:#fff; border:0; border-radius:18px; padding:24px 28px; margin-bottom:28px; box-shadow:0 12px 28px rgba(34,37,42,.12); }
       #view-account > div > .flex.items-center.justify-between h1 { color:#fff !important; font-size:30px; letter-spacing:-.7px; }
       #view-account > div > .flex.items-center.justify-between button { color:#fff !important; border:1px solid rgba(255,255,255,.3); border-radius:999px; padding:10px 16px; }
       #view-account > div > .mb-8 { display:inline-block; vertical-align:top; width:65%; min-height:230px; margin:0 2.5% 0 0; padding:26px; border:1px solid #ececec; border-radius:18px; background:#fff; box-shadow:0 8px 24px rgba(20,20,20,.045); }
-      #view-account > div > .mb-8 h2, #view-account > div > div:last-child h2 { font-size:18px; margin-bottom:18px; color:#111827; }
+      #view-account > div > .mb-8 h2, #view-account > div > div:last-child h2 { font-size:18px; margin-bottom:18px; color:#0F223D; }
       #view-account > div > div:last-child { display:inline-block; vertical-align:top; width:32%; min-height:230px; padding:26px; border:1px solid #ececec; border-radius:18px; background:#fff; box-shadow:0 8px 24px rgba(20,20,20,.045); }
       #account-orders-list > div > div { border-radius:13px !important; background:#fafafa !important; padding:17px !important; transition:transform .2s,box-shadow .2s; }
       #account-orders-list > div > div:hover { transform:translateY(-2px); box-shadow:0 8px 18px rgba(0,0,0,.06); }
@@ -1800,7 +1939,7 @@
       <button onclick="closeAuth()" class="absolute right-4 top-4 z-20 text-white/80 hover:text-white text-xl" aria-label="Close">✕</button>
       <div class="hy-auth-brandhead">
         <div class="hy-auth-logo-wrap">
-          <img src="Logo.PNG" alt="HY STORE" class="hy-auth-logo-img" onerror="this.style.display='none';document.getElementById('hy-auth-logo-fallback').classList.remove('hidden');" />
+          <img src="gold.png" alt="HY STORE" class="hy-auth-logo-img" onerror="this.style.display='none';document.getElementById('hy-auth-logo-fallback').classList.remove('hidden');" />
           <div id="hy-auth-logo-fallback" class="hidden text-2xl font-extrabold tracking-widest text-white">HY STORE</div>
         </div>
         <div id="hy-auth-head-title" class="hy-auth-head-title">Login</div>
@@ -1812,18 +1951,18 @@
   </div>
   <style>
     .hy-auth-shell{font-family:Arial,sans-serif;color:#242424}
-    .hy-auth-brandhead{height:285px;padding:48px 24px 26px;background:linear-gradient(145deg,#D90B0B 0%,#D90B0B 58%,#B90909 100%);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+    .hy-auth-brandhead{height:285px;padding:48px 24px 26px;background:linear-gradient(145deg,#0B2545 0%,#0B2545 58%,#133B6E 100%);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
     .hy-auth-brandhead:before{content:"";position:absolute;width:270px;height:190px;border-radius:50%;background:linear-gradient(120deg,rgba(255,255,255,.08),rgba(255,255,255,0));right:-120px;top:65px;transform:rotate(-25deg)}
-    .hy-auth-logo{position:absolute;top:42px;left:0;right:0;text-align:center;font-size:27px;font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 2px 5px #B90909}
+    .hy-auth-logo{position:absolute;top:42px;left:0;right:0;text-align:center;font-size:27px;font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 2px 5px #133B6E}
     .hy-auth-logo span{font-weight:500;letter-spacing:1px}
     .hy-auth-head-title{font-size:30px;line-height:1.2;font-weight:750;position:relative}
-    .hy-auth-head-sub{font-size:14px;margin-top:8px;color:#ffe5e5;position:relative}
+    .hy-auth-head-sub{font-size:14px;margin-top:8px;color:#FCEFC7;position:relative}
     .hy-auth-body{padding:24px 22px 30px;min-height:350px;background:#fff}
     .hy-auth-body label{display:block;font-size:13px;font-weight:600;margin:0 0 16px}
     .hy-auth-body input{display:block;width:100%;height:49px;margin-top:8px;border:1px solid #eee;border-radius:13px;padding:0 14px;font-size:14px;outline:none;box-shadow:0 3px 12px rgba(0,0,0,.07);background:#fff}
-    .hy-auth-body input:focus{border-color:#D90B0B;box-shadow:0 0 0 2px rgba(210,27,42,.1)}
-    .hy-auth-btn{width: min(100%,235px);height:46px;display:block;margin:24px auto 0;border-radius:11px;background:#D90B0B;color:#fff;font-weight:700;font-size:13px;box-shadow:0 3px 7px rgba(0,0,0,.12)}
-    .hy-auth-link{color:#B90909;font-weight:600}
+    .hy-auth-body input:focus{border-color:#0B2545;box-shadow:0 0 0 2px rgba(212,175,55,.2)}
+    .hy-auth-btn{width: min(100%,235px);height:46px;display:block;margin:24px auto 0;border-radius:11px;background:#0B2545;color:#fff;font-weight:700;font-size:13px;box-shadow:0 3px 7px rgba(0,0,0,.12)}
+    .hy-auth-link{color:#133B6E;font-weight:600}
     .hy-auth-footer{text-align:center;color:#999;font-size:10px;padding:18px 10px 30px;background:#fff}
     .hy-otp-row{display:flex;gap:10px;justify-content:space-between;margin:22px 0 28px}
     .hy-otp-row input{width:25%!important;height:54px!important;text-align:center;font-size:20px!important;font-weight:700;padding:0!important;margin:0!important}
@@ -2652,7 +2791,7 @@
         `;
         tracker.classList.add('hidden');
         payBtn.disabled = true;
-        payBtn.className = 'flex-1 max-w-md bg-[#F3A6A6] text-white font-display font-bold text-xs sm:text-sm py-3.5 px-6 rounded-sm text-center cursor-not-allowed';
+        payBtn.className = 'flex-1 max-w-md bg-[#B8C7DC] text-white font-display font-bold text-xs sm:text-sm py-3.5 px-6 rounded-sm text-center cursor-not-allowed';
         return;
       }
 
@@ -2706,7 +2845,7 @@
         payBtn.className = 'flex-1 max-w-md bg-brandRed hover:bg-brandRedHover text-white font-display font-bold text-xs sm:text-sm py-3.5 px-6 rounded-sm text-center transition cursor-pointer shadow-sm';
       } else {
         payBtn.disabled = true;
-        payBtn.className = 'flex-1 max-w-md bg-[#F3A6A6] text-white font-display font-bold text-xs sm:text-sm py-3.5 px-6 rounded-sm text-center cursor-not-allowed';
+        payBtn.className = 'flex-1 max-w-md bg-[#B8C7DC] text-white font-display font-bold text-xs sm:text-sm py-3.5 px-6 rounded-sm text-center cursor-not-allowed';
       }
       lucide.createIcons();
     }
@@ -3067,7 +3206,7 @@
   window.hySubmitPayment=async function(orderId,index){try{const title=$('pay-title-'+index)?.value.trim(),tid=$('pay-tid-'+index)?.value.trim(),file=$('pay-file-'+index)?.files?.[0];if(!title||!tid||!file){showToast('Enter account holder, transaction ID and upload receipt.');return;}if(file.size>5*1024*1024){showToast('Receipt must be 5 MB or smaller.');return;}const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file);});await hyApi('submitPayment',{orderId,accountTitle:title,transactionId:tid,receiptBase64:data,receiptMimeType:file.type,receiptName:file.name});await hyLoadOrders();renderAccountView();showToast('Payment details submitted. Awaiting verification.');}catch(e){showToast(e.message||'Payment submission failed.');}};
   window.hyTrackOrder=async function(id){try{const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,name:d.name,city:d.city,address:d.address,paymentStatus:d.paymentStatus,courier:d.courier,status:d.status,eta:d.eta,step:d.step,product:d.product,timestamps:d.timestamps||[],events:d.events||[]});navigateTo('track');$('track-input').value=id;}catch(e){showToast(e.message);}};
   window.handleTrackSubmit=async function(e){e.preventDefault();const id=$('track-input').value.trim().toUpperCase();if(!id)return showToast('Enter your order number.');try{const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,name:d.name,city:d.city,address:d.address,paymentStatus:d.paymentStatus,courier:d.courier,status:d.status,eta:d.eta,step:d.step,product:d.product,timestamps:d.timestamps||[],events:d.events||[]});}catch(err){showToast(err.message);}};
-  window.renderTrackingResult=function(data){const c=$('track-result-container');if(!data||!data.id){c.classList.add('hidden');return;}const ev=data.events||[];const steps=['Pending','Confirmed','Processing','Shipped','Delivered'];const current=String(data.status||'Pending');const idx=Math.max(0,steps.findIndex(s=>s.toLowerCase()===current.toLowerCase()));c.innerHTML=`<div class="bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden"><div class="bg-[#111827] text-white p-5"><div class="flex flex-wrap justify-between gap-3"><div><p class="text-[10px] uppercase tracking-widest text-white/60">Order number</p><h3 class="text-xl font-bold">${esc(data.id)}</h3><p class="text-sm text-white/80 mt-1">Customer: ${esc(data.name||'')}</p><p class="text-xs text-white/70 mt-1">${esc(data.product||'')}</p></div><div class="text-right"><span class="inline-block bg-white/15 rounded-full px-3 py-1 text-xs font-bold">${esc(current)}</span><p class="text-xs text-white/70 mt-2">Payment: ${esc(data.paymentStatus||'')}</p></div></div></div><div class="p-4 sm:p-5 grid sm:grid-cols-2 gap-3 text-xs"><div class="bg-gray-50 rounded-lg p-3"><b>Delivery city</b><p class="mt-1">${esc(data.city||'Not provided')}</p></div><div class="bg-gray-50 rounded-lg p-3"><b>Courier / ETA</b><p class="mt-1">${esc(data.courier||'To be assigned')} · ${esc(data.eta||'To be updated')}</p></div><div class="sm:col-span-2 bg-gray-50 rounded-lg p-3"><b>Delivery address</b><p class="mt-1">${esc(data.address||'')}</p></div></div><div class="px-4 pb-5"><h4 class="font-bold text-sm mb-3">Live order updates</h4>${ev.length?ev.map(x=>`<div class="flex gap-3 border-l-2 border-gray-200 pl-3 pb-4 ml-2"><span class="w-2.5 h-2.5 rounded-full bg-brandRed -ml-[19px] mt-1"></span><div><b class="text-xs">${esc(x.status)}</b><p class="text-xs text-brandMuted">${esc(x.details)} ${esc(x.location)}</p><p class="text-[10px] text-gray-400">${esc(x.date)}</p></div></div>`).join(''):`<p class="text-xs text-brandMuted">Your order has been received. Updates will appear here when the order status changes.</p>`}</div></div>`;c.classList.remove('hidden');window.lucide?.createIcons?.();};
+  window.renderTrackingResult=function(data){const c=$('track-result-container');if(!data||!data.id){c.classList.add('hidden');return;}const ev=data.events||[];const steps=['Pending','Confirmed','Processing','Shipped','Delivered'];const current=String(data.status||'Pending');const idx=Math.max(0,steps.findIndex(s=>s.toLowerCase()===current.toLowerCase()));c.innerHTML=`<div class="bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden"><div class="bg-[#0F223D] text-white p-5"><div class="flex flex-wrap justify-between gap-3"><div><p class="text-[10px] uppercase tracking-widest text-white/60">Order number</p><h3 class="text-xl font-bold">${esc(data.id)}</h3><p class="text-sm text-white/80 mt-1">Customer: ${esc(data.name||'')}</p><p class="text-xs text-white/70 mt-1">${esc(data.product||'')}</p></div><div class="text-right"><span class="inline-block bg-white/15 rounded-full px-3 py-1 text-xs font-bold">${esc(current)}</span><p class="text-xs text-white/70 mt-2">Payment: ${esc(data.paymentStatus||'')}</p></div></div></div><div class="p-4 sm:p-5 grid sm:grid-cols-2 gap-3 text-xs"><div class="bg-gray-50 rounded-lg p-3"><b>Delivery city</b><p class="mt-1">${esc(data.city||'Not provided')}</p></div><div class="bg-gray-50 rounded-lg p-3"><b>Courier / ETA</b><p class="mt-1">${esc(data.courier||'To be assigned')} · ${esc(data.eta||'To be updated')}</p></div><div class="sm:col-span-2 bg-gray-50 rounded-lg p-3"><b>Delivery address</b><p class="mt-1">${esc(data.address||'')}</p></div></div><div class="px-4 pb-5"><h4 class="font-bold text-sm mb-3">Live order updates</h4>${ev.length?ev.map(x=>`<div class="flex gap-3 border-l-2 border-gray-200 pl-3 pb-4 ml-2"><span class="w-2.5 h-2.5 rounded-full bg-brandRed -ml-[19px] mt-1"></span><div><b class="text-xs">${esc(x.status)}</b><p class="text-xs text-brandMuted">${esc(x.details)} ${esc(x.location)}</p><p class="text-[10px] text-gray-400">${esc(x.date)}</p></div></div>`).join(''):`<p class="text-xs text-brandMuted">Your order has been received. Updates will appear here when the order status changes.</p>`}</div></div>`;c.classList.remove('hidden');window.lucide?.createIcons?.();};
   const oldPlace=window.placeFinalOrder;
   window.placeFinalOrder=async function(){try{if(!hyToken){openAuth('login');return;}const method=$('checkout-payment-method').value,items=state.cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.productId);return {productId:i.productId,title:p.title,price:p.price,qty:i.qty,customText:i.customText||'',recipientInfo:i.recipientInfo||{}};});const d=await hyApi('placeOrder',{items,paymentMethod:method,phone:$('checkout-phone').value.trim(),city:$('checkout-city').value.trim(),address:$('checkout-address').value.trim(),promoCode:appliedPromo||$('checkout-promo')?.value.trim()||''});state.cart=[];appliedPromo='';updateCartBadge();$('checkout-modal').classList.add('hidden');$('checkout-modal').classList.remove('flex');showToast('Order placed successfully: '+d.id);await hyLoadOrders();renderAccountView();navigateTo('account');}catch(e){showToast(e.message);}};
   // Poll real backend status while Account or Tracking is open.
@@ -3202,13 +3341,13 @@
     const badge = c.querySelector('span.rounded-full');
     if (badge) {
       if (lower.includes('error') || lower.includes('fail') || lower.includes('invalid') || lower.includes('enter')) {
-        badge.className = 'w-7 h-7 rounded-full bg-[#D90B0B] text-white flex items-center justify-center shrink-0';
+        badge.className = 'w-7 h-7 rounded-full bg-[#0B2545] text-white flex items-center justify-center shrink-0';
         badge.innerHTML = '<i data-lucide="alert-circle" class="w-4 h-4"></i>';
       } else if (lower.includes('order') || lower.includes('placed') || lower.includes('confirmed')) {
         badge.className = 'w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0';
         badge.innerHTML = '<i data-lucide="package-check" class="w-4 h-4"></i>';
       } else {
-        badge.className = 'w-7 h-7 rounded-full bg-[#D90B0B] text-white flex items-center justify-center shrink-0';
+        badge.className = 'w-7 h-7 rounded-full bg-[#0B2545] text-white flex items-center justify-center shrink-0';
         badge.innerHTML = '<i data-lucide="bell-ring" class="w-4 h-4"></i>';
       }
     }
@@ -3259,7 +3398,7 @@
     const ev = Array.isArray(data.events) ? data.events : [];
     c.innerHTML = `
       <div class="bg-white border border-gray-200 rounded-2xl shadow-lg overflow-hidden">
-        <div class="bg-[#111827] text-white p-5">
+        <div class="bg-[#0F223D] text-white p-5">
           <div class="flex flex-wrap justify-between gap-3">
             <div>
               <p class="text-[10px] uppercase tracking-widest text-white/60">Order Number</p>
@@ -3268,7 +3407,7 @@
               <p class="text-xs text-white/70 mt-1">${esc(data.product || '')}</p>
             </div>
             <div class="text-right">
-              <span class="inline-block bg-[#D90B0B] text-white rounded-full px-3 py-1 text-xs font-bold">${esc(STEPS_5[activeIdx].label)}</span>
+              <span class="inline-block bg-[#0B2545] text-white rounded-full px-3 py-1 text-xs font-bold">${esc(STEPS_5[activeIdx].label)}</span>
               <p class="text-xs text-white/75 mt-2">Payment: ${esc(data.paymentStatus || 'Pending')}</p>
             </div>
           </div>
@@ -3285,8 +3424,8 @@
         <div class="px-4 pb-5">
           <h4 class="font-bold text-sm mb-3">Live Order Updates</h4>
           ${ev.length ? ev.map(x => `
-            <div class="flex gap-3 border-l-2 border-[#D90B0B]/30 pl-3 pb-4 ml-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#D90B0B] -ml-[19px] mt-1"></span>
+            <div class="flex gap-3 border-l-2 border-[#0B2545]/30 pl-3 pb-4 ml-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#0B2545] -ml-[19px] mt-1"></span>
               <div>
                 <b class="text-xs">${esc(x.status)}</b>
                 <p class="text-xs text-brandMuted">${esc(x.details)} ${esc(x.location)}</p>
