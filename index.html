@@ -440,7 +440,7 @@
     <button id="hy-mobile-back" type="button" onclick="hyMobileBack()" aria-label="Go back" class="hidden items-center justify-center w-10 h-10 rounded-full border border-gray-200 bg-white text-brandSlate shadow-sm">
       <i data-lucide="arrow-left" class="w-5 h-5"></i>
     </button>
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 min-h-[78px] sm:min-h-[88px] py-2 flex items-center justify-between">
       <!-- Hamburger Menu Button -->
       <button id="hy-header-menu" type="button" onclick="hyOpenDrawerSafe(event)" aria-label="Open Navigation Menu" class="p-2 -ml-2 text-brandSlate hover:text-brandRed transition flex items-center gap-2">
         <i data-lucide="menu" class="w-6 h-6 stroke-[1.75]"></i>
@@ -448,14 +448,12 @@
       </button>
 
       <!-- Centered Brand Logo -->
-      <button id="hy-header-home" type="button" onclick="navigateTo('home')" class="flex flex-col items-center justify-center group focus:outline-none" aria-label="HY STORE Home">
+      <button id="hy-header-home" type="button" onclick="navigateTo('home')" class="flex items-center justify-center group focus:outline-none py-1">
         <img
           src="gold.png"
           alt="HY STORE"
-          class="h-10 sm:h-12 w-auto object-contain group-hover:scale-105 transition-transform"
-          onerror="this.style.display='none';document.getElementById('hy-header-logo-fallback').classList.remove('hidden');"
+          class="h-14 sm:h-16 md:h-[72px] w-auto max-w-[210px] sm:max-w-[260px] md:max-w-[300px] object-contain group-hover:scale-105 transition-transform duration-200"
         />
-        <span id="hy-header-logo-fallback" class="hidden font-display font-bold text-lg sm:text-xl tracking-[0.14em] text-brandSlate">HY STORE</span>
       </button>
 
       <!-- Right Action Icons: Account & Cart -->
