@@ -432,21 +432,12 @@
 
 
 <style id="hy-mobile-app-fullscreen-pro">
-  /* =========================================================
-     MOBILE-ONLY NATIVE APP EXPERIENCE (max-width: 767px)
-     Desktop layout remains completely untouched.
-     No features, text, descriptions, or scripts removed/added.
-  ========================================================== */
+  /* Mobile-only full-screen app pages. Desktop rules remain unchanged. */
   @media (max-width: 767px) {
-    /* Lock body scrolling whenever any full-screen overlay/modal is open */
     body.hy-modal-open {
       overflow: hidden !important;
-      height: 100dvh !important;
-      position: fixed !important;
-      width: 100% !important;
+      overscroll-behavior: none !important;
     }
-
-    /* Hide header, bottom nav, floating promo & chat when a full-screen overlay is open */
     body.hy-modal-open header,
     body.hy-modal-open #hy-mobile-bottom-nav,
     body.hy-modal-open #sticky-promo-bar,
@@ -455,107 +446,115 @@
       display: none !important;
     }
 
-    /* Full-screen native app overlays for Checkout, Gift Message, Review, and Auth */
     #checkout-modal:not(.hidden),
     #gift-message-modal:not(.hidden),
     #review-modal:not(.hidden),
     #hy-auth-modal:not(.hidden) {
       position: fixed !important;
       inset: 0 !important;
-      width: 100vw !important;
+      width: 100% !important;
+      height: 100vh !important;
       height: 100dvh !important;
       max-height: 100dvh !important;
-      padding: 0 !important;
       margin: 0 !important;
-      background: #FFFFFF !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      background: #fff !important;
       z-index: 40000 !important;
       display: flex !important;
       flex-direction: column !important;
       align-items: stretch !important;
       justify-content: flex-start !important;
-      overflow-y: auto !important;
-      -webkit-overflow-scrolling: touch !important;
+      overflow: hidden !important;
       overscroll-behavior: contain !important;
     }
 
-    /* Inner cards expand edge-to-edge as true full-screen pages with clean scrolling */
+    /* The content card itself is the only vertical scroll area. */
     #checkout-modal > div,
     #gift-message-modal > div,
     #review-modal > div {
+      box-sizing: border-box !important;
+      display: block !important;
+      flex: 1 1 auto !important;
       width: 100% !important;
       max-width: 100% !important;
-      min-height: 100dvh !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: 100% !important;
+      margin: 0 !important;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px)) !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      overscroll-behavior-y: contain !important;
+      scroll-padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    #checkout-modal > div > div:first-child,
+    #review-modal > div > div:first-child {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 2 !important;
+      background: #fff !important;
+      padding-top: 4px !important;
+    }
+    #checkout-modal button[onclick="placeFinalOrder()"] {
+      display: block !important;
+      width: 100% !important;
+      margin: 20px 0 8px !important;
+      padding: 15px 12px !important;
+      min-height: 50px !important;
+      border-radius: 12px !important;
+      font-size: 15px !important;
+      position: relative !important;
+      flex-shrink: 0 !important;
+    }
+    #gift-message-modal .mt-6.pt-4 {
+      margin-top: 20px !important;
+      padding-bottom: 12px !important;
+    }
+
+    #hy-auth-modal .hy-auth-shell {
+      box-sizing: border-box !important;
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: 100% !important;
       margin: 0 !important;
       border-radius: 0 !important;
       box-shadow: none !important;
-      padding: 18px 16px calc(32px + env(safe-area-inset-bottom, 16px)) !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: flex-start !important;
-      overflow-y: visible !important;
-    }
-
-    /* Ensure Checkout Place Order button is always reachable and nicely padded */
-    #checkout-modal button[onclick="placeFinalOrder()"] {
-      margin-top: 20px !important;
-      margin-bottom: 16px !important;
-      padding-top: 15px !important;
-      padding-bottom: 15px !important;
-      font-size: 15px !important;
-      border-radius: 12px !important;
-      flex-shrink: 0 !important;
-    }
-
-    /* Ensure Gift Message Save button stays reachable */
-    #gift-message-modal .mt-6.pt-4 {
-      margin-top: 20px !important;
-      padding-bottom: 16px !important;
-      flex-shrink: 0 !important;
-    }
-
-    /* Auth Modal: full-screen native app layout, clean close (X) button */
-    #hy-auth-modal .hy-auth-shell {
-      width: 100% !important;
-      max-width: 100% !important;
-      min-height: 100dvh !important;
-      height: auto !important;
-      max-height: none !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
+      overflow-x: hidden !important;
       overflow-y: auto !important;
       -webkit-overflow-scrolling: touch !important;
-      display: flex !important;
-      flex-direction: column !important;
+      overscroll-behavior-y: contain !important;
+      padding-bottom: env(safe-area-inset-bottom, 0px) !important;
     }
     #hy-auth-modal .hy-auth-brandhead {
       height: auto !important;
-      min-height: 220px !important;
-      padding: 48px 20px 26px !important;
+      min-height: 210px !important;
+      padding: calc(54px + env(safe-area-inset-top, 0px)) 20px 26px !important;
       flex-shrink: 0 !important;
     }
-    #hy-auth-modal .hy-auth-body {
-      flex: 1 0 auto !important;
-      padding: 24px 18px 28px !important;
-    }
+    #hy-auth-modal .hy-auth-body { flex: 1 0 auto !important; padding: 24px 18px 28px !important; }
+    #hy-auth-modal .hy-auth-logo-img { max-height: 68px !important; max-width: min(72vw, 220px) !important; }
     #hy-auth-modal .hy-auth-shell > button[aria-label="Close"] {
       position: fixed !important;
-      top: 14px !important;
+      top: calc(12px + env(safe-area-inset-top, 0px)) !important;
       right: 14px !important;
-      width: 38px !important;
-      height: 38px !important;
+      width: 40px !important;
+      height: 40px !important;
       border-radius: 999px !important;
-      background: rgba(0, 0, 0, 0.28) !important;
-      color: #FFFFFF !important;
+      background: rgba(0,0,0,.3) !important;
+      color: #fff !important;
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
       z-index: 40010 !important;
-      backdrop-filter: blur(4px) !important;
-    }
-
-    /* Subtle app-like sticky top padding & rounded cards on mobile views */
-    .view-section {
-      padding-bottom: 16px !important;
     }
   }
 </style>
@@ -1033,7 +1032,7 @@
           <div class="flex items-center gap-1.5 text-xs">
             <span class="text-brandMuted">Sort By:</span>
             <select id="catalog-sort" onchange="renderCatalogGrid()" class="font-bold text-brandSlate bg-transparent focus:outline-none cursor-pointer">
-              <option value="featured">Featured</option>
+              <option value="featured">Newest First</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
               <option value="rating">Top Rated</option>
@@ -1715,6 +1714,10 @@
   ========================================================== -->
   <div id="gift-message-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white rounded-lg max-w-md w-full p-5 sm:p-6 shadow-2xl my-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display font-bold text-lg text-brandSlate">Gift Message &amp; Recipient Details</h3>
+        <button type="button" onclick="closeGiftMessageModal()" aria-label="Close" class="w-9 h-9 flex items-center justify-center rounded-full text-gray-500 hover:bg-gray-100">✕</button>
+      </div>
       <div class="space-y-3">
         <div>
           <select id="modal-province" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm text-brandSlate bg-white focus:outline-none focus:border-brandRed">
@@ -1924,7 +1927,7 @@
       <button onclick="closeAuth()" class="absolute right-4 top-4 z-20 text-white/80 hover:text-white text-xl" aria-label="Close">✕</button>
       <div class="hy-auth-brandhead">
         <div class="hy-auth-logo-wrap">
-          <img src="golden.png" alt="HY STORE" class="hy-auth-logo-img" onerror="this.style.display='none';document.getElementById('hy-auth-logo-fallback').classList.remove('hidden');" />
+          <img src="golden.png" alt="Happy You" class="hy-auth-logo-img" onerror="this.style.display='none';document.getElementById('hy-auth-logo-fallback').classList.remove('hidden');" />
           <div id="hy-auth-logo-fallback" class="hidden text-2xl font-extrabold tracking-widest text-white">HY STORE</div>
         </div>
         <div id="hy-auth-head-title" class="hy-auth-head-title">Login</div>
@@ -2361,7 +2364,7 @@
       } else if (state.homeTab === 'Gift Hampers') {
         items = PRODUCTS.filter(p => p.category === 'Gift Hampers' || p.category === 'Corporate');
       }
-      grid.innerHTML = items.slice(0, 4).map(createProductCardHTML).join('');
+      grid.innerHTML = items.slice(0, 30).map(createProductCardHTML).join('');
     }
 
     // Categories Page Renderer
@@ -2523,9 +2526,24 @@
         );
       }
 
+      // The backend sheet commonly appends new product rows at the bottom.
+      // Prefer a real creation/update timestamp when available; otherwise reverse
+      // the backend row order so recently added rows are shown first.
+      const newestFirst = list => list.map((product, index) => ({ product, index }))
+        .sort((a, b) => {
+          const stamp = p => {
+            const raw = p.createdAt || p.CreatedAt || p.updatedAt || p.UpdatedAt || p.dateAdded || p.DateAdded || '';
+            const parsed = raw ? Date.parse(raw) : NaN;
+            return Number.isFinite(parsed) ? parsed : 0;
+          };
+          const diff = stamp(b.product) - stamp(a.product);
+          return diff || (b.index - a.index);
+        }).map(x => x.product);
+
       if (sortVal === 'price-asc') filtered.sort((a, b) => a.price - b.price);
-      if (sortVal === 'price-desc') filtered.sort((a, b) => b.price - a.price);
-      if (sortVal === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+      else if (sortVal === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+      else if (sortVal === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+      else filtered = newestFirst(filtered);
 
       const grid = document.getElementById('catalog-product-grid');
       if (filtered.length === 0) {
@@ -3096,7 +3114,7 @@
     async function hyLoadProducts(){
       const skeleton='<div class="hy-product-loading rounded-lg aspect-[4/5]"></div>';
       ['home-product-grid','catalog-product-grid'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=Array(4).fill(skeleton).join('');});
-      try{const rows=await hyApi('getProducts');if(Array.isArray(rows)&&rows.length){PRODUCTS=rows.map(p=>({...p,id:String(p.id),price:Number(p.price||0),oldPrice:Number(p.oldPrice||p.price||0),rating:Number(p.rating||0),reviewCount:Number(p.reviewCount||0),images:[p.image1,p.image2,p.image3].filter(Boolean),image:p.image1||p.image||'',badgeOff:p.badgeOff||'',whatsInside:String(p.whatsInside||'').split('|').filter(Boolean),description:p.description||'',ribbon:p.ribbon||null})).filter(p=>p.id&&p.title);renderHomeGrid();renderCatalogGrid();renderCategoriesGrid();}else{['home-product-grid','catalog-product-grid'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<p class="col-span-full text-center text-xs text-brandMuted py-8">No active products are available right now.</p>';});}}catch(e){console.warn('Products backend:',e.message);['home-product-grid','catalog-product-grid'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<p class="col-span-full text-center text-xs text-brandMuted py-8">Products could not be loaded. Please refresh shortly.</p>';});}
+      try{const rows=await hyApi('getProducts');if(Array.isArray(rows)&&rows.length){PRODUCTS=rows.map(p=>({...p,id:String(p.id),price:Number(p.price||0),oldPrice:Number(p.oldPrice||p.price||0),rating:Number(p.rating||0),reviewCount:Number(p.reviewCount||0),images:[p.image1,p.image2,p.image3].filter(Boolean),image:p.image1||p.image||'',badgeOff:p.badgeOff||'',whatsInside:String(p.whatsInside||'').split('|').filter(Boolean),description:p.description||'',createdAt:p.createdAt||p.CreatedAt||'',updatedAt:p.updatedAt||p.UpdatedAt||'',ribbon:p.ribbon||null})).filter(p=>p.id&&p.title);renderHomeGrid();renderCatalogGrid();renderCategoriesGrid();}else{['home-product-grid','catalog-product-grid'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<p class="col-span-full text-center text-xs text-brandMuted py-8">No active products are available right now.</p>';});}}catch(e){console.warn('Products backend:',e.message);['home-product-grid','catalog-product-grid'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<p class="col-span-full text-center text-xs text-brandMuted py-8">Products could not be loaded. Please refresh shortly.</p>';});}
     }
     async function hyLoadOrders(){if(!hyToken)return;try{state.orders=await hyApi('myOrders');if(typeof renderAccountView==='function'&&document.getElementById('view-account')&&!document.getElementById('view-account').classList.contains('hidden'))renderAccountView();}catch(e){console.warn(e.message);}}
     async function hyLoadReviews(){try{const rows=await hyApi('getReviews',{productId:state.selectedProductId});if(rows)state.reviews=rows;renderReviewsList();}catch(e){console.warn(e.message);}}
