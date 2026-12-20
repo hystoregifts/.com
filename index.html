@@ -3905,89 +3905,6 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
 </script>
 
 
-<style id="hy-universal-button-loading-styles">
-  .hy-btn-loading{opacity:.88!important;cursor:wait!important;pointer-events:none!important;filter:saturate(.88)}
-  .hy-btn-loading .hy-inline-spinner{display:inline-block;width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:hyBtnSpin .7s linear infinite;vertical-align:-3px;flex:0 0 auto}
-  @keyframes hyBtnSpin{to{transform:rotate(360deg)}}
-  @media(max-width:767px){
-    button,[role="button"],input[type="submit"]{ -webkit-tap-highlight-color:transparent;touch-action:manipulation }
-    button:active:not(:disabled){transform:scale(.985)}
-    .hy-btn-loading{min-height:42px}
-  }
-</style>
-<script id="hy-universal-button-loading">
-(function(){
-  if(window.__hyUniversalButtonLoadingInstalled)return;
-  window.__hyUniversalButtonLoadingInstalled=true;
-  let activeButton=null, activeDepth=0;
-  const states=new WeakMap();
-  function start(btn){
-    if(!btn || states.has(btn) || btn.disabled)return;
-    const state={html:btn.innerHTML,disabled:btn.disabled,aria:btn.getAttribute('aria-busy'),timer:null};
-    states.set(btn,state); btn.dataset.hyLoading='1'; btn.classList.add('hy-btn-loading');
-    btn.setAttribute('aria-busy','true'); btn.disabled=true;
-    btn.innerHTML='<span class="inline-flex items-center justify-center gap-2"><span class="hy-inline-spinner" aria-hidden="true"></span><span>Loading...</span></span>';
-    state.timer=setTimeout(()=>finish(btn),12000);
-  }
-  function finish(btn){
-    const st=states.get(btn); if(!st)return;
-    clearTimeout(st.timer); btn.innerHTML=st.html; btn.disabled=st.disabled;
-    btn.classList.remove('hy-btn-loading'); delete btn.dataset.hyLoading;
-    if(st.aria===null)btn.removeAttribute('aria-busy');else btn.setAttribute('aria-busy',st.aria);
-    states.delete(btn); if(activeButton===btn)activeButton=null;
-  }
-  function resolveHandlerNames(){
-    const names=new Set();
-    document.querySelectorAll('[onclick],[onsubmit]').forEach(el=>{
-      for(const attr of ['onclick','onsubmit']){
-        const code=el.getAttribute(attr)||'';
-        const re=/(?:^|[;{}\s])([A-Za-z_$][\w$]*)\s*\(/g; let m;
-        while((m=re.exec(code))) if(!['if','for','while','switch','function'].includes(m[1]))names.add(m[1]);
-      }
-    });
-    return names;
-  }
-  const wrapped=new WeakSet();
-  function wrapHandlers(){
-    resolveHandlerNames().forEach(name=>{
-      const original=window[name];
-      if(typeof original!=='function'||wrapped.has(original))return;
-      const wrapper=function(){
-        const btn=activeButton;
-        if(!btn || activeDepth>0)return original.apply(this,arguments);
-        activeDepth++;
-        try{
-          const result=original.apply(this,arguments);
-          if(result&&typeof result.then==='function'){
-            return Promise.resolve(result).finally(()=>{finish(btn);activeDepth=Math.max(0,activeDepth-1);});
-          }
-          setTimeout(()=>finish(btn),420);
-          activeDepth=Math.max(0,activeDepth-1);
-          return result;
-        }catch(err){finish(btn);activeDepth=Math.max(0,activeDepth-1);throw err;}
-      };
-      try{window[name]=wrapper;wrapped.add(wrapper);wrapped.add(original);}catch(e){}
-    });
-  }
-  document.addEventListener('click',function(e){
-    const btn=e.target&&e.target.closest&&e.target.closest('button,[role="button"],input[type="submit"]');
-    if(!btn||btn.disabled||btn.closest('#toast-container')||btn.closest('#hy-mobile-bottom-nav')||btn.getAttribute('aria-label')==='Close notification')return;
-    activeButton=btn; start(btn);
-    // Covers native/event-listener buttons too; async inline actions are held by their promise wrapper.
-    setTimeout(()=>{if(activeButton===btn && !activeDepth)finish(btn);},900);
-    wrapHandlers();
-  },true);
-  document.addEventListener('submit',function(e){
-    const btn=e.submitter||e.target.querySelector('button[type="submit"],input[type="submit"]');
-    if(btn&&!btn.disabled&&!btn.closest('#hy-mobile-bottom-nav')){activeButton=btn;start(btn);wrapHandlers();}
-  },true);
-  wrapHandlers();
-  new MutationObserver(()=>wrapHandlers()).observe(document.documentElement,{childList:true,subtree:true});
-})();
-</script>
-
-
-
 <style id="hy-mobile-header-ticker-final-fix">
 @media (max-width: 767px) and (orientation: portrait) {
   body:not(.hy-mobile-subpage) > header > div.max-w-6xl {
@@ -4107,22 +4024,70 @@ window.hyMobileBack = function () {
 </script>
 
 
-<script id="hy-category-sort-interaction-fix">
-(function () {
-  document.addEventListener('click', function (event) {
-    const tab = event.target.closest && event.target.closest('#view-home .home-cat-tab');
-    if (!tab) return;
-    const tabName = tab.id && tab.id.startsWith('tab-') ? tab.id.slice(4) : '';
-    if (tabName && typeof window.switchHomeTab === 'function') {
-      window.switchHomeTab(tabName);
+
+<style id="hy-safe-form-loading-states">
+  .hy-form-working { opacity:.9 !important; cursor:wait !important; }
+  .hy-form-working .hy-inline-spinner { display:inline-block; width:14px; height:14px; margin-right:8px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:hyFormSpin .7s linear infinite; vertical-align:-2px; }
+  @keyframes hyFormSpin { to { transform:rotate(360deg); } }
+</style>
+<script id="hy-safe-track-newsletter-submit">
+(function(){
+  function wrapFormHandler(name, formId, buttonSelector, busyText){
+    const original = window[name];
+    if (typeof original !== 'function' || original.__hySafeWrapped) return;
+    const wrapped = async function(event){
+      const form = document.getElementById(formId);
+      const button = form && (event && event.submitter || form.querySelector(buttonSelector));
+      if (form && form.dataset.hySubmitting === '1') {
+        if (event && typeof event.preventDefault === 'function') event.preventDefault();
+        return;
+      }
+      const oldHTML = button ? button.innerHTML : '';
+      const oldDisabled = button ? button.disabled : false;
+      if (form) form.dataset.hySubmitting = '1';
+      if (button) {
+        button.classList.add('hy-form-working');
+        button.disabled = true;
+        button.innerHTML = '<span class="hy-inline-spinner" aria-hidden="true"></span>' + busyText;
+      }
+      try {
+        return await original.apply(this, arguments);
+      } finally {
+        if (form) delete form.dataset.hySubmitting;
+        if (button) {
+          button.innerHTML = oldHTML;
+          button.disabled = oldDisabled;
+          button.classList.remove('hy-form-working');
+        }
+      }
+    };
+    wrapped.__hySafeWrapped = true;
+    window[name] = wrapped;
+  }
+  // The browser dispatches submit first; only then is the button disabled.
+  // This preserves native form submission and the existing async backend calls.
+  // Track form has no id in the original markup, so bind its actual form by input.
+  const trackInput = document.getElementById('track-input');
+  if (trackInput && trackInput.form) trackInput.form.id = trackInput.form.id || 'hy-track-form';
+  // Re-wrap using the actual form id after ensuring it exists.
+  if (trackInput && trackInput.form) {
+    const form = trackInput.form;
+    const original = window.handleTrackSubmit;
+    if (typeof original === 'function' && !original.__hyTrackFormBound) {
+      const wrapped = async function(event){
+        const btn = event && event.submitter || form.querySelector('button[type="submit"]');
+        if (form.dataset.hySubmitting === '1') { event?.preventDefault?.(); return; }
+        const html = btn?.innerHTML, disabled = btn?.disabled;
+        form.dataset.hySubmitting = '1';
+        if (btn) { btn.disabled = true; btn.classList.add('hy-form-working'); btn.innerHTML = '<span class="hy-inline-spinner" aria-hidden="true"></span>Tracking…'; }
+        try { return await original.apply(this, arguments); }
+        finally { delete form.dataset.hySubmitting; if (btn) { btn.innerHTML = html; btn.disabled = disabled; btn.classList.remove('hy-form-working'); } }
+      };
+      wrapped.__hyTrackFormBound = true;
+      window.handleTrackSubmit = wrapped;
     }
-  }, true);
-  document.addEventListener('change', function (event) {
-    if (event.target && event.target.id === 'catalog-sort' &&
-        typeof window.renderCatalogGrid === 'function') {
-      window.renderCatalogGrid();
-    }
-  }, true);
+  }
+  wrapFormHandler('handleNewsletterSubmit', 'newsletter-form', 'button[type="submit"]', 'Subscribing…');
 })();
 </script>
 
