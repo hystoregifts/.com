@@ -695,6 +695,159 @@
     #hy-mobile-bottom-nav { grid-template-columns: repeat(5, minmax(0,1fr)) !important; }
     .hy-bnav-btn { font-size: 9px !important; }
   }
+
+
+  /* HY Store mobile home header: truly centered, slightly larger logo;
+     compact top controls; cart moved to a separate right-side floating spot. */
+  @media (max-width: 767px) and (orientation: portrait) {
+    body:not(.hy-mobile-subpage) > header > div {
+      position: relative !important;
+      justify-content: space-between !important;
+      min-height: 66px !important;
+      padding-left: 8px !important;
+      padding-right: 8px !important;
+    }
+    body:not(.hy-mobile-subpage) #hy-header-home {
+      position: absolute !important;
+      left: 50% !important;
+      top: 50% !important;
+      transform: translate(-50%, -50%) !important;
+      z-index: 512 !important;
+      width: auto !important;
+      max-width: 54vw !important;
+      padding: 2px !important;
+      margin: 0 !important;
+    }
+    body:not(.hy-mobile-subpage) #hy-header-home img {
+      display: block !important;
+      height: 56px !important;
+      max-height: 56px !important;
+      width: auto !important;
+      max-width: 52vw !important;
+      object-fit: contain !important;
+    }
+    body:not(.hy-mobile-subpage) #hy-header-menu,
+    body:not(.hy-mobile-subpage) #hy-header-account {
+      min-width: 38px !important;
+      min-height: 40px !important;
+      padding: 6px !important;
+    }
+    body:not(.hy-mobile-subpage) #hy-header-menu i,
+    body:not(.hy-mobile-subpage) #hy-header-account i {
+      width: 19px !important;
+      height: 19px !important;
+    }
+    body:not(.hy-mobile-subpage) #hy-header-account span {
+      font-size: 8px !important;
+      line-height: 10px !important;
+    }
+    body:not(.hy-mobile-subpage) #hy-header-cart {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      z-index: auto !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      padding: 4px !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    body:not(.hy-mobile-subpage) #hy-header-cart i {
+      width: 19px !important;
+      height: 19px !important;
+    }
+    body:not(.hy-mobile-subpage) #hy-header-cart span:not(#cart-badge) {
+      font-size: 8px !important;
+      line-height: 10px !important;
+    }
+  }
+
+  /* Mobile: keep the header cart in its original header position and make the ticker fit its text. */
+  @media (max-width: 640px) {
+    body:not(.hy-mobile-subpage) #hy-header-cart {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      margin: 0 !important;
+      transform: none !important;
+    }
+    header .bg-brandRed.text-white.py-1\.5 {
+      height: 27px !important;
+      min-height: 27px !important;
+      padding-top: 5px !important;
+      padding-bottom: 5px !important;
+      line-height: 17px !important;
+      white-space: nowrap !important;
+    }
+    header .bg-brandRed.text-white.py-1\.5 .animate-marquee {
+      display: inline-flex !important;
+      align-items: center !important;
+      width: max-content !important;
+      max-width: none !important;
+      white-space: nowrap !important;
+      font-size: 9px !important;
+      line-height: 17px !important;
+      letter-spacing: .035em !important;
+    }
+    header .bg-brandRed.text-white.py-1\.5 .animate-marquee span {
+      display: inline-block !important;
+      white-space: nowrap !important;
+      margin-left: 12px !important;
+      margin-right: 12px !important;
+    }
+  }
+
+</style>
+
+
+<style id="hy-home-only-ticker-and-category-sort-fix">
+/* The red marquee is an existing Home-page element, not a page-wide top border. */
+body.hy-mobile-subpage header > .bg-brandRed.text-white.py-1\.5,
+body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
+  display: none !important;
+}
+
+/* Keep Home category tabs ("Store By / Shop By" section) reliably tappable. */
+#view-home .home-cat-tab {
+  position: relative !important;
+  z-index: 2 !important;
+  min-height: 48px !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+  cursor: pointer !important;
+}
+#view-home .home-cat-tab i,
+#view-home .home-cat-tab span {
+  pointer-events: none !important;
+}
+#view-home .home-cat-tab:focus-visible {
+  outline: 2px solid #D90B0B !important;
+  outline-offset: 2px !important;
+}
+
+/* Make the catalog sort control ("Newest First") a clear, usable dropdown. */
+#catalog-sort {
+  position: relative !important;
+  z-index: 3 !important;
+  display: inline-block !important;
+  min-width: 112px !important;
+  min-height: 40px !important;
+  padding: 7px 26px 7px 8px !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 8px !important;
+  background-color: #fff !important;
+  color: #111827 !important;
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+  cursor: pointer !important;
+}
+@media (max-width: 420px) {
+  #catalog-sort { min-width: 104px !important; font-size: 11px !important; }
+}
 </style>
 
 </head>
@@ -3818,7 +3971,7 @@
   }
   document.addEventListener('click',function(e){
     const btn=e.target&&e.target.closest&&e.target.closest('button,[role="button"],input[type="submit"]');
-    if(!btn||btn.disabled||btn.closest('#toast-container')||btn.getAttribute('aria-label')==='Close notification')return;
+    if(!btn||btn.disabled||btn.closest('#toast-container')||btn.closest('#hy-mobile-bottom-nav')||btn.getAttribute('aria-label')==='Close notification')return;
     activeButton=btn; start(btn);
     // Covers native/event-listener buttons too; async inline actions are held by their promise wrapper.
     setTimeout(()=>{if(activeButton===btn && !activeDepth)finish(btn);},900);
@@ -3826,10 +3979,150 @@
   },true);
   document.addEventListener('submit',function(e){
     const btn=e.submitter||e.target.querySelector('button[type="submit"],input[type="submit"]');
-    if(btn&&!btn.disabled){activeButton=btn;start(btn);wrapHandlers();}
+    if(btn&&!btn.disabled&&!btn.closest('#hy-mobile-bottom-nav')){activeButton=btn;start(btn);wrapHandlers();}
   },true);
   wrapHandlers();
   new MutationObserver(()=>wrapHandlers()).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
+
+
+<style id="hy-mobile-header-ticker-final-fix">
+@media (max-width: 767px) and (orientation: portrait) {
+  body:not(.hy-mobile-subpage) > header > div.max-w-6xl {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 68px !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  body:not(.hy-mobile-subpage) #hy-header-menu,
+  body:not(.hy-mobile-subpage) #hy-header-account {
+    position: relative !important;
+    z-index: 514 !important;
+    min-width: 36px !important;
+    min-height: 40px !important;
+    padding: 5px !important;
+  }
+  body:not(.hy-mobile-subpage) #hy-header-menu i,
+  body:not(.hy-mobile-subpage) #hy-header-account i {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  body:not(.hy-mobile-subpage) #hy-header-account span {
+    font-size: 8px !important;
+    line-height: 9px !important;
+  }
+  body:not(.hy-mobile-subpage) #hy-header-home {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 513 !important;
+    max-width: 58vw !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body:not(.hy-mobile-subpage) #hy-header-home img {
+    display: block !important;
+    height: 60px !important;
+    max-height: 60px !important;
+    width: auto !important;
+    max-width: 58vw !important;
+    object-fit: contain !important;
+  }
+  body:not(.hy-mobile-subpage) #hy-header-cart {
+    display: none !important;
+  }
+}
+@media (max-width: 640px) {
+  header > .bg-brandRed.text-white.py-1\.5 {
+    display: flex !important;
+    align-items: center !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    max-height: 22px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    line-height: 12px !important;
+  }
+  header > .bg-brandRed.text-white.py-1\.5 .animate-marquee {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    max-height: 22px !important;
+    width: max-content !important;
+    white-space: nowrap !important;
+    font-size: 8px !important;
+    line-height: 12px !important;
+    letter-spacing: .02em !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  header > .bg-brandRed.text-white.py-1\.5 .animate-marquee span {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 22px !important;
+    white-space: nowrap !important;
+    font-size: 8px !important;
+    line-height: 12px !important;
+    margin-left: 10px !important;
+    margin-right: 10px !important;
+  }
+}
+</style>
+
+
+<style id="hy-restore-all-back-icons">
+/* Restore the original compact back control on mobile sub-pages. */
+@media (max-width: 767px) and (orientation: portrait) {
+  body.hy-mobile-subpage #hy-mobile-back {
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    width: 40px !important; height: 40px !important; min-width: 40px !important; min-height: 40px !important;
+    margin: 8px 0 8px 12px !important; padding: 0 !important;
+    border: 1px solid #e5e7eb !important; border-radius: 9999px !important;
+    background: #ffffff !important; color: #374151 !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08) !important;
+    line-height: 1 !important; opacity: 1 !important; visibility: visible !important;
+    pointer-events: auto !important; touch-action: manipulation !important;
+  }
+  body.hy-mobile-subpage #hy-mobile-back i,
+  body.hy-mobile-subpage #hy-mobile-back svg {
+    display: block !important; width: 20px !important; height: 20px !important;
+    min-width: 20px !important; min-height: 20px !important; stroke: currentColor !important;
+    stroke-width: 2 !important; opacity: 1 !important; visibility: visible !important;
+  }
+}
+</style>
+<script id="hy-restore-back-navigation">
+// Keep the mobile back control inside the store instead of accidentally leaving the site.
+window.hyMobileBack = function () {
+  if (typeof window.navigateTo === 'function') window.navigateTo('home');
+  else window.location.hash = '#home';
+};
+</script>
+
+
+<script id="hy-category-sort-interaction-fix">
+(function () {
+  document.addEventListener('click', function (event) {
+    const tab = event.target.closest && event.target.closest('#view-home .home-cat-tab');
+    if (!tab) return;
+    const tabName = tab.id && tab.id.startsWith('tab-') ? tab.id.slice(4) : '';
+    if (tabName && typeof window.switchHomeTab === 'function') {
+      window.switchHomeTab(tabName);
+    }
+  }, true);
+  document.addEventListener('change', function (event) {
+    if (event.target && event.target.id === 'catalog-sort' &&
+        typeof window.renderCatalogGrid === 'function') {
+      window.renderCatalogGrid();
+    }
+  }, true);
 })();
 </script>
 
