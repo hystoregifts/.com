@@ -580,6 +580,123 @@
   @media (max-width:767px) and (orientation:portrait) { header { position:relative; z-index:80; } header button, header a, #nav-drawer button { position:relative; z-index:90; touch-action:manipulation; pointer-events:auto; min-height:38px; } #nav-drawer-backdrop { z-index:9998; } #nav-drawer { z-index:9999; } }
 </style>
 
+
+
+<style id="hy-mobile-native-app-polish">
+  /* HY STORE: app-like mobile presentation. Desktop storefront remains untouched. */
+  @media (max-width: 767px) {
+    :root { color-scheme: light; }
+    html { background: #f4f5f7 !important; overscroll-behavior-x: none; }
+    body {
+      background: #f4f5f7 !important;
+      padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+      overflow-x: hidden !important;
+      -webkit-tap-highlight-color: rgba(217, 11, 11, .10);
+    }
+    body, button, input, select, textarea { -webkit-text-size-adjust: 100%; }
+    button, a, [role="button"] { touch-action: manipulation; }
+
+    /* Compact, touch-friendly app header for narrow portrait screens. */
+    body:not(.hy-mobile-subpage) > header,
+    body > header {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 500 !important;
+      background: rgba(255,255,255,.98) !important;
+      border-bottom: 1px solid #eceef1 !important;
+      box-shadow: 0 3px 14px rgba(17,24,39,.055) !important;
+      isolation: isolate !important;
+    }
+    body:not(.hy-mobile-subpage) > header > div {
+      min-height: 66px !important;
+      padding-top: 5px !important;
+      padding-bottom: 5px !important;
+      gap: 8px !important;
+    }
+    #hy-header-menu, #hy-header-home, #hy-header-account, #hy-header-cart {
+      min-width: 44px !important;
+      min-height: 44px !important;
+      position: relative !important;
+      z-index: 510 !important;
+      pointer-events: auto !important;
+      touch-action: manipulation !important;
+      flex-shrink: 0 !important;
+    }
+    #hy-header-home img { max-height: 48px !important; max-width: min(42vw, 170px) !important; }
+    #hy-header-account, #hy-header-cart { justify-content: center !important; gap: 1px !important; }
+    #hy-header-account span, #hy-header-cart span:not(#cart-badge) { font-size: 9px !important; }
+    #hy-header-menu { padding: 8px !important; margin-left: 0 !important; }
+
+    /* App-style page canvas and cards without changing the desktop website. */
+    .view-section { min-height: calc(100dvh - 140px); }
+    .view-section > .max-w-6xl,
+    .view-section > .max-w-5xl,
+    .view-section > .max-w-4xl,
+    .view-section > .max-w-3xl {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+    }
+    .view-section .rounded-lg,
+    .view-section .rounded-xl { scroll-margin-top: 76px; }
+    input:not([type="checkbox"]):not([type="radio"]),
+    select, textarea {
+      min-height: 44px;
+      font-size: 16px !important;
+      border-radius: 11px !important;
+    }
+    .view-section button:not(.hy-bnav-btn) { -webkit-tap-highlight-color: transparent; }
+
+    /* Fixed app tab bar with device safe-area support. */
+    #hy-mobile-bottom-nav {
+      height: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
+      padding: 5px 5px calc(5px + env(safe-area-inset-bottom, 0px)) !important;
+      background: rgba(255,255,255,.98) !important;
+      border-top: 1px solid #e8e9ed !important;
+      box-shadow: 0 -5px 22px rgba(17,24,39,.09) !important;
+      z-index: 900 !important;
+      backdrop-filter: saturate(160%) blur(14px);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+    }
+    .hy-bnav-btn {
+      min-width: 0 !important;
+      min-height: 48px !important;
+      border-radius: 13px !important;
+      gap: 3px !important;
+      font-size: 10px !important;
+      color: #69707c !important;
+      transition: background .18s ease, color .18s ease, transform .18s ease !important;
+    }
+    .hy-bnav-btn.is-active {
+      color: #D90B0B !important;
+      background: #fff1f1 !important;
+    }
+    .hy-bnav-btn:active { transform: scale(.96); }
+
+    /* Menus and drawers must always be above the page and accept portrait taps. */
+    #nav-drawer-backdrop { position: fixed !important; z-index: 9998 !important; }
+    #nav-drawer { position: fixed !important; z-index: 9999 !important; isolation: isolate !important; max-height: 100dvh !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch; }
+    #nav-drawer button, #nav-drawer a { position: relative !important; z-index: 10000 !important; min-height: 44px !important; pointer-events: auto !important; }
+
+    /* Keep notices from covering or blocking the header's controls. */
+    #toast-container { z-index: 50000 !important; pointer-events: none !important; }
+    #toast-container > div { pointer-events: none !important; }
+
+    /* Full-height mobile sheets should respect notches and gesture areas. */
+    #checkout-modal:not(.hidden), #gift-message-modal:not(.hidden),
+    #review-modal:not(.hidden), #hy-auth-modal:not(.hidden) {
+      padding-top: env(safe-area-inset-top, 0px) !important;
+      padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    }
+  }
+
+  @media (max-width: 380px) {
+    #hy-header-home img { max-width: 36vw !important; }
+    #hy-header-account span, #hy-header-cart span:not(#cart-badge) { font-size: 8px !important; }
+    #hy-mobile-bottom-nav { grid-template-columns: repeat(5, minmax(0,1fr)) !important; }
+    .hy-bnav-btn { font-size: 9px !important; }
+  }
+</style>
+
 </head>
 <body class="bg-white text-brandSlate antialiased min-h-screen flex flex-col pb-14">
 
@@ -665,9 +782,8 @@
   <div id="nav-drawer-backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity"></div>
   <aside id="nav-drawer" class="fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] bg-white z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
     <div class="p-4 border-b border-gray-200 flex items-center justify-between bg-brandGrayBg">
-      <div class="flex items-center gap-2">
-        <img src="golden.png" alt="HY STORE" class="h-8 w-auto object-contain" />
-        <span class="text-[10px] bg-brandRed text-white px-2 py-0.5 rounded-full font-semibold">LUXURY GIFTS</span>
+      <div class="flex items-center gap-2 min-w-0">
+        <img src="golden.png" alt="HY STORE Logo" class="h-12 max-w-[190px] w-auto object-contain" />
       </div>
       <button onclick="toggleDrawer(false)" class="p-1.5 rounded-full hover:bg-gray-200 text-brandSlate">
         <i data-lucide="x" class="w-5 h-5"></i>
@@ -1039,15 +1155,11 @@
       <!-- Filters & Sort Toolbar -->
       <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border border-gray-300 rounded-md px-3 py-2 bg-white mb-4">
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            <span class="text-xs font-bold text-brandSlate flex items-center gap-1 mr-1">
-              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Filters:
-            </span>
-            <button onclick="filterCatalogCategory('All')" class="cat-filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-brandRed text-white" data-cat="All">All</button>
-            <button onclick="filterCatalogCategory('Magic Frames')" class="cat-filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-brandSlate hover:bg-gray-200" data-cat="Magic Frames">Magic Frames</button>
-            <button onclick="filterCatalogCategory('Gift Hampers')" class="cat-filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-brandSlate hover:bg-gray-200" data-cat="Gift Hampers">Gift Hampers</button>
-            <button onclick="filterCatalogCategory('Keepsakes')" class="cat-filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-brandSlate hover:bg-gray-200" data-cat="Keepsakes">Keepsakes</button>
-            <button onclick="filterCatalogCategory('Corporate')" class="cat-filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-brandSlate hover:bg-gray-200" data-cat="Corporate">Corporate</button>
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <button type="button" onclick="hyToggleCatalogSearch()" aria-label="Search products" title="Search products" class="w-10 h-10 shrink-0 rounded-full border border-gray-200 bg-white text-brandSlate hover:text-brandRed hover:border-brandRed flex items-center justify-center">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </button>
+            <input id="catalog-search-input" type="search" oninput="handleSearch(this.value)" placeholder="Search products..." class="hidden w-full min-w-0 max-w-xs border border-gray-200 rounded-full px-4 py-2 text-sm outline-none focus:border-brandRed" aria-label="Search products" />
           </div>
 
           <div class="flex items-center gap-1.5 text-xs">
@@ -2986,7 +3098,7 @@
         return `<article class="border border-gray-200 rounded-xl p-4 sm:p-5 bg-white shadow-sm">
           <div class="flex flex-wrap items-start justify-between gap-3"><div><p class="font-display font-bold text-sm text-brandSlate">Order #${hyEscape(o.id)}</p><p class="text-xs text-brandMuted mt-1">${hyEscape(o.date)} · ${hyEscape(o.itemsCount)} item(s)</p></div><div class="text-right"><p class="font-display font-bold text-base text-brandRed">${hyEscape(o.total)}</p><span class="inline-block rounded-full px-2.5 py-1 text-[10px] font-bold bg-blue-50 text-blue-700">Order: ${hyEscape(o.status)}</span><span class="inline-block rounded-full px-2.5 py-1 text-[10px] font-bold ml-1 ${paid?'bg-green-50 text-green-700':'bg-amber-50 text-amber-800'}">${paid?'✓ Payment Approved':`Payment: ${hyEscape(o.paymentStatus||'Unpaid')}`}</span></div></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4 text-xs"><div class="bg-gray-50 rounded-lg p-3"><b>Delivery details</b><p class="mt-1">${hyEscape(o.customerName)} · ${hyEscape(o.phone)}</p><p>${hyEscape(o.address)}</p><p>${hyEscape(o.city)}</p></div><div class="bg-gray-50 rounded-lg p-3"><b>Order items</b><p class="mt-1">${items||'Order items'}</p><p class="mt-1 text-brandMuted">${hyEscape(o.method)}</p>${o.discountPercent?`<p class="text-green-700 mt-1">${hyEscape(o.discountPercent)}% promo applied (${hyEscape(o.promoCode)})</p>`:''}</div></div>
-          ${!cod?`<div class="mt-4 border border-gray-200 rounded-lg p-3"><div class="flex items-center justify-between gap-2"><b class="text-xs">Payment details</b><span class="text-[10px] font-bold ${paid?'text-green-700':'text-amber-700'}">${paid?'✓ APPROVED':'PENDING VERIFICATION'}</span></div>${o.transactionId?`<p class="text-xs mt-2">Transaction ID: <b>${hyEscape(o.transactionId)}</b></p><p class="text-xs">Account holder: ${hyEscape(o.accountTitle)}</p>${o.screenshotURL?`<a class="text-xs text-blue-700 underline" href="${hyEscape(o.screenshotURL)}" target="_blank" rel="noopener">View uploaded receipt</a>`:''}`:''}<div class="mt-2 rounded-md bg-blue-50 p-3 text-xs text-blue-900"><b>Online Payment</b><p class="mt-1">Scan the QR code to pay the order amount, then submit your transaction ID and receipt once.</p>${!o.transactionId?`<img src="scanner.png" alt="Online payment QR scanner" class="w-full max-w-[230px] mx-auto mt-3 rounded-lg border border-blue-100 bg-white object-contain" onerror="this.style.display='none'" />`:``}</div>${(!paid&&!o.transactionId)?`<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3"><input id="pay-title-${i}" placeholder="Account holder name" class="border rounded-md px-3 py-2 text-xs"><input id="pay-tid-${i}" placeholder="Transaction ID" class="border rounded-md px-3 py-2 text-xs"></div><label class="block mt-2 text-xs text-brandMuted">Upload payment receipt <input id="pay-file-${i}" type="file" accept="image/*,.pdf" class="block mt-1 text-xs" /></label><button onclick="hySubmitPayment('${hyEscape(o.id)}',${i})" class="mt-3 bg-brandRed text-white rounded-md px-4 py-2 text-xs font-bold">Submit Payment Details</button>`:''}</div>`:''}
+          ${!cod?`<div class="mt-4 border border-gray-200 rounded-lg p-3"><div class="flex items-center justify-between gap-2"><b class="text-xs">Payment details</b><span class="text-[10px] font-bold ${paid?'text-green-700':'text-amber-700'}">${paid?'✓ APPROVED':'PENDING VERIFICATION'}</span></div>${o.transactionId?`<p class="text-xs mt-2">Transaction ID: <b>${hyEscape(o.transactionId)}</b></p><p class="text-xs">Account holder: ${hyEscape(o.accountTitle)}</p>${o.screenshotURL?`<a class="text-xs text-blue-700 underline" href="${hyEscape(o.screenshotURL)}" target="_blank" rel="noopener">View uploaded receipt</a>`:''}`:''}${!o.transactionId?`<div class="mt-2 rounded-md bg-blue-50 p-3 text-xs text-blue-900"><b>Online Payment</b><p class="mt-1">Scan the QR code to pay, then submit your transaction ID and receipt.</p><img src="scanner.png" alt="Online payment QR scanner" class="w-full max-w-[230px] mx-auto mt-3 rounded-lg border border-blue-100 bg-white object-contain" onerror="this.style.display='none'" /></div>`:`<div class="mt-2 rounded-md bg-green-50 p-3 text-xs text-green-800"><b>Payment details received</b><p class="mt-1">Thank you. Your payment is awaiting verification. You will receive an update from HY STORE.</p></div>`}${(!paid&&!o.transactionId)?`<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3"><input id="pay-title-${i}" placeholder="Account holder name" class="border rounded-md px-3 py-2 text-xs"><input id="pay-tid-${i}" placeholder="Transaction ID" class="border rounded-md px-3 py-2 text-xs"></div><label class="block mt-2 text-xs text-brandMuted">Upload payment receipt <input id="pay-file-${i}" type="file" accept="image/*,.pdf" class="block mt-1 text-xs" /></label><button onclick="hySubmitPayment('${hyEscape(o.id)}',${i})" class="mt-3 bg-brandRed text-white rounded-md px-4 py-2 text-xs font-bold">Submit Payment Details</button>`:''}</div>`:''}
           <div class="flex justify-end mt-3"><button onclick="hyTrackOrder('${hyEscape(o.id)}')" class="text-xs font-bold text-brandRed underline">Track this order</button></div>
         </article>`;
       }).join('')}</div>`;
@@ -3256,7 +3368,7 @@
   window.showToast=function(msg){const c=$('toast-container'),m=$('toast-message');if(!c||!m)return; m.textContent=msg;c.classList.remove('opacity-0','-translate-y-3');clearTimeout(toastT);toastT=setTimeout(window.hideHyToast,5000);};
   window.hyRequestPromoCode=async function(email){try{const r=await hyApi('requestPromoCode',{email});showToast(r.alreadySent?'Your promo code was already sent. Please check Inbox or Spam.':'Your 3% promo code has been emailed.');}catch(e){showToast(e.message);}};
   window.hyApplyPromoCode=function(){const v=$('checkout-promo')?.value.trim();if(!/^\d{4}$/.test(v||'')){showToast('Enter your 4-digit promo code.');return;}appliedPromo=v;$('checkout-promo-note').textContent='Code entered. It will be verified against your account at order placement.';showToast('Promo code added.');};
-  window.hySubmitPayment=async function(orderId,index){const btn=document.querySelector(`button[onclick=\"hySubmitPayment('${orderId}',${index})\"]`);if(btn?.disabled)return;const oldLabel=btn?.textContent;if(btn){btn.disabled=true;btn.innerHTML='<span class=\"inline-flex items-center gap-2\"><span class=\"h-3 w-3 rounded-full border-2 border-white border-t-transparent animate-spin\"></span>Submitting…</span>'; }try{const title=$('pay-title-'+index)?.value.trim(),tid=$('pay-tid-'+index)?.value.trim(),file=$('pay-file-'+index)?.files?.[0];if(!title||!tid||!file){showToast('Enter account holder, transaction ID and upload receipt.');return;}if(file.size>5*1024*1024){showToast('Receipt must be 5 MB or smaller.');return;}const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file);});await hyApi('submitPayment',{orderId,accountTitle:title,transactionId:tid,receiptBase64:data,receiptMimeType:file.type,receiptName:file.name});await hyLoadOrders();renderAccountView();showToast('Payment details submitted. Awaiting verification.');}catch(e){showToast(e.message||'Payment submission failed.');}finally{if(btn){btn.disabled=false;btn.textContent=oldLabel||'Submit Payment Details';}}};
+  window.hySubmitPayment=async function(orderId,index){const btn=document.querySelector(`button[onclick=\"hySubmitPayment('${orderId}',${index})\"]`);if(btn?.disabled)return;const oldLabel=btn?.textContent;if(btn){btn.disabled=true;btn.innerHTML='<span class=\"inline-flex items-center gap-2\"><span class=\"h-3 w-3 rounded-full border-2 border-white border-t-transparent animate-spin\"></span>Submitting…</span>'; }try{const title=$('pay-title-'+index)?.value.trim(),tid=$('pay-tid-'+index)?.value.trim(),file=$('pay-file-'+index)?.files?.[0];if(!title||!tid||!file){showToast('Enter account holder, transaction ID and upload receipt.');return;}if(file.size>5*1024*1024){showToast('Receipt must be 5 MB or smaller.');return;}const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file);});const paymentResult=await hyApi('submitPayment',{orderId,accountTitle:title,transactionId:tid,receiptBase64:data,receiptMimeType:file.type,receiptName:file.name});const localOrder=(state.orders||[]).find(x=>String(x.id)===String(orderId));if(localOrder){localOrder.accountTitle=title;localOrder.transactionId=tid;localOrder.paymentStatus=localOrder.paymentStatus||'Pending Verification';localOrder.screenshotURL=paymentResult?.screenshotURL||localOrder.screenshotURL;}renderAccountView();showToast('Payment details submitted successfully. Your receipt is pending verification.');try{await hyLoadOrders();}catch(refreshError){console.warn('Order refresh after payment:',refreshError);}}catch(e){showToast(e.message||'Payment submission failed.');}finally{if(btn){btn.disabled=false;btn.textContent=oldLabel||'Submit Payment Details';}}};
   window.hyTrackOrder=async function(id){try{const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,name:d.name,city:d.city,address:d.address,paymentStatus:d.paymentStatus,courier:d.courier,status:d.status,eta:d.eta,step:d.step,product:d.product,timestamps:d.timestamps||[],events:d.events||[]});navigateTo('track');$('track-input').value=id;}catch(e){showToast(e.message);}};
   window.handleTrackSubmit=async function(e){e.preventDefault();const id=$('track-input').value.trim().toUpperCase();if(!id)return showToast('Enter your order number.');try{const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,name:d.name,city:d.city,address:d.address,paymentStatus:d.paymentStatus,courier:d.courier,status:d.status,eta:d.eta,step:d.step,product:d.product,timestamps:d.timestamps||[],events:d.events||[]});}catch(err){showToast(err.message);}};
   window.renderTrackingResult=function(data){const c=$('track-result-container');if(!data||!data.id){c.classList.add('hidden');return;}const ev=data.events||[];const steps=['Pending','Confirmed','Processing','Shipped','Delivered'];const current=String(data.status||'Pending');const idx=Math.max(0,steps.findIndex(s=>s.toLowerCase()===current.toLowerCase()));c.innerHTML=`<div class="bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden"><div class="bg-[#111827] text-white p-5"><div class="flex flex-wrap justify-between gap-3"><div><p class="text-[10px] uppercase tracking-widest text-white/60">Order number</p><h3 class="text-xl font-bold">${esc(data.id)}</h3><p class="text-sm text-white/80 mt-1">Customer: ${esc(data.name||'')}</p><p class="text-xs text-white/70 mt-1">${esc(data.product||'')}</p></div><div class="text-right"><span class="inline-block bg-white/15 rounded-full px-3 py-1 text-xs font-bold">${esc(current)}</span><p class="text-xs text-white/70 mt-2">Payment: ${esc(data.paymentStatus||'')}</p></div></div></div><div class="p-4 sm:p-5 grid sm:grid-cols-2 gap-3 text-xs"><div class="bg-gray-50 rounded-lg p-3"><b>Delivery city</b><p class="mt-1">${esc(data.city||'Not provided')}</p></div><div class="bg-gray-50 rounded-lg p-3"><b>Courier / ETA</b><p class="mt-1">${esc(data.courier||'To be assigned')} · ${esc(data.eta||'To be updated')}</p></div><div class="sm:col-span-2 bg-gray-50 rounded-lg p-3"><b>Delivery address</b><p class="mt-1">${esc(data.address||'')}</p></div></div><div class="px-4 pb-5"><h4 class="font-bold text-sm mb-3">Live order updates</h4>${ev.length?ev.map(x=>`<div class="flex gap-3 border-l-2 border-gray-200 pl-3 pb-4 ml-2"><span class="w-2.5 h-2.5 rounded-full bg-brandRed -ml-[19px] mt-1"></span><div><b class="text-xs">${esc(x.status)}</b><p class="text-xs text-brandMuted">${esc(x.details)} ${esc(x.location)}</p><p class="text-[10px] text-gray-400">${esc(x.date)}</p></div></div>`).join(''):`<p class="text-xs text-brandMuted">Your order has been received. Updates will appear here when the order status changes.</p>`}</div></div>`;c.classList.remove('hidden');window.lucide?.createIcons?.();};
@@ -3347,7 +3459,14 @@
     }
   };
   // Poll real backend status while Account or Tracking is open.
-  setInterval(async()=>{if(!hyToken)return;try{const account=$('view-account'),track=$('view-track');if(account&&!account.classList.contains('hidden')){state.orders=await hyApi('myOrders');renderAccountView();}if(track&&!track.classList.contains('hidden')){const id=$('track-input')?.value.trim();if(id){const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,name:d.name,city:d.city,address:d.address,paymentStatus:d.paymentStatus,courier:d.courier,status:d.status,eta:d.eta,step:d.step,product:d.product,events:d.events||[]});}}}catch(e){console.warn('HY live status refresh:',e.message);}},15000);
+  setInterval(async()=>{if(!hyToken)return;try{const account=$('view-account'),track=$('view-track');if(account&&!account.classList.contains('hidden')){
+      // Do not replace the order card while the customer is entering payment details or has selected a receipt.
+      // Re-rendering destroys the file input and used to clear the name/TID fields on mobile.
+      const paymentFormInProgress = !!document.querySelector('#account-orders-list input[id^=\"pay-title-\"], #account-orders-list input[id^=\"pay-tid-\"]') &&
+        Array.from(document.querySelectorAll('#account-orders-list input[id^=\"pay-title-\"], #account-orders-list input[id^=\"pay-tid-\"], #account-orders-list input[id^=\"pay-file-\"]')).some(el => (el.type === 'file' && el.files && el.files.length) || (el.type !== 'file' && el.value.trim()));
+      const paymentInputFocused = document.activeElement && document.activeElement.closest && document.activeElement.closest('#account-orders-list');
+      if(!paymentFormInProgress && !paymentInputFocused){state.orders=await hyApi('myOrders');renderAccountView();}
+    }if(track&&!track.classList.contains('hidden')){const id=$('track-input')?.value.trim();if(id){const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,name:d.name,city:d.city,address:d.address,paymentStatus:d.paymentStatus,courier:d.courier,status:d.status,eta:d.eta,step:d.step,product:d.product,events:d.events||[]});}}}catch(e){console.warn('HY live status refresh:',e.message);}},15000);
 })();
 </script>
 
@@ -3598,6 +3717,119 @@
     });
     syncModalLock();
   });
+})();
+</script>
+
+
+<script id="hy-payment-form-stability">
+(function(){
+  // Mark payment fields as actively edited so background refreshes never wipe the form.
+  document.addEventListener('input', function(e){
+    if(e.target && e.target.matches('#account-orders-list input[id^="pay-title-"], #account-orders-list input[id^="pay-tid-"]')) e.target.dataset.hyEdited='1';
+  }, true);
+  document.addEventListener('change', function(e){
+    if(e.target && e.target.matches('#account-orders-list input[id^="pay-file-"]')) e.target.dataset.hyReceiptSelected = e.target.files && e.target.files.length ? '1' : '';
+  }, true);
+})();
+</script>
+
+<script id="hy-catalog-search-and-english-notices">
+(function(){
+  window.hyToggleCatalogSearch=function(){
+    const input=document.getElementById('catalog-search-input');
+    if(!input)return;
+    input.classList.toggle('hidden');
+    if(!input.classList.contains('hidden')){input.focus();}
+    else if(!input.value.trim()){state.searchQuery='';renderCatalogGrid();}
+  };
+  // Keep product search in sync with the existing global search and preserve catalog behaviour.
+  window.addEventListener('DOMContentLoaded',function(){
+    const input=document.getElementById('catalog-search-input');
+    if(input && state.searchQuery) input.value=state.searchQuery;
+    if(window.lucide?.createIcons) window.lucide.createIcons();
+  });
+})();
+</script>
+
+
+<style id="hy-universal-button-loading-styles">
+  .hy-btn-loading{opacity:.88!important;cursor:wait!important;pointer-events:none!important;filter:saturate(.88)}
+  .hy-btn-loading .hy-inline-spinner{display:inline-block;width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:hyBtnSpin .7s linear infinite;vertical-align:-3px;flex:0 0 auto}
+  @keyframes hyBtnSpin{to{transform:rotate(360deg)}}
+  @media(max-width:767px){
+    button,[role="button"],input[type="submit"]{ -webkit-tap-highlight-color:transparent;touch-action:manipulation }
+    button:active:not(:disabled){transform:scale(.985)}
+    .hy-btn-loading{min-height:42px}
+  }
+</style>
+<script id="hy-universal-button-loading">
+(function(){
+  if(window.__hyUniversalButtonLoadingInstalled)return;
+  window.__hyUniversalButtonLoadingInstalled=true;
+  let activeButton=null, activeDepth=0;
+  const states=new WeakMap();
+  function start(btn){
+    if(!btn || states.has(btn) || btn.disabled)return;
+    const state={html:btn.innerHTML,disabled:btn.disabled,aria:btn.getAttribute('aria-busy'),timer:null};
+    states.set(btn,state); btn.dataset.hyLoading='1'; btn.classList.add('hy-btn-loading');
+    btn.setAttribute('aria-busy','true'); btn.disabled=true;
+    btn.innerHTML='<span class="inline-flex items-center justify-center gap-2"><span class="hy-inline-spinner" aria-hidden="true"></span><span>Loading...</span></span>';
+    state.timer=setTimeout(()=>finish(btn),12000);
+  }
+  function finish(btn){
+    const st=states.get(btn); if(!st)return;
+    clearTimeout(st.timer); btn.innerHTML=st.html; btn.disabled=st.disabled;
+    btn.classList.remove('hy-btn-loading'); delete btn.dataset.hyLoading;
+    if(st.aria===null)btn.removeAttribute('aria-busy');else btn.setAttribute('aria-busy',st.aria);
+    states.delete(btn); if(activeButton===btn)activeButton=null;
+  }
+  function resolveHandlerNames(){
+    const names=new Set();
+    document.querySelectorAll('[onclick],[onsubmit]').forEach(el=>{
+      for(const attr of ['onclick','onsubmit']){
+        const code=el.getAttribute(attr)||'';
+        const re=/(?:^|[;{}\s])([A-Za-z_$][\w$]*)\s*\(/g; let m;
+        while((m=re.exec(code))) if(!['if','for','while','switch','function'].includes(m[1]))names.add(m[1]);
+      }
+    });
+    return names;
+  }
+  const wrapped=new WeakSet();
+  function wrapHandlers(){
+    resolveHandlerNames().forEach(name=>{
+      const original=window[name];
+      if(typeof original!=='function'||wrapped.has(original))return;
+      const wrapper=function(){
+        const btn=activeButton;
+        if(!btn || activeDepth>0)return original.apply(this,arguments);
+        activeDepth++;
+        try{
+          const result=original.apply(this,arguments);
+          if(result&&typeof result.then==='function'){
+            return Promise.resolve(result).finally(()=>{finish(btn);activeDepth=Math.max(0,activeDepth-1);});
+          }
+          setTimeout(()=>finish(btn),420);
+          activeDepth=Math.max(0,activeDepth-1);
+          return result;
+        }catch(err){finish(btn);activeDepth=Math.max(0,activeDepth-1);throw err;}
+      };
+      try{window[name]=wrapper;wrapped.add(wrapper);wrapped.add(original);}catch(e){}
+    });
+  }
+  document.addEventListener('click',function(e){
+    const btn=e.target&&e.target.closest&&e.target.closest('button,[role="button"],input[type="submit"]');
+    if(!btn||btn.disabled||btn.closest('#toast-container')||btn.getAttribute('aria-label')==='Close notification')return;
+    activeButton=btn; start(btn);
+    // Covers native/event-listener buttons too; async inline actions are held by their promise wrapper.
+    setTimeout(()=>{if(activeButton===btn && !activeDepth)finish(btn);},900);
+    wrapHandlers();
+  },true);
+  document.addEventListener('submit',function(e){
+    const btn=e.submitter||e.target.querySelector('button[type="submit"],input[type="submit"]');
+    if(btn&&!btn.disabled){activeButton=btn;start(btn);wrapHandlers();}
+  },true);
+  wrapHandlers();
+  new MutationObserver(()=>wrapHandlers()).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 
