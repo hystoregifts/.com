@@ -884,6 +884,10 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
   @media(min-width:640px){.hy-favorite-vector{width:56px;min-height:54px;padding-top:7px}.hy-favorite-star{font-size:13px}.hy-favorite-copy{font-size:7px}}
 </style>
 
+
+<style id="hy-mobile-promo-banner-visibility">
+@media (max-width: 767px) { .hy-mobile-hide-promo-banner { display: none !important; } }
+</style>
 </head>
 <body class="bg-white text-brandSlate antialiased min-h-screen flex flex-col pb-14">
 
@@ -1008,7 +1012,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
       <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-3 pb-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <!-- Left Coral-Red Promo Card -->
-          <div class="bg-brandRed text-white rounded-md p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-sm min-h-[240px] sm:min-h-[300px]">
+          <div class="hy-mobile-hide-promo-banner bg-brandRed text-white rounded-md p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-sm min-h-[240px] sm:min-h-[300px]">
             <div class="mb-3 opacity-95">
               <svg class="w-11 h-11 mx-auto stroke-white fill-none" stroke-width="1.6" viewBox="0 0 24 24">
                 <rect x="3" y="8" width="18" height="4" rx="1"/>
@@ -3333,7 +3337,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
        Configure API_URL and GOOGLE_CLIENT_ID before publishing.
     ========================================================== */
     const HY_CONFIG = window.HY_CONFIG = {
-      API_URL: 'https://script.google.com/macros/s/AKfycbyS579lvXLHvIjC-z3ruqOjh0gHWtkFCQB4zEl7nKzf5voxD5feeGIdRSTyBSDsOJawJQ/exec', // Paste deployed Apps Script /exec URL here
+      API_URL: 'https://script.google.com/macros/s/AKfycbxj3u2PN6WkpD9ell5CUyd6ZSvqtgfDT0daf-jsmHgHv8i6oQNXwLlbPpngRBeog7TV/exec', // Paste deployed Apps Script /exec URL here
       GOOGLE_CLIENT_ID: '21998030518-8t3hlj709qfv273nd9124eebl1uudi7r.apps.googleusercontent.com'
     };
     let hyUser = null;
@@ -3494,19 +3498,26 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
     const email=field?.value?.trim();
     if(!email) return;
     const submit=e.submitter || document.querySelector('#newsletter-form button[type="submit"]');
-    if(submit){submit.disabled=true;submit.textContent='Subscribing…';}
+    const original=submit?.innerHTML;
+    if(submit){submit.disabled=true;submit.innerHTML='<span class="hy-inline-spinner" aria-hidden="true"></span>Subscribing…';}
     try {
       await window.hySubscribeNewsletter(email);
       localStorage.setItem('hy_subscriber_email',email);
       if(field) field.value='';
+    } catch (error) {
+      // Keep the email in the field so the customer can retry.
+      window.showToast?.(error?.message || 'Subscription could not be saved. Please try again.');
     } finally {
-      if(submit){submit.disabled=false;submit.textContent='Subscribe & Join HY STORE';}
+      if(submit){submit.disabled=false;submit.innerHTML=original || 'Subscribe & Join HY STORE';}
     }
   };
   window.hySubscribeNewsletter=async function(email){
-    if(!email) return;
-    try{const r=await window.hyApi('subscribeNewsletter',{email}); const countEl=document.getElementById('newsletter-count'); if(countEl)countEl.textContent=String(r.subscriberCount||0); window.showToast?.(r.promoSent ? 'Subscribed! Your 3% promo code has been emailed. Check Inbox or Spam.' : 'Subscription saved.');}
-    catch(e){window.showToast?.(e.message||'Subscription could not be saved.')}
+    if(!email) throw new Error('Please enter your email address.');
+    const r=await window.hyApi('subscribeNewsletter',{email});
+    const countEl=document.getElementById('newsletter-count');
+    if(countEl && r?.subscriberCount!==undefined) countEl.textContent=String(r.subscriberCount);
+    window.showToast?.(r?.promoSent ? 'Subscribed! Your 3% promo code has been emailed. Check Inbox or Spam.' : 'Subscription saved.');
+    return r;
   };
   document.addEventListener('DOMContentLoaded',()=>{setTimeout(()=>window.hyLoadSiteContent?.(),700);});
 })();
