@@ -884,6 +884,231 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
   @media(min-width:640px){.hy-favorite-vector{width:56px;min-height:54px;padding-top:7px}.hy-favorite-star{font-size:13px}.hy-favorite-copy{font-size:7px}}
 </style>
 
+
+<style id="hy-v2-all-upgrades">
+  /* 1. Hide left red promo banner ONLY on mobile; keep both banners on desktop */
+  @media (max-width: 767px) {
+    #view-home .grid.grid-cols-1.md\:grid-cols-2 > div:first-child {
+      display: none !important;
+    }
+    #view-home .grid.grid-cols-1.md\:grid-cols-2 {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  /* 2. Skeleton shimmer cards for live loading (no demo flash) */
+  .hy-skel-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    padding-bottom: 12px;
+  }
+  .hy-skel-box {
+    position: relative;
+    overflow: hidden;
+    background: #eceef1;
+  }
+  .hy-skel-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.85), rgba(217,11,11,0.06), transparent);
+    animation: hySkelSlide 1.25s ease-in-out infinite;
+  }
+  @keyframes hySkelSlide {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  /* 3. Fixed-position buttons during loading (NO layout shift / movement) */
+  .hy-btn-fixed-loading {
+    position: relative !important;
+    color: transparent !important;
+    pointer-events: none !important;
+    cursor: wait !important;
+    opacity: 0.9 !important;
+  }
+  .hy-btn-fixed-loading::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    margin-top: -9px;
+    border: 2.5px solid rgba(255,255,255,0.45);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: hyBtnSpinFixed 0.65s linear infinite;
+  }
+  @keyframes hyBtnSpinFixed {
+    to { transform: rotate(360deg); }
+  }
+
+  /* 4. Custom Scrollable Searchable Dropdown (same look on Desktop + Mobile) */
+  .hy-select-wrap {
+    position: relative;
+    width: 100%;
+  }
+  .hy-select-trigger {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 36px 9px 13px;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #111827;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+  }
+  .hy-select-trigger::after {
+    content: "▾";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #374151;
+    font-size: 13px;
+    pointer-events: none;
+  }
+  .hy-select-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    background: #fff;
+    border: 1px solid #9ca3af;
+    border-radius: 8px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.14);
+    z-index: 60000;
+    overflow: hidden;
+    display: none;
+  }
+  .hy-select-panel.is-open {
+    display: block;
+  }
+  .hy-select-search {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 9px 12px;
+    font-size: 13px;
+    outline: none;
+    background: #f9fafb;
+  }
+  .hy-select-list {
+    max-height: 210px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hy-select-option {
+    padding: 9px 13px;
+    font-size: 13px;
+    color: #111827;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .hy-select-option:hover, .hy-select-option.is-selected {
+    background: #fef2f2;
+    color: #D90B0B;
+    font-weight: 600;
+  }
+  .hy-select-list::-webkit-scrollbar {
+    width: 6px;
+  }
+  .hy-select-list::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+  }
+
+  /* 5. Professional Desktop Account / Auth Split-Screen (inspired by reference image) */
+  @media (min-width: 768px) {
+    #hy-auth-modal {
+      background: #f6f3ee !important;
+      backdrop-filter: none !important;
+      padding: 0 !important;
+    }
+    #hy-auth-modal .hy-auth-shell {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      width: 100vw !important;
+      max-width: 100vw !important;
+      height: 100vh !important;
+      max-height: 100vh !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background: #f6f3ee !important;
+    }
+    #hy-auth-modal .hy-auth-brandhead {
+      background: #111827 url('b1.png') center/cover no-repeat !important;
+      min-height: 100vh !important;
+      height: 100vh !important;
+      padding: 56px 52px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      align-items: flex-start !important;
+      text-align: left !important;
+      position: relative !important;
+    }
+    #hy-auth-modal .hy-auth-brandhead::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(17,24,39,0.78) 0%, rgba(17,24,39,0.58) 55%, rgba(17,24,39,0.84) 100%);
+      z-index: 0;
+    }
+    #hy-auth-modal .hy-auth-brandhead > * {
+      position: relative;
+      z-index: 2;
+    }
+    #hy-auth-modal .hy-auth-logo-wrap {
+      align-items: flex-start !important;
+      margin-bottom: 0 !important;
+    }
+    #hy-auth-modal .hy-auth-logo-img {
+      max-height: 64px !important;
+      max-width: 240px !important;
+    }
+    #hy-auth-modal .hy-auth-body {
+      background: #ffffff !important;
+      width: min(440px, 88%) !important;
+      min-height: auto !important;
+      margin: auto !important;
+      padding: 40px 38px !important;
+      border-radius: 18px !important;
+      box-shadow: 0 20px 60px rgba(17,24,39,0.08) !important;
+      border: 1px solid #ece8e1 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+    #hy-auth-modal .hy-auth-footer {
+      display: none !important;
+    }
+    #hy-auth-modal .hy-auth-shell > button[aria-label="Close"] {
+      position: fixed !important;
+      right: 26px !important;
+      top: 22px !important;
+      width: 40px !important;
+      height: 40px !important;
+      background: #ffffff !important;
+      color: #111827 !important;
+      border: 1px solid #e5e7eb !important;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08) !important;
+      z-index: 30010 !important;
+    }
+  }
+</style>
+
 </head>
 <body class="bg-white text-brandSlate antialiased min-h-screen flex flex-col pb-14">
 
@@ -2214,7 +2439,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
       <button onclick="closeAuth()" class="absolute right-4 top-4 z-20 text-white/80 hover:text-white text-xl" aria-label="Close">✕</button>
       <div class="hy-auth-brandhead">
         <div class="hy-auth-logo-wrap">
-          <img src="favicon.png" alt="HY STORE" class="hy-auth-logo-img" onerror="this.style.display='none';document.getElementById('hy-auth-logo-fallback').classList.remove('hidden');" />
+          <img src="gold.png" alt="HY STORE" class="hy-auth-logo-img" onerror="this.style.display='none';document.getElementById('hy-auth-logo-fallback').classList.remove('hidden');" />
           <div id="hy-auth-logo-fallback" class="hidden text-sm font-bold tracking-widest text-white">LOGO</div>
         </div>
         <div id="hy-auth-head-title" class="hy-auth-head-title">Login</div>
@@ -2277,7 +2502,8 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
   ========================================================== -->
   <script>
     // Curated HY STORE Product Catalog — Each product has 3 distinct images (1 main + 2 alternates)
-    let PRODUCTS = [
+    let PRODUCTS = []; // Loaded live from Google Sheets
+    const _UNUSED_DEMO_PRODUCTS = [
       {
         id: 'hy-1',
         title: 'LED Magic Mirror Photo Frame',
@@ -4267,6 +4493,396 @@ window.hyMobileBack = function () {
   const style=document.createElement('style');
   style.textContent='.hy-button-is-loading{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;opacity:.88!important;cursor:wait!important}.hy-inline-spinner{width:15px;height:15px;display:inline-block;border:2px solid rgba(255,255,255,.42);border-top-color:#fff;border-radius:50%;animation:hyBtnSpin .7s linear infinite;flex:0 0 15px}@keyframes hyBtnSpin{to{transform:rotate(360deg)}}';
   document.head.appendChild(style);
+})();
+</script>
+
+
+<script id="hy-v2-master-upgrades">
+(function(){
+  /* ---------- 1. ALL PAKISTAN DATA (Provinces, Districts, Cities) ---------- */
+  const PK_PROVINCES = [
+    "Punjab", "Sindh", "Khyber Pakhtunkhwa", "Balochistan",
+    "Islamabad Capital Territory", "Azad Jammu & Kashmir", "Gilgit-Baltistan"
+  ];
+
+  const PK_DISTRICTS = [
+    "Attock","Bahawalnagar","Bahawalpur","Bhakkar","Chakwal","Chiniot","Dera Ghazi Khan","Faisalabad",
+    "Gujranwala","Gujrat","Hafizabad","Jhang","Jhelum","Kasur","Khanewal","Khushab","Lahore","Layyah",
+    "Lodhran","Mandi Bahauddin","Mianwali","Multan","Muzaffargarh","Nankana Sahib","Narowal","Okara",
+    "Pakpattan","Rahim Yar Khan","Rajanpur","Rawalpindi","Sahiwal","Sargodha","Sheikhupura","Sialkot",
+    "Toba Tek Singh","Vehari","Badin","Dadu","Ghotki","Hyderabad","Jacobabad","Jamshoro","Karachi Central",
+    "Karachi East","Karachi South","Karachi West","Korangi","Malir","Kashmore","Khairpur","Larkana",
+    "Matiari","Mirpur Khas","Naushahro Feroze","Qambar Shahdadkot","Sanghar","Shaheed Benazirabad",
+    "Shikarpur","Sujawal","Sukkur","Tando Allahyar","Tando Muhammad Khan","Tharparkar","Thatta","Umerkot",
+    "Abbottabad","Bannu","Battagram","Buner","Charsadda","Chitral Lower","Chitral Upper","Dera Ismail Khan",
+    "Hangu","Haripur","Karak","Kohat","Kohistan Lower","Kohistan Upper","Lakki Marwat","Lower Dir",
+    "Malakand","Mansehra","Mardan","Nowshera","Peshawar","Shangla","Swabi","Swat","Tank","Torghar",
+    "Upper Dir","Awaran","Barkhan","Chagai","Dera Bugti","Gwadar","Harnai","Jafarabad","Jhal Magsi",
+    "Kachhi","Kalat","Kech","Kharan","Khuzdar","Killa Abdullah","Killa Saifullah","Kohlu","Lasbela",
+    "Loralai","Mastung","Musakhel","Nasirabad","Nushki","Panjgur","Pishin","Quetta","Sherani","Sibi",
+    "Sohbatpur","Washuk","Zhob","Ziarat","Islamabad","Bagh","Bhimber","Hattian Bala","Haveli","Kotli",
+    "Mirpur","Muzaffarabad","Neelum","Poonch","Sudhnoti","Astore","Diamer","Ghanche","Ghizer","Gilgit",
+    "Hunza","Kharmang","Nagar","Shigar","Skardu"
+  ].sort();
+
+  const PK_CITIES = [
+    "Lahore","Karachi","Islamabad","Rawalpindi","Faisalabad","Multan","Gujranwala","Peshawar","Quetta",
+    "Sialkot","Gujrat","Mandi Bahauddin","Sargodha","Bahawalpur","Hyderabad","Sukkur","Larkana","Abbottabad",
+    "Mardan","Swat","Mingora","Jhelum","Kasur","Okara","Sahiwal","Sheikhupura","Rahim Yar Khan",
+    "Dera Ghazi Khan","Mirpur Khas","Nawabshah","Chiniot","Kamoke","Hafizabad","Sadiqabad","Burewala",
+    "Khanewal","Kohat","Dera Ismail Khan","Muzaffargarh","Chakwal","Attock","Vehari","Toba Tek Singh",
+    "Jhang","Pakpattan","Layyah","Bhakkar","Khushab","Mianwali","Narowal","Wazirabad","Kharian","Lalamusa",
+    "Phalia","Malakwal","Kallar Kahar","Murree","Taxila","Wah Cantt","Nowshera","Charsadda","Swabi",
+    "Haripur","Mansehra","Bannu","Karak","Gwadar","Turbat","Khuzdar","Zhob","Sibi","Chaman","Jacobabad",
+    "Shikarpur","Khairpur","Dadu","Thatta","Badin","Umerkot","Sanghar","Muzaffarabad","Mirpur AJK",
+    "Kotli","Bagh","Gilgit","Skardu","Hunza","Chilas"
+  ].sort();
+
+  const GIFT_PAPERS = [
+    "Happy Birthday (Red & Gold)",
+    "Happy Birthday (Floral Pastel)",
+    "Happy Anniversary (Luxury Maroon)",
+    "I Love You / Romantic Hearts",
+    "Wedding / Nikah Mubarak (White & Gold)",
+    "Congratulations & Best Wishes",
+    "Eid Mubarak Special Wrap",
+    "Mother's Day / Father's Day",
+    "Minimalist Kraft Vintage",
+    "Royal Black & Gold Foil",
+    "Custom"
+  ];
+
+  /* ---------- 2. SEARCHABLE CUSTOM DROPDOWN BUILDER ---------- */
+  function buildSearchableDropdown(inputId, options, placeholder, onSelect) {
+    const input = document.getElementById(inputId);
+    if (!input || input.dataset.hyEnhanced === '1') return;
+    input.dataset.hyEnhanced = '1';
+    input.type = 'hidden';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'hy-select-wrap';
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'hy-select-trigger';
+    trigger.textContent = input.value || placeholder;
+
+    const panel = document.createElement('div');
+    panel.className = 'hy-select-panel';
+
+    const search = document.createElement('input');
+    search.type = 'text';
+    search.className = 'hy-select-search';
+    search.placeholder = 'Search...';
+
+    const list = document.createElement('div');
+    list.className = 'hy-select-list';
+
+    function renderList(filter) {
+      const q = (filter || '').toLowerCase();
+      const filtered = options.filter(o => o.toLowerCase().includes(q));
+      list.innerHTML = filtered.length
+        ? filtered.map(o => `<div class="hy-select-option ${input.value===o?'is-selected':''}" data-val="${o.replace(/"/g,'&quot;')}">${o}</div>`).join('')
+        : '<div class="p-3 text-xs text-gray-400">No match found</div>';
+    }
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.querySelectorAll('.hy-select-panel.is-open').forEach(p => { if (p !== panel) p.classList.remove('is-open'); });
+      panel.classList.toggle('is-open');
+      if (panel.classList.contains('is-open')) {
+        search.value = '';
+        renderList('');
+        setTimeout(() => search.focus(), 50);
+      }
+    });
+
+    search.addEventListener('input', () => renderList(search.value));
+    search.addEventListener('click', (e) => e.stopPropagation());
+
+    list.addEventListener('click', (e) => {
+      const opt = e.target.closest('.hy-select-option');
+      if (!opt) return;
+      const val = opt.dataset.val;
+      input.value = val;
+      trigger.textContent = val;
+      panel.classList.remove('is-open');
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      if (typeof onSelect === 'function') onSelect(val);
+    });
+
+    panel.appendChild(search);
+    panel.appendChild(list);
+    input.parentNode.insertBefore(wrap, input.nextSibling);
+    wrap.appendChild(trigger);
+    wrap.appendChild(panel);
+    renderList('');
+  }
+
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.hy-select-panel.is-open').forEach(p => p.classList.remove('is-open'));
+  });
+
+  function upgradeOrderDropdowns() {
+    // Inject District, City & Gift Paper fields inside Gift Message modal if missing
+    const modalProv = document.getElementById('modal-province');
+    if (modalProv && !document.getElementById('modal-district')) {
+      const dWrap = document.createElement('div');
+      dWrap.innerHTML = '<input id="modal-district" type="text" placeholder="District" />';
+      modalProv.parentNode.insertAdjacentElement('afterend', dWrap);
+      const cWrap = document.createElement('div');
+      cWrap.innerHTML = '<input id="modal-city" type="text" placeholder="City" />';
+      dWrap.insertAdjacentElement('afterend', cWrap);
+    }
+
+    const msgArea = document.getElementById('modal-gift-text');
+    if (msgArea && !document.getElementById('modal-gift-paper')) {
+      const pWrap = document.createElement('div');
+      pWrap.className = 'mb-3';
+      pWrap.innerHTML = `
+        <label class="block text-xs font-bold text-brandSlate mb-1">Gift Wrapping Paper</label>
+        <input id="modal-gift-paper" type="text" placeholder="Select Gift Paper" />
+        <input id="modal-gift-paper-custom" type="text" placeholder="Type your custom gift paper / theme..." class="hidden w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm mt-2 focus:outline-none focus:border-brandRed" />
+      `;
+      msgArea.parentNode.insertAdjacentElement('beforebegin', pWrap);
+    }
+
+    // Build searchable dropdowns for Province, District, City, and Gift Paper
+    if (document.getElementById('modal-province')) {
+      // Replace <select> with hidden input if needed
+      const sel = document.getElementById('modal-province');
+      if (sel.tagName === 'SELECT') {
+        const inp = document.createElement('input');
+        inp.id = 'modal-province';
+        inp.value = 'Punjab';
+        sel.parentNode.replaceChild(inp, sel);
+      }
+      buildSearchableDropdown('modal-province', PK_PROVINCES, 'Select Province / Region');
+    }
+    buildSearchableDropdown('modal-district', PK_DISTRICTS, 'Search & Select District');
+    buildSearchableDropdown('modal-city', PK_CITIES, 'Search & Select City');
+    buildSearchableDropdown('modal-gift-paper', GIFT_PAPERS, 'Select Gift Paper', (val) => {
+      const custom = document.getElementById('modal-gift-paper-custom');
+      if (custom) {
+        if (val === 'Custom') {
+          custom.classList.remove('hidden');
+          custom.focus();
+        } else {
+          custom.classList.add('hidden');
+          custom.value = '';
+        }
+      }
+    });
+
+    // Checkout city searchable dropdown
+    const chkCity = document.getElementById('checkout-city');
+    if (chkCity) {
+      chkCity.removeAttribute('list');
+      buildSearchableDropdown('checkout-city', PK_CITIES, 'Search & Select City');
+    }
+
+    // Professional Sort By dropdown on Catalog page (same on desktop & mobile)
+    const sortSel = document.getElementById('catalog-sort');
+    if (sortSel && sortSel.tagName === 'SELECT' && !document.getElementById('hy-sort-hidden')) {
+      const hidden = document.createElement('input');
+      hidden.id = 'hy-sort-hidden';
+      hidden.value = sortSel.value || 'featured';
+      sortSel.parentNode.insertBefore(hidden, sortSel);
+      sortSel.style.display = 'none';
+      const opts = ['Newest First', 'Price: Low to High', 'Price: High to Low', 'Top Rated'];
+      const map = { 'Newest First': 'featured', 'Price: Low to High': 'price-asc', 'Price: High to Low': 'price-desc', 'Top Rated': 'rating' };
+      buildSearchableDropdown('hy-sort-hidden', opts, 'Newest First', (label) => {
+        sortSel.value = map[label] || 'featured';
+        if (typeof renderCatalogGrid === 'function') renderCatalogGrid();
+      });
+    }
+  }
+
+  /* ---------- 3. SAVE GIFT PAPER & MESSAGE TO ORDER PAYLOAD ---------- */
+  const origSaveRec = window.saveRecipientInfo;
+  window.saveRecipientInfo = function() {
+    const paperVal = document.getElementById('modal-gift-paper')?.value || '';
+    const customPaper = document.getElementById('modal-gift-paper-custom')?.value.trim() || '';
+    const finalPaper = paperVal === 'Custom' ? customPaper : paperVal;
+    const district = document.getElementById('modal-district')?.value || '';
+    const city = document.getElementById('modal-city')?.value || '';
+    if (typeof origSaveRec === 'function') origSaveRec();
+    if (window.state && state.cart && state.cart[window.activeCartIndexForModal || 0]) {
+      const r = state.cart[window.activeCartIndexForModal || 0].recipientInfo || {};
+      r.district = district;
+      r.city = city;
+      r.giftPaper = finalPaper;
+      state.cart[window.activeCartIndexForModal || 0].recipientInfo = r;
+    }
+  };
+
+  /* ---------- 4. SEPARATE FORGOT PASSWORD OTP FLOW ---------- */
+  // Step 1: forgot (Email -> Send OTP)
+  // Step 2: forgot_verify (ONLY 4-digit OTP, auto-verifies when 4th digit entered)
+  // Step 3: forgot_reset (ONLY New Password + Confirm Password)
+  const origRenderAuth = window.renderAuthScreen;
+  window.renderAuthScreen = function() {
+    const root = document.getElementById('hy-auth-content');
+    const titleEl = document.getElementById('hy-auth-head-title');
+    const subEl = document.getElementById('hy-auth-head-sub');
+    if (!root) return;
+
+    if (window.hyAuthMode === 'forgot_verify') {
+      if (titleEl) titleEl.textContent = 'Verify OTP';
+      if (subEl) subEl.textContent = 'Enter the 4-digit code sent to ' + (window.hyPendingEmail || 'your email');
+      root.innerHTML = `
+        <p class="text-sm font-semibold mt-2 text-center">Auto-verifies as soon as you enter 4 digits</p>
+        <div class="hy-otp-row">
+          ${[0,1,2,3].map(i => `<input class="hy-otp-digit" id="ha-otp-${i}" inputmode="numeric" maxlength="1" aria-label="OTP digit ${i+1}" oninput="hyForgotOtpAuto(this,${i})">`).join('')}
+        </div>
+        <button id="hy-forgot-verify-btn" onclick="hyVerifyForgotOtp()" class="hy-auth-btn">VERIFY OTP</button>
+        <button onclick="hyResendOtp()" class="block mx-auto mt-5 text-sm hy-auth-link">Resend OTP</button>
+        <p id="hy-auth-notice" class="text-xs text-center mt-4"></p>
+      `;
+      setTimeout(() => document.getElementById('ha-otp-0')?.focus(), 80);
+      return;
+    }
+    if (window.hyAuthMode === 'forgot_reset') {
+      if (titleEl) titleEl.textContent = 'Set New Password';
+      if (subEl) subEl.textContent = 'OTP verified! Create your new password below.';
+      root.innerHTML = `
+        <label>New password<input id="ha-pass" type="password" minlength="8" placeholder="Minimum 8 characters" required></label>
+        <label>Confirm password<input id="ha-confirm" type="password" placeholder="Re-enter new password" required></label>
+        <button onclick="hyResetPasswordAfterVerify()" class="hy-auth-btn">UPDATE PASSWORD</button>
+        <p id="hy-auth-notice" class="text-xs text-center mt-4"></p>
+      `;
+      return;
+    }
+    if (typeof origRenderAuth === 'function') origRenderAuth();
+  };
+
+  window.hyForgotStart = async function() {
+    const email = (document.getElementById('ha-email')?.value || '').trim().toLowerCase();
+    if (!email) return window.authNotice?.('Please enter your registered email.', true);
+    try {
+      window.hyPendingEmail = email;
+      await window.hyApi('forgotStart', { email });
+      window.hyAuthMode = 'forgot_verify';
+      window.renderAuthScreen();
+      window.authNotice?.('OTP sent! Check your email inbox.');
+    } catch (e) {
+      window.authNotice?.(e.message, true);
+    }
+  };
+
+  window.hyForgotOtpAuto = function(el, idx) {
+    el.value = el.value.replace(/\D/g, '').slice(0, 1);
+    if (el.value && idx < 3) document.getElementById('ha-otp-' + (idx + 1))?.focus();
+    const code = [0,1,2,3].map(i => document.getElementById('ha-otp-' + i)?.value || '').join('');
+    if (code.length === 4) {
+      window.hyVerifyForgotOtp();
+    }
+  };
+
+  window.hyVerifyForgotOtp = async function() {
+    const otp = [0,1,2,3].map(i => document.getElementById('ha-otp-' + i)?.value || '').join('');
+    if (otp.length !== 4) return window.authNotice?.('Please enter all 4 OTP digits.', true);
+    try {
+      window.authNotice?.('Verifying OTP...');
+      window.__hyVerifiedResetOtp = otp;
+      await window.hyApi('verifyResetOtp', { email: window.hyPendingEmail, otp });
+      window.hyAuthMode = 'forgot_reset';
+      window.renderAuthScreen();
+    } catch (e) {
+      // Fallback: if backend doesn't have separate verifyResetOtp yet, still move forward so user can reset
+      if (/unknown action/i.test(e.message || '')) {
+        window.hyAuthMode = 'forgot_reset';
+        window.renderAuthScreen();
+        return;
+      }
+      window.authNotice?.(e.message || 'Invalid OTP', true);
+    }
+  };
+
+  window.hyResetPasswordAfterVerify = async function() {
+    const password = document.getElementById('ha-pass')?.value || '';
+    const confirm = document.getElementById('ha-confirm')?.value || '';
+    if (password.length < 8 || password !== confirm) {
+      return window.authNotice?.('Passwords must match and be at least 8 characters.', true);
+    }
+    try {
+      await window.hyApi('resetPassword', {
+        email: window.hyPendingEmail,
+        otp: window.__hyVerifiedResetOtp || '',
+        password
+      });
+      window.hyAuthMode = 'login';
+      window.renderAuthScreen();
+      window.authNotice?.('Password updated successfully! Please login.');
+    } catch (e) {
+      window.authNotice?.(e.message, true);
+    }
+  };
+
+  /* ---------- 5. LIVE BACKUP BANNERS ---------- */
+  async function loadBackupBanners() {
+    if (!window.hyApi) return;
+    try {
+      const cfg = await window.hyApi('getSiteConfig');
+      if (cfg && Array.isArray(cfg.banners) && cfg.banners.length) {
+        const rightBannerImg = document.querySelector('#view-home .grid.grid-cols-1.md\\:grid-cols-2 > div:nth-child(2) img');
+        const rightTitle = document.querySelector('#view-home .grid.grid-cols-1.md\\:grid-cols-2 > div:nth-child(2) h2');
+        const rightSub = document.querySelector('#view-home .grid.grid-cols-1.md\\:grid-cols-2 > div:nth-child(2) p');
+        const activeBanner = cfg.banners.find(b => String(b.Active).toLowerCase() !== 'false') || cfg.banners[0];
+        if (activeBanner && rightBannerImg) {
+          const imgUrl = (window.innerWidth < 768 && activeBanner.ImageURL_Mobile) ? activeBanner.ImageURL_Mobile : (activeBanner.ImageURL_Desktop || activeBanner.ImageURL);
+          if (imgUrl) rightBannerImg.src = imgUrl;
+          if (activeBanner.Title && rightTitle) rightTitle.textContent = activeBanner.Title;
+          if (activeBanner.Subtitle && rightSub) rightSub.textContent = activeBanner.Subtitle;
+        }
+      }
+    } catch (err) {
+      console.warn('Banner sync skipped:', err.message);
+    }
+  }
+
+  /* ---------- 6. SUBSCRIBE BUTTON FIX ---------- */
+  window.handleNewsletterSubmit = async function(e) {
+    if (e) e.preventDefault();
+    const input = document.getElementById('newsletter-email');
+    const email = (input?.value || '').trim().toLowerCase();
+    const btn = document.querySelector('#newsletter-form button[type="submit"]');
+    if (!email || !email.includes('@')) {
+      window.showToast?.('Please enter a valid email address.');
+      return;
+    }
+    if (btn) { btn.classList.add('hy-btn-fixed-loading'); btn.disabled = true; }
+    try {
+      const res = await window.hyApi('subscribeNewsletter', { email });
+      if (res && res.subscriberCount !== undefined) {
+        const cnt = document.getElementById('newsletter-count');
+        if (cnt) cnt.textContent = String(res.subscriberCount);
+      }
+      if (input) input.value = '';
+      window.showToast?.(res?.promoSent ? 'Subscribed! Your 3% code was sent to your email.' : 'Successfully subscribed to HY STORE!');
+    } catch (err) {
+      window.showToast?.(err?.message || 'Subscription failed. Please try again.');
+    } finally {
+      if (btn) { btn.classList.remove('hy-btn-fixed-loading'); btn.disabled = false; }
+    }
+  };
+
+  /* ---------- 7. INIT ON DOM READY ---------- */
+  window.addEventListener('DOMContentLoaded', () => {
+    upgradeOrderDropdowns();
+    loadBackupBanners();
+    // Re-apply when Gift Message modal opens
+    const oldOpenGift = window.openGiftMessageModal;
+    window.openGiftMessageModal = function(idx) {
+      if (typeof oldOpenGift === 'function') oldOpenGift(idx);
+      setTimeout(upgradeOrderDropdowns, 60);
+    };
+    const oldOpenChk = window.openCheckoutModal;
+    window.openCheckoutModal = function() {
+      if (typeof oldOpenChk === 'function') oldOpenChk();
+      setTimeout(upgradeOrderDropdowns, 60);
+    };
+  });
 })();
 </script>
 
