@@ -1008,7 +1008,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
       <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-3 pb-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <!-- Left Coral-Red Promo Card -->
-          <div class="bg-brandRed text-white rounded-md p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-sm min-h-[240px] sm:min-h-[300px]">
+          <div data-hy="hero-left" class="bg-brandRed text-white rounded-md p-6 sm:p-8 hidden md:flex flex-col items-center justify-center text-center shadow-sm min-h-[240px] sm:min-h-[300px]">
             <div class="mb-3 opacity-95">
               <svg class="w-11 h-11 mx-auto stroke-white fill-none" stroke-width="1.6" viewBox="0 0 24 24">
                 <rect x="3" y="8" width="18" height="4" rx="1"/>
@@ -1029,7 +1029,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
           </div>
 
           <!-- Right Lifestyle Luxury Hamper & Frame Hero Banner -->
-          <div class="relative rounded-md overflow-hidden min-h-[240px] sm:min-h-[300px] flex items-center justify-center text-center shadow-sm group">
+          <div data-hy="hero-right" class="relative rounded-md overflow-hidden min-h-[240px] sm:min-h-[300px] flex items-center justify-center text-center shadow-sm group">
             <img
               src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=80"
               onerror="this.src='https://placehold.co/800x500/22252A/FFFFFF?text=HY+STORE+Luxury+Hampers'"
@@ -1053,11 +1053,11 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
       </div>
 
       <!-- CURATED CATEGORY SECTION -->
-      <div class="bg-brandGrayBg py-7 px-3 sm:px-6 border-t border-gray-200">
+      <div data-hy="products" class="bg-brandGrayBg py-7 px-3 sm:px-6 border-t border-gray-200">
         <div class="max-w-6xl mx-auto">
           <div class="text-center mb-4">
             <p class="text-[10px] font-display font-bold tracking-[0.2em] text-brandMuted uppercase">CURATED</p>
-            <h2 class="font-display font-extrabold text-xl sm:text-2xl tracking-wide text-brandSlate uppercase">CATEGORY</h2>
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl tracking-wide text-brandSlate uppercase">PRODUCTS</h2>
           </div>
 
           <!-- Category Filter Tabs -->
@@ -1091,7 +1091,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
       </div>
 
       <!-- SAVINGS EXTENDED PROMO BLOCK -->
-      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-7">
+      <div data-hy="offer" class="max-w-6xl mx-auto px-3 sm:px-6 py-7">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center bg-white rounded-md">
           <div class="rounded-md overflow-hidden shadow-xs">
             <img
@@ -1124,7 +1124,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
       </div>
 
       <!-- SHOP BY OCCASION -->
-      <div class="bg-brandGrayBg py-8 px-3 sm:px-6 border-y border-gray-200">
+      <div data-hy="occasions" class="bg-brandGrayBg py-8 px-3 sm:px-6 border-y border-gray-200">
         <div class="max-w-6xl mx-auto text-center">
           <h2 class="font-display font-bold text-xl sm:text-2xl text-brandSlate mb-6">
             Shop By <span class="text-brandRed">Occasion</span>
@@ -1159,7 +1159,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
       </div>
 
       <!-- EDITORIAL FEATURE BLOCK -->
-      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-8">
+      <div data-hy="special" class="max-w-6xl mx-auto px-3 sm:px-6 py-8">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
           <div class="rounded-md overflow-hidden shadow-xs">
             <img
@@ -1187,7 +1187,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
       </div>
 
       <!-- WHY HY STORE? -->
-      <div class="bg-brandGrayBg py-9 px-3 sm:px-6 border-t border-gray-200">
+      <div data-hy="why" class="bg-brandGrayBg py-9 px-3 sm:px-6 border-t border-gray-200">
         <div class="max-w-6xl mx-auto">
           <h2 class="font-display font-bold text-xl sm:text-2xl text-center text-brandSlate mb-6">
             Why <span class="text-brandRed">HY STORE?</span>
@@ -1228,7 +1228,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
       </div>
 
       <!-- BUSINESS GIFTING MADE EFFORTLESS -->
-      <div class="relative py-10 px-4 sm:px-6 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1200&q=80');">
+      <div data-hy="business" class="relative py-10 px-4 sm:px-6 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1200&q=80');">
         <div class="absolute inset-0 bg-black/45"></div>
         <div class="relative z-10 max-w-xl mx-auto bg-white rounded-md p-2 shadow-xl">
           <div class="border-2 border-brandRed/40 rounded-sm p-6 sm:p-8 text-center">
@@ -1252,7 +1252,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
       </div>
 
       <!-- SHOP HY STORE WITH CONFIDENCE -->
-      <div class="bg-brandGrayBg py-9 px-3 sm:px-6 border-b border-gray-200">
+      <div data-hy="testimonials" class="bg-brandGrayBg py-9 px-3 sm:px-6 border-b border-gray-200">
         <div class="max-w-4xl mx-auto text-center">
           <h2 class="font-display font-bold text-xl sm:text-2xl text-brandSlate">
             Shop <span class="text-brandRed">HY STORE</span> with Confidence.
@@ -1298,7 +1298,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
       </div>
 
       <!-- SEO / BRAND EDITORIAL STORY BLOCK -->
-      <div class="max-w-3xl mx-auto px-5 py-10 text-center">
+      <div data-hy="story" class="max-w-3xl mx-auto px-5 py-10 text-center">
         <h2 class="font-display font-bold text-xl sm:text-2xl text-brandSlate leading-snug">
           HY STORE Gift Baskets, Magic Frames &amp; Gourmet Gifts for
           <span class="text-brandRed block sm:inline">Every Occasion</span>
@@ -2164,12 +2164,13 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
           <span>Order Total (Includes Free Gift Card):</span>
           <span id="checkout-modal-total" class="text-brandRed">Rs. 2,499</span>
         </div>
+        <p id="checkout-delivery-note" class="text-[11px] text-brandMuted"></p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="block text-xs font-bold text-brandSlate mb-1">Contact number *</label><input id="checkout-phone" type="tel" required placeholder="03XX-XXXXXXX" class="w-full border border-gray-300 rounded-md px-3 py-2.5 text-sm"></div>
           <div><label class="block text-xs font-bold text-brandSlate mb-1">City *</label><input id="checkout-city" list="hy-pakistan-cities" required placeholder="Search and select your city" class="w-full border border-gray-300 rounded-md px-3 py-2.5 text-sm"><datalist id="hy-pakistan-cities"><option>Lahore</option><option>Karachi</option><option>Islamabad</option><option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option><option>Gujranwala</option><option>Sialkot</option><option>Gujrat</option><option>Mandi Bahauddin</option><option>Jhelum</option><option>Wazirabad</option><option>Sheikhupura</option><option>Sargodha</option><option>Bahawalpur</option><option>Rahim Yar Khan</option><option>Dera Ghazi Khan</option><option>Okara</option><option>Kasur</option><option>Chiniot</option><option>Islamabad</option><option>Murree</option><option>Abbottabad</option><option>Peshawar</option><option>Mardan</option><option>Swat</option><option>Kohat</option><option>Quetta</option><option>Gwadar</option><option>Turbat</option><option>Hyderabad</option><option>Sukkur</option><option>Larkana</option><option>Nawabshah</option><option>Mirpur Khas</option><option>Thatta</option><option>Muzaffarabad</option><option>Mirpur AJK</option><option>Gilgit</option><option>Skardu</option></datalist></div>
         </div>
         <div><label class="block text-xs font-bold text-brandSlate mb-1">Complete delivery address *</label><textarea id="checkout-address" rows="2" required placeholder="House, street, area, landmark" class="w-full border border-gray-300 rounded-md px-3 py-2.5 text-sm"></textarea></div>
-        <div class="border border-dashed border-gray-300 rounded-md p-3 bg-gray-50"><label class="block text-xs font-bold text-brandSlate mb-1">Apply promo code</label><div class="flex gap-2"><input id="checkout-promo" placeholder="Enter 4-digit code" maxlength="4" inputmode="numeric" class="min-w-0 flex-1 border border-gray-300 rounded-md px-3 py-2 text-sm"><button type="button" onclick="hyApplyPromoCode()" class="bg-brandSlate text-white rounded-md px-4 text-xs font-bold">Apply</button></div><p id="checkout-promo-note" class="text-[11px] text-brandMuted mt-1">Subscribers can request their one-time 3% code by email.</p></div>
+        <div class="border border-dashed border-gray-300 rounded-md p-3 bg-gray-50"><label class="block text-xs font-bold text-brandSlate mb-1">Apply promo code</label><div class="flex gap-2"><input id="checkout-promo" placeholder="Enter promo code" maxlength="20" autocapitalize="characters" class="min-w-0 flex-1 border border-gray-300 rounded-md px-3 py-2 text-sm"><button type="button" onclick="hyApplyPromoCode()" class="bg-brandSlate text-white rounded-md px-4 text-xs font-bold">Apply</button></div><p id="checkout-promo-note" class="text-[11px] text-brandMuted mt-1">Subscribers can request their one-time 3% code by email.</p></div>
         <div>
           <label class="block text-xs font-bold text-brandSlate mb-1.5">Select Payment Method</label>
           <select id="checkout-payment-method" class="w-full border border-gray-300 rounded-md px-3 py-2.5 text-sm bg-white">
@@ -2972,15 +2973,15 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
         <div class="py-4">
           <div class="flex items-center justify-between text-xs mb-1">
             <div class="flex items-center gap-1.5">
-              <span class="w-6 h-6 rounded-full bg-gray-200 text-brandSlate font-bold flex items-center justify-center text-[10px]">${rev.author[0]}</span>
-              <span class="font-bold text-brandSlate">${rev.author}</span>
+              <span class="w-6 h-6 rounded-full bg-gray-200 text-brandSlate font-bold flex items-center justify-center text-[10px]">${hyEscape(String(rev.author)[0])}</span>
+              <span class="font-bold text-brandSlate">${hyEscape(rev.author)}</span>
               ${rev.verified ? '<span class="text-brandRed font-semibold text-[11px]">✓ Verified Buyer</span>' : ''}
             </div>
-            <span class="text-gray-400 text-[11px]">${rev.date}</span>
+            <span class="text-gray-400 text-[11px]">${hyEscape(rev.date)}</span>
           </div>
           <div class="text-brandStar text-xs mb-1">${'★'.repeat(rev.stars)}${'☆'.repeat(5 - rev.stars)}</div>
-          <h4 class="font-bold text-xs text-brandSlate mb-1">${rev.headline}</h4>
-          <p class="text-xs text-brandMuted leading-relaxed">${rev.body}</p>
+          <h4 class="font-bold text-xs text-brandSlate mb-1">${hyEscape(rev.headline)}</h4>
+          <p class="text-xs text-brandMuted leading-relaxed">${hyEscape(rev.body)}</p>
           <div class="mt-2.5 flex items-center justify-end gap-3 text-[11px] text-brandMuted">
             <span>Was this review helpful?</span>
             <button onclick="voteHelpful(${idx})" class="hover:text-brandSlate font-semibold">👍 ${rev.helpful}</button>
@@ -3251,7 +3252,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
         return `<article class="border border-gray-200 rounded-xl p-4 sm:p-5 bg-white shadow-sm">
           <div class="flex flex-wrap items-start justify-between gap-3"><div><p class="font-display font-bold text-sm text-brandSlate">Order #${hyEscape(o.id)}</p><p class="text-xs text-brandMuted mt-1">${hyEscape(o.date)} · ${hyEscape(o.itemsCount)} item(s)</p></div><div class="text-right"><p class="font-display font-bold text-base text-brandRed">${hyEscape(o.total)}</p><span class="inline-block rounded-full px-2.5 py-1 text-[10px] font-bold bg-blue-50 text-blue-700">Order: ${hyEscape(o.status)}</span><span class="inline-block rounded-full px-2.5 py-1 text-[10px] font-bold ml-1 ${paid?'bg-green-50 text-green-700':'bg-amber-50 text-amber-800'}">${paid?'✓ Payment Approved':`Payment: ${hyEscape(o.paymentStatus||'Unpaid')}`}</span></div></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4 text-xs"><div class="bg-gray-50 rounded-lg p-3"><b>Delivery details</b><p class="mt-1">${hyEscape(o.customerName)} · ${hyEscape(o.phone)}</p><p>${hyEscape(o.address)}</p><p>${hyEscape(o.city)}</p></div><div class="bg-gray-50 rounded-lg p-3"><b>Order items</b><p class="mt-1">${items||'Order items'}</p><p class="mt-1 text-brandMuted">${hyEscape(o.method)}</p>${o.discountPercent?`<p class="text-green-700 mt-1">${hyEscape(o.discountPercent)}% promo applied (${hyEscape(o.promoCode)})</p>`:''}</div></div>
-          ${!cod?`<div class="mt-4 border border-gray-200 rounded-lg p-3"><div class="flex items-center justify-between gap-2"><b class="text-xs">Payment details</b><span class="text-[10px] font-bold ${paid?'text-green-700':'text-amber-700'}">${paid?'✓ APPROVED':'PENDING VERIFICATION'}</span></div>${o.transactionId?`<p class="text-xs mt-2">Transaction ID: <b>${hyEscape(o.transactionId)}</b></p><p class="text-xs">Account holder: ${hyEscape(o.accountTitle)}</p>${o.screenshotURL?`<a class="text-xs text-blue-700 underline" href="${hyEscape(o.screenshotURL)}" target="_blank" rel="noopener">View uploaded receipt</a>`:''}`:''}${!o.transactionId?`<div class="mt-2 rounded-md bg-blue-50 p-3 text-xs text-blue-900"><b>Online Payment</b><p class="mt-1">Scan the QR code to pay, then submit your transaction ID and receipt.</p><img src="scanner.png" alt="Online payment QR scanner" class="w-full max-w-[230px] mx-auto mt-3 rounded-lg border border-blue-100 bg-white object-contain" onerror="this.style.display='none'" /></div>`:`<div class="mt-2 rounded-md bg-green-50 p-3 text-xs text-green-800"><b>Payment details received</b><p class="mt-1">Thank you. Your payment is awaiting verification. You will receive an update from HY STORE.</p></div>`}${(!paid&&!o.transactionId)?`<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3"><input id="pay-title-${i}" placeholder="Account holder name" class="border rounded-md px-3 py-2 text-xs"><input id="pay-tid-${i}" placeholder="Transaction ID" class="border rounded-md px-3 py-2 text-xs"></div><label class="block mt-2 text-xs text-brandMuted">Upload payment receipt <input id="pay-file-${i}" type="file" accept="image/*,.pdf" class="block mt-1 text-xs" /></label><button onclick="hySubmitPayment('${hyEscape(o.id)}',${i})" class="mt-3 bg-brandRed text-white rounded-md px-4 py-2 text-xs font-bold">Submit Payment Details</button>`:''}</div>`:''}
+          ${!cod?`<div class="mt-4 border border-gray-200 rounded-lg p-3"><div class="flex items-center justify-between gap-2"><b class="text-xs">Payment details</b><span class="text-[10px] font-bold ${paid?'text-green-700':'text-amber-700'}">${paid?'✓ APPROVED':'PENDING VERIFICATION'}</span></div>${o.transactionId?`<p class="text-xs mt-2">Transaction ID: <b>${hyEscape(o.transactionId)}</b></p><p class="text-xs">Account holder: ${hyEscape(o.accountTitle)}</p>${o.screenshotURL?`<a class="text-xs text-blue-700 underline" href="${hyEscape(o.screenshotURL)}" target="_blank" rel="noopener">View uploaded receipt</a>`:''}`:''}${!o.transactionId?`<div class="mt-2 rounded-md bg-blue-50 p-3 text-xs text-blue-900"><b>Online Payment</b><p class="mt-1">Scan the QR code to pay, then submit your transaction ID and receipt.</p><p class="mt-1 whitespace-pre-line">${hyEscape(window.HY_PAY||'')}</p><img src="${hyEscape(window.HY_QR||'scanner.png')}" alt="Online payment QR scanner" class="w-full max-w-[230px] mx-auto mt-3 rounded-lg border border-blue-100 bg-white object-contain" onerror="this.style.display='none'" /></div>`:`<div class="mt-2 rounded-md bg-green-50 p-3 text-xs text-green-800"><b>Payment details received</b><p class="mt-1">Thank you. Your payment is awaiting verification. You will receive an update from HY STORE.</p></div>`}${(!paid&&!o.transactionId)?`<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3"><input id="pay-title-${i}" placeholder="Account holder name" class="border rounded-md px-3 py-2 text-xs"><input id="pay-tid-${i}" placeholder="Transaction ID" class="border rounded-md px-3 py-2 text-xs"></div><label class="block mt-2 text-xs text-brandMuted">Upload payment receipt <input id="pay-file-${i}" type="file" accept="image/*,.pdf" class="block mt-1 text-xs" /></label><button onclick="hySubmitPayment('${hyEscape(o.id)}',${i})" class="mt-3 bg-brandRed text-white rounded-md px-4 py-2 text-xs font-bold">Submit Payment Details</button>`:''}</div>`:''}
           <div class="flex justify-end mt-3"><button onclick="hyTrackOrder('${hyEscape(o.id)}')" class="text-xs font-bold text-brandRed underline">Track this order</button></div>
         </article>`;
       }).join('')}</div>`;
@@ -3333,8 +3334,8 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
        Configure API_URL and GOOGLE_CLIENT_ID before publishing.
     ========================================================== */
     const HY_CONFIG = window.HY_CONFIG = {
-      API_URL: 'https://script.google.com/macros/s/AKfycbxj3u2PN6WkpD9ell5CUyd6ZSvqtgfDT0daf-jsmHgHv8i6oQNXwLlbPpngRBeog7TV/exec', // Paste deployed Apps Script /exec URL here
-      GOOGLE_CLIENT_ID: '21998030518-8t3hlj709qfv273nd9124eebl1uudi7r.apps.googleusercontent.com'
+      API_URL: '', // <-- PASTE your Apps Script Web App /exec URL here
+      GOOGLE_CLIENT_ID: 'PASTE_YOUR_GOOGLE_CLIENT_ID_HERE'
     };
     let hyUser = null;
     let hyToken = localStorage.getItem('hy_session') || '';
@@ -3421,9 +3422,9 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
       try{const rows=await hyApi('getProducts');if(Array.isArray(rows)&&rows.length){PRODUCTS=rows.map(p=>({...p,id:String(p.id),price:Number(p.price||0),oldPrice:Number(p.oldPrice||p.price||0),rating:Number(p.rating||0),reviewCount:Number(p.reviewCount||0),images:[p.image1,p.image2,p.image3].filter(Boolean),image:p.image1||p.image||'',badgeOff:p.badgeOff||'',whatsInside:String(p.whatsInside||'').split('|').filter(Boolean),description:p.description||'',createdAt:p.createdAt||p.CreatedAt||'',updatedAt:p.updatedAt||p.UpdatedAt||'',ribbon:p.ribbon||null})).filter(p=>p.id&&p.title);renderHomeGrid();renderCatalogGrid();renderCategoriesGrid();}else{['home-product-grid','catalog-product-grid'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<p class="col-span-full text-center text-xs text-brandMuted py-8">No active products are available right now.</p>';});}}catch(e){console.warn('Products backend:',e.message);['home-product-grid','catalog-product-grid'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<p class="col-span-full text-center text-xs text-brandMuted py-8">Products could not be loaded. Please refresh shortly.</p>';});}
     }
     async function hyLoadOrders(){if(!hyToken)return;try{state.orders=await hyApi('myOrders');if(typeof renderAccountView==='function'&&document.getElementById('view-account')&&!document.getElementById('view-account').classList.contains('hidden'))renderAccountView();}catch(e){console.warn(e.message);}}
-    async function hyLoadReviews(){try{const rows=await hyApi('getReviews',{productId:state.selectedProductId});if(rows)state.reviews=rows;renderReviewsList();}catch(e){console.warn(e.message);}}
+    async function hyLoadReviews(){try{const rows=await hyApi('getReviews',{productId:state.selectedProductId});if(rows)state.reviews=rows;renderReviewsList();const pr=PRODUCTS.find(x=>x.id===state.selectedProductId),n=Math.max(pr?.reviewCount||0,state.reviews.length);document.getElementById('pdp-review-count-link').textContent=`(${n} Reviews)`;document.getElementById('reviews-based-on').textContent=`Based on ${n} reviews`;}catch(e){console.warn(e.message);}}
     const hyOriginalOpenProductDetail=openProductDetail;
-    openProductDetail=async function(id,updateHash=true){hyOriginalOpenProductDetail(id,updateHash);await hyLoadReviews();};
+    openProductDetail=async function(id,updateHash=true){state.reviews=[];hyOriginalOpenProductDetail(id,updateHash);await hyLoadReviews();};
     const hyOriginalRenderAccountView=renderAccountView;
     renderAccountView=function(){if(!hyToken||!hyUser){openAuth('login');return;}hyOriginalRenderAccountView();};
     const hyOriginalNavigateTo=navigateTo;
@@ -3444,10 +3445,137 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
     submitProductReview=async function(e){e.preventDefault();if(!hyToken){closeReviewModal();openAuth('login');return;}try{const review={productId:state.selectedProductId,headline:document.getElementById('rev-headline').value.trim(),body:document.getElementById('rev-body').value.trim(),stars:state.reviewStarSelection};await hyApi('addReview',{review});e.target.reset();closeReviewModal();await hyLoadReviews();showToast('Review submitted for approval.');}catch(err){showToast(err.message);}};
     const hyOriginalSaveRecipientInfo=saveRecipientInfo;
     saveRecipientInfo=function(){if(!hyToken){closeGiftMessageModal();openAuth('login');return;}hyOriginalSaveRecipientInfo();};
-    function hyLogout(){hyToken='';hyUser=null;localStorage.removeItem('hy_session');state.orders=[];showToast('Logged out');openAuth('login');}
+    function hyLogout(){if(hyToken)hyApi('logout').catch(()=>{});hyToken='';hyUser=null;localStorage.removeItem('hy_session');state.orders=[];showToast('Logged out');openAuth('login');}
     async function hyRestoreSession(){if(!hyToken)return;try{const d=await hyApi('me');hyUser=d.user;await hyLoadOrders();}catch(e){hyToken='';localStorage.removeItem('hy_session');}}
-    window.addEventListener('DOMContentLoaded',async()=>{await hyRestoreSession();await hyLoadProducts();});
+    window.addEventListener('DOMContentLoaded',async()=>{await hyRestoreSession();await hyLoadProducts();if(location.hash.startsWith('#product/'))handleHashRoute();});
 
+</script>
+
+<script id="hy-home-from-sheets">
+(function(){
+  const on=r=>String(r.Active).toUpperCase()!=='FALSE';
+  const q=n=>document.querySelector('[data-hy="'+n+'"]');
+  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
+  const text=(node,v)=>{if(node&&v)node.textContent=v;};
+  const image=(node,url)=>{if(node&&url&&node.getAttribute('src')!==url)node.src=url;};
+  function heading(node,title,accent){
+    if(!node||!title)return;
+    node.textContent=title+' ';
+    if(accent)node.appendChild(el('span','text-brandRed'+(node.closest('[data-hy="business"]')?' block mt-0.5':''),accent));
+  }
+  function link(btn,url,label){
+    if(!btn)return;
+    text(btn,label);
+    if(!url||!/^(catalog:|#|https:\/\/|tel:|mailto:)/i.test(url))return;
+    btn.onclick=()=>{
+      if(url.startsWith('catalog:')){const [c,t]=url.slice(8).split('|');openCatalog(c,t);}
+      else location.href=url;
+    };
+  }
+  function banner(b){
+    const box=q(b.Slot);if(!box)return;
+    box.style.display=on(b)?'':'none';
+    if(!on(b))return;
+    const h=box.querySelector('h1,h2'),ps=box.querySelectorAll('p'),btn=box.querySelector('button');
+    heading(h,b.Title,b.TitleAccent);
+    link(btn,b.ButtonURL,b.ButtonText);
+    if(b.Slot.startsWith('hero')){
+      box.style.order=Number(b.SortOrder)||'';
+      text(ps[0],b.Subtitle||b.Description);
+      const img=box.querySelector('img');
+      if(img&&b.ImageURL){
+        if(b.MobileImageURL){
+          let pic=img.parentElement;
+          if(pic.tagName!=='PICTURE'){pic=el('picture');img.before(pic);pic.append(el('source'),img);}
+          const s=pic.querySelector('source');s.media='(max-width: 767px)';s.srcset=b.MobileImageURL;
+        }
+        image(img,b.ImageURL);
+      }
+    }else if(b.Slot==='special'){
+      text(ps[0],b.Description);text(ps[1],b.Subtitle);image(box.querySelector('img'),b.ImageURL);
+    }else{
+      text(ps[0],b.Description);text(box.querySelector('.rounded-full'),b.Subtitle);
+      if(b.ImageURL)box.style.backgroundImage='url("'+String(b.ImageURL).replace(/"/g,'%22')+'")';
+    }
+  }
+  function offer(o){
+    const box=q('offer');if(!box)return;
+    box.style.display=o&&on(o)?'':'none';
+    if(!o||!on(o))return;
+    const ps=box.querySelectorAll('p'),ul=box.querySelector('ul');
+    text(box.querySelector('h2'),o.Title);text(ps[0],o.Subtitle);text(ps[1],o.Description);
+    image(box.querySelector('img'),o.ImageURL);
+    const lines=String(o.OfferText||'').split(';').map(s=>s.trim()).filter(Boolean);
+    if(o.DiscountCode)lines.push('Use Code: '+o.DiscountCode);
+    if(ul&&lines.length)ul.replaceChildren(...lines.map(s=>{
+      const li=el('li'),m=s.match(/^(\d+% OFF)?(.*?)(Use Code: )?([A-Z0-9]+)?$/);
+      if(m&&m[3]&&m[4])li.append(el('span','font-bold',m[1]||''),m[2]+m[3],el('span','font-display font-bold text-brandRed',m[4]));
+      else li.textContent=s;
+      return li;
+    }));
+    link(box.querySelector('button'),o.ButtonURL,o.ButtonText);
+  }
+  function occasions(rows){
+    const grid=q('occasions')?.querySelector('.grid');if(!grid||!rows?.length)return;
+    grid.replaceChildren(...rows.slice(0,4).map((o,i)=>{
+      const b=el('button',(i===3?'hidden sm:flex':'flex')+' group flex-col items-center');
+      const wrap=el('div','w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-white shadow-md mb-2.5');
+      const img=el('img','w-full h-full object-cover group-hover:scale-110 transition-transform duration-300');
+      img.src=o.ImageURL;img.alt=o.Title;wrap.appendChild(img);
+      b.append(wrap,el('span','text-xs sm:text-sm font-semibold text-brandSlate group-hover:text-brandRed',o.Title));
+      b.onclick=()=>openCatalog(o.CategoryFilter||'All',o.CatalogTitle||o.Title);
+      if(o.Link)link(b,o.Link);
+      return b;
+    }));
+  }
+  function sections(rows){
+    (rows||[]).forEach(s=>{
+      const box=q(s.SectionKey);if(!box)return;
+      box.style.display=on(s)?'':'none';
+      if(s.SectionKey==='products'){text(box.querySelector('h2'),s.Title);text(box.querySelector('p'),s.Subtitle);}
+      else heading(box.querySelector('h2'),s.Title,s.TitleAccent);
+    });
+  }
+  function testimonials(rows){
+    const box=q('testimonials'),grid=box?.querySelector('.grid');if(!grid)return;
+    grid.replaceChildren(...(rows||[]).map(r=>{
+      const card=el('div','bg-white rounded-md p-5 shadow-xs border border-gray-100');
+      card.append(el('p','text-xs font-bold text-brandSlate',r.author+(r.verified?'  ✓ Verified Buyer':'')+'  ·  '+r.date),
+        el('div','flex text-brandStar text-sm my-2','★'.repeat(r.stars)),
+        el('p','font-bold text-xs text-brandSlate mb-1',r.headline),
+        el('p','text-xs text-brandMuted leading-relaxed',r.body));
+      return card;
+    }));
+  }
+  let cfg=null;
+  function delivery(){
+    const note=document.getElementById('checkout-delivery-note');if(!note||!cfg)return;
+    const sub=state.cart.reduce((s,i)=>s+(PRODUCTS.find(p=>p.id===i.productId)?.price||0)*i.qty,0);
+    const city=document.getElementById('checkout-city').value.trim().toLowerCase();
+    const punjab=cfg.cities[city]==='Punjab'&&state.cart.every(i=>!i.recipientInfo?.province||i.recipientInfo.province==='Punjab');
+    const select=document.getElementById('checkout-payment-method'),cod=select.options[0];
+    cod.disabled=!!city&&!punjab;
+    if(cod.disabled)select.value='Online Payment';
+    const fee=punjab?cfg.settings.punjab_delivery_fee:cfg.settings.other_delivery_fee;
+    note.textContent=city?'Delivery: '+formatPKR(fee)+(punjab?'':' (prepaid only outside Punjab)')+'. Any promo discount is applied when you place the order.':'Enter your city to see the delivery charge.';
+    document.getElementById('checkout-modal-total').textContent=formatPKR(sub+(city?fee:0));
+  }
+  window.hyApplyHome=function(d){
+    if(!d||!d.banners)return;
+    cfg=d;
+    d.banners.forEach(banner);
+    offer((d.offers||[]).find(on)||d.offers?.[0]);
+    occasions(d.occasions);
+    sections(d.sections);
+    testimonials(d.reviews);
+    const pay=d.payment||{};
+    window.HY_PAY=[pay.instructions,pay.easypaisa&&'Easypaisa: '+pay.easypaisa,pay.jazzcash&&'JazzCash: '+pay.jazzcash,pay.bank&&'Bank: '+pay.bank].filter(Boolean).join('\n');
+    window.HY_QR=pay.qr||'';
+  };
+  document.getElementById('checkout-city')?.addEventListener('input',delivery);
+  const open=window.openCheckoutModal;
+  window.openCheckoutModal=function(){open();delivery();};
+})();
 </script>
 
 <script id="hy-sheets-content-bridge">
@@ -3470,12 +3598,12 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
   window.hyLoadSiteContent=async function(){
     if(!window.HY_CONFIG?.API_URL?.startsWith('https://script.google.com/')) return;
     try{const d=await window.hyApi('getSiteConfig');
-      if(d?.content) applySiteContent(d.content); const countEl=document.getElementById('newsletter-count'); if(countEl&&d?.subscriberCount!==undefined)countEl.textContent=String(d.subscriberCount);
+      if(d?.content) applySiteContent(d.content); window.hyApplyHome?.(d); const countEl=document.getElementById('newsletter-count'); if(countEl&&d?.subscriberCount!==undefined)countEl.textContent=String(d.subscriberCount);
       const setText=(selector,value)=>{if(!selector||value===undefined||value===null)return;try{document.querySelectorAll(selector).forEach(el=>el.textContent=String(value))}catch(e){}};
       const setImage=(selector,url)=>{if(!selector||!url)return;try{document.querySelectorAll(selector).forEach(el=>{if(el.tagName==='IMG')el.src=url;else el.style.backgroundImage=`url("${String(url).replace(/"/g,'%22')}")`})}catch(e){}};
       const applyBanners=(items)=>{(items||[]).forEach(b=>{if(String(b.Active).toLowerCase()==='false')return;setImage(b.ImageSelector,b.ImageURL);setImage(b.MobileImageSelector,b.MobileImageURL||b.ImageURL);setText(b.TitleSelector,b.Title);setText(b.SubtitleSelector,b.Subtitle||b.Description);if(b.ButtonSelector){try{document.querySelectorAll(b.ButtonSelector).forEach(el=>{if(b.ButtonText)el.textContent=b.ButtonText;if(b.ButtonURL)el.href=b.ButtonURL})}catch(e){}}})};
       applyBanners(d?.banners); applyBanners(d?.offers);
-      if(Array.isArray(d?.categories)&&d.categories.length&&Array.isArray(window.CATEGORIES_DATA)){window.CATEGORIES_DATA.splice(0,window.CATEGORIES_DATA.length,...d.categories.map(c=>({key:c.Slug||c.ID,title:c.Name,count:'',img:c.ImageURL||'',desc:c.Description||''})));window.renderCategoriesGrid?.();}
+      if(Array.isArray(d?.categories)&&d.categories.length&&Array.isArray(window.CATEGORIES_DATA)){window.CATEGORIES_DATA.splice(0,window.CATEGORIES_DATA.length,...d.categories.map(c=>({key:c.Slug||c.ID,title:c.Name,count:c.Count||'',img:c.ImageURL||'',desc:c.Description||''})));window.renderCategoriesGrid?.();}
       if(d?.settings?.store_name) document.title=d.settings.store_name+' | Customized Gifts & Luxury Hampers';}
     catch(e){console.warn('HY Store content sync:',e.message)}
   };
@@ -3485,7 +3613,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
     const box=document.getElementById('chat-messages');
     if(box){const bubble=document.createElement('div');bubble.className='bg-[#1877F2] text-white p-2.5 rounded-md ml-6 text-right';bubble.textContent=message;box.appendChild(bubble);}
     input.value='';
-    try{await window.hyApi('sendSupportMessage',{name:'',email:'',message});}catch(err){console.warn(err.message);}
+    try{await window.hyApi('sendSupportMessage',{name:'',email:'',message});}catch(err){window.showToast?.(err.message);input.value=message;return;}
     if(box){const reply=document.createElement('div');reply.className='bg-white p-2.5 rounded-md shadow-2xs text-brandSlate mr-4';reply.textContent='Thanks! Your message has been received by HY STORE.';box.appendChild(reply);box.scrollTop=box.scrollHeight;}
   };
   window.handleNewsletterSubmit=async function(e){
@@ -3520,7 +3648,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
   window.hideHyToast=function(){const c=$('toast-container');if(c)c.classList.add('opacity-0','-translate-y-3');};
   window.showToast=function(msg){const c=$('toast-container'),m=$('toast-message');if(!c||!m)return; m.textContent=msg;c.classList.remove('opacity-0','-translate-y-3');clearTimeout(toastT);toastT=setTimeout(window.hideHyToast,5000);};
   window.hyRequestPromoCode=async function(email){try{const r=await hyApi('requestPromoCode',{email});showToast(r.alreadySent?'Your promo code was already sent. Please check Inbox or Spam.':'Your 3% promo code has been emailed.');}catch(e){showToast(e.message);}};
-  window.hyApplyPromoCode=function(){const v=$('checkout-promo')?.value.trim();if(!/^\d{4}$/.test(v||'')){showToast('Enter your 4-digit promo code.');return;}appliedPromo=v;$('checkout-promo-note').textContent='Code entered. It will be verified against your account at order placement.';showToast('Promo code added.');};
+  window.hyApplyPromoCode=function(){const v=$('checkout-promo')?.value.trim();if(!/^[A-Za-z0-9]{4,20}$/.test(v||'')){showToast('Enter a valid promo code.');return;}appliedPromo=v;$('checkout-promo-note').textContent='Code entered. It will be verified against your account at order placement.';showToast('Promo code added.');};
   window.hySubmitPayment=async function(orderId,index){const btn=document.querySelector(`button[onclick=\"hySubmitPayment('${orderId}',${index})\"]`);if(btn?.disabled)return;const oldLabel=btn?.textContent;if(btn){btn.disabled=true;btn.innerHTML='<span class=\"inline-flex items-center gap-2\"><span class=\"h-3 w-3 rounded-full border-2 border-white border-t-transparent animate-spin\"></span>Submitting…</span>'; }try{const title=$('pay-title-'+index)?.value.trim(),tid=$('pay-tid-'+index)?.value.trim(),file=$('pay-file-'+index)?.files?.[0];if(!title||!tid||!file){showToast('Enter account holder, transaction ID and upload receipt.');return;}if(file.size>5*1024*1024){showToast('Receipt must be 5 MB or smaller.');return;}const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file);});const paymentResult=await hyApi('submitPayment',{orderId,accountTitle:title,transactionId:tid,receiptBase64:data,receiptMimeType:file.type,receiptName:file.name});const localOrder=(state.orders||[]).find(x=>String(x.id)===String(orderId));if(localOrder){localOrder.accountTitle=title;localOrder.transactionId=tid;localOrder.paymentStatus=localOrder.paymentStatus||'Pending Verification';localOrder.screenshotURL=paymentResult?.screenshotURL||localOrder.screenshotURL;}renderAccountView();showToast('Payment details submitted successfully. Your receipt is pending verification.');try{await hyLoadOrders();}catch(refreshError){console.warn('Order refresh after payment:',refreshError);}}catch(e){showToast(e.message||'Payment submission failed.');}finally{if(btn){btn.disabled=false;btn.textContent=oldLabel||'Submit Payment Details';}}};
   window.hyTrackOrder=async function(id){try{const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,name:d.name,city:d.city,address:d.address,paymentStatus:d.paymentStatus,courier:d.courier,status:d.status,eta:d.eta,step:d.step,product:d.product,timestamps:d.timestamps||[],events:d.events||[]});navigateTo('track');$('track-input').value=id;}catch(e){showToast(e.message);}};
   window.handleTrackSubmit=async function(e){e.preventDefault();const id=$('track-input').value.trim().toUpperCase();if(!id)return showToast('Enter your order number.');try{const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,name:d.name,city:d.city,address:d.address,paymentStatus:d.paymentStatus,courier:d.courier,status:d.status,eta:d.eta,step:d.step,product:d.product,timestamps:d.timestamps||[],events:d.events||[]});}catch(err){showToast(err.message);}};
@@ -3619,7 +3747,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
         Array.from(document.querySelectorAll('#account-orders-list input[id^=\"pay-title-\"], #account-orders-list input[id^=\"pay-tid-\"], #account-orders-list input[id^=\"pay-file-\"]')).some(el => (el.type === 'file' && el.files && el.files.length) || (el.type !== 'file' && el.value.trim()));
       const paymentInputFocused = document.activeElement && document.activeElement.closest && document.activeElement.closest('#account-orders-list');
       if(!paymentFormInProgress && !paymentInputFocused){state.orders=await hyApi('myOrders');renderAccountView();}
-    }if(track&&!track.classList.contains('hidden')){const id=$('track-input')?.value.trim();if(id){const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,name:d.name,city:d.city,address:d.address,paymentStatus:d.paymentStatus,courier:d.courier,status:d.status,eta:d.eta,step:d.step,product:d.product,events:d.events||[]});}}}catch(e){console.warn('HY live status refresh:',e.message);}},15000);
+    }if(track&&!track.classList.contains('hidden')){const id=$('track-input')?.value.trim();if(id){const d=await hyApi('trackOrder',{id});renderTrackingResult({id:d.id,name:d.name,city:d.city,address:d.address,paymentStatus:d.paymentStatus,courier:d.courier,status:d.status,eta:d.eta,step:d.step,product:d.product,events:d.events||[]});}}}catch(e){console.warn('HY live status refresh:',e.message);}},60000);
 })();
 </script>
 
