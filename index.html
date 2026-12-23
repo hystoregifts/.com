@@ -3343,7 +3343,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
     let hyAuthMode = 'login';
 
     async function hyApi(action, payload={}) {
-      if (!HY_CONFIG.API_URL || !HY_CONFIG.API_URL.startsWith('https://script.google.com/')) {
+      if (!HY_CONFIG.API_URL || !HY_CONFIG.API_URL.startsWith('https://script.google.com/macros/s/AKfycbzuEXjNJdqbei8PgOnojLEmyBJjH5NxEPq3IraiuRSJzlvb15ASxe4LOnUHLa3aK0o/exec')) {
         throw new Error('Google Sheets backend URL is not configured.');
       }
       let response;
