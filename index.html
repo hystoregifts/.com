@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>HY STORE OFFICIAL | Premium Gifts & Keepsakes</title>
-
+  <title>HY STORE OFFICIAL</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script>
@@ -13,1513 +12,1096 @@
         extend: {
           colors: {
             brand: {
-              50: '#fff1f2',
-              100: '#ffe4e6',
-              500: '#ef4444',
-              600: '#D90B0B',
-              700: '#b80909',
-              800: '#8f0808',
+              50: '#fdf2f2', 100: '#fde8e8', 500: '#e02424',
+              600: '#d9232d', 700: '#b01820', 800: '#9b1c1c'
             }
           }
         }
       }
     }
   </script>
-
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
   <style>
-    :root{--hy-red:#D90B0B;--hy-gold:#FFC83B}
-    body{background:#f5f7fb}
-    .hy-gold{color:var(--hy-gold)}
-    @media(max-width:767px){header .hy-mobile-brand{display:flex!important;position:absolute;left:50%;transform:translateX(-50%);width:64px;height:52px;justify-content:center;align-items:center}header .hy-mobile-brand img{width:60px;height:50px;object-fit:contain}header .hy-desktop-brand-text{display:none!important}}
-    .hy-mobile-nav{display:none}
-    @media(max-width:767px){.hy-mobile-nav{display:flex;gap:8px;overflow-x:auto;padding:9px 10px;background:#D90B0B;justify-content:space-around}.hy-mobile-nav button{white-space:nowrap;color:#fff;font-weight:700;font-size:12px;padding:8px 13px;border:1px solid #ffffff66;border-radius:9px;flex:1}}
-    #vipCardContainer,#vipLockedContainer,#downloadAllBtn,.hy-invoice-action{display:none!important}
-    .hy-mobile-toast{position:fixed;z-index:80;top:76px;left:10px;right:10px;display:none;background:#D90B0B;color:#fff;border:1px solid #b80909;border-radius:14px;padding:10px 12px;box-shadow:0 12px 35px #0003}
-    .hy-mobile-toast.show{display:flex;align-items:center;gap:10px}
-    .hy-mobile-toast .progress{height:3px;background:#fff;position:absolute;bottom:0;left:0;animation:hyToastProgress var(--toast-duration,5s) linear forwards}
-    @keyframes hyToastProgress{from{width:100%}to{width:0}}
     body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
     .font-serif-title { font-family: 'Playfair Display', serif; }
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: #f1f1f1; }
-    ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
-
     .page-view { display: none; }
     .page-view.active-view { display: block; }
 
-    @keyframes progressAnim {
-      0% { width: 0%; }
-      50% { width: 70%; }
-      100% { width: 100%; }
+    @keyframes hyTicker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
-    .animate-progress { animation: progressAnim 1.5s ease-in-out infinite; }
+    .hy-ticker-track {
+      display: flex;
+      width: max-content;
+      animation: hyTicker 28s linear infinite;
+    }
+    .hy-ticker-track:hover { animation-play-state: paused; }
 
-    @keyframes hyShimmer {
-      100% { transform: translateX(100%); }
+    @keyframes tickPop {
+      0% { transform: scale(0.2); opacity: 0; }
+      70% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
     }
-    .hy-skeleton {
-      position: relative;
-      overflow: hidden;
-      background: #e2e8f0;
-    }
+    .animate-tick { animation: tickPop 0.55s ease-out forwards; }
+
+    @keyframes hyShimmer { 100% { transform: translateX(100%); } }
+    .hy-skeleton { position: relative; overflow: hidden; background: #e2e8f0; }
     .hy-skeleton::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      transform: translateX(-100%);
+      content: ""; position: absolute; inset: 0; transform: translateX(-100%);
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
       animation: hyShimmer 1.3s infinite;
     }
 
-    .vip-card-bg {
-      background: linear-gradient(135deg, #0f172a 0%, #331012 50%, #1e1b4b 100%);
-      box-shadow: 0 20px 25px -5px rgba(217, 35, 45, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
-    }
-
-    /* 5-Step Order Status Tracker */
-    .hy-steps-5 {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
-      position: relative;
-    }
-    .hy-step-node {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      position: relative;
-      z-index: 10;
-    }
+    .hy-steps-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .hy-step-node { display: flex; flex-direction: column; align-items: center; text-align: center; }
     .hy-step-circle {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #cbd5e1;
-      background: #ffffff;
-      color: #64748b;
-      transition: all 0.25s ease;
+      width: 34px; height: 34px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+      border: 2px solid #cbd5e1; background: #fff; color: #64748b; transition: all 0.25s ease;
     }
-    .hy-step-node.is-done .hy-step-circle {
-      background: #d9232d;
-      border-color: #d9232d;
-      color: #ffffff;
-    }
+    .hy-step-node.is-done .hy-step-circle { background: #d9232d; border-color: #d9232d; color: #fff; }
     .hy-step-node.is-current .hy-step-circle {
-      background: #0f172a;
-      border-color: #d9232d;
-      color: #ffffff;
-      box-shadow: 0 0 0 4px rgba(217, 35, 45, 0.18);
+      background: #0f172a; border-color: #d9232d; color: #fff; box-shadow: 0 0 0 4px rgba(217,35,45,0.18);
     }
-    .hy-step-label {
-      margin-top: 6px;
-      font-size: 10px;
-      font-weight: 700;
-      color: #64748b;
-      line-height: 1.2;
-    }
-    .hy-step-node.is-done .hy-step-label,
-    .hy-step-node.is-current .hy-step-label {
-      color: #0f172a;
-    }
+    .hy-step-label { margin-top: 6px; font-size: 10px; font-weight: 700; color: #64748b; }
+    .hy-step-node.is-done .hy-step-label, .hy-step-node.is-current .hy-step-label { color: #0f172a; }
   </style>
 </head>
 <body class="flex flex-col min-h-screen text-slate-800 antialiased">
 
-  <!-- Announcement Bar -->
-  <div class="bg-brand-600 text-white text-[10px] sm:text-xs md:text-sm py-2 px-2 text-center font-medium shadow-sm flex justify-between items-center max-w-full overflow-hidden">
-    <div class="mx-auto flex items-center gap-1.5 truncate">
-      <span class="bg-white text-brand-700 font-bold px-1.5 py-0.5 rounded text-[8px] sm:text-[9px] uppercase tracking-wide">Limited</span>
-      <span class="truncate">🎁 Free Delivery across Pakistan on PKR 3,000+! Contact: <strong>0320-9306672</strong></span>
+  <!-- Mobile-Only Top Notification Ad -->
+  <div id="mobileTopAd" class="hidden md:hidden fixed top-0 left-0 right-0 z-50 bg-slate-900 text-white shadow-2xl border-b border-slate-700 overflow-hidden">
+    <div class="w-full h-1 bg-slate-700">
+      <div id="mobileAdTimerBar" class="h-full bg-amber-400 transition-all duration-100 ease-linear" style="width: 100%;"></div>
+    </div>
+    <div class="flex items-center justify-between gap-2.5 p-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img id="mobileAdImg" src="gold.png" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-slate-700" alt="Ad">
+        <div class="min-w-0">
+          <p id="mobileAdTitle" class="text-xs font-bold truncate">Special Offer!</p>
+          <a id="mobileAdBtn" href="#/home" class="inline-block mt-0.5 bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">Shop Now</a>
+        </div>
+      </div>
+      <button onclick="closeMobileAd()" class="w-7 h-7 rounded-full bg-slate-800 text-slate-200 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
     </div>
   </div>
 
-  <!-- Sticky Header -->
+  <!-- Sticky Header (Logo ONLY gold.png, no text) -->
   <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-14 sm:h-16 md:h-20 gap-1.5 sm:gap-4">
-
-        <button id="mobileMenuBtn" aria-label="Open Mobile Menu" class="md:hidden p-1.5 rounded-lg text-slate-600 hover:text-brand-600 hover:bg-slate-100 transition-colors focus:outline-none">
-          <i class="fa-solid fa-bars text-lg sm:text-xl"></i>
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <!-- Mobile Header: Left Menu, Center BIG gold.png, Right Account -->
+      <div class="flex md:hidden items-center justify-between h-16">
+        <button id="mobileMenuBtn" aria-label="Menu" class="p-2 text-slate-900">
+          <i class="fa-solid fa-bars text-2xl font-extrabold"></i>
         </button>
+        <a href="#/home" onclick="navigateTo('home'); return false;" class="flex items-center justify-center">
+          <img src="gold.png" alt="Logo" class="h-12 w-auto object-contain">
+        </a>
+        <button onclick="handleAccountClick()" aria-label="Account" class="p-2 text-slate-900">
+          <i class="fa-solid fa-circle-user text-2xl font-extrabold"></i>
+        </button>
+      </div>
 
-        <a href="#/home" onclick="navigateTo('home'); return false;" class="hy-mobile-brand flex items-center justify-center focus:outline-none shrink-0" aria-label="HY Store Home">
-          <img src="gold.png" alt="HY Store Logo" class="w-14 h-14 md:w-16 md:h-16 object-contain" onerror="this.style.display='none'">
+      <!-- Desktop Header -->
+      <div class="hidden md:flex items-center justify-between h-20 gap-4">
+        <a href="#/home" onclick="navigateTo('home'); return false;" class="flex items-center shrink-0">
+          <img src="gold.png" alt="Logo" class="h-14 w-auto object-contain">
         </a>
 
-        <div class="hidden md:flex flex-1 max-w-md mx-4 relative">
+        <div class="flex-1 max-w-md mx-4 relative">
           <input type="text" id="desktopSearchInput" placeholder="Search gifts..." oninput="filterProducts()"
-                 class="w-full pl-4 pr-10 py-2.5 bg-slate-100 border border-slate-200 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all">
-          <button onclick="filterProducts()" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 bg-brand-600 text-white rounded-full flex items-center justify-center hover:bg-brand-700 transition-colors">
+                 class="w-full pl-4 pr-10 py-2.5 bg-slate-100 border border-slate-200 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <button onclick="filterProducts()" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 bg-brand-600 text-white rounded-full flex items-center justify-center">
             <i class="fa-solid fa-magnifying-glass text-xs"></i>
           </button>
         </div>
 
-        <div class="flex items-center gap-1 sm:gap-3 shrink-0">
-          <button onclick="navigateTo('track')" class="hidden sm:flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">
-            <i class="fa-solid fa-truck-fast text-brand-600"></i>
-            <span>Track</span>
+        <div class="flex items-center gap-3">
+          <button onclick="handleAccountClick()" class="flex items-center gap-2 px-3 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100 rounded-xl">
+            <i class="fa-solid fa-circle-user text-xl text-brand-600"></i>
+            <span id="userNameDisplay">Sign In</span>
           </button>
-
-          <button id="openAccountBtn" onclick="handleAccountClick()" class="flex items-center gap-1 p-1.5 sm:px-3 sm:py-2 text-slate-700 hover:text-brand-600 hover:bg-slate-100 rounded-lg transition-colors text-xs font-semibold">
-            <div class="w-7 h-7 sm:w-8 sm:h-8 bg-slate-100 rounded-full flex items-center justify-center text-brand-600 shrink-0">
-              <i class="fa-regular fa-user text-xs sm:text-sm"></i>
-            </div>
-            <span id="userNameDisplay" class="hidden sm:inline">Sign In</span>
+          <button onclick="navigateTo('cart')" class="relative px-3.5 py-2 bg-brand-50 text-brand-700 rounded-xl flex items-center gap-2 font-bold text-xs border border-brand-200">
+            <i class="fa-solid fa-bag-shopping text-base"></i>
+            <span>Cart</span>
+            <span id="cartBadge" class="bg-brand-600 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
           </button>
-
-          <button id="openCartBtn" onclick="navigateTo('cart')" class="relative p-2 sm:px-3 sm:py-2 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-xl flex items-center gap-1.5 sm:gap-2 transition-all font-semibold text-xs border border-brand-200">
-            <div class="relative">
-              <i class="fa-solid fa-bag-shopping text-base sm:text-lg"></i>
-              <span id="cartBadge" class="absolute -top-2 -right-2 bg-brand-600 text-white text-[9px] font-bold rounded-full w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center shadow-sm">0</span>
-            </div>
-            <span class="hidden sm:inline font-bold">Cart</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="pb-2.5 md:hidden">
-        <div class="relative">
-          <input type="text" id="mobileSearchInput" placeholder="Search gifts..." oninput="filterProducts()"
-                 class="w-full pl-9 pr-4 py-2 bg-slate-100 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all">
-          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
         </div>
       </div>
     </div>
 
-    <nav class="hidden md:block border-t border-red-100 bg-red-600">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ul class="flex items-center justify-center gap-10 py-3 text-sm font-bold text-white">
-          <li><button onclick="navigateTo('home')" class="hover:text-red-100 py-1 transition-all">HOME</button></li>
-          <li><button onclick="scrollToProducts()" class="hover:text-red-100 py-1 transition-all">PRODUCTS</button></li>
-          <li><button onclick="navigateTo('track')" class="hover:text-red-100 py-1 transition-all">TRACK MY ORDER</button></li>
-          <li><button onclick="openMyOrdersPage()" class="hover:text-red-100 py-1 transition-all">MY ORDER</button></li>
+    <!-- Top Nav Buttons: Home, Products, Track My Order (Bold on Mobile) -->
+    <nav class="border-t border-slate-100 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <ul class="flex items-center justify-center gap-6 sm:gap-10 py-2.5 text-xs sm:text-sm font-extrabold text-slate-800">
+          <li><button onclick="navigateTo('home')" class="hover:text-brand-600 py-0.5">Home</button></li>
+          <li><button onclick="scrollToProducts()" class="hover:text-brand-600 py-0.5">Products</button></li>
+          <li><button onclick="navigateTo('track')" class="text-brand-600 hover:text-brand-700 py-0.5 flex items-center gap-1"><i class="fa-solid fa-truck-fast"></i> Track My Order</button></li>
         </ul>
       </div>
     </nav>
   </header>
 
-  <nav class="hy-mobile-nav md:hidden"><button onclick="navigateTo('home')">HOME</button><button onclick="scrollToProducts()">PRODUCTS</button><button onclick="navigateTo('track')">TRACK MY ORDER</button><button onclick="openMyOrdersPage()">MY ORDER</button></nav>
-  <div id="hyAnnouncementToast" class="hy-mobile-toast"><img id="hyAnnouncementImage" src="gold.png" style="width:38px;height:38px;object-fit:contain;border-radius:8px;background:white"><div style="flex:1;min-width:0"><strong id="hyAnnouncementTitle" style="display:block;font-size:12px"></strong><span id="hyAnnouncementText" style="display:block;font-size:10px;color:#fff"></span><a id="hyAnnouncementLink" href="#" target="_blank" style="font-size:10px;color:#FFC83B;font-weight:800"></a></div><button onclick="dismissHyAnnouncement()" aria-label="Close announcement" style="color:#FFC83B;font-size:20px">×</button><span class="progress"></span></div>
-
   <!-- Mobile Drawer -->
-  <div id="mobileDrawerBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden transition-opacity"></div>
-  <aside id="mobileDrawer" class="fixed top-0 left-0 bottom-0 w-4/5 max-w-xs bg-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl">
-    <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center border border-slate-200 p-0.5 overflow-hidden">
-          <img src="gold.png" class="w-full h-full object-contain" onerror="this.src='https://via.placeholder.com/40?text=HY'">
-        </div>
-        <span class="font-serif-title font-bold text-slate-900 text-lg">HY Store Menu</span>
-      </div>
-      <button id="closeMobileDrawerBtn" class="p-2 text-slate-400 hover:text-slate-700 rounded-lg">
-        <i class="fa-solid fa-xmark text-xl"></i>
-      </button>
+  <div id="mobileDrawerBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden"></div>
+  <aside id="mobileDrawer" class="fixed top-0 left-0 bottom-0 w-4/5 max-w-xs bg-white z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+      <img src="gold.png" alt="Logo" class="h-10 w-auto object-contain">
+      <button id="closeMobileDrawerBtn" class="p-2 text-slate-500"><i class="fa-solid fa-xmark text-xl"></i></button>
     </div>
-
-    <div class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
-      <button onclick="navigateTo('home'); filterCat('All', null); closeMobileMenu();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">All Products</button>
-      <button onclick="navigateTo('home'); filterCat('Mugs', null); closeMobileMenu();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Mugs & Drinkware</button>
-      <button onclick="navigateTo('home'); filterCat('Decor', null); closeMobileMenu();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Home Decor</button>
-      <button onclick="navigateTo('home'); filterCat('Photo', null); closeMobileMenu();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">Photo Keepsakes</button>
-      <button onclick="navigateTo('cart'); closeMobileMenu();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600"><i class="fa-solid fa-bag-shopping text-brand-600"></i> My Cart</button>
-      <button onclick="openMyOrdersPage(); closeMobileMenu();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-brand-600 bg-brand-50 font-bold">
-        <i class="fa-solid fa-box-archive"></i> My Orders & Invoices
-      </button>
-      <button onclick="navigateTo('track'); closeMobileMenu();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-brand-600 bg-brand-50 font-bold">
-        <i class="fa-solid fa-location-dot"></i> Live Tracking
-      </button>
-      <button onclick="navigateTo('login'); closeMobileMenu();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">
-        <i class="fa-regular fa-user text-brand-600"></i> Sign In / Account
-      </button>
+    <div class="flex-1 overflow-y-auto p-3 space-y-1.5 font-bold text-sm">
+      <button onclick="navigateTo('home'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-brand-50">Home</button>
+      <button onclick="scrollToProducts(); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-brand-50">Products</button>
+      <button onclick="navigateTo('cart'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-brand-50">My Cart (<span id="mobileCartBadge">0</span>)</button>
+      <button onclick="openMyOrdersPage(); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl bg-brand-50 text-brand-700">My Orders</button>
+      <button onclick="navigateTo('track'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-brand-50">Track My Order</button>
+      <button onclick="handleAccountClick(); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-brand-50">Account / Sign In</button>
     </div>
   </aside>
 
-  <!-- MAIN CONTENT: DEDICATED FULL-SCREEN MULTI-PAGE VIEWS -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-6 lg:px-8 py-3 sm:py-6">
+  <!-- MAIN VIEWS -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
 
-    <!-- PAGE 1: HOME (#/home) -->
-    <div id="pageHome" class="page-view active-view space-y-6 sm:space-y-8">
-      <section class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-slate-900 via-brand-900 to-brand-800 text-white shadow-xl">
-        <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&q=80&w=1200');"></div>
-        <div class="relative z-10 p-5 sm:p-10 md:p-12 max-w-2xl">
-          <span class="inline-block bg-brand-500 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider mb-2 sm:mb-3">Custom Personalisation</span>
-          <h1 class="font-serif-title text-xl sm:text-4xl md:text-5xl font-bold leading-tight mb-2 sm:mb-3">
-            Turn Special Moments Into Lasting Gifts
-          </h1>
-          <p class="text-slate-200 text-xs sm:text-base mb-4 sm:mb-6 max-w-lg">
-            Add custom photos, romantic messages, and names to handcrafted gifts tailored just for your loved ones.
-          </p>
-          <div class="flex flex-wrap gap-3">
-            <button onclick="scrollToProducts()" class="bg-brand-600 hover:bg-brand-700 text-white font-bold px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl shadow-lg transition-all text-xs sm:text-sm flex items-center gap-2">
-              <span>Explore Products</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </button>
+    <!-- PAGE: HOME -->
+    <div id="pageHome" class="page-view active-view space-y-8">
+      <!-- 3-Slider Banners -->
+      <section class="relative rounded-2xl overflow-hidden shadow-lg bg-slate-900">
+        <div id="bannerSlides" class="flex transition-transform duration-500 ease-in-out"></div>
+        <div id="bannerDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2"></div>
+      </section>
+
+      <!-- Categories with Images (between Banners & Products) -->
+      <section class="space-y-3">
+        <h2 class="font-serif-title text-lg sm:text-2xl font-bold text-slate-900">Shop by Category</h2>
+        <div id="categoriesGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5 sm:gap-4"></div>
+      </section>
+
+      <!-- Products Section + Professional Filter Bar -->
+      <section id="products-section" class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
+          <h2 class="font-serif-title text-xl sm:text-2xl font-bold text-slate-900">Featured Products</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filterCategory" onchange="filterProducts()" class="px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold outline-none">
+              <option value="All">All Categories</option>
+            </select>
+            <select id="sortPrice" onchange="filterProducts()" class="px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold outline-none">
+              <option value="default">Sort: Featured</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+            </select>
           </div>
+        </div>
+        <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+          <div class="bg-white rounded-2xl border p-2 space-y-2"><div class="aspect-square rounded-xl hy-skeleton"></div><div class="h-3 rounded hy-skeleton w-3/4"></div></div>
+          <div class="bg-white rounded-2xl border p-2 space-y-2"><div class="aspect-square rounded-xl hy-skeleton"></div><div class="h-3 rounded hy-skeleton w-3/4"></div></div>
         </div>
       </section>
 
-      <section id="products-section" class="space-y-4 sm:space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
-          <div>
-            <h2 class="font-serif-title text-xl sm:text-2xl font-bold text-slate-900">Trending Featured Products</h2>
-            <p class="text-[11px] sm:text-sm text-slate-500">Explore our latest collection of custom gifts.</p>
-          </div>
+      <!-- Reviews Ticker (Above Footer) -->
+      <section class="space-y-3 overflow-hidden">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif-title text-lg sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-brands fa-google text-brand-600"></i> Customer Reviews
+          </h2>
         </div>
+        <div class="overflow-hidden py-1">
+          <div id="homeReviewsTicker" class="hy-ticker-track gap-3"></div>
+        </div>
+      </section>
 
-        <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-6">
-          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden p-2 space-y-2"><div class="aspect-square rounded-xl hy-skeleton"></div><div class="h-3 rounded hy-skeleton w-3/4"></div><div class="h-3 rounded hy-skeleton w-1/2"></div></div>
-          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden p-2 space-y-2"><div class="aspect-square rounded-xl hy-skeleton"></div><div class="h-3 rounded hy-skeleton w-3/4"></div><div class="h-3 rounded hy-skeleton w-1/2"></div></div>
-          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden p-2 space-y-2"><div class="aspect-square rounded-xl hy-skeleton"></div><div class="h-3 rounded hy-skeleton w-3/4"></div><div class="h-3 rounded hy-skeleton w-1/2"></div></div>
-          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden p-2 space-y-2"><div class="aspect-square rounded-xl hy-skeleton"></div><div class="h-3 rounded hy-skeleton w-3/4"></div><div class="h-3 rounded hy-skeleton w-1/2"></div></div>
+      <!-- Web Subscriber Tab (Above Footer, Below Reviews) -->
+      <section class="bg-gradient-to-r from-brand-700 to-slate-900 rounded-2xl p-6 sm:p-8 text-white text-center space-y-3 shadow-lg">
+        <h3 class="font-serif-title text-xl sm:text-2xl font-bold">Subscribe & Get 4% OFF!</h3>
+        <p class="text-xs sm:text-sm text-slate-200 max-w-md mx-auto">Enter your email to receive a single-use 4% discount promo code directly in your inbox.</p>
+        <div class="flex flex-col sm:flex-row gap-2 max-w-md mx-auto pt-1">
+          <input type="email" id="subscriberEmail" placeholder="Enter your email address" class="flex-1 px-4 py-2.5 rounded-xl text-slate-900 text-xs sm:text-sm outline-none">
+          <button id="subscribeBtn" onclick="subscribeUser()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm">Subscribe</button>
         </div>
       </section>
     </div>
 
-    <!-- PAGE 2: DEDICATED PRODUCT DETAIL PAGE (#/product/:id) -->
-    <div id="pageProduct" class="page-view space-y-4 sm:space-y-6">
-      <div class="flex items-center justify-between">
-        <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all">
-          <i class="fa-solid fa-arrow-left"></i>
-          <span>Back to Products</span>
-        </button>
-        <span id="pdpCategoryBadge" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-brand-50 text-brand-700 rounded-full border border-brand-200">Custom Gift</span>
-      </div>
-
+    <!-- PAGE: PRODUCT DETAIL -->
+    <div id="pageProduct" class="page-view space-y-6">
+      <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl">
+        <i class="fa-solid fa-arrow-left"></i> Back
+      </button>
       <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 shadow-sm">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
-          <!-- Left: Image Gallery -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="space-y-3">
-            <div class="aspect-square bg-slate-100 rounded-2xl overflow-hidden shadow-inner border border-slate-200">
+            <div class="aspect-square bg-slate-100 rounded-2xl overflow-hidden border">
               <img id="pdpImg" src="" alt="Product" class="w-full h-full object-cover">
             </div>
             <div id="pdpThumbs" class="grid grid-cols-3 gap-2"></div>
           </div>
+          <div class="space-y-4">
+            <span id="pdpCategoryBadge" class="inline-block text-[10px] font-bold uppercase px-2.5 py-1 bg-brand-50 text-brand-700 rounded-full"></span>
+            <h1 id="pdpTitle" class="font-serif-title font-bold text-2xl sm:text-3xl text-slate-900"></h1>
+            <div id="pdpStars" class="text-amber-400 text-sm"></div>
+            <div id="pdpPrice" class="text-brand-600 font-extrabold text-2xl"></div>
+            <p id="pdpDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
 
-          <!-- Right: Product Details -->
-          <div class="flex flex-col justify-between space-y-5">
-            <div class="space-y-3">
-              <h1 id="pdpTitle" class="font-serif-title font-bold text-2xl sm:text-3xl text-slate-900">Product Title</h1>
-              <div class="flex items-center gap-3">
-                <span id="pdpPrice" class="text-brand-600 font-extrabold text-2xl sm:text-3xl">PKR 0</span>
-                <span class="px-2.5 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-[10px] font-bold">In Stock</span>
-              </div>
-              <p id="pdpDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1">Product description goes here.</p>
-
-              <div class="pt-3 border-t border-slate-100 space-y-2">
-                <label class="block text-[11px] font-bold text-slate-700 uppercase">Custom Name / Message (Optional)</label>
-                <input type="text" id="pdpCustomText" placeholder="e.g. Happy Birthday Ali! / Custom Text"
-                       class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
-              </div>
-
-              <div class="flex items-center gap-3 pt-2">
-                <span class="text-xs font-bold text-slate-700">Quantity:</span>
-                <div class="flex items-center bg-slate-100 border border-slate-300 rounded-xl overflow-hidden">
-                  <button onclick="changePdpQty(-1)" class="w-9 h-9 flex items-center justify-center font-bold text-slate-700 hover:bg-slate-200">-</button>
-                  <span id="pdpQty" class="w-9 text-center font-bold text-sm">1</span>
-                  <button onclick="changePdpQty(1)" class="w-9 h-9 flex items-center justify-center font-bold text-slate-700 hover:bg-slate-200">+</button>
-                </div>
-              </div>
+            <div class="space-y-2 border-t pt-3">
+              <label class="block text-[11px] font-bold text-slate-700 uppercase">Customization Name *</label>
+              <input type="text" id="pdpCustomName" placeholder="Name to print on gift" class="w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl text-xs sm:text-sm outline-none focus:border-brand-500">
+              <label class="block text-[11px] font-bold text-slate-700 uppercase">Customization Message *</label>
+              <textarea id="pdpCustomMsg" placeholder="Special message / instructions" rows="2" class="w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl text-xs sm:text-sm outline-none focus:border-brand-500"></textarea>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4">
-              <button id="pdpAddCartBtn" onclick="addCurrentProductToCart()" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm">
-                <i class="fa-solid fa-bag-shopping"></i>
-                <span>Add to Cart</span>
-              </button>
-              <button id="pdpBuyNowBtn" onclick="buyCurrentProductNow()" class="w-full bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-md">
-                <i class="fa-solid fa-bolt"></i>
-                <span>Buy Now</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- PAGE 3: DEDICATED SHOPPING CART PAGE (#/cart) -->
-    <div id="pageCart" class="page-view space-y-4 sm:space-y-6">
-      <div class="mb-2">
-        <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all">
-          <i class="fa-solid fa-arrow-left"></i>
-          <span>Continue Shopping</span>
-        </button>
-      </div>
-
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 shadow-sm max-w-3xl mx-auto space-y-6">
-        <div class="flex items-center justify-between border-b border-slate-200 pb-4">
-          <div class="flex items-center gap-2.5">
-            <i class="fa-solid fa-bag-shopping text-brand-600 text-xl"></i>
-            <h2 class="font-serif-title font-bold text-xl sm:text-2xl text-slate-900">Your Shopping Cart</h2>
-          </div>
-          <button onclick="clearCart()" class="text-xs font-bold text-red-600 hover:underline">Clear All</button>
-        </div>
-
-        <div id="cartItemsList" class="space-y-3">
-          <p class="text-center text-slate-400 py-8 text-xs">Your cart is empty.</p>
-        </div>
-
-        <div class="border-t border-slate-200 pt-4 space-y-4">
-          <div class="flex justify-between text-base font-extrabold text-slate-900">
-            <span>Total Amount:</span>
-            <span id="cartTotalPrice" class="text-brand-600 text-lg">PKR 0</span>
-          </div>
-          <button id="proceedCheckoutBtn" onclick="proceedCheckout()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-md text-sm flex items-center justify-center gap-2">
-            <span>Proceed to Checkout</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </button>
-        </div>
-      </section>
-    </div>
-
-    <!-- PAGE 4: DEDICATED CHECKOUT PAGE (#/checkout) -->
-    <div id="pageCheckout" class="page-view space-y-4 sm:space-y-6">
-      <div class="mb-2">
-        <button onclick="navigateTo('cart')" class="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all">
-          <i class="fa-solid fa-arrow-left"></i>
-          <span>Back to Cart</span>
-        </button>
-      </div>
-
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 shadow-sm max-w-2xl mx-auto space-y-5">
-        <div class="border-b border-slate-200 pb-3">
-          <h2 class="font-serif-title font-bold text-xl sm:text-2xl text-slate-900">Complete Your Order</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Enter your delivery details carefully for smooth nationwide shipping.</p>
-        </div>
-
-        <div class="space-y-4">
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1.5">Customer Details</label>
-            <input type="text" id="chkName" placeholder="Full Name" class="w-full mb-2.5 px-3.5 py-2.5 border border-slate-300 rounded-xl text-xs sm:text-sm outline-none focus:border-brand-500">
-            <input type="text" id="chkPhone" placeholder="03209306672 (11 digits)" maxlength="13" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-xs sm:text-sm outline-none focus:border-brand-500">
-          </div>
-
-          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3">
-            <p class="font-bold text-xs text-slate-800 flex items-center gap-1.5">
-              <i class="fa-solid fa-location-dot text-brand-600"></i> Shipping Address Details
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[10px] font-bold text-slate-500 mb-1">Country</label>
-                <select id="chkCountry" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-xs font-semibold outline-none focus:border-brand-500">
-                  <option value="Pakistan" selected>Pakistan</option>
-                  <option value="United Arab Emirates">United Arab Emirates</option>
-                  <option value="Saudi Arabia">Saudi Arabia</option>
-                  <option value="United Kingdom">United Kingdom</option>
-                  <option value="Other">Other International</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-bold text-slate-500 mb-1">District / Province</label>
-                <select id="chkDistrict" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-xs outline-none focus:border-brand-500">
-                  <option value="">Select District</option>
-                  <option value="Mandi Bahauddin">Mandi Bahauddin</option>
-                  <option value="Lahore">Lahore</option>
-                  <option value="Islamabad / Rawalpindi">Islamabad / Rawalpindi</option>
-                  <option value="Karachi">Karachi</option>
-                  <option value="Faisalabad">Faisalabad</option>
-                  <option value="Multan">Multan</option>
-                  <option value="Gujrat">Gujrat</option>
-                  <option value="Sargodha">Sargodha</option>
-                  <option value="Sialkot">Sialkot</option>
-                  <option value="Peshawar">Peshawar</option>
-                  <option value="Quetta">Quetta</option>
-                  <option value="Other">Other District</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-[10px] font-bold text-slate-500 mb-1">City</label>
-              <input type="text" id="chkCity" list="hy-pakistan-cities" placeholder="Search or type your city (e.g. Mandi Bahauddin)" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm outline-none focus:border-brand-500">
-              <datalist id="hy-pakistan-cities">
-                <option>Mandi Bahauddin</option><option>Lahore</option><option>Karachi</option><option>Islamabad</option>
-                <option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option><option>Gujranwala</option>
-                <option>Sialkot</option><option>Gujrat</option><option>Jhelum</option><option>Sargodha</option>
-                <option>Bahawalpur</option><option>Peshawar</option><option>Quetta</option><option>Hyderabad</option>
-              </datalist>
-            </div>
-
-            <div>
-              <label class="block text-[10px] font-bold text-slate-500 mb-1">Complete Street / Area Address</label>
-              <textarea id="chkAddress" placeholder="House #, Street, Area / Landmark" rows="2" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm outline-none focus:border-brand-500"></textarea>
-            </div>
-          </div>
-
-          <!-- Promo Code (from 2nd file) -->
-          <div class="border border-dashed border-slate-300 rounded-xl p-3.5 bg-slate-50">
-            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1.5">Promo Code (Optional)</label>
-            <div class="flex gap-2">
-              <input type="text" id="chkPromo" maxlength="4" placeholder="4-digit code" class="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs outline-none focus:border-brand-500">
-              <button type="button" onclick="applyPromoCode()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all">Apply</button>
-            </div>
-            <p id="chkPromoNote" class="text-[10px] text-slate-500 mt-1">Enter your 4-digit discount code if you have one.</p>
-          </div>
-
-          <!-- Payment Method -->
-          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2.5">
-            <label class="block text-[11px] font-bold text-slate-700 uppercase">Payment Method</label>
-            <label class="flex items-center gap-2.5 p-2.5 bg-white border border-emerald-300 rounded-xl shadow-sm cursor-pointer">
-              <input type="radio" name="payMethod" value="Cash on Delivery" checked class="accent-brand-600">
-              <span class="text-xs font-bold text-slate-800 flex items-center gap-2">
-                <i class="fa-solid fa-hand-holding-dollar text-emerald-600 text-sm"></i>
-                Cash on Delivery (COD)
-              </span>
-            </label>
-            <label class="flex items-center gap-2.5 p-2.5 bg-white border border-slate-200 rounded-xl shadow-sm cursor-pointer">
-              <input type="radio" name="payMethod" value="Online Payment (EasyPaisa)" class="accent-brand-600">
-              <span class="text-xs font-bold text-slate-800 flex items-center gap-2">
-                <i class="fa-solid fa-wallet text-brand-600 text-sm"></i>
-                Online Payment (EasyPaisa: 0347-8306672)
-              </span>
-            </label>
-          </div>
-
-          <div class="bg-brand-50 border border-brand-200 rounded-xl p-3 flex justify-between items-center text-sm font-extrabold">
-            <span class="text-slate-800">Order Total:</span>
-            <span id="chkOrderTotal" class="text-brand-600 text-lg">PKR 0</span>
-          </div>
-        </div>
-
-        <button id="placeOrderBtn" onclick="submitOrderToSheet()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-md text-sm flex items-center justify-center gap-2 disabled:opacity-70">
-          <span>Place Order Now</span>
-        </button>
-      </section>
-    </div>
-
-    <!-- PAGE 5: DEDICATED LOGIN / REGISTER PAGE (#/login) WITH GOOGLE SIGN-IN -->
-    <div id="pageLogin" class="page-view space-y-4 sm:space-y-6">
-      <div class="mb-2">
-        <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all">
-          <i class="fa-solid fa-arrow-left"></i>
-          <span>Back to Home</span>
-        </button>
-      </div>
-
-      <section class="bg-white rounded-2xl border border-slate-200 max-w-md mx-auto p-6 sm:p-8 shadow-sm space-y-5">
-        <div class="text-center">
-          <div class="w-14 h-14 bg-brand-50 text-brand-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-3 border border-brand-100">
-            <i class="fa-regular fa-user"></i>
-          </div>
-          <h2 id="authTitle" class="font-serif-title font-bold text-2xl text-slate-900">Customer Login</h2>
-          <p class="text-xs text-slate-500 mt-1">Sign in to manage orders, track shipments & unlock VIP rewards.</p>
-        </div>
-
-        <!-- Google Sign-In Section (2nd File Client ID) -->
-        <div class="space-y-3">
-          <div id="hy-google-btn" class="flex justify-center min-h-[44px]"></div>
-          <div class="relative flex items-center py-1">
-            <div class="flex-grow border-t border-slate-200"></div>
-            <span class="flex-shrink mx-3 text-[11px] font-bold text-slate-400 uppercase">OR</span>
-            <div class="flex-grow border-t border-slate-200"></div>
-          </div>
-        </div>
-
-        <div id="authFormFields" class="space-y-3 text-xs">
-          <input type="text" id="authName" placeholder="Full Name (Required for Sign Up)" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl outline-none focus:border-brand-500" style="display:none;">
-          <input type="email" id="authEmail" placeholder="Email Address" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl outline-none focus:border-brand-500">
-          <input type="tel" id="authPhone" placeholder="Mobile: 03XXXXXXXXX or +923XXXXXXXXX" maxlength="13" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl outline-none focus:border-brand-500" style="display:none">
-
-          <div class="relative">
-            <input type="password" id="authPassword" placeholder="Password (Min 6 chars)" class="w-full px-3.5 py-2.5 pr-10 border border-slate-300 rounded-xl outline-none focus:border-brand-500">
-            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
-              <i id="eyeIcon" class="fa-regular fa-eye"></i>
-            </button>
-          </div>
-
-          <div class="relative" id="authConfirmWrap" style="display:none"><input type="password" id="authConfirmPassword" placeholder="Confirm Password" class="w-full px-3.5 py-2.5 pr-10 border border-slate-300 rounded-xl outline-none focus:border-brand-500"><button type="button" onclick="toggleConfirmPasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"><i id="confirmEyeIcon" class="fa-regular fa-eye"></i></button></div>
-          <div id="signupOtpWrap" style="display:none"><input type="text" id="signupOtp" inputmode="numeric" maxlength="6" placeholder="Enter email verification code" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl outline-none focus:border-brand-500"><p class="text-[10px] text-slate-500 mt-1">A verification code will be sent to your email.</p></div>
-
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center justify-between">
-            <span id="captchaQuestion" class="font-bold text-slate-700">Solve: 3 + 4 = ?</span>
-            <input type="number" id="captchaAnswer" placeholder="Ans" class="w-16 px-2 py-1.5 bg-white border border-slate-300 rounded-lg text-center outline-none">
-          </div>
-
-          <button id="authSubmitBtn" onclick="submitAuth()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-xl transition-all text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 disabled:opacity-70">
-            <span>Login to Account</span>
-          </button>
-
-          <p class="text-center mt-3 cursor-pointer text-brand-600 font-semibold hover:underline" onclick="toggleAuthMode()" id="authSwitchText">Don't have an account? Create one</p>
-        </div>
-      </section>
-    </div>
-
-    <!-- PAGE 6: LIVE TRACKING (#/track) -->
-    <div id="pageTrack" class="page-view space-y-4 sm:space-y-6">
-      <div class="mb-2">
-        <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all">
-          <i class="fa-solid fa-arrow-left"></i>
-          <span>Back to Home</span>
-        </button>
-      </div>
-
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-10 shadow-sm max-w-3xl mx-auto">
-        <div class="text-center">
-          <div class="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 bg-brand-50 text-brand-600 rounded-full mb-2 text-xl sm:text-2xl">
-            <i class="fa-solid fa-truck-fast"></i>
-          </div>
-          <h2 class="font-serif-title text-xl sm:text-3xl font-bold text-slate-900 mb-1">Live Shipment Tracking</h2>
-          <p class="text-xs text-slate-500 mb-4 sm:mb-6">Enter your HY Order ID to track real-time 5-step delivery status.</p>
-
-          <div class="flex flex-col sm:flex-row gap-2.5 max-w-xl mx-auto">
-            <input type="text" id="orderIdInput" placeholder="E.g. HY-1024"
-                   class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500 uppercase">
-            <button id="trackBtn" onclick="trackOrder()" class="bg-brand-600 hover:bg-brand-700 text-white font-bold px-5 py-2.5 rounded-xl transition-all text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md">
-              <i class="fa-solid fa-magnifying-glass"></i>
-              <span>Track Order</span>
-            </button>
-          </div>
-
-          <div id="trackResult" class="hidden mt-6 text-left border border-slate-200 rounded-2xl p-4 sm:p-6 bg-slate-50 shadow-inner"></div>
-        </div>
-      </section>
-    </div>
-
-    <!-- PAGE 7: PROFESSIONAL MY ORDERS & VIP CARD (#/my-orders) -->
-    <div id="pageMyOrders" class="page-view space-y-4 sm:space-y-6">
-      <div class="flex items-center justify-between mb-2">
-        <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all">
-          <i class="fa-solid fa-arrow-left"></i>
-          <span>Back to Home</span>
-        </button>
-        <button onclick="openLogoutModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold rounded-xl transition-all border border-red-200">
-          <i class="fa-solid fa-right-from-bracket"></i>
-          <span>Sign Out</span>
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-        <div class="lg:col-span-1 space-y-4 sm:space-y-6">
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm text-center space-y-2 sm:space-y-3">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 bg-brand-50 text-brand-600 rounded-full flex items-center justify-center text-xl sm:text-2xl mx-auto border border-brand-100">
-              <i class="fa-solid fa-user-shield"></i>
-            </div>
-            <div>
-              <h3 id="profileNameDisplay" class="font-serif-title font-bold text-base sm:text-lg text-slate-900">Customer Name</h3>
-              <p id="profileEmailDisplay" class="text-xs text-slate-500 truncate">email@domain.com</p>
-            </div>
-            <div class="pt-2 border-t border-slate-100 flex justify-around text-center">
-              <div>
-                <span id="profileTotalOrdersCount" class="block font-extrabold text-brand-600 text-base sm:text-lg">0</span>
-                <span class="text-[9px] sm:text-[10px] text-slate-400 uppercase font-bold">Total Orders</span>
-              </div>
-            </div>
-          </div>
-
-          <div id="vipCardContainer" class="hidden rounded-2xl p-6 vip-card-bg text-white relative overflow-hidden border border-amber-500/50">
-            <div class="absolute -right-8 -top-8 w-36 h-36 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="relative z-10 space-y-5">
-              <div class="flex justify-between items-center border-b border-white/10 pb-3">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-8 h-8 bg-white rounded-lg p-1 flex items-center justify-center shadow-md">
-                    <img src="gold.png" class="w-full h-full object-contain" onerror="this.src='https://via.placeholder.com/40?text=HY'">
-                  </div>
-                  <div>
-                    <span class="font-serif-title font-bold text-xs tracking-wider text-amber-300 block">HY VIP CLUB</span>
-                    <span class="text-[8px] text-slate-400 tracking-widest uppercase">Official Member</span>
-                  </div>
-                </div>
-                <div class="flex items-center gap-1 bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[9px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider">
-                  <i class="fa-solid fa-crown text-[10px]"></i> VIP Elite
-                </div>
-              </div>
-              <div class="space-y-1">
-                <p class="text-[9px] text-slate-400 uppercase tracking-widest font-medium">Cardholder Name</p>
-                <h4 id="vipCardHolderName" class="font-serif-title font-bold text-lg tracking-wide text-white">Customer Name</h4>
-              </div>
-              <div class="pt-3 border-t border-white/10 flex justify-between items-center text-[10px]">
-                <div>
-                  <span class="text-slate-400 block text-[8px] uppercase">Privilege Status</span>
-                  <span class="font-bold text-emerald-400 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> 5+ Orders Milestone</span>
-                </div>
-                <div class="font-mono tracking-widest text-[9px] text-slate-400">#HY-VIP-2026</div>
-              </div>
-            </div>
-          </div>
-
-          <div id="vipLockedContainer" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-3">
             <div class="flex items-center gap-3">
-              <div class="w-9 h-9 bg-slate-100 text-slate-400 rounded-xl flex items-center justify-center text-base">
-                <i class="fa-solid fa-lock"></i>
-              </div>
-              <div>
-                <h4 class="font-bold text-xs text-slate-800">HY Store VIP Card</h4>
-                <p id="vipProgressText" class="text-[10px] sm:text-[11px] text-slate-500">Complete 5 orders to unlock VIP Card.</p>
+              <span class="text-xs font-bold">Quantity (Max 3):</span>
+              <div class="flex items-center bg-slate-100 border rounded-xl overflow-hidden">
+                <button onclick="changePdpQty(-1)" class="w-9 h-9 font-bold">-</button>
+                <span id="pdpQty" class="w-9 text-center font-bold text-sm">1</span>
+                <button onclick="changePdpQty(1)" class="w-9 h-9 font-bold">+</button>
               </div>
             </div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden border border-slate-200">
-              <div id="vipProgressBar" class="bg-brand-600 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+
+            <button onclick="addCurrentProductToCart()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-xl text-sm shadow-md">
+              <i class="fa-solid fa-bag-shopping mr-1"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add Review + Product Review Ticker -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4">
+        <h3 class="font-serif-title font-bold text-lg text-slate-900">Product Reviews</h3>
+        <div class="overflow-hidden">
+          <div id="pdpReviewsTicker" class="hy-ticker-track gap-3"></div>
+        </div>
+        <div class="border-t pt-4 space-y-3 max-w-lg">
+          <h4 class="font-bold text-sm">Add a Review (Login Required)</h4>
+          <input type="text" id="revName" placeholder="Your Name" class="w-full px-3 py-2 border rounded-xl text-xs">
+          <select id="revRating" class="w-full px-3 py-2 border rounded-xl text-xs font-bold">
+            <option value="5">⭐⭐⭐⭐⭐ (5 Stars)</option>
+            <option value="4">⭐⭐⭐⭐ (4 Stars)</option>
+            <option value="3">⭐⭐⭐ (3 Stars)</option>
+            <option value="2">⭐⭐ (2 Stars)</option>
+            <option value="1">⭐ (1 Star)</option>
+          </select>
+          <textarea id="revMessage" placeholder="Write your review..." rows="2" class="w-full px-3 py-2 border rounded-xl text-xs"></textarea>
+          <button onclick="submitReview()" class="bg-slate-900 hover:bg-brand-600 text-white font-bold px-5 py-2 rounded-xl text-xs">Submit Review</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE: CART -->
+    <div id="pageCart" class="page-view space-y-4 max-w-2xl mx-auto">
+      <button onclick="navigateTo('home')" class="px-3 py-1.5 bg-slate-100 rounded-xl text-xs font-bold"><i class="fa-solid fa-arrow-left mr-1"></i> Continue Shopping</button>
+      <section class="bg-white rounded-2xl border p-4 sm:p-6 space-y-4">
+        <div class="flex justify-between items-center border-b pb-3">
+          <h2 class="font-serif-title font-bold text-xl">Your Cart</h2>
+          <button onclick="clearCart()" class="text-xs font-bold text-red-600">Clear</button>
+        </div>
+        <div id="cartItemsList" class="space-y-3"></div>
+        <div class="border-t pt-4 flex justify-between font-extrabold text-base">
+          <span>Total:</span>
+          <span id="cartTotalPrice" class="text-brand-600">PKR 0</span>
+        </div>
+        <button onclick="proceedCheckout()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-xl text-sm">Proceed to Checkout</button>
+      </section>
+    </div>
+
+    <!-- PAGE: CHECKOUT -->
+    <div id="pageCheckout" class="page-view space-y-4 max-w-2xl mx-auto">
+      <button onclick="navigateTo('cart')" class="px-3 py-1.5 bg-slate-100 rounded-xl text-xs font-bold"><i class="fa-solid fa-arrow-left mr-1"></i> Back to Cart</button>
+      <section class="bg-white rounded-2xl border p-4 sm:p-6 space-y-4">
+        <h2 class="font-serif-title font-bold text-xl border-b pb-2">Checkout</h2>
+        <input type="text" id="chkName" placeholder="Full Name" class="w-full px-3.5 py-2.5 border rounded-xl text-xs sm:text-sm">
+        <input type="text" id="chkPhone" placeholder="Phone (must start with 03 or +92)" class="w-full px-3.5 py-2.5 border rounded-xl text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <select id="chkProvince" onchange="updateCodAvailability()" class="w-full px-3 py-2.5 border rounded-xl text-xs font-bold">
+            <option value="Punjab">Punjab (Free COD)</option>
+            <option value="Sindh">Sindh (Online Only)</option>
+            <option value="KPK">KPK (Online Only)</option>
+            <option value="Balochistan">Balochistan (Online Only)</option>
+            <option value="Islamabad">Islamabad (Online Only)</option>
+            <option value="AJK / GB">AJK / GB (Online Only)</option>
+          </select>
+          <input type="text" id="chkCity" placeholder="City (e.g. Mandi Bahauddin)" class="w-full px-3.5 py-2.5 border rounded-xl text-xs sm:text-sm">
+        </div>
+        <textarea id="chkAddress" placeholder="Full Street Address" rows="2" class="w-full px-3.5 py-2.5 border rounded-xl text-xs sm:text-sm"></textarea>
+
+        <!-- Promo Code -->
+        <div class="border border-dashed rounded-xl p-3 bg-slate-50 flex gap-2">
+          <input type="text" id="chkPromo" placeholder="Promo Code (4% OFF)" class="flex-1 px-3 py-2 bg-white border rounded-xl text-xs uppercase">
+          <button onclick="applyPromoCode()" class="bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl">Apply</button>
+        </div>
+        <p id="chkPromoNote" class="text-[11px] text-emerald-700 font-semibold hidden"></p>
+
+        <!-- Payment Method -->
+        <div class="space-y-2 border rounded-xl p-3 bg-slate-50">
+          <p class="text-xs font-bold uppercase text-slate-700">Payment Method</p>
+          <label id="codLabel" class="flex items-center gap-2 p-2.5 bg-white border rounded-xl cursor-pointer">
+            <input type="radio" name="payMethod" id="payCod" value="COD" checked>
+            <span class="text-xs font-bold">Cash on Delivery (Free in Punjab Only)</span>
+          </label>
+          <label id="onlineLabel" class="flex items-center gap-2 p-2.5 bg-white border rounded-xl cursor-pointer">
+            <input type="radio" name="payMethod" id="payOnline" value="Online">
+            <span class="text-xs font-bold">Online Payment</span>
+          </label>
+          <p id="onlineDisabledNote" class="hidden text-[10px] text-red-600 font-bold">Online scanner not available for this product.</p>
+        </div>
+
+        <div class="bg-brand-50 border border-brand-200 rounded-xl p-3 flex justify-between font-extrabold text-sm">
+          <span>Final Total:</span>
+          <span id="chkOrderTotal" class="text-brand-600 text-lg">PKR 0</span>
+        </div>
+        <button id="placeOrderBtn" onclick="submitOrder()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-xl text-sm">Place Order</button>
+      </section>
+    </div>
+
+    <!-- PAGE: LOGIN / SIGNUP / OTP / FORGOT PASSWORD -->
+    <div id="pageLogin" class="page-view max-w-md mx-auto">
+      <section class="bg-white rounded-2xl border p-6 shadow-sm space-y-4">
+        <div id="authMainView" class="space-y-4">
+          <div class="text-center">
+            <img src="gold.png" class="h-12 mx-auto mb-2 object-contain" alt="Logo">
+            <h2 id="authTitle" class="font-serif-title font-bold text-2xl">Login</h2>
+          </div>
+          <div id="hy-google-btn" class="flex justify-center min-h-[40px]"></div>
+          <div class="space-y-2.5 text-xs">
+            <input type="text" id="authName" placeholder="Full Name" class="hidden w-full px-3.5 py-2.5 border rounded-xl">
+            <input type="text" id="authPhone" placeholder="Phone (03xx or +92xx)" class="hidden w-full px-3.5 py-2.5 border rounded-xl">
+            <input type="email" id="authEmail" placeholder="Email Address" class="w-full px-3.5 py-2.5 border rounded-xl">
+            <div class="relative">
+              <input type="password" id="authPassword" placeholder="Password" class="w-full px-3.5 py-2.5 pr-10 border rounded-xl">
+              <button type="button" onclick="togglePwd('authPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"><i class="fa-regular fa-eye"></i></button>
+            </div>
+            <div id="authConfirmWrap" class="hidden relative">
+              <input type="password" id="authConfirmPassword" placeholder="Confirm Password" class="w-full px-3.5 py-2.5 pr-10 border rounded-xl">
+              <button type="button" onclick="togglePwd('authConfirmPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"><i class="fa-regular fa-eye"></i></button>
+            </div>
+            <button id="authSubmitBtn" onclick="submitAuth()" class="w-full bg-brand-600 text-white font-bold py-3 rounded-xl text-sm">Login</button>
+            <div class="flex justify-between pt-1 font-semibold text-brand-600">
+              <button onclick="toggleAuthMode()" id="authSwitchText">Create Account</button>
+              <button onclick="openForgotView()">Forgot Password?</button>
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-2 space-y-4">
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-100 pb-3">
-              <h3 class="font-serif-title font-bold text-base sm:text-lg text-slate-900">Your Order History & Invoices</h3>
-              <div class="flex items-center gap-2">
-                <button id="downloadAllBtn" onclick="downloadAllInvoices()" class="hidden bg-slate-900 hover:bg-brand-600 text-white font-bold px-3 py-1.5 rounded-xl text-[11px] transition-all flex items-center gap-1.5 shadow-sm">
-                  <i class="fa-solid fa-file-arrow-down"></i>
-                  <span>Download All</span>
-                </button>
-                <button onclick="loadCustomerOrders()" class="text-brand-600 hover:text-brand-700 text-xs font-bold flex items-center gap-1 px-2 py-1 bg-brand-50 rounded-lg">
-                  <i class="fa-solid fa-rotate-right"></i> Refresh
-                </button>
-              </div>
+        <!-- OTP Screen (Signup & Reset) -->
+        <div id="authOtpView" class="hidden space-y-4 text-center">
+          <h3 class="font-serif-title font-bold text-xl">Verify Email OTP</h3>
+          <p class="text-xs text-slate-500">Enter the 6-digit code sent to <strong id="otpEmailLabel"></strong></p>
+          <input type="text" id="otpInput" maxlength="6" placeholder="123456" class="w-full text-center tracking-widest text-xl font-bold px-4 py-3 border rounded-xl">
+          <div id="resetPwdFields" class="hidden space-y-2.5 text-left">
+            <div class="relative">
+              <input type="password" id="resetNewPwd" placeholder="New Password" class="w-full px-3.5 py-2.5 pr-10 border rounded-xl text-xs">
+              <button type="button" onclick="togglePwd('resetNewPwd', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"><i class="fa-regular fa-eye"></i></button>
             </div>
-
-            <div id="customerOrdersList" class="space-y-4">
-              <p class="text-center text-slate-400 py-8 text-xs">Loading your orders...</p>
+            <div class="relative">
+              <input type="password" id="resetConfirmPwd" placeholder="Confirm New Password" class="w-full px-3.5 py-2.5 pr-10 border rounded-xl text-xs">
+              <button type="button" onclick="togglePwd('resetConfirmPwd', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"><i class="fa-regular fa-eye"></i></button>
             </div>
           </div>
+          <button onclick="verifyOtpSubmit()" class="w-full bg-brand-600 text-white font-bold py-3 rounded-xl text-sm">Verify & Continue</button>
+          <button onclick="showAuthMain()" class="text-xs text-slate-500 underline">Back to Login</button>
         </div>
+
+        <!-- Animated Success Tick View -->
+        <div id="authSuccessView" class="hidden space-y-4 text-center py-4">
+          <div class="w-20 h-20 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl animate-tick">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <h3 class="font-serif-title font-bold text-2xl text-slate-900">Account Created!</h3>
+          <p class="text-xs text-slate-600">Your account has been created successfully. You can now log in.</p>
+          <button onclick="showAuthMain()" class="w-full bg-slate-900 text-white font-bold py-3 rounded-xl text-sm">Go to Login</button>
+        </div>
+
+        <!-- Forgot Password Email View -->
+        <div id="authForgotView" class="hidden space-y-4 text-center">
+          <h3 class="font-serif-title font-bold text-xl">Forgot Password</h3>
+          <input type="email" id="forgotEmail" placeholder="Enter your account email" class="w-full px-3.5 py-2.5 border rounded-xl text-xs">
+          <button onclick="sendForgotOtp()" class="w-full bg-brand-600 text-white font-bold py-3 rounded-xl text-sm">Send OTP</button>
+          <button onclick="showAuthMain()" class="text-xs text-slate-500 underline">Back to Login</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE: TRACK ORDER -->
+    <div id="pageTrack" class="page-view max-w-2xl mx-auto space-y-4">
+      <section class="bg-white rounded-2xl border p-6 text-center space-y-4">
+        <h2 class="font-serif-title font-bold text-2xl">Track My Order</h2>
+        <div class="flex gap-2">
+          <input type="text" id="orderIdInput" placeholder="HY-1234" class="flex-1 px-4 py-2.5 border rounded-xl text-xs uppercase font-bold">
+          <button onclick="trackOrder()" class="bg-brand-600 text-white font-bold px-5 py-2.5 rounded-xl text-xs">Track</button>
+        </div>
+        <div id="trackResult" class="hidden text-left border rounded-2xl p-4 bg-slate-50"></div>
+      </section>
+    </div>
+
+    <!-- PAGE: MY ORDERS (NO VIP CARD, NO DOWNLOAD INVOICE) -->
+    <div id="pageMyOrders" class="page-view max-w-3xl mx-auto space-y-4">
+      <div class="flex items-center justify-between bg-white p-4 rounded-2xl border">
+        <div>
+          <h3 id="profileNameDisplay" class="font-bold text-base"></h3>
+          <p id="profileEmailDisplay" class="text-xs text-slate-500"></p>
+        </div>
+        <button onclick="signOut()" class="px-3 py-1.5 bg-red-50 text-red-700 text-xs font-bold rounded-xl border border-red-200">Sign Out</button>
       </div>
+      <div id="customerOrdersList" class="space-y-3"></div>
     </div>
 
   </main>
 
-  <!-- Order Success Modal -->
-  <div id="orderSuccessModal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl text-center space-y-4">
-      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-inner">
-        <i class="fa-solid fa-circle-check"></i>
+  <!-- Scan to Pay Modal -->
+  <div id="scannerModal" class="fixed inset-0 z-50 bg-slate-900/80 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="cancelScannerModal()" class="absolute right-3 top-3 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-700">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="text-center">
+        <span class="inline-block bg-amber-100 text-amber-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Order Placed • Payment Pending</span>
+        <h3 class="font-serif-title font-bold text-xl mt-1">Scan to Pay</h3>
+        <p id="scannerOrderIdText" class="text-xs text-slate-500 font-mono"></p>
       </div>
-      <h3 class="font-serif-title font-bold text-2xl text-slate-900">Order Placed Successfully!</h3>
-      <p class="text-xs text-slate-500">Thank you for shopping with HY STORE OFFICIAL. Please save your unique Order ID to track shipment status.</p>
-      <div class="bg-slate-100 border border-slate-200 p-3 rounded-xl flex items-center justify-between">
-        <span id="createdOrderId" class="font-mono text-lg font-extrabold text-brand-600">HY-XXXX</span>
-        <button onclick="copyOrderId()" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all">
-          <i class="fa-regular fa-copy"></i>
-          <span id="copyBtnText">Copy ID</span>
-        </button>
+      <div class="bg-slate-50 border rounded-xl p-3 text-center">
+        <img id="scannerQrImg" src="" alt="Scanner QR" class="mx-auto max-h-56 rounded-lg object-contain">
       </div>
-      <button onclick="closeOrderSuccessModal()" class="w-full bg-slate-900 hover:bg-brand-600 text-white font-bold py-3 rounded-xl text-xs transition-all">View My Orders</button>
-    </div>
-  </div>
-
-  <!-- Logout Modal -->
-  <div id="logoutModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
-      <div class="w-14 h-14 bg-brand-50 text-brand-600 rounded-full flex items-center justify-center text-2xl mx-auto">
-        <i class="fa-solid fa-right-from-bracket"></i>
-      </div>
-      <h3 class="font-serif-title font-bold text-lg text-slate-900">Sign Out Confirmation</h3>
-      <p class="text-xs text-slate-500">Are you sure you want to sign out from your account?</p>
-      <div class="flex gap-2 pt-2">
-        <button onclick="closeLogoutModal()" class="flex-1 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-xs transition-all">Cancel</button>
-        <button onclick="confirmSignOut()" class="flex-1 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-xs transition-all">Yes, Sign Out</button>
+      <div class="space-y-2.5 text-xs">
+        <input type="text" id="payHolderName" placeholder="Account Holder Name" class="w-full px-3 py-2.5 border rounded-xl">
+        <input type="text" id="payTrxId" placeholder="Transaction ID (Trx ID)" class="w-full px-3 py-2.5 border rounded-xl">
+        <input type="file" id="payReceiptFile" accept="image/*" class="w-full text-xs">
+        <button onclick="submitPaymentProof()" class="w-full bg-brand-600 text-white font-bold py-3 rounded-xl text-sm">Submit Payment</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="customToast" class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white text-xs font-semibold px-5 py-3.5 rounded-xl shadow-2xl border border-slate-800 transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-3">
-    <i id="toastIcon" class="fa-solid fa-circle-info text-brand-500 text-base"></i>
-    <span id="toastMsg">Notification message</span>
+  <!-- Cart Edit Customization Modal -->
+  <div id="editCartModal" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 space-y-3">
+      <h3 class="font-bold text-base">Edit Custom Details</h3>
+      <input type="text" id="editCartName" placeholder="Name" class="w-full px-3 py-2 border rounded-xl text-xs">
+      <textarea id="editCartMsg" placeholder="Message" rows="2" class="w-full px-3 py-2 border rounded-xl text-xs"></textarea>
+      <div class="flex gap-2">
+        <button onclick="document.getElementById('editCartModal').classList.add('hidden')" class="flex-1 py-2 bg-slate-200 rounded-xl text-xs font-bold">Cancel</button>
+        <button onclick="saveCartEdit()" class="flex-1 py-2 bg-brand-600 text-white rounded-xl text-xs font-bold">Save Changes</button>
+      </div>
+    </div>
   </div>
 
-  <!-- Footer -->
-  <footer class="bg-slate-950 text-slate-300 pt-10 pb-8 border-t border-slate-800 text-xs mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div class="space-y-3 md:col-span-1">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 bg-white rounded-xl flex items-center justify-center shadow-sm border border-slate-800 overflow-hidden p-1">
-              <img src="gold.png" alt="HY Store Logo" class="w-full h-full object-contain" onerror="this.src='https://via.placeholder.com/40?text=HY'">
-            </div>
-            <span class="font-serif-title font-extrabold text-lg text-white tracking-tight">HY STORE OFFICIAL</span>
-          </div>
-          <p class="text-slate-400 text-xs leading-relaxed">
-            Your premier destination for high-quality personalized gifts, photo mugs, magic LED frames, cushions, and custom printing services.
-          </p>
-          <div class="flex items-center gap-3 pt-2">
-            <a href="https://wa.me/923209306672" target="_blank" title="WhatsApp" class="w-8 h-8 rounded-full bg-slate-900 hover:bg-emerald-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp text-sm"></i></a>
-            <a href="https://facebook.com/hystore920" target="_blank" title="Facebook" class="w-8 h-8 rounded-full bg-slate-900 hover:bg-blue-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f text-sm"></i></a>
-            <a href="https://instagram.com/hystore920" target="_blank" title="Instagram" class="w-8 h-8 rounded-full bg-slate-900 hover:bg-pink-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram text-sm"></i></a>
-          </div>
-        </div>
-        <div class="space-y-2">
-          <h4 class="font-serif-title font-bold text-white text-xs tracking-wide uppercase">Quick Links</h4>
-          <ul class="space-y-1.5 text-slate-400">
-            <li><a href="#/home" onclick="navigateTo('home'); return false;" class="hover:text-brand-500 transition-colors">Home / Products</a></li>
-            <li><a href="#/track" onclick="navigateTo('track'); return false;" class="hover:text-brand-500 transition-colors">Track Order</a></li>
-            <li><a href="#/cart" onclick="navigateTo('cart'); return false;" class="hover:text-brand-500 transition-colors">Shopping Cart</a></li>
-          </ul>
-        </div>
-        <div class="space-y-2">
-          <h4 class="font-serif-title font-bold text-white text-xs tracking-wide uppercase">Support & Contact</h4>
-          <p class="text-slate-400">Phone / WhatsApp: 0320-9306672</p>
-          <p class="text-slate-400">Email: hybusinessprint@gmail.com</p>
-          <p class="text-slate-400">Website: hystoreofficial.com</p>
-        </div>
-        <div class="space-y-2">
-          <h4 class="font-serif-title font-bold text-white text-xs tracking-wide uppercase">Account</h4>
-          <button onclick="handleAccountClick()" class="px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition-all shadow-sm text-xs">
-            Sign In / My Orders
-          </button>
-        </div>
-      </div>
-      <div class="border-t border-slate-800 pt-4 text-center text-slate-500 text-[10px]">
-        <p>&copy; 2026 HY STORE OFFICIAL. All Rights Reserved.</p>
-      </div>
+  <!-- Toast -->
+  <div id="customToast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition-all"></div>
+
+  <!-- Footer (Hidden on Mobile App Style) -->
+  <footer class="hidden md:block bg-slate-950 text-slate-400 py-8 border-t border-slate-800 text-xs mt-12">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <img src="gold.png" alt="Logo" class="h-12 object-contain">
+      <p>&copy; 2026 HY STORE OFFICIAL. All Rights Reserved.</p>
+      <p>WhatsApp: 0320-9306672</p>
     </div>
   </footer>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxn5ppep0gtadQIDJKxGOJ6qMXZDo1gqyiBhAkQDf4uZKr6ij3f_WTg8cq4zF9FF9Q/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbznNefea6-g8zQrdNlWahBVbQZShmgU0BkKySq_tzjBWqZvYViM2vYlWtybWPLwE3VkQw/exec";
     const GOOGLE_CLIENT_ID = "21998030518-8t3hlj709qfv273nd9124eebl1uudi7r.apps.googleusercontent.com";
 
-    let allProducts = [];
+    let allProducts = [], allReviews = [], banners = [], categories = [], ads = [];
     let cart = JSON.parse(localStorage.getItem('hy_cart') || '[]');
     let currentUser = JSON.parse(localStorage.getItem('hy_user')) || null;
-    let customerOrdersCache = [];
-    let isSignupMode = false;
-    let captchaNum1 = 3, captchaNum2 = 4;
-    let selectedProduct = null;
-    let pdpQty = 1;
-    let appliedPromo = "";
+    let selectedProduct = null, pdpQty = 1, bannerIdx = 0, bannerTimer = null;
+    let isSignupMode = false, otpPurpose = 'signup', pendingSignup = null;
+    let appliedPromo = '', discountPercent = 0, activePaymentOrderId = '';
+    let editingCartIndex = -1;
 
     window.onload = function() {
-      fetchProducts();
+      fetchHomeAndProducts();
       updateUserUI();
       updateCartUI();
-      generateCaptcha();
       initGoogleSignIn();
-      loadHyAnnouncement();
       handleRoute();
       window.addEventListener('hashchange', handleRoute);
     };
 
-    /* ================= MULTI-PAGE HASH ROUTER ================= */
-    function navigateTo(page, param = null) {
-      let targetHash = '#/home';
-      if (page === 'product' && param !== null) targetHash = `#/product/${encodeURIComponent(param)}`;
-      else if (page === 'track') targetHash = param ? `#/track?id=${encodeURIComponent(param)}` : '#/track';
-      else if (page === 'myOrders' || page === 'my-orders') targetHash = '#/my-orders';
-      else if (page === 'cart') targetHash = '#/cart';
-      else if (page === 'checkout') targetHash = '#/checkout';
-      else if (page === 'login') targetHash = '#/login';
-      else targetHash = '#/home';
-
-      if (window.location.hash !== targetHash) {
-        window.location.hash = targetHash;
-      } else {
-        handleRoute();
-      }
+    function showToast(msg) {
+      const t = document.getElementById('customToast');
+      t.innerText = msg;
+      t.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 3200);
     }
 
-    function showOnlyPage(pageId) {
-      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active-view'));
-      const target = document.getElementById(pageId);
-      if (target) target.classList.add('active-view');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function navigateTo(page, param) {
+      let h = '#/home';
+      if (page === 'product') h = '#/product/' + encodeURIComponent(param);
+      else if (page === 'track') h = param ? '#/track?id=' + encodeURIComponent(param) : '#/track';
+      else if (page === 'cart') h = '#/cart';
+      else if (page === 'checkout') h = '#/checkout';
+      else if (page === 'login') h = '#/login';
+      else if (page === 'myOrders') h = '#/my-orders';
+      if (window.location.hash !== h) window.location.hash = h;
+      else handleRoute();
     }
 
     function handleRoute() {
-      const hash = window.location.hash || '#/home';
-      if (hash.startsWith('#/product/')) {
-        const idx = decodeURIComponent(hash.replace('#/product/', ''));
-        renderProductPage(idx);
-        showOnlyPage('pageProduct');
-      } else if (hash.startsWith('#/track')) {
-        showOnlyPage('pageTrack');
-        const queryPart = hash.split('?')[1];
-        if (queryPart) {
-          const params = new URLSearchParams(queryPart);
-          const id = params.get('id');
-          if (id) {
-            document.getElementById('orderIdInput').value = id;
-            trackOrder();
-          }
-        }
-      } else if (hash.startsWith('#/my-orders')) {
-        if (!currentUser) {
-          showToast('Please sign in to view your orders.', 'fa-user-lock text-brand-500');
-          navigateTo('login');
-          return;
-        }
-        showOnlyPage('pageMyOrders');
-        loadCustomerOrders();
-      } else if (hash.startsWith('#/cart')) {
+      const h = window.location.hash || '#/home';
+      document.querySelectorAll('.page-view').forEach(e => e.classList.remove('active-view'));
+      if (h.startsWith('#/product/')) {
+        renderProductPage(decodeURIComponent(h.replace('#/product/', '')));
+        document.getElementById('pageProduct').classList.add('active-view');
+      } else if (h.startsWith('#/cart')) {
         updateCartUI();
-        showOnlyPage('pageCart');
-      } else if (hash.startsWith('#/checkout')) {
-        if (cart.length === 0) {
-          showToast('Your shopping cart is empty!', 'fa-cart-shopping text-brand-500');
-          navigateTo('cart');
-          return;
-        }
-        if (!currentUser) {
-          showToast('Please sign in before placing an order.', 'fa-user-lock text-brand-500');
-          navigateTo('login');
-          return;
-        }
-        const total = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
-        document.getElementById('chkOrderTotal').innerText = 'PKR ' + total.toLocaleString();
-        if (currentUser && !document.getElementById('chkName').value) {
-          document.getElementById('chkName').value = currentUser.name || '';
-        }
-        showOnlyPage('pageCheckout');
-      } else if (hash.startsWith('#/login')) {
-        generateCaptcha();
+        document.getElementById('pageCart').classList.add('active-view');
+      } else if (h.startsWith('#/checkout')) {
+        if (!currentUser) { showToast('Please login first.'); navigateTo('login'); return; }
+        if (!cart.length) { navigateTo('cart'); return; }
+        setupCheckoutPage();
+        document.getElementById('pageCheckout').classList.add('active-view');
+      } else if (h.startsWith('#/login')) {
+        showAuthMain();
         initGoogleSignIn();
-        showOnlyPage('pageLogin');
+        document.getElementById('pageLogin').classList.add('active-view');
+      } else if (h.startsWith('#/track')) {
+        document.getElementById('pageTrack').classList.add('active-view');
+        const qp = h.split('?')[1];
+        if (qp) {
+          const id = new URLSearchParams(qp).get('id');
+          if (id) { document.getElementById('orderIdInput').value = id; trackOrder(); }
+        }
+      } else if (h.startsWith('#/my-orders')) {
+        if (!currentUser) { navigateTo('login'); return; }
+        loadCustomerOrders();
+        document.getElementById('pageMyOrders').classList.add('active-view');
       } else {
-        showOnlyPage('pageHome');
+        document.getElementById('pageHome').classList.add('active-view');
       }
+      window.scrollTo(0, 0);
     }
 
-    /* ================= GOOGLE SIGN-IN (2nd FILE CLIENT ID) ================= */
-    function initGoogleSignIn() {
-      const container = document.getElementById('hy-google-btn');
-      if (!container) return;
-      if (window.google && window.google.accounts && window.google.accounts.id) {
-        google.accounts.id.initialize({
-          client_id: GOOGLE_CLIENT_ID,
-          callback: handleGoogleCredentialResponse
-        });
-        container.innerHTML = '';
-        google.accounts.id.renderButton(container, {
-          theme: 'outline',
-          size: 'large',
-          width: 300,
-          text: 'continue_with',
-          shape: 'pill'
-        });
-      } else {
-        setTimeout(initGoogleSignIn, 500);
-      }
+    function fetchHomeAndProducts() {
+      fetch(SCRIPT_URL + '?action=getProducts').then(r => r.json()).then(d => {
+        allProducts = Array.isArray(d) ? d : [];
+        populateCategoryFilter();
+        displayProducts(allProducts);
+      });
+      fetch(SCRIPT_URL + '?action=getHomeData').then(r => r.json()).then(d => {
+        banners = d.banners && d.banners.length ? d.banners : [
+          { title: 'Custom Gifts', subtitle: 'Crafted with Love', imageUrl: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=1200' },
+          { title: 'Photo Mugs', subtitle: 'Print Your Memories', imageUrl: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=1200' },
+          { title: 'Nationwide Delivery', subtitle: 'Free COD in Punjab', imageUrl: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1200' }
+        ];
+        renderBanners();
+        categories = d.categories || [];
+        renderCategories();
+        allReviews = d.reviews || [];
+        renderTicker('homeReviewsTicker', allReviews);
+        ads = d.ads || [];
+        scheduleMobileAd();
+      });
     }
 
-    function decodeJwtPayload(token) {
-      const base64Url = token.split('.')[1];
-      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-      const jsonPayload = decodeURIComponent(atob(base64).split('').map(c =>
-        '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
-      ).join(''));
-      return JSON.parse(jsonPayload);
-    }
-
-    function handleGoogleCredentialResponse(response) {
-      try {
-        const profile = decodeJwtPayload(response.credential);
-        currentUser = {
-          email: profile.email,
-          name: profile.name || profile.email.split('@')[0],
-          picture: profile.picture || ''
-        };
-        localStorage.setItem('hy_user', JSON.stringify(currentUser));
-        updateUserUI();
-        showToast('Signed in with Google as ' + currentUser.name + '!', 'fa-circle-check text-emerald-400');
-        navigateTo('myOrders');
-      } catch (e) {
-        showToast('Google Sign-In failed. Please try again.', 'fa-triangle-exclamation text-brand-500');
-      }
-    }
-
-    /* ================= HELPERS ================= */
-    function setBtnLoading(btnId, isLoading, text, iconClass = '') {
-      const btn = document.getElementById(btnId);
-      if (!btn) return;
-      if (isLoading) {
-        btn.disabled = true;
-        btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin text-sm"></i> <span>Processing...</span>`;
-      } else {
-        btn.disabled = false;
-        let iconHtml = iconClass ? `<i class="${iconClass}"></i>` : '';
-        btn.innerHTML = `${iconHtml} <span>${text}</span>`;
-      }
-    }
-
-    function showToast(msg, iconClass = 'fa-circle-info text-brand-500') {
-      const toast = document.getElementById('customToast');
-      document.getElementById('toastMsg').innerText = msg;
-      document.getElementById('toastIcon').className = `fa-solid ${iconClass} text-base`;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3500);
-    }
-
-    function formatImageUrl(url) {
-      if (!url) return 'https://via.placeholder.com/400x400?text=HY+STORE';
-      let str = url.toString().trim();
-      if (str.includes('drive.google.com')) {
-        let match = str.match(/\/d\/([^\/]+)/) || str.match(/id=([^&]+)/);
-        if (match && match[1]) return 'https://drive.google.com/uc?export=view&id=' + match[1];
-      }
-      return str;
-    }
-
-    function updateUserUI() {
-      const el = document.getElementById('userNameDisplay');
-      if (el) el.innerText = currentUser ? currentUser.name.split(' ')[0] : 'Sign In';
-    }
-
-    function handleAccountClick() {
-      if (currentUser) navigateTo('myOrders');
-      else navigateTo('login');
-    }
-
-    function openMyOrdersPage() {
-      if (!currentUser) {
-        showToast('Please sign in to view your orders.', 'fa-user-lock text-brand-500');
-        navigateTo('login');
-        return;
-      }
-      navigateTo('myOrders');
-    }
-
-    function scrollToProducts() {
-      navigateTo('home');
-      setTimeout(() => {
-        document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-    }
-
-    /* ================= PRODUCTS ================= */
-    function fetchProducts() {
-      fetch(SCRIPT_URL + '?action=getProducts')
-        .then(res => res.json())
-        .then(data => {
-          allProducts = Array.isArray(data) ? data : [];
-          displayProducts(allProducts);
-          if (window.location.hash.startsWith('#/product/')) {
-            const idx = decodeURIComponent(window.location.hash.replace('#/product/', ''));
-            renderProductPage(idx);
-          }
-        })
-        .catch(() => {
-          document.getElementById('productsGrid').innerHTML = '<p class="col-span-full text-center text-red-500 font-semibold py-8">Unable to load products at the moment.</p>';
-        });
-    }
-
-    function displayProducts(products) {
-      const grid = document.getElementById('productsGrid');
-      if (!products.length) {
-        grid.innerHTML = '<p class="col-span-full text-center text-slate-400 py-8">No products available right now.</p>';
-        return;
-      }
-      grid.innerHTML = products.map((p, idx) => {
-        const realIdx = allProducts.indexOf(p);
-        const targetIdx = realIdx >= 0 ? realIdx : idx;
-        let imgUrl = formatImageUrl(p.image || p.image1);
-        let productDesc = p.description || p.dis || '';
-        return `
-          <div onclick="navigateTo('product', ${targetIdx})" class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group">
-            <div>
-              <div class="aspect-square bg-slate-100 overflow-hidden">
-                <img src="${imgUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://via.placeholder.com/250x200?text=Image+Not+Found'">
-              </div>
-              <div class="p-2 sm:p-4 space-y-1">
-                <h3 class="font-bold text-slate-800 text-[11px] sm:text-sm line-clamp-2 group-hover:text-brand-600 transition-colors">${p.title}</h3>
-                <p class="text-[10px] sm:text-[11px] text-slate-500 line-clamp-2">${productDesc}</p>
-              </div>
-            </div>
-            <div class="p-2 sm:p-4 pt-0">
-              <div class="text-brand-600 font-extrabold text-xs sm:text-base">PKR ${Number(p.price).toLocaleString()}</div>
-            </div>
+    function renderBanners() {
+      const wrap = document.getElementById('bannerSlides');
+      const dots = document.getElementById('bannerDots');
+      wrap.innerHTML = banners.slice(0, 3).map(b => `
+        <div class="w-full shrink-0 relative h-48 sm:h-72 md:h-80">
+          <img src="${b.imageUrl}" class="w-full h-full object-cover opacity-80">
+          <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex flex-col justify-center p-6 sm:p-12 text-white">
+            <h2 class="font-serif-title text-xl sm:text-4xl font-bold">${b.title || ''}</h2>
+            <p class="text-xs sm:text-base text-slate-200 mt-1">${b.subtitle || ''}</p>
           </div>
-        `;
+        </div>
+      `).join('');
+      dots.innerHTML = banners.slice(0, 3).map((_, i) => `<button onclick="goBanner(${i})" class="w-2.5 h-2.5 rounded-full bg-white/60"></button>`).join('');
+      clearInterval(bannerTimer);
+      bannerTimer = setInterval(() => goBanner((bannerIdx + 1) % Math.min(3, banners.length)), 4000);
+    }
+    function goBanner(i) {
+      bannerIdx = i;
+      document.getElementById('bannerSlides').style.transform = `translateX(-${i * 100}%)`;
+    }
+
+    function renderCategories() {
+      const g = document.getElementById('categoriesGrid');
+      if (!categories.length) { g.innerHTML = ''; return; }
+      g.innerHTML = categories.map(c => `
+        <div onclick="document.getElementById('filterCategory').value='${c.filterKey || c.name}'; filterProducts(); scrollToProducts();" class="bg-white border rounded-2xl p-2 text-center cursor-pointer hover:border-brand-500">
+          <img src="${c.imageUrl}" class="w-full aspect-square object-cover rounded-xl mb-1.5">
+          <p class="text-[11px] font-bold truncate">${c.name}</p>
+        </div>
+      `).join('');
+    }
+
+    function populateCategoryFilter() {
+      const sel = document.getElementById('filterCategory');
+      const cats = [...new Set(allProducts.map(p => p.category).filter(Boolean))];
+      sel.innerHTML = '<option value="All">All Categories</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    function filterProducts() {
+      const q = (document.getElementById('desktopSearchInput')?.value || '').toLowerCase();
+      const cat = document.getElementById('filterCategory').value;
+      const sort = document.getElementById('sortPrice').value;
+      let list = allProducts.filter(p =>
+        (!q || String(p.title).toLowerCase().includes(q)) &&
+        (cat === 'All' || String(p.category).toLowerCase().includes(cat.toLowerCase()))
+      );
+      if (sort === 'low') list.sort((a, b) => Number(a.price) - Number(b.price));
+      if (sort === 'high') list.sort((a, b) => Number(b.price) - Number(a.price));
+      displayProducts(list);
+    }
+
+    function displayProducts(list) {
+      const g = document.getElementById('productsGrid');
+      if (!list.length) { g.innerHTML = '<p class="col-span-full text-center text-slate-400 py-8">No products found.</p>'; return; }
+      g.innerHTML = list.map(p => {
+        const idx = allProducts.indexOf(p);
+        const stars = '★'.repeat(Math.round(Number(p.rating || 5))) + '☆'.repeat(5 - Math.round(Number(p.rating || 5)));
+        return `
+          <div onclick="navigateTo('product', ${idx})" class="bg-white rounded-2xl border overflow-hidden shadow-sm hover:shadow-md cursor-pointer flex flex-col justify-between">
+            <div>
+              <div class="aspect-square bg-slate-100"><img src="${p.image}" class="w-full h-full object-cover"></div>
+              <div class="p-3 space-y-1">
+                <h3 class="font-bold text-xs sm:text-sm line-clamp-2">${p.title}</h3>
+              </div>
+            </div>
+            <div class="p-3 pt-0">
+              <div class="text-amber-400 text-[11px] leading-none mb-1">${stars}</div>
+              <div class="text-brand-600 font-extrabold text-sm sm:text-base">PKR ${Number(p.price).toLocaleString()}</div>
+            </div>
+          </div>`;
       }).join('');
     }
 
     function renderProductPage(idx) {
       const p = allProducts[Number(idx)];
       if (!p) return;
-      selectedProduct = p;
-      pdpQty = 1;
+      selectedProduct = p; pdpQty = 1;
       document.getElementById('pdpQty').innerText = '1';
-      document.getElementById('pdpCustomText').value = '';
-      document.getElementById('pdpImg').src = formatImageUrl(p.image || p.image1);
+      document.getElementById('pdpCustomName').value = '';
+      document.getElementById('pdpCustomMsg').value = '';
+      document.getElementById('pdpImg').src = p.image;
       document.getElementById('pdpTitle').innerText = p.title;
-      document.getElementById('pdpCategoryBadge').innerText = p.category || 'Custom Gift';
-      document.getElementById('pdpDesc').innerText = p.description || p.dis || 'High-quality customized gift by HY STORE OFFICIAL.';
+      document.getElementById('pdpCategoryBadge').innerText = p.category || 'Gift';
+      document.getElementById('pdpDesc').innerText = p.description || '';
       document.getElementById('pdpPrice').innerText = 'PKR ' + Number(p.price).toLocaleString();
-
-      const thumbs = [p.image || p.image1, p.image2, p.image3].filter(Boolean).map(formatImageUrl);
-      document.getElementById('pdpThumbs').innerHTML = thumbs.length > 1
-        ? thumbs.map(t => `<button onclick="document.getElementById('pdpImg').src='${t}'" class="aspect-square rounded-xl overflow-hidden border-2 border-slate-200 hover:border-brand-600"><img src="${t}" class="w-full h-full object-cover"></button>`).join('')
-        : '';
+      document.getElementById('pdpStars').innerText = '★'.repeat(Math.round(Number(p.rating || 5)));
+      const imgs = [p.image, p.image2, p.image3].filter(Boolean);
+      document.getElementById('pdpThumbs').innerHTML = imgs.map(im => `<img onclick="document.getElementById('pdpImg').src='${im}'" src="${im}" class="aspect-square object-cover rounded-xl border cursor-pointer hover:border-brand-600">`).join('');
+      renderTicker('pdpReviewsTicker', allReviews.filter(r => String(r.productId) === String(p.id)));
     }
 
-    function changePdpQty(delta) {
-      pdpQty = Math.min(3, Math.max(1, pdpQty + delta));
+    function renderTicker(elId, list) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (!list.length) { el.innerHTML = '<div class="text-xs text-slate-400 py-2">No reviews yet.</div>'; el.style.animation = 'none'; return; }
+      const cards = list.map(r => `
+        <div class="w-64 shrink-0 bg-white border rounded-2xl p-3 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <strong class="text-xs">${r.name}</strong>
+            <i class="fa-brands fa-google text-brand-600 text-xs"></i>
+          </div>
+          <div class="text-amber-400 text-[10px] mb-1">${'★'.repeat(Number(r.rating || 5))}</div>
+          <p class="text-[11px] text-slate-600 line-clamp-2">${r.message}</p>
+        </div>`).join('');
+      el.innerHTML = cards + cards;
+      el.style.animation = '';
+    }
+
+    function changePdpQty(d) {
+      pdpQty = Math.min(3, Math.max(1, pdpQty + d));
       document.getElementById('pdpQty').innerText = pdpQty;
     }
 
     function addCurrentProductToCart() {
-      if (!currentUser) { showToast('Please login before adding products to your cart.','fa-user-lock text-amber-400'); navigateTo('login'); return; }
-      if (!selectedProduct) return;
-      if (pdpQty > 3) { showToast('Maximum quantity is 3 per product.'); return; }
-      if (cart.length && cart[0].title !== selectedProduct.title) { showToast('Please checkout your current product before adding another product.'); return; }
-      const customNote = document.getElementById('pdpCustomText').value.trim();
-      let existing = cart.find(item => item.title === selectedProduct.title);
-      if (existing) {
-        existing.quantity = Math.min(3, existing.quantity + pdpQty);
-        if (customNote) existing.customText = customNote;
-      } else {
-        cart.push({
-          id: selectedProduct.id || selectedProduct.productId || '',
-          title: selectedProduct.title,
-          price: Number(selectedProduct.price),
-          quantity: pdpQty,
-          image: formatImageUrl(selectedProduct.image || selectedProduct.image1),
-          customText: customNote
-        });
-      }
-      saveCart();
-      updateCartUI();
-      showToast('Item added to shopping cart!', 'fa-circle-check text-emerald-400');
-      navigateTo('cart');
+      if (!currentUser) { showToast('Please login to add items to cart.'); navigateTo('login'); return; }
+      const cName = document.getElementById('pdpCustomName').value.trim();
+      const cMsg = document.getElementById('pdpCustomMsg').value.trim();
+      if (!cName || !cMsg) { showToast('Please enter customization name & message.'); return; }
+      cart = [{
+        id: selectedProduct.id, title: selectedProduct.title, price: Number(selectedProduct.price),
+        quantity: pdpQty, image: selectedProduct.image, customName: cName, customMsg: cMsg,
+        scanner1: selectedProduct.scanner1, scanner2: selectedProduct.scanner2, scanner3: selectedProduct.scanner3
+      }];
+      saveCart(); updateCartUI(); navigateTo('cart');
     }
 
-    function buyCurrentProductNow() {
-      if (!currentUser) { showToast('Please login before ordering.','fa-user-lock text-amber-400'); navigateTo('login'); return; }
-      if (!selectedProduct) return;
-      if (pdpQty > 3) { showToast('Maximum quantity is 3 per product.'); return; }
-      if (cart.length && cart[0].title !== selectedProduct.title) { showToast('Please checkout your current product first.'); return; }
-      const customNote = document.getElementById('pdpCustomText').value.trim();
-      let existing = cart.find(item => item.title === selectedProduct.title);
-      if (existing) {
-        existing.quantity = Math.min(3, existing.quantity + pdpQty);
-        if (customNote) existing.customText = customNote;
-      } else {
-        cart.push({
-          id: selectedProduct.id || selectedProduct.productId || '',
-          title: selectedProduct.title,
-          price: Number(selectedProduct.price),
-          quantity: pdpQty,
-          image: formatImageUrl(selectedProduct.image || selectedProduct.image1),
-          customText: customNote
-        });
-      }
-      saveCart();
-      updateCartUI();
-      proceedCheckout();
-    }
-
-    function filterCat(cat, btnElement) {
-      navigateTo('home');
-      document.querySelectorAll('.cat-nav-btn').forEach(btn => {
-        btn.classList.remove('font-semibold', 'text-brand-600');
-        btn.classList.add('hover:text-brand-600');
+    function submitReview() {
+      if (!currentUser) { showToast('Please login to submit a review.'); navigateTo('login'); return; }
+      const name = document.getElementById('revName').value.trim();
+      const rating = document.getElementById('revRating').value;
+      const msg = document.getElementById('revMessage').value.trim();
+      if (!name || !msg) { showToast('Fill name and review message.'); return; }
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'addReview', productId: selectedProduct.id, productTitle: selectedProduct.title, email: currentUser.email, name, rating, message: msg })
+      }).then(r => r.json()).then(res => {
+        showToast(res.message || 'Review submitted!');
+        allReviews.unshift({ productId: selectedProduct.id, name, rating, message: msg });
+        renderTicker('pdpReviewsTicker', allReviews.filter(r => String(r.productId) === String(selectedProduct.id)));
+        renderTicker('homeReviewsTicker', allReviews);
+        document.getElementById('revName').value = '';
+        document.getElementById('revMessage').value = '';
       });
-      if (btnElement) {
-        btnElement.classList.add('font-semibold', 'text-brand-600');
-        btnElement.classList.remove('hover:text-brand-600');
-      }
-      if (cat === 'All') displayProducts(allProducts);
-      else displayProducts(allProducts.filter(p => p.category && p.category.toLowerCase().includes(cat.toLowerCase())));
     }
 
-    function filterProducts() {
-      navigateTo('home');
-      const query = (document.getElementById('desktopSearchInput').value || document.getElementById('mobileSearchInput').value || '').toLowerCase();
-      displayProducts(allProducts.filter(p => p.title.toLowerCase().includes(query)));
-    }
-
-    /* ================= CART ================= */
-    function saveCart() {
-      localStorage.setItem('hy_cart', JSON.stringify(cart));
-    }
-
-    function changeQuantity(index, delta) {
-      if (cart[index]) {
-        cart[index].quantity = Math.min(3, cart[index].quantity + delta);
-        if (cart[index].quantity <= 0) cart.splice(index, 1);
-        saveCart();
-        updateCartUI();
-      }
-    }
-
-    function removeItem(index) {
-      cart.splice(index, 1);
-      saveCart();
-      updateCartUI();
-    }
-
-    function clearCart() {
-      cart = [];
-      saveCart();
-      updateCartUI();
-    }
-
+    function saveCart() { localStorage.setItem('hy_cart', JSON.stringify(cart)); }
+    function clearCart() { cart = []; saveCart(); updateCartUI(); }
     function updateCartUI() {
-      const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-      document.getElementById('cartBadge').innerText = totalCount;
+      const cnt = cart.reduce((s, i) => s + i.quantity, 0);
+      document.getElementById('cartBadge').innerText = cnt;
+      document.getElementById('mobileCartBadge').innerText = cnt;
       const list = document.getElementById('cartItemsList');
-      let total = 0;
-
-      if (cart.length === 0) {
-        list.innerHTML = '<p class="text-center text-slate-400 py-8 text-xs">Your cart is empty.</p>';
-        document.getElementById('cartTotalPrice').innerText = 'PKR 0';
-        return;
-      }
-
-      list.innerHTML = cart.map((item, index) => {
-        total += item.price * item.quantity;
-        return `
-          <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs gap-3">
-            ${item.image ? `<img src="${item.image}" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0">` : ''}
-            <div class="flex-1 min-w-0">
-              <span class="font-bold text-slate-800 block truncate">${item.title}</span>
-              ${item.customText ? `<span class="text-[10px] text-slate-500 block">Note: ${item.customText}</span>` : ''}
-              <span class="text-brand-600 font-extrabold text-[11px]">PKR ${item.price.toLocaleString()}</span>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <div class="flex items-center bg-white border border-slate-300 rounded-lg overflow-hidden shadow-sm">
-                <button onclick="changeQuantity(${index}, -1)" class="w-7 h-7 flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold">-</button>
-                <span class="w-7 text-center font-bold text-slate-800 text-xs">${item.quantity}</span>
-                <button onclick="changeQuantity(${index}, 1)" class="w-7 h-7 flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold">+</button>
-              </div>
-              <button onclick="removeItem(${index})" class="text-slate-400 hover:text-red-600 p-1" title="Remove Item">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
-            </div>
+      if (!cart.length) { list.innerHTML = '<p class="text-center text-slate-400 text-xs py-6">Your cart is empty.</p>'; document.getElementById('cartTotalPrice').innerText = 'PKR 0'; return; }
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="bg-slate-50 border rounded-xl p-3 flex items-center gap-3 text-xs">
+          <img src="${item.image}" class="w-14 h-14 rounded-lg object-cover border">
+          <div class="flex-1 min-w-0">
+            <strong class="block truncate">${item.title}</strong>
+            <span class="block text-[10px] text-slate-500">Name: ${item.customName} | Msg: ${item.customMsg}</span>
+            <span class="text-brand-600 font-bold">Qty: ${item.quantity} • PKR ${(item.price * item.quantity).toLocaleString()}</span>
           </div>
-        `;
-      }).join('');
+          <button onclick="openEditCart(${idx})" class="px-2.5 py-1.5 bg-white border rounded-lg font-bold text-[10px]">Edit</button>
+        </div>`).join('');
+      const tot = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+      document.getElementById('cartTotalPrice').innerText = 'PKR ' + tot.toLocaleString();
+    }
 
-      document.getElementById('cartTotalPrice').innerText = 'PKR ' + total.toLocaleString();
+    function openEditCart(idx) {
+      editingCartIndex = idx;
+      document.getElementById('editCartName').value = cart[idx].customName || '';
+      document.getElementById('editCartMsg').value = cart[idx].customMsg || '';
+      document.getElementById('editCartModal').classList.remove('hidden');
+    }
+    function saveCartEdit() {
+      if (editingCartIndex < 0) return;
+      cart[editingCartIndex].customName = document.getElementById('editCartName').value.trim();
+      cart[editingCartIndex].customMsg = document.getElementById('editCartMsg').value.trim();
+      saveCart(); updateCartUI();
+      document.getElementById('editCartModal').classList.add('hidden');
+      showToast('Customization updated!');
     }
 
     function proceedCheckout() {
-      if (cart.length === 0) {
-        showToast('Your shopping cart is empty!', 'fa-cart-shopping text-brand-500');
-        return;
-      }
-      if (!currentUser) {
-        showToast('Please sign in to your account before placing an order.', 'fa-user-lock text-brand-500');
-        navigateTo('login');
-        return;
-      }
+      if (!currentUser) { showToast('Please login first.'); navigateTo('login'); return; }
       navigateTo('checkout');
     }
 
-    /* ================= AUTH ================= */
-    function generateCaptcha() {
-      captchaNum1 = Math.floor(Math.random() * 8) + 1;
-      captchaNum2 = Math.floor(Math.random() * 8) + 1;
-      document.getElementById('captchaQuestion').innerText = `Solve: ${captchaNum1} + ${captchaNum2} = ?`;
-      document.getElementById('captchaAnswer').value = '';
+    function setupCheckoutPage() {
+      const item = cart[0];
+      document.getElementById('chkName').value = currentUser?.name || '';
+      document.getElementById('chkPhone').value = currentUser?.phone || '';
+      const hasScanner = !!(item.scanner1 || item.scanner2 || item.scanner3);
+      document.getElementById('payOnline').disabled = !hasScanner;
+      document.getElementById('onlineDisabledNote').classList.toggle('hidden', hasScanner);
+      updateCodAvailability();
+      updateCheckoutTotal();
     }
 
-    let signupOtpSent = false;
-    function toggleAuthMode() {
-      isSignupMode = !isSignupMode; signupOtpSent = false;
-      const btnText = isSignupMode ? 'Create Account & Send Code' : 'Login to Account';
-      document.getElementById('authTitle').innerText = isSignupMode ? 'Create Account' : 'Customer Login';
-      document.getElementById('authName').style.display = isSignupMode ? 'block' : 'none';
-      document.getElementById('authPhone').style.display = isSignupMode ? 'block' : 'none';
-      document.getElementById('authConfirmWrap').style.display = isSignupMode ? 'block' : 'none';
-      document.getElementById('signupOtpWrap').style.display = 'none';
-      document.getElementById('authPassword').placeholder = isSignupMode ? 'Password (Min 8 characters)' : 'Password';
-      setBtnLoading('authSubmitBtn', false, btnText);
-      document.getElementById('authSwitchText').innerText = isSignupMode ? 'Already have an account? Login' : "Don't have an account? Create one";
-      generateCaptcha();
-    }
-    function togglePasswordVisibility() { const x=document.getElementById('authPassword'),i=document.getElementById('eyeIcon'); x.type=x.type==='password'?'text':'password'; i.className=x.type==='password'?'fa-regular fa-eye':'fa-regular fa-eye-slash'; }
-    function toggleConfirmPasswordVisibility(){const x=document.getElementById('authConfirmPassword'),i=document.getElementById('confirmEyeIcon');x.type=x.type==='password'?'text':'password';i.className=x.type==='password'?'fa-regular fa-eye':'fa-regular fa-eye-slash';}
-    function validPakPhone(v){return /^(03\d{9}|\+923\d{9})$/.test(v.replace(/[\s-]/g,''));}
-    async function submitAuth() {
-      const email=document.getElementById('authEmail').value.trim().toLowerCase(), password=document.getElementById('authPassword').value, name=document.getElementById('authName').value.trim(), phone=document.getElementById('authPhone').value.trim().replace(/[\s-]/g,''), captcha=parseInt(document.getElementById('captchaAnswer').value,10);
-      if(!email||!password||(isSignupMode&&!name)){showToast('Please fill in all required fields.','fa-triangle-exclamation text-amber-400');return;}
-      if(captcha!==captchaNum1+captchaNum2){showToast('Incorrect security answer.','fa-triangle-exclamation text-amber-400');generateCaptcha();return;}
-      if(isSignupMode&&!validPakPhone(phone)){showToast('Enter a valid Pakistani number starting 03 or +923.','fa-triangle-exclamation text-amber-400');return;}
-      if(isSignupMode&&password.length<8){showToast('Password must contain at least 8 characters.','fa-triangle-exclamation text-amber-400');return;}
-      if(isSignupMode&&password!==document.getElementById('authConfirmPassword').value){showToast('Passwords do not match.','fa-triangle-exclamation text-amber-400');return;}
-      setBtnLoading('authSubmitBtn',true,isSignupMode?'Create Account':'Login to Account');
-      try{
-        if(isSignupMode&&!signupOtpSent){
-          const r=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'sendSignupOtp',email,name,phone,password})});const d=await r.json();
-          if(!d.success)throw new Error(d.message||'Unable to send verification code.');
-          signupOtpSent=true;document.getElementById('signupOtpWrap').style.display='block';setBtnLoading('authSubmitBtn',false,'Verify Code & Create Account');showToast('Verification code sent to your email.','fa-envelope text-emerald-400');return;
-        }
-        let payload=isSignupMode?{action:'verifySignupOtp',email,otp:document.getElementById('signupOtp').value}:{action:'login',email,password};
-        const r=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(payload)});const d=await r.json();if(!d.success)throw new Error(d.message||'Authentication failed.');
-        currentUser={email:d.email||email,name:d.name||name||email.split('@')[0],phone:d.phone||phone,token:d.token||''};localStorage.setItem('hy_user',JSON.stringify(currentUser));updateUserUI();setBtnLoading('authSubmitBtn',false,isSignupMode?'Create Account':'Login to Account');showToast(isSignupMode?'Your HY STORE account has been created successfully!':'Welcome back!','fa-circle-check text-emerald-400');navigateTo('myOrders');
-      }catch(err){setBtnLoading('authSubmitBtn',false,isSignupMode?(signupOtpSent?'Verify Code & Create Account':'Create Account & Send Code'):'Login to Account');showToast(err.message||'Please try again.','fa-triangle-exclamation text-amber-400');}
+    function updateCodAvailability() {
+      const prov = document.getElementById('chkProvince').value;
+      const isPunjab = prov === 'Punjab';
+      document.getElementById('payCod').disabled = !isPunjab;
+      if (!isPunjab && !document.getElementById('payOnline').disabled) document.getElementById('payOnline').checked = true;
     }
 
-    function openLogoutModal() { document.getElementById('logoutModal').classList.remove('hidden'); }
-    function closeLogoutModal() { document.getElementById('logoutModal').classList.add('hidden'); }
-    function confirmSignOut() {
-      localStorage.removeItem('hy_user');
-      currentUser = null;
-      customerOrdersCache = [];
-      updateUserUI();
-      closeLogoutModal();
-      navigateTo('home');
-      showToast('You have been successfully signed out.', 'fa-circle-check text-emerald-400');
+    function updateCheckoutTotal() {
+      const sub = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+      const disc = Math.round(sub * (discountPercent / 100));
+      document.getElementById('chkOrderTotal').innerText = 'PKR ' + (sub - disc).toLocaleString();
     }
 
-    /* ================= CHECKOUT & ORDERS ================= */
     function applyPromoCode() {
-      const code = document.getElementById('chkPromo').value.trim();
-      if (!/^\d{4}$/.test(code)) {
-        showToast('Please enter a valid 4-digit promo code.', 'fa-triangle-exclamation text-amber-400');
-        return;
-      }
-      appliedPromo = code;
-      document.getElementById('chkPromoNote').innerText = `Code "${code}" applied! It will be verified with your order.`;
-      showToast('Promo code added.', 'fa-circle-check text-emerald-400');
-    }
-
-    function saveOrderLocally(orderObj) {
-      let localOrders = JSON.parse(localStorage.getItem('hy_local_orders') || '[]');
-      localOrders.unshift(orderObj);
-      localStorage.setItem('hy_local_orders', JSON.stringify(localOrders));
-    }
-
-    async function submitOrderToSheet() {
-      if (!currentUser) { showToast('Please login before placing an order.'); navigateTo('login'); return; }
-      if (cart.length !== 1) { showToast('Please checkout one product at a time.'); return; }
-      const name=document.getElementById('chkName').value.trim();
-      let phone=document.getElementById('chkPhone').value.trim().replace(/[\s-]/g,'');
-      const country=document.getElementById('chkCountry').value;
-      const district=document.getElementById('chkDistrict').value;
-      const city=document.getElementById('chkCity').value.trim();
-      const address=document.getElementById('chkAddress').value.trim();
-      const payMethod=document.querySelector('input[name="payMethod"]:checked')?.value||'Cash on Delivery';
-      if(!name||!phone||!address||!city){showToast('Please fill your name, phone, city and complete address.');return;}
-      if(!/^(03\d{9}|\+923\d{9})$/.test(phone)){showToast('Mobile number must start with 03 or +923.');return;}
-      if(phone.startsWith('03'))phone='+92'+phone.substring(1);
-      const item=cart[0],qty=Number(item.quantity)||1;
-      if(qty>3){showToast('Maximum quantity is 3.');return;}
-      if(country!=='Pakistan'&&payMethod.includes('Cash')){showToast('Cash on Delivery is available only within Pakistan.');return;}
-      setBtnLoading('placeOrderBtn',true,'Place Order Now');
-      const fullAddress=`${address}, City: ${city}, District: ${district||'N/A'}, Country: ${country}`;
-      const totalAmount=Number(item.price)*qty;
-      try{
-        const response=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'placeOrder',email:currentUser.email,customerName:name,phone:phone,address:fullAddress,city:city,country:country,items:`${item.title} x${qty}${item.customText?' [Custom: '+item.customText+']':''}`,totalAmount:totalAmount,paymentMethod:payMethod,promoCode:appliedPromo,quantity:qty,productId:item.id||selectedProduct?.id||''})});
-        const result=await response.json();
-        if(!result.success)throw new Error(result.message||'Order could not be saved.');
-        const createdId=result.orderId;
-        const order={orderId:createdId,email:currentUser.email,customerName:name,phone:phone,address:fullAddress,items:`${item.title} x${qty}`,totalAmount:totalAmount,paymentMethod:payMethod,paymentStatus:payMethod.includes('Online')?'Payment Pending':'COD - Unpaid',date:new Date().toLocaleDateString(),status:result.status||'Order Placed'};
-        saveOrderLocally(order);
-        cart=[];appliedPromo='';saveCart();updateCartUI();
-        document.getElementById('createdOrderId').innerText=createdId;
-        document.getElementById('orderSuccessModal').classList.remove('hidden');
-      }catch(err){showToast(err.message||'Network error. Please try again.','fa-triangle-exclamation text-red-500');}
-      finally{setBtnLoading('placeOrderBtn',false,'Place Order Now');}
-    }
-
-    function copyOrderId() {
-      const idText = document.getElementById('createdOrderId').innerText;
-      navigator.clipboard.writeText(idText);
-      document.getElementById('copyBtnText').innerText = 'Copied!';
-      setTimeout(() => document.getElementById('copyBtnText').innerText = 'Copy ID', 2000);
-    }
-
-    function closeOrderSuccessModal() {
-      document.getElementById('orderSuccessModal').classList.add('hidden');
-      navigateTo('myOrders');
-    }
-
-    /* ================= PROFESSIONAL ORDER HISTORY & INVOICES ================= */
-    function loadCustomerOrders() {
-      if (!currentUser) return;
-      document.getElementById('profileNameDisplay').innerText = currentUser.name;
-      document.getElementById('profileEmailDisplay').innerText = currentUser.email;
-      document.getElementById('vipCardHolderName').innerText = currentUser.name;
-
-      let localOrders = JSON.parse(localStorage.getItem('hy_local_orders') || '[]')
-                        .filter(o => o.email === currentUser.email);
-
-      if (localOrders.length > 0) {
-        renderOrdersUI(localOrders);
-      } else {
-        document.getElementById('profileTotalOrdersCount').innerText = '0';
-        document.getElementById('downloadAllBtn').classList.add('hidden');
-        document.getElementById('vipCardContainer').classList.add('hidden');
-        document.getElementById('vipLockedContainer').classList.remove('hidden');
-        document.getElementById('vipProgressBar').style.width = '0%';
-        document.getElementById('customerOrdersList').innerHTML = '<p class="text-center text-slate-400 py-8 text-xs">No order history found for this account.</p>';
-      }
-    }
-
-    function renderOrdersUI(orders) {
-      customerOrdersCache = orders;
-      document.getElementById('profileTotalOrdersCount').innerText = orders.length;
-      const downloadAllBtn = document.getElementById('downloadAllBtn');
-      if (orders.length > 0) downloadAllBtn.classList.remove('hidden');
-
-      if (orders.length >= 5) {
-        document.getElementById('vipCardContainer').classList.remove('hidden');
-        document.getElementById('vipLockedContainer').classList.add('hidden');
-      } else {
-        document.getElementById('vipCardContainer').classList.add('hidden');
-        document.getElementById('vipLockedContainer').classList.remove('hidden');
-        document.getElementById('vipProgressBar').style.width = ((orders.length / 5) * 100) + '%';
-        document.getElementById('vipProgressText').innerText = `${orders.length}/5 orders completed. ${5 - orders.length} more to unlock VIP Card!`;
-      }
-
-      document.getElementById('customerOrdersList').innerHTML = orders.map(o => `
-        <article class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3 text-xs shadow-sm">
-          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-200 pb-3">
-            <div>
-              <span class="text-[9px] text-slate-400 uppercase font-bold block">Order Reference</span>
-              <span class="font-mono font-extrabold text-brand-600 text-base">${o.orderId}</span>
-              <span class="text-[10px] text-slate-500 block mt-0.5">${o.date || ''}</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-1 bg-brand-50 border border-brand-200 text-brand-700 rounded-full text-[10px] font-bold">
-                ${o.status || 'Confirmed'}
-              </span>
-              <span class="px-2.5 py-1 bg-amber-50 border border-amber-200 text-amber-800 rounded-full text-[10px] font-bold">
-                ${o.paymentStatus || 'COD'}
-              </span>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-700">
-            <div class="bg-white rounded-xl p-3 border border-slate-200/70">
-              <span class="text-slate-400 block text-[10px] font-bold uppercase mb-1">Items Ordered</span>
-              <strong class="text-slate-900">${o.items}</strong>
-            </div>
-            <div class="bg-white rounded-xl p-3 border border-slate-200/70">
-              <span class="text-slate-400 block text-[10px] font-bold uppercase mb-1">Delivery & Total</span>
-              <span class="block text-[11px] text-slate-600">${o.address || ''}</span>
-              <strong class="text-brand-600 font-extrabold text-sm block mt-1">PKR ${Number(o.totalAmount).toLocaleString()}</strong>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
-            <button onclick="navigateTo('track', '${o.orderId}')" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition-all">
-              <i class="fa-solid fa-location-dot text-brand-600"></i>
-              <span>Track Order</span>
-            </button>
-            <button style="display:none" onclick='downloadInvoice(${JSON.stringify(o)})' class="bg-brand-600 hover:bg-brand-700 text-white font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition-all shadow-sm">
-              <i class="fa-solid fa-file-invoice"></i>
-              <span>Download Invoice</span>
-            </button>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function downloadInvoice(order) {
-      const w = window.open('', '_blank');
-      w.document.write(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Invoice - ${order.orderId} | HY Store Official</title><script src="https://cdn.tailwindcss.com"><\/script></head><body class="bg-slate-100 p-6 md:p-12"><div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl border overflow-hidden"><div class="bg-[#d9232d] text-white px-8 py-6 flex justify-between items-center"><div><h1 class="text-2xl font-extrabold">HY STORE OFFICIAL</h1><span class="text-xs uppercase tracking-widest text-red-100">Official Invoice</span></div><div class="text-right text-xs"><p>Date: ${order.date || new Date().toLocaleDateString()}</p><p class="font-mono font-bold mt-1">ID: ${order.orderId}</p></div></div><div class="p-8 space-y-6 text-xs"><div class="grid grid-cols-2 gap-4 bg-red-50/50 p-4 rounded-xl border border-red-100"><div><strong class="block text-sm text-slate-900">${order.customerName}</strong><p>${order.phone || ''}</p><p>${order.address || ''}</p></div><div class="text-right"><p>Status: <strong>${order.status || 'Confirmed'}</strong></p><p>Payment: <strong>${order.paymentMethod || 'Cash on Delivery'}</strong></p></div></div><table class="w-full text-left border rounded-xl overflow-hidden"><thead class="bg-[#d9232d] text-white uppercase text-[10px]"><tr><th class="p-3">Items</th><th class="p-3 text-right">Amount</th></tr></thead><tbody><tr><td class="p-4">${order.items}</td><td class="p-4 text-right font-bold">PKR ${Number(order.totalAmount).toLocaleString()}</td></tr></tbody></table><div class="text-right font-extrabold text-base text-[#d9232d]">Grand Total: PKR ${Number(order.totalAmount).toLocaleString()}</div><div class="text-center pt-4"><button onclick="window.print()" class="bg-[#d9232d] text-white font-bold px-6 py-2.5 rounded-xl">Print / Save PDF</button></div></div></div></body></html>`);
-      w.document.close();
-    }
-
-    function downloadAllInvoices() {
-      if (!customerOrdersCache.length) return;
-      const w = window.open('', '_blank');
-      const rows = customerOrdersCache.map((o, i) => `<tr><td class="p-3 font-mono font-bold">${i+1}. ${o.orderId}</td><td class="p-3">${o.customerName}</td><td class="p-3">${o.items}</td><td class="p-3 text-center">${o.status || 'Confirmed'}</td><td class="p-3 text-right font-bold">PKR ${Number(o.totalAmount).toLocaleString()}</td></tr>`).join('');
-      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Order History Report - HY Store</title><script src="https://cdn.tailwindcss.com"><\/script></head><body class="bg-slate-100 p-8"><div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden"><div class="bg-[#d9232d] text-white px-8 py-6 flex justify-between"><h1 class="text-xl font-bold">HY STORE OFFICIAL — Orders Report</h1><span>${new Date().toLocaleDateString()}</span></div><div class="p-8"><table class="w-full text-xs text-left border"><thead class="bg-[#d9232d] text-white"><tr><th class="p-3">Order ID</th><th class="p-3">Customer</th><th class="p-3">Items</th><th class="p-3 text-center">Status</th><th class="p-3 text-right">Amount</th></tr></thead><tbody class="divide-y">${rows}</tbody></table><div class="text-center mt-6"><button onclick="window.print()" class="bg-[#d9232d] text-white px-6 py-2.5 rounded-xl font-bold">Print / Save PDF</button></div></div></div></body></html>`);
-      w.document.close();
-    }
-
-    /* ================= 5-STEP LIVE ORDER TRACKING ================= */
-    function trackOrder() {
-      const orderIdInput = document.getElementById('orderIdInput').value.trim().toUpperCase();
-      const resBox = document.getElementById('trackResult');
-      if (!orderIdInput) {
-        showToast('Please enter a valid Order ID.', 'fa-circle-info text-amber-400');
-        return;
-      }
-      setBtnLoading('trackBtn', true, 'Track Order', 'fa-solid fa-magnifying-glass');
-      resBox.classList.remove('hidden');
-      resBox.innerHTML = '<p class="text-center font-semibold text-slate-600 py-4"><i class="fa-solid fa-spinner animate-spin text-brand-600 mr-2"></i> Fetching live shipment details...</p>';
-
-      let localOrders = JSON.parse(localStorage.getItem('hy_local_orders') || '[]');
-      let foundOrder = localOrders.find(o => o.orderId.toUpperCase() === orderIdInput);
-      if (foundOrder) {
-        setTimeout(() => {
-          setBtnLoading('trackBtn', false, 'Track Order', 'fa-solid fa-magnifying-glass');
-          displayTrackingResult(foundOrder, resBox);
-        }, 300);
-        return;
-      }
-
-      fetch(SCRIPT_URL + '?action=trackOrder&orderId=' + encodeURIComponent(orderIdInput))
-        .then(res => res.json())
-        .then(data => {
-          setBtnLoading('trackBtn', false, 'Track Order', 'fa-solid fa-magnifying-glass');
-          if (data && data.success && data.order) displayTrackingResult(data.order, resBox);
-          else resBox.innerHTML = `<p class="text-center text-red-500 font-semibold py-4"><i class="fa-solid fa-circle-xmark mr-1"></i> No shipment found with Order ID "${orderIdInput}".</p>`;
-        })
-        .catch(() => {
-          setBtnLoading('trackBtn', false, 'Track Order', 'fa-solid fa-magnifying-glass');
-          resBox.innerHTML = `<p class="text-center text-red-500 font-semibold py-4">Unable to retrieve tracking information right now.</p>`;
+      const code = document.getElementById('chkPromo').value.trim().toUpperCase();
+      if (!code) return;
+      fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'validatePromo', promoCode: code }) })
+        .then(r => r.json()).then(res => {
+          if (res.success) {
+            appliedPromo = code; discountPercent = res.discountPercent || 4;
+            const n = document.getElementById('chkPromoNote');
+            n.innerText = '4% Promo Applied!'; n.classList.remove('hidden');
+            updateCheckoutTotal();
+          } else showToast(res.message);
         });
     }
 
-    function displayTrackingResult(o, resBox) {
-      const steps = [
-        { key: 'pending', label: 'Pending', icon: 'fa-clock' },
-        { key: 'confirmed', label: 'Confirmed', icon: 'fa-circle-check' },
-        { key: 'processing', label: 'Processing', icon: 'fa-box-open' },
-        { key: 'shipped', label: 'Shipped', icon: 'fa-truck-fast' },
-        { key: 'delivered', label: 'Delivered', icon: 'fa-house-chimney' }
-      ];
-      let st = (o.status || 'Confirmed').toLowerCase();
-      let activeIdx = 1;
-      if (st.includes('pending')) activeIdx = 0;
-      else if (st.includes('confirm')) activeIdx = 1;
-      else if (st.includes('process') || st.includes('pack')) activeIdx = 2;
-      else if (st.includes('ship') || st.includes('dispatch') || st.includes('transit') || st.includes('way')) activeIdx = 3;
-      else if (st.includes('deliver')) activeIdx = 4;
+    function validPakPhone(ph) { return /^(03|\+92)\d{9,10}$/.test(ph.replace(/[\s-]/g, '')); }
 
-      const stepsHTML = steps.map((s, idx) => {
-        const cls = idx < activeIdx ? 'is-done' : (idx === activeIdx ? 'is-current' : '');
-        return `<div class="hy-step-node ${cls}"><div class="hy-step-circle"><i class="fa-solid ${s.icon} text-xs"></i></div><span class="hy-step-label">${s.label}</span></div>`;
-      }).join('');
+    function submitOrder() {
+      const name = document.getElementById('chkName').value.trim();
+      const phone = document.getElementById('chkPhone').value.trim();
+      const prov = document.getElementById('chkProvince').value;
+      const city = document.getElementById('chkCity').value.trim();
+      const addr = document.getElementById('chkAddress').value.trim();
+      const payMethod = document.querySelector('input[name="payMethod"]:checked')?.value;
+      if (!name || !city || !addr || !payMethod) { showToast('Please fill all required fields.'); return; }
+      if (!validPakPhone(phone)) { showToast('Phone number must start with 03 or +92.'); return; }
 
-      resBox.innerHTML = `
-        <div class="border-b border-slate-200 pb-3 mb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-          <div>
-            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Tracking Reference</span>
-            <h4 class="text-lg font-extrabold text-slate-900">${o.orderId}</h4>
-          </div>
-          <div class="px-3 py-1 bg-brand-50 border border-brand-200 text-brand-700 rounded-full text-xs font-bold flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
-            <span>${o.status || 'Confirmed'}</span>
-          </div>
-        </div>
-        <div class="py-4"><div class="hy-steps-5">${stepsHTML}</div></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-slate-200 text-xs">
-          <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1">
-            <span class="text-slate-400 block text-[9px] font-bold uppercase">Recipient Details</span>
-            <strong class="text-slate-800 block">${o.customerName || 'N/A'}</strong>
-            <span class="text-slate-500 block">${o.phone || ''}</span>
-            <span class="text-slate-500 block">${o.address || ''}</span>
-          </div>
-          <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1">
-            <span class="text-slate-400 block text-[9px] font-bold uppercase">Order Summary</span>
-            <strong class="text-slate-800 block">${o.items || 'HY Store Order'}</strong>
-            <span class="text-brand-600 font-extrabold block pt-1">Total: PKR ${Number(o.totalAmount || 0).toLocaleString()}</span>
-          </div>
-        </div>
-      `;
+      const item = cart[0];
+      const sub = item.price * item.quantity;
+      const disc = Math.round(sub * (discountPercent / 100));
+      const total = sub - disc;
+      const itemsStr = `${item.title} x${item.quantity} [Name: ${item.customName}, Msg: ${item.customMsg}]`;
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'placeOrder', email: currentUser.email, customerName: name, phone,
+          address: addr, city, province: prov, items: itemsStr, qty: item.quantity,
+          totalAmount: total, paymentMethod: payMethod, promoCode: appliedPromo, discountAmount: disc
+        })
+      }).then(r => r.json()).then(res => {
+        if (res.success) {
+          if (payMethod === 'Online') {
+            activePaymentOrderId = res.orderId;
+            const qr = item.quantity === 3 ? (item.scanner3 || item.scanner2 || item.scanner1)
+                     : item.quantity === 2 ? (item.scanner2 || item.scanner1) : item.scanner1;
+            document.getElementById('scannerOrderIdText').innerText = 'Order ID: ' + res.orderId;
+            document.getElementById('scannerQrImg').src = qr || '';
+            document.getElementById('scannerModal').classList.remove('hidden');
+          } else {
+            showToast('Order placed! ID: ' + res.orderId);
+            navigateTo('myOrders');
+          }
+          clearCart(); appliedPromo = ''; discountPercent = 0;
+        }
+      });
     }
 
+    function cancelScannerModal() {
+      document.getElementById('scannerModal').classList.add('hidden');
+      navigateTo('myOrders');
+    }
 
-    function dismissHyAnnouncement(){const el=document.getElementById('hyAnnouncementToast');el.classList.remove('show');sessionStorage.setItem('hyAnnDismissed', '1');}
-    async function loadHyAnnouncement(){if(!/Mobi|Android|iPhone/i.test(navigator.userAgent)||sessionStorage.getItem('hyAnnDismissed'))return;try{const r=await fetch(SCRIPT_URL+'?action=getActiveAnnouncement');const d=await r.json();if(!d||!d.success||!d.announcement)return;const a=d.announcement;setTimeout(()=>{if(sessionStorage.getItem('hyAnnDismissed'))return;const el=document.getElementById('hyAnnouncementToast');document.getElementById('hyAnnouncementImage').src=a.image||'gold.png';document.getElementById('hyAnnouncementTitle').textContent=a.title||'';document.getElementById('hyAnnouncementText').textContent=a.message||'';const link=document.getElementById('hyAnnouncementLink');link.textContent=a.buttonText||'';link.href=a.url||'#';el.style.setProperty('--toast-duration',(Number(a.duration)||6)+'s');el.classList.add('show');setTimeout(()=>el.classList.remove('show'),(Number(a.duration)||6)*1000);},Math.max(0,Number(a.delay)||3)*1000);}catch(e){console.log('Announcement unavailable',e);}}
+    function submitPaymentProof() {
+      const holder = document.getElementById('payHolderName').value.trim();
+      const trx = document.getElementById('payTrxId').value.trim();
+      if (!holder || !trx) { showToast('Enter account holder name & Trx ID.'); return; }
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'submitPaymentProof', orderId: activePaymentOrderId, accountHolder: holder, trxId: trx, receiptUrl: 'Uploaded' })
+      }).then(r => r.json()).then(res => {
+        showToast(res.message || 'Submitted!');
+        document.getElementById('scannerModal').classList.add('hidden');
+        navigateTo('myOrders');
+      });
+    }
 
-    /* ================= MOBILE DRAWER ================= */
+    function subscribeUser() {
+      const email = document.getElementById('subscriberEmail').value.trim();
+      if (!email) { showToast('Enter a valid email.'); return; }
+      fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'subscribe', email }) })
+        .then(r => r.json()).then(res => { showToast(res.message); document.getElementById('subscriberEmail').value = ''; });
+    }
+
+    /* AUTH */
+    function togglePwd(id, btn) {
+      const inp = document.getElementById(id);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      btn.innerHTML = inp.type === 'password' ? '<i class="fa-regular fa-eye"></i>' : '<i class="fa-regular fa-eye-slash"></i>';
+    }
+    function toggleAuthMode() {
+      isSignupMode = !isSignupMode;
+      document.getElementById('authTitle').innerText = isSignupMode ? 'Create Account' : 'Login';
+      document.getElementById('authName').classList.toggle('hidden', !isSignupMode);
+      document.getElementById('authPhone').classList.toggle('hidden', !isSignupMode);
+      document.getElementById('authConfirmWrap').classList.toggle('hidden', !isSignupMode);
+      document.getElementById('authSubmitBtn').innerText = isSignupMode ? 'Send OTP & Sign Up' : 'Login';
+      document.getElementById('authSwitchText').innerText = isSignupMode ? 'Already have an account? Login' : 'Create Account';
+    }
+    function showAuthMain() {
+      ['authMainView'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+      ['authOtpView', 'authSuccessView', 'authForgotView'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    }
+    function openForgotView() {
+      document.getElementById('authMainView').classList.add('hidden');
+      document.getElementById('authForgotView').classList.remove('hidden');
+    }
+    function submitAuth() {
+      const email = document.getElementById('authEmail').value.trim();
+      const pwd = document.getElementById('authPassword').value.trim();
+      if (!email || !pwd) { showToast('Fill email & password.'); return; }
+      if (isSignupMode) {
+        const name = document.getElementById('authName').value.trim();
+        const phone = document.getElementById('authPhone').value.trim();
+        const cpwd = document.getElementById('authConfirmPassword').value.trim();
+        if (!name || !phone || !validPakPhone(phone)) { showToast('Valid name & phone (03/+92) required.'); return; }
+        if (pwd !== cpwd) { showToast('Passwords do not match.'); return; }
+        pendingSignup = { name, phone, email, password: pwd };
+        otpPurpose = 'signup';
+        fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'sendSignupOtp', email }) })
+          .then(r => r.json()).then(res => {
+            if (!res.success) { showToast(res.message); return; }
+            document.getElementById('otpEmailLabel').innerText = email;
+            document.getElementById('resetPwdFields').classList.add('hidden');
+            document.getElementById('authMainView').classList.add('hidden');
+            document.getElementById('authOtpView').classList.remove('hidden');
+          });
+      } else {
+        fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'login', email, password: pwd }) })
+          .then(r => r.json()).then(res => {
+            if (!res.success) { showToast(res.message); return; }
+            currentUser = { name: res.name, email: res.email, phone: res.phone };
+            localStorage.setItem('hy_user', JSON.stringify(currentUser));
+            updateUserUI(); navigateTo('home');
+          });
+      }
+    }
+    function sendForgotOtp() {
+      const email = document.getElementById('forgotEmail').value.trim();
+      if (!email) return;
+      otpPurpose = 'reset';
+      pendingSignup = { email };
+      fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'sendResetOtp', email }) })
+        .then(r => r.json()).then(res => {
+          if (!res.success) { showToast(res.message); return; }
+          document.getElementById('otpEmailLabel').innerText = email;
+          document.getElementById('resetPwdFields').classList.remove('hidden');
+          document.getElementById('authForgotView').classList.add('hidden');
+          document.getElementById('authOtpView').classList.remove('hidden');
+        });
+    }
+    function verifyOtpSubmit() {
+      const otp = document.getElementById('otpInput').value.trim();
+      if (otpPurpose === 'signup') {
+        fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'verifySignupOtp', ...pendingSignup, otp }) })
+          .then(r => r.json()).then(res => {
+            if (!res.success) { showToast(res.message); return; }
+            document.getElementById('authOtpView').classList.add('hidden');
+            document.getElementById('authSuccessView').classList.remove('hidden');
+          });
+      } else {
+        const np = document.getElementById('resetNewPwd').value.trim();
+        const cp = document.getElementById('resetConfirmPwd').value.trim();
+        if (!np || np !== cp) { showToast('Passwords do not match.'); return; }
+        fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'resetPassword', email: pendingSignup.email, otp, newPassword: np }) })
+          .then(r => r.json()).then(res => {
+            showToast(res.message);
+            if (res.success) showAuthMain();
+          });
+      }
+    }
+
+    function initGoogleSignIn() {
+      const c = document.getElementById('hy-google-btn');
+      if (!c) return;
+      if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: (resp) => {
+            const p = JSON.parse(atob(resp.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
+            currentUser = { email: p.email, name: p.name || p.email.split('@')[0] };
+            localStorage.setItem('hy_user', JSON.stringify(currentUser));
+            updateUserUI(); navigateTo('myOrders');
+          }
+        });
+        c.innerHTML = '';
+        google.accounts.id.renderButton(c, { theme: 'outline', size: 'large', shape: 'pill' });
+      }
+    }
+
+    function updateUserUI() {
+      const el = document.getElementById('userNameDisplay');
+      if (el) el.innerText = currentUser ? currentUser.name.split(' ')[0] : 'Sign In';
+    }
+    function handleAccountClick() { navigateTo(currentUser ? 'myOrders' : 'login'); }
+    function openMyOrdersPage() { navigateTo(currentUser ? 'myOrders' : 'login'); }
+    function signOut() { currentUser = null; localStorage.removeItem('hy_user'); updateUserUI(); navigateTo('home'); }
+
+    function loadCustomerOrders() {
+      document.getElementById('profileNameDisplay').innerText = currentUser.name;
+      document.getElementById('profileEmailDisplay').innerText = currentUser.email;
+      fetch(SCRIPT_URL + '?action=getUserOrders&email=' + encodeURIComponent(currentUser.email))
+        .then(r => r.json()).then(res => {
+          const list = document.getElementById('customerOrdersList');
+          const orders = res.orders || [];
+          if (!orders.length) { list.innerHTML = '<p class="text-center text-slate-400 text-xs py-6">No orders yet.</p>'; return; }
+          list.innerHTML = orders.map(o => {
+            const isRed = o.paymentState === 'Pending' || o.paymentState === 'Rejected';
+            return `
+              <div class="${isRed ? 'bg-red-50 border-red-400' : 'bg-white border-slate-200'} border-2 rounded-2xl p-4 space-y-2 text-xs">
+                <div class="flex justify-between items-center">
+                  <strong class="font-mono text-sm">${o.orderId}</strong>
+                  <span class="px-2.5 py-0.5 rounded-full font-bold bg-slate-100">${o.status}</span>
+                </div>
+                <p>${o.items}</p>
+                <p class="font-bold text-brand-600">PKR ${Number(o.totalAmount).toLocaleString()} • Payment: ${o.paymentState}</p>
+                ${o.rejectReason ? `<p class="text-red-700 font-bold">Reason: ${o.rejectReason}</p>` : ''}
+                ${o.status === 'Dispatched' && o.trackingId ? `<p class="text-emerald-700 font-bold">Courier: ${o.courierName} | Tracking: ${o.trackingId}</p>` : ''}
+                ${isRed && o.paymentMethod === 'Online' ? `<button onclick="openAddPayment('${o.orderId}')" class="bg-red-600 text-white px-3 py-1.5 rounded-lg font-bold">Add Payment</button>` : ''}
+              </div>`;
+          }).join('');
+        });
+    }
+
+    function openAddPayment(orderId) {
+      activePaymentOrderId = orderId;
+      document.getElementById('scannerOrderIdText').innerText = 'Order ID: ' + orderId;
+      document.getElementById('scannerModal').classList.remove('hidden');
+    }
+
+    function trackOrder() {
+      const id = document.getElementById('orderIdInput').value.trim().toUpperCase();
+      if (!id) return;
+      const box = document.getElementById('trackResult');
+      box.classList.remove('hidden');
+      box.innerHTML = 'Loading...';
+      fetch(SCRIPT_URL + '?action=trackOrder&orderId=' + encodeURIComponent(id))
+        .then(r => r.json()).then(res => {
+          if (!res.success) { box.innerHTML = '<p class="text-red-600 font-bold">Order not found.</p>'; return; }
+          const o = res.order;
+          const steps = ['Order Placed', 'Confirmed', 'Packing', 'Dispatched'];
+          const active = Math.max(0, steps.findIndex(s => s.toLowerCase() === String(o.status).toLowerCase()));
+          box.innerHTML = `
+            <div class="hy-steps-4 mb-4">
+              ${steps.map((s, i) => `<div class="hy-step-node ${i < active ? 'is-done' : (i === active ? 'is-current' : '')}"><div class="hy-step-circle"><i class="fa-solid fa-check text-xs"></i></div><span class="hy-step-label">${s}</span></div>`).join('')}
+            </div>
+            <div class="text-xs space-y-1">
+              <p><strong>Name:</strong> ${o.customerName}</p>
+              <p><strong>Item:</strong> ${o.items}</p>
+              <p><strong>City:</strong> ${o.city || o.address}</p>
+              <p><strong>Status:</strong> ${o.status}</p>
+              ${o.status === 'Dispatched' && o.trackingId ? `<p class="text-emerald-700 font-bold">Courier: ${o.courierName} | Tracking ID: ${o.trackingId}</p>` : ''}
+            </div>`;
+        });
+    }
+
+    /* Mobile Notification Ad */
+    function scheduleMobileAd() {
+      if (window.innerWidth >= 768 || !ads.length) return;
+      const ad = ads[0];
+      const shown = Number(localStorage.getItem('hy_ad_shown_' + ad.id) || 0);
+      if (ad.maxShows && shown >= Number(ad.maxShows)) return;
+      const delay = (Number(ad.delaySeconds) || 3) * 1000;
+      const dur = (Number(ad.durationSeconds) || 8) * 1000;
+      setTimeout(() => {
+        document.getElementById('mobileAdImg').src = ad.imageUrl || 'gold.png';
+        document.getElementById('mobileAdTitle').innerText = ad.title || '';
+        const btn = document.getElementById('mobileAdBtn');
+        btn.innerText = ad.buttonText || 'View';
+        btn.href = ad.link || '#/home';
+        document.getElementById('mobileTopAd').classList.remove('hidden');
+        localStorage.setItem('hy_ad_shown_' + ad.id, shown + 1);
+        let left = dur;
+        const iv = setInterval(() => {
+          left -= 100;
+          document.getElementById('mobileAdTimerBar').style.width = Math.max(0, (left / dur) * 100) + '%';
+          if (left <= 0) { clearInterval(iv); closeMobileAd(); }
+        }, 100);
+      }, delay);
+    }
+    function closeMobileAd() { document.getElementById('mobileTopAd').classList.add('hidden'); }
+
+    function scrollToProducts() {
+      navigateTo('home');
+      setTimeout(() => document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth' }), 100);
+    }
+
     const mobileDrawer = document.getElementById('mobileDrawer');
     const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
-    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+    document.getElementById('mobileMenuBtn').onclick = () => {
       mobileDrawer.classList.remove('-translate-x-full');
       mobileDrawerBackdrop.classList.remove('hidden');
-    });
+    };
     function closeMobileMenu() {
       mobileDrawer.classList.add('-translate-x-full');
       mobileDrawerBackdrop.classList.add('hidden');
     }
-    document.getElementById('closeMobileDrawerBtn').addEventListener('click', closeMobileMenu);
-    mobileDrawerBackdrop.addEventListener('click', closeMobileMenu);
+    document.getElementById('closeMobileDrawerBtn').onclick = closeMobileMenu;
+    mobileDrawerBackdrop.onclick = closeMobileMenu;
   </script>
 </body>
 </html>
