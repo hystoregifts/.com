@@ -3596,7 +3596,7 @@ body.hy-mobile-subpage header > div.bg-brandRed.text-white.py-1\.5 {
     });
   }
   window.hyLoadSiteContent=async function(){
-    if(!window.HY_CONFIG?.API_URL?.startsWith('https://script.google.com/')) return;
+    if(!window.HY_CONFIG?.API_URL?.startsWith('https://script.google.com/macros/s/AKfycbzuEXjNJdqbei8PgOnojLEmyBJjH5NxEPq3IraiuRSJzlvb15ASxe4LOnUHLa3aK0o/exec')) return;
     try{const d=await window.hyApi('getSiteConfig');
       if(d?.content) applySiteContent(d.content); window.hyApplyHome?.(d); const countEl=document.getElementById('newsletter-count'); if(countEl&&d?.subscriberCount!==undefined)countEl.textContent=String(d.subscriberCount);
       const setText=(selector,value)=>{if(!selector||value===undefined||value===null)return;try{document.querySelectorAll(selector).forEach(el=>el.textContent=String(value))}catch(e){}};
