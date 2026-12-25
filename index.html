@@ -29,31 +29,64 @@
     .page-view { display: none; }
     .page-view.active-view { display: block; }
 
-    /* Splash Screen / Preloader Animation (Solid Red + Centered Favicon) */
+    /* Center Blurred Overlay Loader (Full-screen blur, Centered Logo Circle + Ring Spinner) */
     #hyPreloader {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #ff081c;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s ease;
     }
     #hyPreloader.preloader-hidden {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
-    @keyframes logoPulseClean {
-      0%, 100% { transform: scale(0.95); opacity: 0.96; }
-      50% { transform: scale(1.05); opacity: 1; }
+    .preloader-center-box {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    #hyPreloader.preloader-hidden .preloader-center-box {
+      transform: scale(0.82);
+      opacity: 0;
+    }
+    .preloader-logo-wrap {
+      width: 74px;
+      height: 74px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 2px solid #d9232d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.25);
+      position: relative;
+      z-index: 2;
     }
     .preloader-logo {
-      width: 116px;
-      height: 116px;
-      object-fit: contain;
-      animation: logoPulseClean 1.5s ease-in-out infinite;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .preloader-spinner {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 3.5px solid rgba(217, 35, 45, 0.16);
+      border-top-color: #d9232d;
+      animation: hyBtnSpin 0.8s linear infinite;
+      z-index: 1;
     }
 
     @keyframes hyTicker {
@@ -430,6 +463,50 @@
       will-change: transform, opacity;
       backface-visibility: hidden;
     }
+    /* Full Solid Red Footer */
+    .hy-footer-3d {
+      background: #d9232d !important;
+      border-top: 1px solid #b01820 !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+    .hy-footer-3d-divider {
+      border-color: rgba(255, 255, 255, 0.25) !important;
+      box-shadow: none !important;
+    }
+    .hy-footer-3d-card {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+    .hy-footer-3d-card:hover {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+    .hy-footer-3d .text-slate-400,
+    .hy-footer-3d .text-slate-500,
+    .hy-footer-3d .text-brand-500 {
+      color: #ffffff !important;
+    }
+
+    /* AI Assistant Pill & Floating Agent (matching screenshot style in Red/White/Black) */
+    .hy-ai-bar {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 8px 22px -10px rgba(15, 23, 42, 0.2);
+    }
+    .hy-ai-pill-btn {
+      background: linear-gradient(135deg, #ef2b36 0%, #b01820 100%);
+      box-shadow: 0 6px 16px -4px rgba(217, 35, 45, 0.45);
+    }
+    .hy-ai-fab {
+      background: linear-gradient(135deg, #ef2b36 0%, #b01820 100%);
+      box-shadow: 0 12px 26px -6px rgba(217, 35, 45, 0.55);
+    }
+
     /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -439,14 +516,25 @@
     button:focus:not(:focus-visible), a:focus:not(:focus-visible), input:focus:not(:focus-visible), select:focus:not(:focus-visible), textarea:focus:not(:focus-visible) {
       outline: none;
     }
+    #productsGrid > div, #catalogProductsGrid > div {
+      box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.16), 0 2px 6px -1px rgba(15, 23, 42, 0.08);
+    }
+    #productsGrid > div:hover, #catalogProductsGrid > div:hover {
+      box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.22), 0 4px 10px -2px rgba(217, 35, 45, 0.12);
+    }
 
   </style>
 </head>
 <body class="flex flex-col min-h-screen text-slate-800 antialiased overflow-x-hidden">
 
   
-  <div id="hyPreloader" aria-live="polite" aria-label="Loading HY Store Official">
-    <img src="loading.png" alt="HY Store Loading Logo" class="preloader-logo">
+  <div id="hyPreloader" aria-live="polite" aria-label="Loading data">
+    <div class="preloader-center-box">
+      <div class="preloader-spinner" aria-hidden="true"></div>
+      <div class="preloader-logo-wrap">
+        <img src="loading.png" alt="HY Store Logo" class="preloader-logo">
+      </div>
+    </div>
   </div>
 
   
@@ -535,7 +623,7 @@
     </div>
   </div>
 
-  <div id="mobileTopAd" class="hidden md:hidden fixed top-0 left-0 right-0 z-50 bg-slate-900 text-white shadow-2xl border-b border-slate-700 overflow-hidden">
+  <div id="mobileTopAd" class="hidden fixed top-0 left-0 right-0 z-[9995] bg-slate-900 text-white shadow-2xl border-b border-slate-700 overflow-hidden">
     <div class="w-full h-1 bg-slate-700">
       <div id="mobileAdTimerBar" class="h-full bg-amber-400 transition-all duration-100 ease-linear" style="width: 100%;"></div>
     </div>
@@ -657,6 +745,20 @@
       <section class="relative rounded-2xl overflow-hidden shadow-lg bg-slate-900">
         <div id="bannerSlides" class="flex transition-transform duration-500 ease-in-out"></div>
         <div id="bannerDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2"></div>
+      </section>
+
+      <!-- AI Assistant Quick Bar (Screenshot Style) -->
+      <section class="hy-ai-bar rounded-full px-3 py-2 flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-brand-600 text-white flex items-center justify-center shrink-0 shadow">
+            <i class="fa-solid fa-robot text-sm"></i>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">Need gift ideas, COD info, or order help?</p>
+        </div>
+        <button type="button" onclick="openAiAssistant('Custom gift & price help')" class="hy-ai-pill-btn text-white text-[11px] sm:text-xs font-extrabold px-4 py-2 rounded-full shrink-0 flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-sparkles text-[10px]"></i>
+          <span>Chat with AI</span>
+        </button>
       </section>
 
       <!-- Categories with Images (Only 6 on Home Page, rest in All Categories Page) -->
@@ -1072,17 +1174,17 @@
   </nav>
 
   
-  <footer class="hidden md:block bg-slate-950 text-slate-300 pt-10 pb-8 border-t border-slate-800 text-xs mt-12">
+  <footer class="hidden md:block hy-footer-3d text-white pt-10 pb-8 text-xs mt-12">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 pb-8 border-b hy-footer-3d-divider">
         <!-- Brand Column -->
-        <div class="space-y-3">
-          <img src="gold.png" alt="HY Store Official" class="h-12 object-contain">
+        <div class="space-y-3 hy-footer-3d-card">
+          <img src="gold.png" alt="HY Store Official" class="h-12 object-contain drop-shadow">
           <p class="text-slate-400 leading-relaxed">Customized gifts crafted with love. Fast nationwide delivery with Free Cash on Delivery in Punjab.</p>
         </div>
 
         <!-- Quick Links -->
-        <div class="space-y-2.5">
+        <div class="space-y-2.5 hy-footer-3d-card">
           <h4 class="text-white font-extrabold uppercase tracking-wider text-[11px]">Quick Links</h4>
           <ul class="space-y-2 text-slate-400">
             <li><button onclick="navigateTo('home')" class="hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-brand-500"></i> Home</button></li>
@@ -1093,7 +1195,7 @@
         </div>
 
         <!-- Customer Care -->
-        <div class="space-y-2.5">
+        <div class="space-y-2.5 hy-footer-3d-card">
           <h4 class="text-white font-extrabold uppercase tracking-wider text-[11px]">Customer Care</h4>
           <ul class="space-y-2 text-slate-400">
             <li><button onclick="openMyOrdersPage()" class="hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-brand-500"></i> My Orders</button></li>
@@ -1103,7 +1205,7 @@
         </div>
 
         <!-- Contact -->
-        <div class="space-y-2.5">
+        <div class="space-y-2.5 hy-footer-3d-card">
           <h4 class="text-white font-extrabold uppercase tracking-wider text-[11px]">Contact Us</h4>
           <p class="text-slate-400 flex items-center gap-2"><i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i> WhatsApp: 0320-9306672</p>
           <p class="text-slate-400 flex items-center gap-2"><i class="fa-solid fa-truck-fast text-brand-500"></i> Free COD across Punjab</p>
@@ -1130,18 +1232,26 @@
     let editingCartIndex = -1;
     let preloaderDone = false;
 
+    function showPreloader() {
+      preloaderDone = false;
+      const el = document.getElementById('hyPreloader');
+      if (el) {
+        el.style.display = 'flex';
+        requestAnimationFrame(() => el.classList.remove('preloader-hidden'));
+      }
+    }
     function hidePreloader() {
       if (preloaderDone) return;
       preloaderDone = true;
       const el = document.getElementById('hyPreloader');
       if (el) {
         el.classList.add('preloader-hidden');
-        setTimeout(() => { el.style.display = 'none'; }, 650);
+        setTimeout(() => { if (preloaderDone) el.style.display = 'none'; }, 260);
       }
     }
 
     // Fallback safety timer in case network is slow/offline
-    setTimeout(hidePreloader, 8000);
+    setTimeout(hidePreloader, 3500);
 
     window.onload = function() {
       fetchHomeAndProducts();
@@ -1150,6 +1260,7 @@
       initGoogleSignIn();
       handleRoute();
       window.addEventListener('hashchange', handleRoute);
+      startStoreLiveSync();
     };
 
     let hyToastHideTimer = null;
@@ -1326,11 +1437,22 @@
       }).catch(() => {});
 
       fetch(SCRIPT_URL + '?action=getHomeData').then(r => r.json()).then(d => {
-        banners = d.banners && d.banners.length ? d.banners : [
-          { title: 'Custom Gifts', subtitle: 'Crafted with Love', imageUrl: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=1200' },
-          { title: 'Photo Mugs', subtitle: 'Print Your Memories', imageUrl: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=1200' },
-          { title: 'Nationwide Delivery', subtitle: 'Free COD in Punjab', imageUrl: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1200' }
+        const fallbackBanners = [
+          { title: 'GIFTS', subtitle: 'Crafted with Love', buttonText: 'SHOP NOW', link: '#/products', imageUrl: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=1200' },
+          { title: 'PHOTO MUGS', subtitle: 'Print Your Memories', buttonText: 'SHOP NOW', link: '#/products', imageUrl: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=1200' },
+          { title: 'NATIONWIDE DELIVERY', subtitle: 'Free COD in Punjab', buttonText: 'SHOP NOW', link: '#/products', imageUrl: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1200' }
         ];
+        if (d.banners && d.banners.length) {
+          banners = d.banners;
+          try { localStorage.setItem('hy_banners_backup_v1', JSON.stringify(banners)); } catch (e) {}
+        } else {
+          try {
+            const cached = JSON.parse(localStorage.getItem('hy_banners_backup_v1') || 'null');
+            banners = Array.isArray(cached) && cached.length ? cached : fallbackBanners;
+          } catch (e) {
+            banners = fallbackBanners;
+          }
+        }
         renderBanners();
         categories = d.categories || [];
         renderCategories();
@@ -1342,32 +1464,78 @@
 
         // Hide preloader only after Banner & Categories are rendered and ready
         requestAnimationFrame(() => {
-          setTimeout(hidePreloader, 350);
+          setTimeout(hidePreloader, 80);
         });
       }).catch(() => {
         hidePreloader();
       });
     }
 
+    function escapeBannerHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+    function formatMultilineText(str) {
+      return escapeBannerHtml(String(str || '').replace(/\r\n|\r/g, '\n')).replace(/\n/g, '<br>');
+    }
+    function normalizeBackupBanner(b) {
+      if (typeof b === 'string') {
+        const lines = b.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        const btnLine = lines.find(l => /shop\s*now/i.test(l.replace(/^[^a-zA-Z]+/, ''))) || '';
+        const textLines = lines.filter(l => l !== btnLine);
+        return {
+          title: textLines[0] || 'GIFTS',
+          subtitle: textLines.slice(1).join('\n'),
+          buttonText: btnLine ? btnLine.replace(/^[^a-zA-Z]+/, '').toUpperCase() : 'SHOP NOW',
+          link: '#/products',
+          imageUrl: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=1200'
+        };
+      }
+      return b || {};
+    }
+
     function renderBanners() {
       const wrap = document.getElementById('bannerSlides');
       const dots = document.getElementById('bannerDots');
-      wrap.innerHTML = banners.slice(0, 3).map(b => `
-        <div class="w-full shrink-0 relative h-48 sm:h-72 md:h-80">
-          <img src="${b.imageUrl}" class="w-full h-full object-cover opacity-80">
-          <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex flex-col justify-center p-6 sm:p-12 text-white">
-            <h2 class="font-serif-title text-xl sm:text-4xl font-bold">${b.title || ''}</h2>
-            <p class="text-xs sm:text-base text-slate-200 mt-1">${b.subtitle || ''}</p>
+      const list = (Array.isArray(banners) ? banners : []).map(normalizeBackupBanner);
+      if (!list.length) return;
+      wrap.innerHTML = list.map(b => {
+        const rawTitle = String(b.title || '').trim();
+        const rawSub = String(b.subtitle || '').trim();
+        const btnUrl = (b.link || b.url || b.buttonLink || b.actionUrl || '#/products').trim();
+        const btnText = (b.buttonText || b.btnText || b.ctaText || 'SHOP NOW').trim();
+        const btnHtml = `<a href="${escapeBannerHtml(btnUrl)}" class="mt-3 inline-flex items-center gap-1.5 w-fit bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-full shadow-md transition-colors tracking-wide">${escapeBannerHtml(btnText)} <i class="fa-solid fa-arrow-right text-[10px]"></i></a>`;
+        return `
+        <div class="w-full shrink-0 relative h-52 sm:h-72 md:h-80">
+          <img src="${escapeBannerHtml(b.imageUrl || 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=1200')}" class="w-full h-full object-cover opacity-80">
+          <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent flex flex-col justify-center p-6 sm:p-12 text-white">
+            <h2 class="font-serif-title text-xl sm:text-4xl font-bold leading-snug tracking-wide">${formatMultilineText(rawTitle)}</h2>
+            ${rawSub ? `<p class="text-xs sm:text-base text-slate-200 mt-1.5 leading-relaxed whitespace-pre-line">${formatMultilineText(rawSub)}</p>` : ''}
+            ${btnHtml}
           </div>
         </div>
-      `).join('');
-      dots.innerHTML = banners.slice(0, 3).map((_, i) => `<button onclick="goBanner(${i})" class="w-2.5 h-2.5 rounded-full bg-white/60"></button>`).join('');
+      `;
+      }).join('');
+      dots.innerHTML = list.map((_, i) => `<button onclick="goBanner(${i})" class="w-2.5 h-2.5 rounded-full ${i === bannerIdx ? 'bg-white' : 'bg-white/50'}"></button>`).join('');
+      bannerIdx = bannerIdx % list.length;
+      goBanner(bannerIdx);
       clearInterval(bannerTimer);
-      bannerTimer = setInterval(() => goBanner((bannerIdx + 1) % Math.min(3, banners.length)), 4000);
+      if (list.length > 1) {
+        bannerTimer = setInterval(() => goBanner((bannerIdx + 1) % list.length), 4000);
+      }
     }
     function goBanner(i) {
-      bannerIdx = i;
-      document.getElementById('bannerSlides').style.transform = `translateX(-${i * 100}%)`;
+      const total = Array.isArray(banners) ? banners.length : 0;
+      if (!total) return;
+      bannerIdx = ((i % total) + total) % total;
+      document.getElementById('bannerSlides').style.transform = `translateX(-${bannerIdx * 100}%)`;
+      const dots = document.querySelectorAll('#bannerDots button');
+      dots.forEach((d, idx) => {
+        d.className = `w-2.5 h-2.5 rounded-full transition-all ${idx === bannerIdx ? 'bg-white w-5' : 'bg-white/50'}`;
+      });
     }
 
     function buildCategoryCard(c) {
@@ -1874,7 +2042,7 @@
       if (!id) return;
       const box = document.getElementById('trackResult');
       box.classList.remove('hidden');
-      box.innerHTML = 'Loading...';
+      box.innerHTML = '';
       fetch(SCRIPT_URL + '?action=trackOrder&orderId=' + encodeURIComponent(id))
         .then(r => r.json()).then(res => {
           setButtonLoading(_btn, false);
@@ -1898,7 +2066,7 @@
 
     /* Mobile Notification Ad */
     function scheduleMobileAd() {
-      if (window.innerWidth >= 768 || !ads.length) return;
+      if (!ads.length) return;
       const ad = ads[0];
       const shown = Number(localStorage.getItem('hy_ad_shown_' + ad.id) || 0);
       if (ad.maxShows && shown >= Number(ad.maxShows)) return;
@@ -1996,20 +2164,48 @@
         setButtonLoading(btn, true, 'Processing...');
         setTimeout(() => {
           if (document.body.contains(btn)) setButtonLoading(btn, false);
-        }, 12000);
+        }, 5000);
       } else {
         setButtonLoading(btn, true, 'Loading...');
         setTimeout(() => {
           if (document.body.contains(btn)) setButtonLoading(btn, false);
-        }, 450);
+        }, 250);
       }
     }, true);
 
-    // Ensure async fetch handlers always clear button loading on completion
+    // Unified Center Blurred Loader for ALL requests (Initial load, Place Order, Auth, Track, etc.)
+    let hyActiveFetches = 0;
+    let hyFetchHideTimer = null;
+    function hyBeginGlobalLoader() {
+      hyActiveFetches++;
+      if (hyFetchHideTimer) { clearTimeout(hyFetchHideTimer); hyFetchHideTimer = null; }
+      const el = document.getElementById('hyPreloader');
+      if (el) {
+        el.style.display = 'flex';
+        requestAnimationFrame(() => el.classList.remove('preloader-hidden'));
+      }
+    }
+    function hyEndGlobalLoader() {
+      hyActiveFetches = Math.max(0, hyActiveFetches - 1);
+      if (hyActiveFetches === 0) {
+        hyFetchHideTimer = setTimeout(() => {
+          const el = document.getElementById('hyPreloader');
+          if (el) {
+            el.classList.add('preloader-hidden');
+            setTimeout(() => { if (hyActiveFetches === 0) el.style.display = 'none'; }, 240);
+          }
+        }, 60);
+      }
+    }
+
     const _origFetch = window.fetch;
     window.fetch = function(...args) {
+      const url = String(args[0] || '');
+      const isBgPoll = url.includes('&_bg=1');
+      if (!isBgPoll) hyBeginGlobalLoader();
       return _origFetch.apply(this, args).finally(() => {
-        setTimeout(resetAllButtonLoadings, 120);
+        if (!isBgPoll) hyEndGlobalLoader();
+        setTimeout(resetAllButtonLoadings, 60);
       });
     };
 
@@ -2267,7 +2463,7 @@
         const trackPage = document.getElementById('pageTrack');
         const isTrackActive = trackPage && trackPage.classList.contains('active-view');
         if (!isTrackActive || document.hidden) return;
-        fetch(SCRIPT_URL + '?action=trackOrder&orderId=' + encodeURIComponent(hyActiveTrackOrderId) + '&_t=' + Date.now(), { cache: 'no-store' })
+        fetch(SCRIPT_URL + '?action=trackOrder&orderId=' + encodeURIComponent(hyActiveTrackOrderId) + '&_bg=1&_t=' + Date.now(), { cache: 'no-store' })
           .then(r => r.json())
           .then(res => {
             if (res && res.success && res.order) {
@@ -2287,7 +2483,7 @@
       hyLastTrackSnapshot = '';
       const box = document.getElementById('trackResult');
       box.classList.remove('hidden');
-      box.innerHTML = 'Loading...';
+      box.innerHTML = '';
       fetch(SCRIPT_URL + '?action=trackOrder&orderId=' + encodeURIComponent(id) + '&_t=' + Date.now(), { cache: 'no-store' })
         .then(r => r.json())
         .then(res => {
@@ -2321,7 +2517,7 @@
       if (!document.hidden && hyActiveTrackOrderId) {
         const trackPage = document.getElementById('pageTrack');
         if (trackPage && trackPage.classList.contains('active-view')) {
-          fetch(SCRIPT_URL + '?action=trackOrder&orderId=' + encodeURIComponent(hyActiveTrackOrderId) + '&_t=' + Date.now(), { cache: 'no-store' })
+          fetch(SCRIPT_URL + '?action=trackOrder&orderId=' + encodeURIComponent(hyActiveTrackOrderId) + '&_bg=1&_t=' + Date.now(), { cache: 'no-store' })
             .then(r => r.json())
             .then(res => {
               if (res && res.success && res.order) renderTrackOrderCard(res.order, true);
@@ -2426,14 +2622,8 @@
       setTimeout(refreshAnimationsForView, 90);
     }
 
-    const _prevHidePreloader2 = hidePreloader;
-    hidePreloader = function() {
-      _prevHidePreloader2();
-      const done = localStorage.getItem(HY_ONBOARD_KEY) === '1';
-      if (!done && !currentUser) {
-        setTimeout(openOnboardingScreen, 240);
-      }
-    };
+    function openOnboardingScreen() {}
+    function closeOnboardingScreen() {}
 
     // Bidirectional scroll reveal (animates on every scroll up & down)
     let hyLastScrollY = window.scrollY || 0;
@@ -2489,8 +2679,195 @@
       });
     }
 
+
+    // Silent Live Store Sync (detects backend changes to products, banners, categories, reviews, ads without refresh)
+    let hyStoreSyncTimer = null;
+    let hyLastProductsSig = '';
+    let hyLastHomeSig = '';
+
+    function syncStoreFromBackend() {
+      if (document.hidden) return;
+      const sep = SCRIPT_URL.includes('?') ? '&' : '?';
+
+      _origFetch(SCRIPT_URL + sep + 'action=getProducts&_bg=1&_t=' + Date.now(), { cache: 'no-store' })
+        .then(r => r.json())
+        .then(d => {
+          if (!Array.isArray(d)) return;
+          const sig = JSON.stringify(d);
+          if (hyLastProductsSig && hyLastProductsSig !== sig) {
+            allProducts = d;
+            populateCategoryFilter();
+            filterProducts();
+            if (document.getElementById('pageProductsCatalog')?.classList.contains('active-view')) {
+              filterCatalogProducts();
+            }
+            if (selectedProduct) {
+              const idx = allProducts.findIndex(p => String(p.id) === String(selectedProduct.id));
+              if (idx >= 0 && document.getElementById('pageProduct')?.classList.contains('active-view')) {
+                renderProductPage(idx);
+              }
+            }
+          }
+          hyLastProductsSig = sig;
+        })
+        .catch(() => {});
+
+      _origFetch(SCRIPT_URL + sep + 'action=getHomeData&_bg=1&_t=' + Date.now(), { cache: 'no-store' })
+        .then(r => r.json())
+        .then(d => {
+          if (!d || typeof d !== 'object') return;
+          const sig = JSON.stringify({
+            banners: d.banners || [],
+            categories: d.categories || [],
+            reviews: d.reviews || [],
+            ads: d.ads || []
+          });
+          if (hyLastHomeSig && hyLastHomeSig !== sig) {
+            if (Array.isArray(d.banners) && d.banners.length) {
+              banners = d.banners;
+              try { localStorage.setItem('hy_banners_backup_v1', JSON.stringify(banners)); } catch (e) {}
+              renderBanners();
+            }
+            if (Array.isArray(d.categories)) {
+              categories = d.categories;
+              renderCategories();
+              renderAllCategoriesPage();
+            }
+            if (Array.isArray(d.reviews)) {
+              allReviews = d.reviews;
+              renderTicker('homeReviewsTicker', allReviews);
+            }
+            if (Array.isArray(d.ads)) {
+              ads = d.ads;
+            }
+          }
+          hyLastHomeSig = sig;
+        })
+        .catch(() => {});
+    }
+
+    function startStoreLiveSync() {
+      if (hyStoreSyncTimer) clearInterval(hyStoreSyncTimer);
+      hyStoreSyncTimer = setInterval(syncStoreFromBackend, 7000);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) syncStoreFromBackend();
+    });
+
     setTimeout(initScrollReveal, 200);
 
+  </script>
+
+  <!-- Floating AI Agent Button (Bottom-Right like screenshot) -->
+  <button type="button" id="hyAiFab" onclick="openAiAssistant()" aria-label="AI Agent"
+    class="hy-ai-fab fixed bottom-20 md:bottom-6 right-4 z-40 text-white font-extrabold px-4 py-3 rounded-full flex items-center gap-2.5 text-xs sm:text-sm">
+    <span class="w-7 h-7 rounded-full bg-white text-brand-600 flex items-center justify-center shrink-0">
+      <i class="fa-solid fa-robot text-sm"></i>
+    </span>
+    <span>AI Agent</span>
+  </button>
+
+  <!-- AI Assistant Chat Modal -->
+  <div id="hyAiModal" class="fixed inset-0 z-[9996] bg-slate-950/60 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[82vh]">
+      <div class="bg-brand-600 text-white px-4 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-white text-brand-600 flex items-center justify-center">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm leading-tight">HY AI Assistant</h3>
+            <p class="text-[10px] text-rose-100">Gifts, Pricing, COD & Tracking</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAiAssistant()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="hyAiMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50 text-xs">
+        <div class="bg-white border border-slate-200 rounded-2xl p-3 text-slate-800 max-w-[88%]">
+          Assalam-o-Alaikum! Main HY Store AI Assistant hoon. Customized gifts, prices, Punjab Free COD, ya order tracking ke liye poochein.
+        </div>
+      </div>
+
+      <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto text-[10px] font-bold">
+        <button type="button" onclick="askAiQuick('COD & Delivery info')" class="px-2.5 py-1 rounded-full bg-rose-50 text-brand-700 border border-rose-200 shrink-0">COD Info</button>
+        <button type="button" onclick="askAiQuick('Track my order')" class="px-2.5 py-1 rounded-full bg-rose-50 text-brand-700 border border-rose-200 shrink-0">Track Order</button>
+        <button type="button" onclick="askAiQuick('Promo code 4% OFF')" class="px-2.5 py-1 rounded-full bg-rose-50 text-brand-700 border border-rose-200 shrink-0">4% Promo</button>
+      </div>
+
+      <form onsubmit="sendAiMessage(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+        <input type="text" id="hyAiInput" placeholder="Apna sawal likhein..." class="flex-1 px-3.5 py-2.5 bg-slate-100 rounded-xl text-xs outline-none focus:ring-2 focus:ring-brand-600">
+        <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openAiAssistant(prefill) {
+      const modal = document.getElementById('hyAiModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      const inp = document.getElementById('hyAiInput');
+      if (inp) {
+        if (prefill) inp.value = prefill;
+        setTimeout(() => inp.focus(), 60);
+      }
+    }
+    function closeAiAssistant() {
+      const modal = document.getElementById('hyAiModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function appendAiBubble(text, isUser) {
+      const box = document.getElementById('hyAiMessages');
+      if (!box) return;
+      const div = document.createElement('div');
+      div.className = isUser
+        ? 'bg-brand-600 text-white rounded-2xl p-3 max-w-[85%] ml-auto font-semibold'
+        : 'bg-white border border-slate-200 text-slate-800 rounded-2xl p-3 max-w-[88%]';
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+    function getAiReply(q) {
+      const s = String(q || '').toLowerCase();
+      if (s.includes('track') || s.includes('order')) {
+        setTimeout(() => { closeAiAssistant(); navigateTo('track'); }, 900);
+        return 'Main aapko Track My Order page par le ja raha hoon. Wahan apna Order ID (HY-XXXX) enter karein.';
+      }
+      if (s.includes('cod') || s.includes('delivery') || s.includes('punjab')) {
+        return 'Punjab mein Free Cash on Delivery (COD) available hai. Baqi provinces ke liye Online Payment option use hota hai.';
+      }
+      if (s.includes('promo') || s.includes('discount') || s.includes('4%')) {
+        return 'Home page ke neeche Subscribe section mein email enter karke aap 4% OFF promo code le sakte hain.';
+      }
+      if (Array.isArray(allProducts) && allProducts.length && (s.includes('price') || s.includes('gift') || s.includes('mug') || s.includes('rate'))) {
+        const sample = allProducts.slice(0, 3).map(p => `${p.title} (PKR ${Number(p.price || 0).toLocaleString()})`).join(', ');
+        return `Hamare popular gifts: ${sample}. Kisi bhi product par click karke custom name & message add karein.`;
+      }
+      return 'Custom gifts ke liye product open karein, Name & Message likhein, aur checkout karein. WhatsApp support: 0320-9306672.';
+    }
+    function askAiQuick(text) {
+      appendAiBubble(text, true);
+      setTimeout(() => appendAiBubble(getAiReply(text), false), 220);
+    }
+    function sendAiMessage(e) {
+      e.preventDefault();
+      const inp = document.getElementById('hyAiInput');
+      if (!inp) return;
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      appendAiBubble(q, true);
+      setTimeout(() => appendAiBubble(getAiReply(q), false), 240);
+    }
   </script>
 </body>
 </html>
