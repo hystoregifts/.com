@@ -4,7 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>HY STORE OFFICIAL</title>
-  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#d9232d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script>
@@ -29,96 +35,24 @@
     .page-view { display: none; }
     .page-view.active-view { display: block; }
 
-    /* Top Logo + 5-Dot Loading Overlay */
+    /* Lightweight, non-blocking initial data indicator */
     #hyPreloader {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      z-index: 99999; overflow: hidden; background: rgba(217,35,45,.12);
+      opacity: 1; transition: opacity .2s ease; pointer-events: none;
     }
-    #hyPreloader.preloader-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+    #hyPreloader.preloader-hidden { opacity: 0; }
+    .preloader-stack { display: block; width: 100%; height: 100%; }
+    .preloader-dots { display: block; width: 34%; height: 100%; background: #d9232d;
+      animation: hyLoadingBar 1.05s ease-in-out infinite; border-radius: 0 4px 4px 0; }
+    @keyframes hyLoadingBar {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(310%); }
     }
-    body.hy-boot-loading main,
-    body.hy-boot-loading header,
-    body.hy-boot-loading #mobileBottomNav,
-    body.hy-boot-loading #hyAiFab {
-      filter: blur(10px);
-      pointer-events: none;
-      user-select: none;
+    body.hy-boot-loading main, body.hy-boot-loading header,
+    body.hy-boot-loading #mobileBottomNav, body.hy-boot-loading #hyAiFab {
+      filter: none; pointer-events: auto; user-select: auto;
     }
-    .preloader-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
-      transform: translateY(-28px);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
-    }
-    #hyPreloader.preloader-hidden .preloader-stack {
-      transform: translateY(-42px) scale(0.94);
-      opacity: 0;
-    }
-    .preloader-logo-wrap {
-      width: 124px;
-      height: 124px;
-      border-radius: 0;
-      overflow: visible;
-      background: transparent;
-      border: none;
-      outline: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: none;
-    }
-    .preloader-logo {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border: none;
-      outline: none;
-      box-shadow: none;
-    }
-    .preloader-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-    .preloader-dot {
-      width: 13px;
-      height: 13px;
-      border-radius: 9999px;
-      animation: hyDotWave 1.15s ease-in-out infinite;
-    }
-    .preloader-dot:nth-child(1) { background: #ff9900; animation-delay: 0s; }
-    .preloader-dot:nth-child(2) { background: #ff6a1a; animation-delay: 0.14s; }
-    .preloader-dot:nth-child(3) { background: #ff4438; animation-delay: 0.28s; }
-    .preloader-dot:nth-child(4) { background: #ff1e6e; animation-delay: 0.42s; }
-    .preloader-dot:nth-child(5) { background: #ff007f; animation-delay: 0.56s; }
-    @keyframes hyDotWave {
-      0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.55; }
-      50% { transform: translateY(-8px) scale(1.18); opacity: 1; }
-    }
-      position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      border: 3.5px solid rgba(217, 35, 45, 0.16);
-      border-top-color: #d9232d;
-      animation: hyBtnSpin 0.8s linear infinite;
-      z-index: 1;
-    }
-
     @keyframes hyTicker {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -158,16 +92,10 @@
     .hy-step-label { margin-top: 6px; font-size: 10px; font-weight: 700; color: #64748b; }
     .hy-step-node.is-done .hy-step-label, .hy-step-node.is-current .hy-step-label { color: #0f172a; }
 
-    /* Mobile Bottom App Navigation spacing */
-    @media (max-width: 767px) {
-      body { padding-bottom: 78px; }
-    }
-    .mobile-nav-btn.is-active {
-      color: #d9232d;
-    }
-    .mobile-nav-btn.is-active i {
-      transform: translateY(-1px);
-    }
+    @media (max-width: 767px) { body { padding-bottom: 78px; } }
+    .mobile-nav-btn.is-active { color: #d9232d; }
+    .mobile-nav-btn.is-active i { transform: translateY(-1px); }
+
     /* Global Button Loading State */
     .hy-btn-loading {
       position: relative;
@@ -1108,22 +1036,11 @@
     }
 </style>
 </head>
-<body class="hy-boot-loading flex flex-col min-h-screen text-slate-800 antialiased overflow-x-hidden">
+<body class="flex flex-col min-h-screen text-slate-800 antialiased overflow-x-hidden">
 
   
-  <div id="hyPreloader" aria-live="polite" aria-label="Loading data">
-    <div class="preloader-stack">
-      <div class="preloader-logo-wrap">
-        <img src="loading.png" alt="HY Store Logo" class="preloader-logo">
-      </div>
-      <div class="preloader-dots" aria-hidden="true">
-        <span class="preloader-dot"></span>
-        <span class="preloader-dot"></span>
-        <span class="preloader-dot"></span>
-        <span class="preloader-dot"></span>
-        <span class="preloader-dot"></span>
-      </div>
-    </div>
+  <div id="hyPreloader" aria-live="polite" aria-label="Loading store data">
+    <div class="preloader-stack"><div class="preloader-dots" aria-hidden="true"></div></div>
   </div>
 
   
@@ -1300,6 +1217,12 @@
             <button id="subnav-orders" onclick="openMyOrdersPage()" class="hy-subnav-btn">
               <i class="fa-solid fa-bag-shopping"></i>
               <span>My Order</span>
+            </button>
+          </li>
+          <li>
+            <button id="hyInstallBtn" type="button" onclick="installHyStoreApp()" class="hy-subnav-btn" style="display:none;">
+              <i class="fa-solid fa-download"></i>
+              <span>Install App</span>
             </button>
           </li>
         </ul>
@@ -1895,9 +1818,6 @@
         setTimeout(() => { if (preloaderDone) el.style.display = 'none'; }, 260);
       }
     }
-
-    // Fallback safety timer in case network is slow/offline
-    setTimeout(() => { document.body.classList.remove("hy-boot-loading"); hidePreloader(); }, 2000);
 
     window.onload = function() {
       fetchHomeAndProducts();
@@ -4234,5 +4154,76 @@ User: ${promptText}` }]
       }, 800);
     })();
 </script>
+
+  <script>
+    // HY STORE PWA: browser-native install prompt + automatic service-worker updates.
+    (function () {
+      let hyInstallPrompt = null;
+      const installButton = () => document.getElementById('hyInstallBtn');
+
+      function showInstallButton() {
+        const btn = installButton();
+        if (btn) btn.style.display = 'inline-flex';
+      }
+      function hideInstallButton() {
+        const btn = installButton();
+        if (btn) btn.style.display = 'none';
+      }
+
+      window.addEventListener('beforeinstallprompt', (event) => {
+        event.preventDefault();
+        hyInstallPrompt = event;
+        showInstallButton();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        hyInstallPrompt = null;
+        hideInstallButton();
+        if (typeof showToast === 'function') showToast('HY STORE app installed successfully.');
+      });
+
+      window.installHyStoreApp = async function () {
+        if (hyInstallPrompt) {
+          hyInstallPrompt.prompt();
+          try {
+            const choice = await hyInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') hideInstallButton();
+          } catch (e) {}
+          hyInstallPrompt = null;
+          return;
+        }
+        const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+        if (isStandalone) {
+          if (typeof showToast === 'function') showToast('HY STORE is already installed.');
+        } else if (isIos) {
+          if (typeof showToast === 'function') showToast('Install: tap Share, then choose Add to Home Screen.');
+        } else {
+          if (typeof showToast === 'function') showToast('Install option will appear when this website is ready in your browser. Open it using HTTPS in Chrome.');
+        }
+      };
+
+      if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' })
+            .then(reg => {
+              // Apply a newly published version as soon as it is ready.
+              reg.update().catch(() => {});
+              reg.addEventListener('updatefound', () => {
+                const worker = reg.installing;
+                if (!worker) return;
+                worker.addEventListener('statechange', () => {
+                  if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+                    worker.postMessage({ type: 'SKIP_WAITING' });
+                  }
+                });
+              });
+            })
+            .catch(err => console.warn('PWA service worker registration failed:', err));
+        });
+      }
+    })();
+  </script>
+
 </body>
 </html>
