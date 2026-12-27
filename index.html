@@ -21,6 +21,9 @@
       }
     }
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
   <style>
@@ -287,6 +290,107 @@
         box-shadow: 0 -8px 24px rgba(15,23,42,0.08);
       }
     }
+
+    @keyframes hyGreenBlink {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7), 0 0 10px rgba(16, 185, 129, 0.6); transform: scale(1); }
+      50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0), 0 0 18px rgba(16, 185, 129, 0.9); transform: scale(1.06); }
+    }
+    .hy-blink-green {
+      animation: hyGreenBlink 1.3s ease-in-out infinite !important;
+      background: #10b981 !important;
+      border-color: #059669 !important;
+      color: #ffffff !important;
+    }
+    .hy-step-node.is-done .hy-step-circle {
+      background: #10b981 !important;
+      border-color: #059669 !important;
+      color: #ffffff !important;
+    }
+    .hy-step-node.is-current .hy-step-circle {
+      background: #10b981 !important;
+      border-color: #059669 !important;
+      color: #ffffff !important;
+      animation: hyGreenBlink 1.3s ease-in-out infinite !important;
+    }
+    .hy-portrait-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+      padding-left: 8px;
+    }
+    .hy-pt-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      position: relative;
+      padding-bottom: 20px;
+    }
+    .hy-pt-step:last-child { padding-bottom: 0; }
+    .hy-pt-line {
+      position: absolute;
+      left: 17px;
+      top: 36px;
+      bottom: 0;
+      width: 3px;
+      background: #e2e8f0;
+      border-radius: 99px;
+    }
+    .hy-pt-step.is-done .hy-pt-line { background: #10b981; }
+    .hy-pt-step:last-child .hy-pt-line { display: none; }
+    .hy-pt-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #64748b;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+      font-size: 13px;
+    }
+    .hy-pt-step.is-done .hy-pt-icon {
+      background: #10b981;
+      border-color: #059669;
+      color: #fff;
+    }
+    .hy-pt-step.is-current .hy-pt-icon {
+      background: #10b981;
+      border-color: #047857;
+      color: #fff;
+      animation: hyGreenBlink 1.3s ease-in-out infinite;
+    }
+    .hy-status-pill-green {
+      background: #ecfdf5 !important;
+      color: #047857 !important;
+      border: 1px solid #6ee7b7 !important;
+    }
+    .hy-status-pill-amber {
+      background: #fffbeb !important;
+      color: #b45309 !important;
+      border: 1px solid #fcd34d !important;
+    }
+
+    .hy-owner-card {
+      background: linear-gradient(135deg, rgba(10, 10, 10, 0.88) 0%, rgba(28, 25, 23, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+    }
+    .hy-owner-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 2px solid #fbbf24;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      background: #111827;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body class="flex flex-col min-h-screen text-slate-800 antialiased overflow-x-hidden">
@@ -369,6 +473,7 @@
       <button onclick="openMyOrdersPage(); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl bg-brand-50 text-brand-700 flex items-center gap-2.5"><i class="fa-solid fa-bag-shopping w-5"></i> My Orders</button>
       <button onclick="navigateTo('track'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-brand-50 flex items-center gap-2.5"><i class="fa-solid fa-truck-fast text-brand-600 w-5"></i> Track My Order</button>
       <button onclick="handleAccountClick(); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-brand-50 flex items-center gap-2.5"><i class="fa-solid fa-circle-user text-brand-600 w-5"></i> Account / Sign In</button>
+      <button onclick="navigateTo('owner'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white flex items-center gap-2.5 border border-brand-200 transition-colors"><i class="fa-solid fa-award w-5"></i> Founder & Owner</button>
     </div>
   </aside>
 
@@ -382,7 +487,7 @@
         <div id="bannerDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2"></div>
       </section>
 
-      <section class="hy-ai-bar px-3 py-1.5 flex items-center justify-between gap-2.5">
+      <section onclick="openAiAssistant('')" class="hy-ai-bar px-3 py-1.5 flex items-center justify-between gap-2.5 cursor-pointer hover:border-brand-500 transition-colors">
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-9 h-9 rounded-full bg-brand-600 text-white flex items-center justify-center shrink-0 shadow-lg border border-white/50" style="background:radial-gradient(circle at 30% 25%,#ff6b72,#d9232d 55%,#8f0f17);"><i class="fa-solid fa-robot text-sm"></i></div>
           <p class="text-xs sm:text-sm font-medium text-slate-600 truncate">Ask any question</p>
@@ -447,7 +552,11 @@
           <button onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 text-slate-800 text-xs font-bold rounded-xl"><i class="fa-solid fa-arrow-left text-[11px]"></i> Back</button>
           <h2 class="font-serif-title text-lg sm:text-2xl font-bold text-slate-900">All Products</h2>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div class="relative flex-1 sm:w-56 min-w-[160px]">
+            <input type="text" id="catalogSearchInput" placeholder="Search products..." oninput="filterCatalogProducts()" class="w-full pl-3.5 pr-9 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/15">
+            <button type="button" onclick="filterCatalogProducts()" aria-label="Search Products" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 bg-brand-600 text-white rounded-lg flex items-center justify-center"><i class="fa-solid fa-magnifying-glass text-[10px]"></i></button>
+          </div>
           <select id="catalogFilterCategory" onchange="filterCatalogProducts()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none"><option value="All">All Categories</option></select>
           <select id="catalogSortPrice" onchange="filterCatalogProducts()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none">
             <option value="default">Sort: Featured</option>
@@ -475,7 +584,7 @@
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span id="pdpCategoryBadge" class="inline-block text-[10px] font-extrabold uppercase px-3 py-1 bg-brand-50 text-brand-700 rounded-full border border-brand-200"></span>
-                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">Free COD in Punjab</span>
+                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">Punjab: Rs 200 Delivery</span>
               </div>
               <h1 id="pdpTitle" class="font-serif-title font-bold text-2xl sm:text-3xl text-slate-950"></h1>
               <div id="pdpStars" class="text-amber-400 text-sm"></div>
@@ -562,12 +671,12 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <select id="chkProvince" onchange="updateCodAvailability()" class="w-full px-3 py-2.5 border rounded-xl text-xs font-bold outline-none">
-            <option value="Punjab">Punjab (Free COD)</option>
-            <option value="Sindh">Sindh (Online Only)</option>
-            <option value="KPK">KPK (Online Only)</option>
-            <option value="Balochistan">Balochistan (Online Only)</option>
-            <option value="Islamabad">Islamabad (Online Only)</option>
-            <option value="AJK / GB">AJK / GB (Online Only)</option>
+            <option value="Punjab">Punjab</option>
+            <option value="Sindh">Sindh</option>
+            <option value="KPK">KPK</option>
+            <option value="Balochistan">Balochistan</option>
+            <option value="Islamabad">Islamabad</option>
+            <option value="AJK / GB">AJK / GB</option>
           </select>
           <div>
             <input type="text" id="chkCity" oninput="clearFieldError('chkCity')" placeholder="City (e.g. Mandi Bahauddin)" class="w-full px-3.5 py-2.5 border rounded-xl text-xs sm:text-sm outline-none transition-colors">
@@ -589,7 +698,7 @@
           <p class="text-xs font-bold uppercase text-slate-700">Payment Method</p>
           <label class="flex items-center gap-2 p-2.5 bg-white border rounded-xl cursor-pointer">
             <input type="radio" name="payMethod" id="payCod" value="COD" checked>
-            <span class="text-xs font-bold">Cash on Delivery (Free in Punjab Only)</span>
+            <span class="text-xs font-bold">Cash on Delivery (Punjab Only • Rs 200 Delivery)</span>
           </label>
           <label class="flex items-center gap-2 p-2.5 bg-white border rounded-xl cursor-pointer">
             <input type="radio" name="payMethod" id="payOnline" value="Online">
@@ -598,6 +707,20 @@
           <p id="onlineDisabledNote" class="hidden text-[10px] text-brand-600 font-bold">Online scanner not available for this product.</p>
         </div>
 
+        <div id="chkDeliverySummaryBox" class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5 text-xs">
+          <div class="flex justify-between text-slate-600 font-semibold">
+            <span>Product Subtotal:</span>
+            <span id="chkSubtotalText">PKR 0</span>
+          </div>
+          <div class="flex justify-between text-slate-700 font-bold">
+            <span id="chkDeliveryLabel">Delivery Charges (Punjab):</span>
+            <span id="chkDeliveryAmount" class="text-emerald-700">PKR 200</span>
+          </div>
+          <div id="chkDiscountRow" class="hidden flex justify-between text-emerald-700 font-bold">
+            <span>Promo Discount:</span>
+            <span id="chkDiscountAmount">- PKR 0</span>
+          </div>
+        </div>
         <div class="bg-brand-50 border border-brand-200 rounded-xl p-3 flex justify-between font-extrabold text-sm">
           <span>Final Total:</span>
           <span id="chkOrderTotal" class="text-brand-600 text-lg">PKR 0</span>
@@ -695,17 +818,241 @@
       </section>
     </div>
 
-    <!-- PAGE: MY ORDERS -->
-    <div id="pageMyOrders" class="page-view max-w-3xl mx-auto space-y-4">
-      <div class="flex items-center justify-between bg-white p-4 rounded-2xl border">
-        <div>
-          <h3 id="profileNameDisplay" class="font-bold text-base"></h3>
-          <p id="profileEmailDisplay" class="text-xs text-slate-500"></p>
+    <!-- PAGE: ACCOUNT (Dedicated Account Details with Edit Icon) -->
+    <div id="pageAccount" class="page-view max-w-xl mx-auto space-y-4">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-lg space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <div id="accAvatarWrap" class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 border border-brand-100 flex items-center justify-center text-xl overflow-hidden shrink-0">
+              <img id="accAvatarImg" src="" alt="DP" class="hidden w-full h-full object-cover">
+              <i id="accAvatarFallback" class="fa-solid fa-circle-user"></i>
+            </div>
+            <div>
+              <h2 class="font-serif-title font-bold text-xl text-slate-900">My Account</h2>
+              <p class="text-[11px] text-slate-500">Account Details & Security</p>
+            </div>
+          </div>
+          <button type="button" onclick="signOut()" class="px-3 py-1.5 bg-brand-50 text-brand-600 text-xs font-bold rounded-xl border border-brand-200 hover:bg-brand-600 hover:text-white transition-colors">
+            <i class="fa-solid fa-right-from-bracket mr-1"></i> Sign Out
+          </button>
         </div>
-        <button type="button" onclick="signOut()" class="px-3 py-1.5 bg-brand-50 text-brand-600 text-xs font-bold rounded-xl border border-brand-200">Sign Out</button>
+
+        <div class="space-y-3 text-xs sm:text-sm">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Full Name</label>
+            <div id="accNameDisplay" class="font-bold text-slate-900">-</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Email Address</label>
+            <div id="accEmailDisplay" class="font-bold text-slate-900 break-all">-</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Password</label>
+              <div id="accPwdDisplay" class="font-mono font-bold text-slate-900 tracking-widest">••••••••</div>
+            </div>
+            <button type="button" onclick="toggleAccountPwdVisibility()" class="px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px] font-bold text-slate-600 hover:text-brand-600">
+              <i id="accPwdEye" class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button type="button" onclick="openEditAccountModal()" class="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-brand-600 text-white text-xs font-extrabold rounded-xl transition-colors shadow-sm">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span>Edit Account</span>
+          </button>
+          <button type="button" onclick="openMyOrdersPage()" class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-50 text-brand-700 border border-brand-200 text-xs font-extrabold rounded-xl hover:bg-brand-100 transition-colors">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span>My Orders</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Account Modal -->
+    <div id="editAccountModal" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-sm w-full p-5 space-y-3 shadow-2xl">
+        <div class="flex items-center justify-between border-b pb-2">
+          <h3 class="font-bold text-base text-slate-900">Edit Account Details</h3>
+          <button type="button" onclick="closeEditAccountModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="space-y-2.5 text-xs">
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Name</label>
+            <input type="text" id="editAccName" class="w-full px-3 py-2.5 border rounded-xl outline-none focus:border-brand-600">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Email</label>
+            <input type="email" id="editAccEmail" class="w-full px-3 py-2.5 border rounded-xl outline-none focus:border-brand-600">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Password</label>
+            <input type="password" id="editAccPwd" placeholder="Enter new password" class="w-full px-3 py-2.5 border rounded-xl outline-none focus:border-brand-600">
+          </div>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeEditAccountModal()" class="flex-1 py-2.5 bg-slate-100 rounded-xl text-xs font-bold text-slate-700">Cancel</button>
+          <button type="button" onclick="saveAccountEdit()" class="flex-1 py-2.5 bg-brand-600 text-white rounded-xl text-xs font-bold">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: MY ORDERS (All Orders Only with Current Status + Green Tick) -->
+    <div id="pageMyOrders" class="page-view max-w-3xl mx-auto space-y-4">
+      <div class="flex items-center justify-between bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center"><i class="fa-solid fa-bag-shopping"></i></div>
+          <div>
+            <h3 class="font-serif-title font-bold text-lg text-slate-900">My Orders</h3>
+            <p class="text-[11px] text-slate-500">All your placed orders & live status</p>
+          </div>
+        </div>
+        <button type="button" onclick="navigateTo('account')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl">
+          <i class="fa-solid fa-circle-user mr-1"></i> Account
+        </button>
       </div>
       <div id="customerOrdersList" class="space-y-3"></div>
     </div>
+    <!-- PAGE: OWNER / FOUNDER PROFILE (Store Red & White Theme) -->
+    <div id="pageOwner" class="page-view max-w-2xl mx-auto space-y-4">
+      <div class="flex items-center justify-between bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-sm">
+        <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition-colors">
+          <i class="fa-solid fa-arrow-left text-brand-600"></i> Back to Store
+        </button>
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-600 bg-brand-50 border border-brand-200 px-3 py-1 rounded-full">Official Profile</span>
+      </div>
+
+      <section class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+        <div class="bg-brand-600 px-6 pt-8 pb-14 text-center text-white relative">
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest bg-white/15 border border-white/25 px-3 py-1 rounded-full">
+            <i class="fa-solid fa-crown text-amber-300 text-[9px]"></i> Founder & Owner
+          </span>
+          <h1 class="font-serif-title text-2xl sm:text-3xl font-bold mt-2.5 text-white">Muhammad Ibrahim Sajid</h1>
+          <p class="text-xs sm:text-sm text-rose-100 font-semibold mt-0.5">HY STORE OFFICIAL</p>
+        </div>
+
+        <div class="px-5 sm:px-8 pb-6 -mt-10 relative space-y-5">
+          <div class="flex flex-col items-center text-center">
+            <div class="relative">
+              <img src="owner.png" alt="Muhammad Ibrahim Sajid"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                   class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-4 border-white shadow-xl bg-slate-100">
+              <div class="hidden w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-4 border-white shadow-xl bg-brand-50 text-brand-600 items-center justify-center font-extrabold text-2xl">IS</div>
+              <span class="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-emerald-600 border-2 border-white flex items-center justify-center text-white text-xs shadow">
+                <i class="fa-solid fa-check"></i>
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-md mt-3 leading-relaxed">
+              Delivering personalized gifts and custom drinkware crafted with care, quality printing, and nationwide delivery across Pakistan.
+            </p>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-sm border-t border-slate-100 pt-4">
+            <div class="flex items-center gap-3.5 bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+              <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 border border-brand-100 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Location</p>
+                <p class="font-bold text-slate-900 truncate">Mandi Bahauddin, Punjab, Pakistan</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3.5 bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center shrink-0">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Official WhatsApp</p>
+                <p class="font-bold text-slate-900">0320-9306672</p>
+              </div>
+              <a href="https://wa.me/923209306672" target="_blank" rel="noopener noreferrer"
+                 class="px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-slate-900 text-white text-[11px] font-extrabold shrink-0 transition-colors">
+                Chat
+              </a>
+            </div>
+
+            <div class="flex items-center gap-3.5 bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+              <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 border border-brand-100 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-truck-fast"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Delivery Charges</p>
+                <p class="font-bold text-slate-900">Punjab Rs 200 &nbsp;|&nbsp; Out of Punjab Rs 500</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-5 space-y-3.5" id="ownerComplainSection">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-serif-title text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+                  <i class="fa-solid fa-circle-exclamation text-brand-600"></i>
+                  <span>Add Complain</span>
+                </h2>
+                <p class="text-[11px] text-slate-500">Fill your details below to open a pre-filled email draft in your web mail.</p>
+              </div>
+              <span class="text-[10px] font-extrabold uppercase bg-brand-50 text-brand-600 border border-brand-200 px-2.5 py-1 rounded-full">Draft</span>
+            </div>
+
+            <form id="ownerComplainForm" onsubmit="submitOwnerComplainDraft(event)" class="space-y-3 text-xs sm:text-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="cmpName" class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Name *</label>
+                  <input type="text" id="cmpName" required placeholder="Your full name"
+                         class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-brand-600">
+                </div>
+                <div>
+                  <label for="cmpEmail" class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Email *</label>
+                  <input type="email" id="cmpEmail" required placeholder="your@email.com"
+                         class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-brand-600">
+                </div>
+              </div>
+
+              <div>
+                <label for="cmpReason" class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Reason *</label>
+                <select id="cmpReason" required
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-bold text-slate-800 outline-none focus:border-brand-600">
+                  <option value="">Select complain reason</option>
+                  <option value="Delayed Delivery">Delayed Delivery</option>
+                  <option value="Damaged / Broken Item">Damaged / Broken Item</option>
+                  <option value="Wrong Customization / Print">Wrong Customization / Print</option>
+                  <option value="Payment / Receipt Issue">Payment / Receipt Issue</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="cmpMessage" class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Message *</label>
+                <textarea id="cmpMessage" rows="3" required placeholder="Write your complaint details..."
+                          class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-brand-600"></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <button type="button" id="sendComplainWhatsAppBtn" onclick="sendOwnerComplainWhatsApp()"
+                        class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm shadow-md transition-colors flex items-center justify-center gap-2">
+                  <i class="fa-brands fa-whatsapp text-base"></i>
+                  <span>Send on WhatsApp</span>
+                </button>
+                <button type="submit" id="sendComplainDraftBtn"
+                        class="bg-brand-600 hover:bg-slate-950 text-white font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm shadow-md transition-colors flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-envelope-open-text"></i>
+                  <span>Send on Email (Draft)</span>
+                </button>
+              </div>
+              <div class="flex justify-end">
+                <button type="button" onclick="resetOwnerComplainForm()"
+                        class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition-colors">
+                  Clear Form
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
   </main>
 
   <!-- Scan to Pay Modal -->
@@ -714,16 +1061,27 @@
       <button type="button" onclick="cancelScannerModal()" aria-label="Close" class="absolute right-3 top-3 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       <div class="text-center">
         <span class="inline-block bg-amber-100 text-amber-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Order Placed • Payment Pending</span>
-        <h3 class="font-serif-title font-bold text-xl mt-1">Scan to Pay</h3>
+        <h3 class="font-serif-title font-bold text-xl mt-1.5">Scan to Pay</h3>
         <p id="scannerProductNameText" class="text-sm text-slate-800 font-normal mt-1" style="font-family: 'Inter', Arial, sans-serif;"></p>
         <p id="scannerOrderIdText" class="text-xs text-slate-500 font-mono mt-0.5"></p>
       </div>
-      <div class="bg-slate-50 border rounded-xl p-3 text-center min-h-[210px] flex flex-col items-center justify-center">
+      <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 text-center min-h-[235px] flex flex-col items-center justify-center">
+        <div class="w-full bg-slate-900 text-white rounded-xl px-3 py-2 mb-3 text-center shadow-sm">
+          <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold tracking-wide">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span>HY STORE OFFICIAL</span>
+          </div>
+          <p class="text-[10px] text-slate-300 font-medium mt-0.5">Upon scanning, this will appear as the verified account title.</p>
+        </div>
         <div id="scannerQrLoader" class="flex flex-col items-center justify-center gap-2 py-8">
           <div class="w-9 h-9 rounded-full border-4 border-rose-200 border-t-brand-600 animate-spin"></div>
           <p class="text-xs font-bold text-slate-600">Loading Scanner<span class="hy-dots"></span></p>
         </div>
         <img id="scannerQrImg" src="" alt="Scanner QR" class="hidden mx-auto max-h-56 rounded-lg object-contain">
+        <button type="button" id="downloadQrBtn" onclick="downloadPaymentQr()" class="hidden mt-3 inline-flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-brand-600 text-white text-xs font-extrabold rounded-xl shadow-md transition-colors">
+          <i class="fa-solid fa-download"></i>
+          <span>Download QR</span>
+        </button>
       </div>
       <div class="space-y-2.5 text-xs">
         <div>
@@ -785,7 +1143,7 @@
       <div class="grid grid-cols-1 md:grid-cols-4 gap-6 pb-8 border-b border-white/25">
         <div class="space-y-3">
           <img src="gold.png" alt="HY Store Official" class="h-12 object-contain" loading="lazy">
-          <p class="leading-relaxed">Customized gifts crafted with love. Free Cash on Delivery in Punjab.</p>
+          <p class="leading-relaxed">Customized gifts crafted with love. Delivery: Punjab Rs 200 | Out of Punjab Rs 500.</p>
         </div>
         <div class="space-y-2">
           <h4 class="font-extrabold uppercase tracking-wider text-[11px]">Quick Links</h4>
@@ -804,10 +1162,21 @@
             <li><button onclick="handleAccountClick()">My Account</button></li>
           </ul>
         </div>
-        <div class="space-y-2">
-          <h4 class="font-extrabold uppercase tracking-wider text-[11px]">Contact Us</h4>
-          <p>WhatsApp: 0320-9306672</p>
-          <p>Free COD across Punjab</p>
+        <div class="hy-owner-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center gap-3.5">
+            <img src="owner.png" alt="Muhammad Ibrahim Sajid" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="hy-owner-avatar" loading="lazy">
+            <div class="hy-owner-avatar hidden items-center justify-center text-amber-400 font-extrabold text-xl">IS</div>
+            <div class="min-w-0">
+              <span class="inline-block text-[9px] font-extrabold uppercase tracking-widest text-amber-300 bg-white/10 px-2 py-0.5 rounded-full mb-1">Founder & Owner</span>
+              <h4 class="font-extrabold text-sm text-white leading-tight truncate">Muhammad Ibrahim Sajid</h4>
+              <p class="text-[11px] text-rose-100/90 mt-0.5">HY STORE OFFICIAL</p>
+            </div>
+          </div>
+          <div class="border-t border-white/15 pt-2.5 space-y-1 text-[11px] text-slate-200">
+            <p class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-amber-300 w-3.5"></i><span>Mandi Bahauddin, Punjab, Pakistan</span></p>
+            <p class="flex items-center gap-2"><i class="fa-brands fa-whatsapp text-emerald-400 w-3.5"></i><span>0320-9306672</span></p>
+            <p class="flex items-center gap-2"><i class="fa-solid fa-truck-fast text-amber-300 w-3.5"></i><span>Punjab Rs 200 | Out of Punjab Rs 500</span></p>
+          </div>
         </div>
       </div>
       <div class="pt-6 flex items-center justify-between"><p>&copy; 2026 HY STORE OFFICIAL.</p><p>Crafted for Excellence</p></div>
@@ -969,8 +1338,10 @@
       else if (page === 'checkout') h = '#/checkout';
       else if (page === 'login') h = '#/login';
       else if (page === 'myOrders') h = '#/my-orders';
+      else if (page === 'account') h = '#/account';
       else if (page === 'categories') h = '#/categories';
       else if (page === 'products') h = '#/products';
+      else if (page === 'owner') h = '#/owner';
       if (window.location.hash !== h) window.location.hash = h;
       else handleRoute();
     }
@@ -1005,6 +1376,12 @@
         const qp = h.split('?')[1];
         if (qp) { const id = new URLSearchParams(qp).get('id'); if (id) { document.getElementById('orderIdInput').value = id; trackOrder(); } }
       }
+      else if (h.startsWith('#/account')) {
+        if (!currentUser) { navigateTo('login'); return; }
+        renderAccountPage();
+        target = 'pageAccount'; nav = 'account';
+      }
+      else if (h.startsWith('#/owner')) { target = 'pageOwner'; nav = 'account'; }
       else if (h.startsWith('#/my-orders')) {
         if (!currentUser) { navigateTo('login'); return; }
         loadCustomerOrders();
@@ -1143,7 +1520,7 @@
     function openProductsPage() { navigateTo('products'); }
     function renderCatalogProductsPage() { populateCategoryFilter(); filterCatalogProducts(); }
     function filterCatalogProducts() {
-      const q = (document.getElementById('desktopSearchInput')?.value || '').toLowerCase();
+      const q = ((document.getElementById('catalogSearchInput')?.value || document.getElementById('desktopSearchInput')?.value) || '').toLowerCase();
       const cat = document.getElementById('catalogFilterCategory').value;
       const sort = document.getElementById('catalogSortPrice').value;
       let list = allProducts.filter(p => (!q || String(p.title).toLowerCase().includes(q)) && (cat === 'All' || String(p.category).toLowerCase().includes(cat.toLowerCase())));
@@ -1352,18 +1729,43 @@
       updateCheckoutTotal();
     }
 
+    function getDeliveryCharge() {
+      const prov = document.getElementById('chkProvince')?.value || 'Punjab';
+      return prov === 'Punjab' ? 200 : 500;
+    }
+
     function updateCodAvailability() {
       const isPunjab = document.getElementById('chkProvince').value === 'Punjab';
       document.getElementById('payCod').disabled = !isPunjab;
       if (!isPunjab && !document.getElementById('payOnline').disabled) document.getElementById('payOnline').checked = true;
+      updateCheckoutTotal();
     }
 
     function updateCheckoutTotal() {
       const item = cart[selectedCartIndex];
       if (!item) return;
+      const prov = document.getElementById('chkProvince')?.value || 'Punjab';
       const sub = item.price * item.quantity;
       const disc = Math.round(sub * (discountPercent / 100));
-      document.getElementById('chkOrderTotal').innerText = 'PKR ' + (sub - disc).toLocaleString();
+      const delivery = getDeliveryCharge();
+      const total = sub - disc + delivery;
+      const subEl = document.getElementById('chkSubtotalText');
+      const delLbl = document.getElementById('chkDeliveryLabel');
+      const delAmt = document.getElementById('chkDeliveryAmount');
+      const discRow = document.getElementById('chkDiscountRow');
+      const discAmt = document.getElementById('chkDiscountAmount');
+      if (subEl) subEl.innerText = 'PKR ' + sub.toLocaleString();
+      if (delLbl) delLbl.innerText = prov === 'Punjab' ? 'Delivery Charges (Punjab):' : `Delivery Charges (${prov} - Out of Punjab):`;
+      if (delAmt) delAmt.innerText = 'PKR ' + delivery.toLocaleString();
+      if (discRow && discAmt) {
+        if (disc > 0) {
+          discRow.classList.remove('hidden');
+          discAmt.innerText = '- PKR ' + disc.toLocaleString();
+        } else {
+          discRow.classList.add('hidden');
+        }
+      }
+      document.getElementById('chkOrderTotal').innerText = 'PKR ' + total.toLocaleString();
     }
 
     function applyPromoCode() {
@@ -1478,7 +1880,8 @@
       setButtonLoading(btn, true, 'Placing Order', true);
       const sub = item.price * item.quantity;
       const disc = Math.round(sub * (discountPercent / 100));
-      const total = sub - disc;
+      const delivery = getDeliveryCharge();
+      const total = sub - disc + delivery;
       const itemsStr = `${item.title} x${item.quantity} [Name: ${item.customName}, Msg: ${item.customMsg}]`;
 
       fetch(SCRIPT_URL, {
@@ -1508,11 +1911,14 @@
             qrLoaderEl.classList.remove('hidden');
             qrImgEl.src = '';
             document.getElementById('scannerModal').classList.remove('hidden');
+            const dlBtn = document.getElementById('downloadQrBtn');
+            if (dlBtn) dlBtn.classList.add('hidden');
             setTimeout(() => {
               qrImgEl.src = qr || '';
               qrLoaderEl.classList.add('hidden');
               qrImgEl.classList.remove('hidden');
-            }, 1400);
+              if (dlBtn && qr) dlBtn.classList.remove('hidden');
+            }, 1000);
           } else {
             showToast('Order placed! ID: ' + res.orderId);
             navigateTo('myOrders');
@@ -1702,7 +2108,7 @@
           client_id: GOOGLE_CLIENT_ID,
           callback: (resp) => {
             const p = JSON.parse(atob(resp.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-            currentUser = { email: p.email, name: p.name || p.email.split('@')[0] };
+            currentUser = { email: p.email, name: p.name || p.email.split('@')[0], picture: p.picture || '' };
             localStorage.setItem('hy_user', JSON.stringify(currentUser));
             updateUserUI(); navigateTo('myOrders');
           }
@@ -1712,22 +2118,47 @@
       }
     }
     function updateUserUI() { const el = document.getElementById('userNameDisplay'); if (el) el.innerText = currentUser ? currentUser.name.split(' ')[0] : 'Sign In'; }
-    function handleAccountClick() { navigateTo(currentUser ? 'myOrders' : 'login'); }
+    function handleAccountClick() { navigateTo(currentUser ? 'account' : 'login'); }
     function openMyOrdersPage() { navigateTo(currentUser ? 'myOrders' : 'login'); }
     function signOut() { currentUser = null; localStorage.removeItem('hy_user'); updateUserUI(); navigateTo('home'); }
 
     function loadCustomerOrders() {
-      document.getElementById('profileNameDisplay').innerText = currentUser.name;
-      document.getElementById('profileEmailDisplay').innerText = currentUser.email;
-      fetch(SCRIPT_URL + '?action=getUserOrders&email=' + encodeURIComponent(currentUser.email))
+      const list = document.getElementById('customerOrdersList');
+      list.innerHTML = '<p class="text-center text-slate-400 text-xs py-6">Loading orders<span class="hy-dots"></span></p>';
+      fetch(SCRIPT_URL + '?action=getUserOrders&email=' + encodeURIComponent(currentUser.email) + '&_t=' + Date.now(), { cache: 'no-store' })
         .then(r => r.json()).then(res => {
           const orders = res.orders || [];
-          const list = document.getElementById('customerOrdersList');
           if (!orders.length) { list.innerHTML = '<p class="text-center text-slate-400 text-xs py-6">No orders yet.</p>'; return; }
-          list.innerHTML = orders.map(o => `<div class="bg-white border-2 rounded-2xl p-4 space-y-1.5 text-xs">
-            <div class="flex justify-between"><strong class="font-mono text-sm">${o.orderId}</strong><span class="px-2.5 py-0.5 rounded-full font-bold bg-slate-100">${o.status}</span></div>
-            <p>${o.items}</p><p class="font-bold text-brand-600">PKR ${Number(o.totalAmount).toLocaleString()} • ${o.paymentState}</p>
-          </div>`).join('');
+          list.innerHTML = orders.map(o => {
+            const st = String(o.status || 'Processing');
+            const stLow = st.toLowerCase();
+            const isDispatched = stLow.includes('dispatch') || stLow.includes('deliver') || stLow.includes('complete');
+            const payStr = String(o.paymentState || o.paymentStatus || 'Pending');
+            const isPaid = payStr.toLowerCase().includes('paid') || payStr.toLowerCase().includes('verified') || payStr.toLowerCase().includes('approve');
+            const orderBadge = isDispatched
+              ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold hy-status-pill-green"><i class="fa-solid fa-circle-check text-emerald-600"></i> ${escapeHtml(st)}</span>`
+              : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-700 border border-slate-200"><i class="fa-solid fa-clock text-slate-500"></i> ${escapeHtml(st)}</span>`;
+            const payBadge = isPaid
+              ? `<span class="inline-flex items-center gap-1 font-extrabold text-emerald-700"><i class="fa-solid fa-circle-check text-emerald-600"></i> ${escapeHtml(payStr)}</span>`
+              : `<span class="inline-flex items-center gap-1 font-bold text-amber-700"><i class="fa-solid fa-circle-exclamation text-amber-500"></i> ${escapeHtml(payStr)}</span>`;
+            return `<div class="bg-white border border-slate-200 hover:border-brand-300 transition-colors rounded-2xl p-4 space-y-2 text-xs shadow-sm">
+              <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                <strong class="font-mono text-sm text-slate-900">${escapeHtml(o.orderId)}</strong>
+                ${orderBadge}
+              </div>
+              <p class="text-slate-700 font-medium">${escapeHtml(o.items)}</p>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span class="font-extrabold text-brand-600 text-sm">PKR ${Number(o.totalAmount).toLocaleString()}</span>
+                <div class="flex items-center gap-2">
+                  ${payBadge}
+                  ${isPaid ? `<button type="button" onclick="downloadOrderInvoicePdf('${encodeURIComponent(JSON.stringify(o))}')" class="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[10px] font-extrabold shadow-sm"><i class="fa-solid fa-file-pdf"></i><span>Download Invoice</span></button>` : ''}
+                  <button type="button" onclick="navigateTo('track', '${escapeHtml(o.orderId)}')" class="px-2.5 py-1 bg-slate-900 text-white rounded-lg text-[10px] font-bold">Track</button>
+                </div>
+              </div>
+            </div>`;
+          }).join('');
+        }).catch(() => {
+          list.innerHTML = '<p class="text-center text-brand-600 text-xs py-6 font-bold">Could not load orders.</p>';
         });
     }
 
@@ -1745,15 +2176,56 @@
           if (!res?.success || !res.order) { box.innerHTML = '<p class="text-brand-600 font-bold text-xs">Order not found.</p>'; return; }
           playHySound('track');
           const o = res.order;
-          const steps = ['Order Placed', 'Confirmed', 'Packing', 'Dispatched'];
-          const activeIdx = Math.max(0, steps.findIndex(s => s.toLowerCase() === String(o.status || '').toLowerCase()));
-          box.innerHTML = `<div class="space-y-3 text-xs">
-            <div class="flex justify-between border-b pb-2"><strong class="font-mono">${o.orderId}</strong><span class="font-bold text-emerald-700">${o.status}</span></div>
-            <div class="hy-steps-4">${steps.map((s,i)=>`<div class="hy-step-node ${i<activeIdx?'is-done':(i===activeIdx?'is-current':'')}"><div class="hy-step-circle"><i class="fa-solid fa-check text-xs"></i></div><span class="hy-step-label">${s}</span></div>`).join('')}</div>
-            <p><strong>Name:</strong> ${escapeHtml(o.customerName)}</p>
-            <p><strong>Item:</strong> ${escapeHtml(o.items)}</p>
-            <p><strong>City:</strong> ${escapeHtml(o.city || o.address)}</p>
-            ${o.trackingId ? `<p class="text-emerald-700 font-bold">Courier: ${escapeHtml(o.courierName)} | ${escapeHtml(o.trackingId)}</p>` : ''}
+          const stepDefs = [
+            { label: 'Order Placed', icon: 'fa-receipt', desc: 'Your order has been received successfully.' },
+            { label: 'Confirmed', icon: 'fa-circle-check', desc: 'Order verified and confirmed by HY Store.' },
+            { label: 'Packing', icon: 'fa-box-open', desc: 'Your custom gift is being packed carefully.' },
+            { label: 'Dispatched', icon: 'fa-truck-fast', desc: 'Handed over to courier for delivery.' }
+          ];
+          const stLow = String(o.status || '').toLowerCase();
+          let activeIdx = stepDefs.findIndex(s => s.label.toLowerCase() === stLow);
+          if (activeIdx < 0) {
+            if (stLow.includes('dispatch') || stLow.includes('deliver')) activeIdx = 3;
+            else if (stLow.includes('pack')) activeIdx = 2;
+            else if (stLow.includes('confirm')) activeIdx = 1;
+            else activeIdx = 0;
+          }
+          box.innerHTML = `<div class="space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase text-slate-400 block">Order ID</span>
+                <strong class="font-mono text-base text-slate-900">${escapeHtml(o.orderId)}</strong>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-extrabold hy-status-pill-green">
+                <i class="fa-solid fa-circle-check text-emerald-600"></i> ${escapeHtml(o.status)}
+              </span>
+            </div>
+
+            <div class="hy-portrait-timeline py-1">
+              ${stepDefs.map((s, i) => {
+                const cls = i < activeIdx ? 'is-done' : (i === activeIdx ? 'is-current' : '');
+                const badgeTxt = i < activeIdx ? 'Completed' : (i === activeIdx ? 'Current Status' : 'Pending');
+                const badgeCls = i <= activeIdx ? 'text-emerald-700 font-extrabold' : 'text-slate-400 font-semibold';
+                return `<div class="hy-pt-step ${cls}">
+                  <div class="hy-pt-line"></div>
+                  <div class="hy-pt-icon"><i class="fa-solid ${i < activeIdx ? 'fa-check' : s.icon}"></i></div>
+                  <div class="flex-1 pt-0.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-extrabold text-sm ${i <= activeIdx ? 'text-slate-900' : 'text-slate-400'}">${s.label}</span>
+                      <span class="text-[10px] ${badgeCls}">${badgeTxt}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-0.5">${s.desc}</p>
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5">
+              <p><strong>Customer:</strong> ${escapeHtml(o.customerName)}</p>
+              <p><strong>Item:</strong> ${escapeHtml(o.items)}</p>
+              <p><strong>City / Address:</strong> ${escapeHtml(o.city || o.address)}</p>
+              ${o.trackingId ? `<p class="text-emerald-700 font-extrabold pt-1 border-t border-slate-100"><i class="fa-solid fa-truck-fast mr-1"></i> Courier: ${escapeHtml(o.courierName)} | ${escapeHtml(o.trackingId)}</p>` : ''}
+            </div>
           </div>`;
         }).catch(() => { box.innerHTML = '<p class="text-brand-600 font-bold text-xs">Could not fetch tracking.</p>'; })
         .finally(() => setButtonLoading(btn, false));
@@ -1923,7 +2395,7 @@
                 <li>پروڈکٹ منتخب کریں اور نام/میسج لکھیں۔</li>
                 <li>Cart میں جا کر <strong>1 پروڈکٹ چیک</strong> کریں اور Proceed to Checkout دبائیں۔</li>
                 <li>نام، فون (<code>03</code>/<code>+92</code>)، شہر اور مکمل پتہ درج کریں۔</li>
-                <li>پنجاب میں <strong>Free COD</strong> ہے، باقی شہروں کے لیے آن لائن پیمنٹ (QR، Trx ID اور ریسیپٹ اپلوڈ)۔</li>
+                <li>پنجاب میں ڈیلیوری چارجز <strong>200 روپے</strong> ہیں، پنجاب سے باہر <strong>500 روپے</strong> ہیں۔ آن لائن پیمنٹ (QR، Trx ID اور ریسیپٹ اپلوڈ)۔</li>
                 <li>Place Order دبائیں اور <code>HY-XXXX</code> آئی ڈی حاصل کریں۔</li>
               </ol>`
             : `<strong>How to Order:</strong>
@@ -1931,7 +2403,7 @@
                 <li>Select a product and enter customization name & message.</li>
                 <li>In Cart, check <strong>1 product</strong> and click Proceed to Checkout.</li>
                 <li>Enter Name, Phone (<code>03</code>/<code>+92</code>), City & full Address.</li>
-                <li>Punjab has <strong>Free COD</strong>; other provinces use Online Payment (QR, Trx ID & receipt).</li>
+                <li>Punjab delivery is <strong>Rs 200</strong>; outside Punjab is <strong>Rs 500</strong>. Online Payment is available (QR, Trx ID & receipt).</li>
                 <li>Click Place Order to receive your <code>HY-XXXX</code> Tracking ID.</li>
               </ol>`;
           appendAiBotMessage(steps);
@@ -2169,6 +2641,509 @@
         }
       }, 1300);
     }
+
+    // Dedicated Account Page helpers
+    let accPwdVisible = false;
+    function renderAccountPage() {
+      if (!currentUser) return;
+      const nEl = document.getElementById('accNameDisplay');
+      const eEl = document.getElementById('accEmailDisplay');
+      const pEl = document.getElementById('accPwdDisplay');
+      const avImg = document.getElementById('accAvatarImg');
+      const avFallback = document.getElementById('accAvatarFallback');
+      if (nEl) nEl.innerText = currentUser.name || '-';
+      if (eEl) eEl.innerText = currentUser.email || '-';
+      if (pEl) {
+        const pwd = currentUser.password || '••••••••';
+        pEl.innerText = accPwdVisible ? pwd : '••••••••';
+      }
+      if (avImg && avFallback) {
+        const pic = currentUser.picture || '';
+        if (pic) {
+          avImg.src = pic;
+          avImg.classList.remove('hidden');
+          avFallback.classList.add('hidden');
+        } else {
+          const email = encodeURIComponent(currentUser.name || currentUser.email || 'User');
+          avImg.src = `https://ui-avatars.com/api/?name=${email}&background=d9232d&color=fff&bold=true&size=128`;
+          avImg.classList.remove('hidden');
+          avFallback.classList.add('hidden');
+        }
+      }
+    }
+    function toggleAccountPwdVisibility() {
+      accPwdVisible = !accPwdVisible;
+      const eye = document.getElementById('accPwdEye');
+      if (eye) eye.className = accPwdVisible ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+      renderAccountPage();
+    }
+    function openEditAccountModal() {
+      if (!currentUser) return;
+      document.getElementById('editAccName').value = currentUser.name || '';
+      document.getElementById('editAccEmail').value = currentUser.email || '';
+      document.getElementById('editAccPwd').value = currentUser.password || '';
+      document.getElementById('editAccountModal').classList.remove('hidden');
+    }
+    function closeEditAccountModal() {
+      document.getElementById('editAccountModal').classList.add('hidden');
+    }
+    function saveAccountEdit() {
+      const name = document.getElementById('editAccName').value.trim();
+      const email = document.getElementById('editAccEmail').value.trim();
+      const pwd = document.getElementById('editAccPwd').value.trim();
+      if (!name || !email) { showToast('Name and Email are required.'); return; }
+      currentUser.name = name;
+      currentUser.email = email;
+      if (pwd) currentUser.password = pwd;
+      localStorage.setItem('hy_user', JSON.stringify(currentUser));
+      updateUserUI();
+      renderAccountPage();
+      closeEditAccountModal();
+      showToast('Account details updated!');
+    }
+
+    // Download Payment QR Code
+    function downloadPaymentQr() {
+      const img = document.getElementById('scannerQrImg');
+      if (!img || !img.src) { showToast('QR code not ready yet.'); return; }
+      const url = img.src;
+      fetch(url)
+        .then(r => r.blob())
+        .then(blob => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'HY-STORE-OFFICIAL-QR.png';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast('QR Code downloaded!');
+        })
+        .catch(() => {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+
+    // Download Paid Order Invoice as PDF (Real favicon.png, payment scanner QR, verify QR & order-status barcode)
+    async function downloadOrderInvoicePdf(encodedOrder) {
+      let o = {};
+      try { o = JSON.parse(decodeURIComponent(encodedOrder)); } catch (e) {}
+      if (!o || !o.orderId) { showToast('Invoice data not available.'); return; }
+      const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
+      if (!jsPDFCtor) { showToast('PDF generator is loading, please try again in a second.'); return; }
+
+      showToast('Generating invoice PDF...', 2500);
+
+      // Helper: load an image URL into base64 dataURL safely (returns null if CORS/missing)
+      const loadImgDataUrl = (url) => new Promise((resolve) => {
+        if (!url) return resolve(null);
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          try {
+            const c = document.createElement('canvas');
+            c.width = img.naturalWidth || 256;
+            c.height = img.naturalHeight || 256;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            resolve(c.toDataURL('image/png'));
+          } catch (err) { resolve(null); }
+        };
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+
+      // Helper: generate real scannable QR code dataURL using QRCode.js
+      const makeQrDataUrl = (text, size = 240) => new Promise((resolve) => {
+        try {
+          if (!window.QRCode) return resolve(null);
+          const div = document.createElement('div');
+          div.style.position = 'fixed';
+          div.style.left = '-9999px';
+          document.body.appendChild(div);
+          new window.QRCode(div, { text: String(text), width: size, height: size, correctLevel: window.QRCode.CorrectLevel.M });
+          setTimeout(() => {
+            const canvas = div.querySelector('canvas');
+            const img = div.querySelector('img');
+            let dataUrl = null;
+            if (canvas) dataUrl = canvas.toDataURL('image/png');
+            else if (img && img.src) dataUrl = img.src;
+            div.remove();
+            resolve(dataUrl);
+          }, 80);
+        } catch (err) { resolve(null); }
+      });
+
+      // Helper: generate real scannable Code128 barcode dataURL using JsBarcode
+      const makeBarcodeDataUrl = (text) => {
+        try {
+          if (!window.JsBarcode) return null;
+          const c = document.createElement('canvas');
+          window.JsBarcode(c, String(text), {
+            format: 'CODE128',
+            width: 2,
+            height: 60,
+            displayValue: false,
+            margin: 2,
+            background: '#ffffff',
+            lineColor: '#000000'
+          });
+          return c.toDataURL('image/png');
+        } catch (err) { return null; }
+      };
+
+      const doc = new jsPDFCtor('p', 'mm', 'a4');
+      const W = 210, H = 297;
+      const navy = [10, 10, 10];        // Deep Black
+      const orange = [217, 35, 45];      // HY Store Red (#d9232d)
+      const slate = [64, 64, 64];        // Dark neutral slate
+      const lightBg = [254, 242, 242];   // Subtle red-tinted row bg
+      const borderCol = [226, 232, 240];
+      const stampBlue = [185, 28, 28];   // Crimson official stamp
+
+      const totalNum = Number(o.totalAmount || 0);
+      const qtyNum = Number(o.qty || 1);
+      const rateNum = qtyNum > 0 ? Math.round(totalNum / qtyNum) : totalNum;
+      const fmtRs = (n) => 'Rs ' + Number(n || 0).toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const fmtNum = (n) => Number(n || 0).toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const invDate = o.date || new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      const invNo = 'INV-' + String(o.orderId || '0001').replace(/^HY-/, '');
+
+      // Base URL of the storefront for live tracking & invoice verification
+      const baseOrigin = (window.location.origin && window.location.origin !== 'null')
+        ? (window.location.origin + window.location.pathname)
+        : 'https://hystoreofficial.com/';
+      const trackUrl = baseOrigin + '#/track?id=' + encodeURIComponent(o.orderId);
+      const verifyInvoiceUrl = baseOrigin + '#/track?id=' + encodeURIComponent(o.orderId) + '&invoice=1';
+
+      // Match product to get the exact payment scanner used for this order/qty
+      let paymentScannerUrl = o.paymentScanner || o.scannerUrl || '';
+      if (!paymentScannerUrl && Array.isArray(allProducts) && allProducts.length) {
+        const itemStr = String(o.items || '').toLowerCase();
+        const prod = allProducts.find(p => p && p.title && itemStr.includes(String(p.title).toLowerCase()));
+        if (prod) {
+          paymentScannerUrl = qtyNum === 3 ? (prod.scanner3 || prod.scanner2 || prod.scanner1)
+                            : qtyNum === 2 ? (prod.scanner2 || prod.scanner1)
+                            : (prod.scanner1 || prod.scanner2 || prod.scanner3);
+        }
+      }
+
+      // Load real assets concurrently
+      const [logoDataUrl, payScannerDataUrl, verifyQrDataUrl] = await Promise.all([
+        loadImgDataUrl('favicon.png'),
+        loadImgDataUrl(paymentScannerUrl),
+        makeQrDataUrl(verifyInvoiceUrl, 240)
+      ]);
+      const barcodeDataUrl = makeBarcodeDataUrl(trackUrl);
+
+      // 1. HEADER (Dark Navy + Accent Bar)
+      doc.setFillColor(...navy);
+      doc.rect(10, 10, W - 20, 34, 'F');
+      doc.setFillColor(...orange);
+      doc.rect(10, 44, W - 20, 1.8, 'F');
+
+      // Left Logo box: real favicon.png from folder
+      doc.setFillColor(255, 255, 255);
+      doc.roundedRect(17, 17, 18, 18, 3, 3, 'F');
+      if (logoDataUrl) {
+        doc.addImage(logoDataUrl, 'PNG', 18.2, 18.2, 15.6, 15.6);
+      } else {
+        doc.setTextColor(...orange);
+        doc.setFontSize(13);
+        doc.setFont('helvetica', 'bold');
+        doc.text('HY', 26, 28.5, { align: 'center' });
+      }
+
+      // Store title & details
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(17);
+      doc.setFont('helvetica', 'bold');
+      doc.text('HY STORE OFFICIAL', 40, 23.5);
+      doc.setFontSize(8.5);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(203, 213, 225);
+      doc.text('Personalized Gifts & Custom Drinkware', 40, 29);
+      doc.setFontSize(7.5);
+      doc.text('Mandi Bahauddin, Punjab, Pakistan', 40, 34);
+      doc.text('0320-9306672  ·  hystoreofficial.com', 40, 38.5);
+
+      // Right "Invoice" heading
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(22);
+      doc.setFont('helvetica', 'bold');
+      doc.text('Invoice', W - 18, 26, { align: 'right' });
+      doc.setFontSize(9);
+      doc.text(invNo, W - 18, 33, { align: 'right' });
+
+      // 2. BILL TO / METADATA / BALANCE DUE
+      const metaY = 55;
+      doc.setTextColor(...slate);
+      doc.setFontSize(8);
+      doc.setFont('helvetica', 'normal');
+      doc.text('Bill to', 12, metaY);
+
+      doc.setTextColor(...navy);
+      doc.setFontSize(11);
+      doc.setFont('helvetica', 'bold');
+      doc.text(String(o.customerName || (currentUser ? currentUser.name : 'Customer')), 12, metaY + 6);
+      doc.setFontSize(8.5);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(...slate);
+      const addrLine = [o.city, o.province].filter(Boolean).join(', ') || o.address || 'Pakistan';
+      doc.text(String(addrLine).slice(0, 40), 12, metaY + 11.5);
+      doc.text(String(o.phone || '-'), 12, metaY + 16.5);
+
+      const midX = 88, midValX = 138;
+      const metaRow = (lbl, val, yy) => {
+        doc.setTextColor(...slate); doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
+        doc.text(lbl, midX, yy);
+        doc.setTextColor(...navy); doc.setFont('helvetica', 'bold');
+        doc.text(String(val), midValX, yy, { align: 'right' });
+      };
+      metaRow('Date', invDate, metaY + 1);
+      metaRow('Order', o.orderId, metaY + 6.5);
+      metaRow('Status', 'Paid', metaY + 12);
+
+      doc.setTextColor(...slate);
+      doc.setFontSize(8);
+      doc.setFont('helvetica', 'normal');
+      doc.text('Balance due', W - 12, metaY, { align: 'right' });
+      doc.setTextColor(...navy);
+      doc.setFontSize(16);
+      doc.setFont('helvetica', 'bold');
+      doc.text('Rs 0.00', W - 12, metaY + 9, { align: 'right' });
+
+      // 3. ITEMS TABLE
+      const tblY = 82;
+      doc.setTextColor(...navy);
+      doc.setFontSize(8.5);
+      doc.setFont('helvetica', 'bold');
+      doc.text('No.', 14, tblY);
+      doc.text('Description', 26, tblY);
+      doc.text('Qty', 142, tblY, { align: 'right' });
+      doc.text('Rate (Rs)', 168, tblY, { align: 'right' });
+      doc.text('Amount (Rs)', W - 14, tblY, { align: 'right' });
+
+      doc.setDrawColor(...navy);
+      doc.setLineWidth(0.7);
+      doc.line(12, tblY + 2.5, W - 12, tblY + 2.5);
+
+      const descLines = doc.splitTextToSize(String(o.items || 'Custom Gift Order'), 104);
+      const rowH = Math.max(9, descLines.length * 4.5 + 4);
+      doc.setFillColor(...lightBg);
+      doc.rect(12, tblY + 3.5, W - 24, rowH, 'F');
+      doc.setDrawColor(...borderCol);
+      doc.setLineWidth(0.2);
+      doc.line(12, tblY + 3.5 + rowH, W - 12, tblY + 3.5 + rowH);
+
+      doc.setTextColor(...slate);
+      doc.setFont('helvetica', 'normal');
+      doc.text('1', 14, tblY + 9);
+      doc.setTextColor(...navy);
+      doc.setFont('helvetica', 'bold');
+      doc.text(descLines, 26, tblY + 9);
+      doc.setFont('helvetica', 'normal');
+      doc.text(String(qtyNum), 142, tblY + 9, { align: 'right' });
+      doc.text(fmtNum(rateNum), 168, tblY + 9, { align: 'right' });
+      doc.setFont('helvetica', 'bold');
+      doc.text(fmtNum(totalNum), W - 14, tblY + 9, { align: 'right' });
+
+      // 4. LEFT: PAYMENT SCANNER (Scan to verify) + TERMS  |  RIGHT: TOTALS + STAMP + SIGNATURE
+      const midSecY = tblY + rowH + 14;
+
+      // Yellow-bordered frame showing the exact payment scanner used for this order
+      doc.setDrawColor(234, 179, 8);
+      doc.setLineWidth(0.8);
+      doc.rect(12, midSecY, 26, 26);
+      if (payScannerDataUrl) {
+        doc.addImage(payScannerDataUrl, 'PNG', 13, midSecY + 1, 24, 24);
+      } else if (verifyQrDataUrl) {
+        doc.addImage(verifyQrDataUrl, 'PNG', 13, midSecY + 1, 24, 24);
+      }
+      doc.setTextColor(...navy);
+      doc.setFontSize(10);
+      doc.setFont('helvetica', 'bold');
+      doc.text('Scan to verify', 43, midSecY + 9);
+      doc.setFontSize(7.5);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(...slate);
+      doc.text('HY STORE OFFICIAL', 43, midSecY + 14);
+      doc.text(invNo + ': ' + fmtRs(totalNum), 43, midSecY + 18.5);
+
+      const termsY = midSecY + 36;
+      doc.setTextColor(...navy);
+      doc.setFontSize(8.5);
+      doc.setFont('helvetica', 'bold');
+      doc.text('Terms and conditions', 12, termsY);
+      doc.setTextColor(...slate);
+      doc.setFontSize(7.2);
+      doc.setFont('helvetica', 'normal');
+      doc.text('1. This official invoice confirms your payment has been verified.', 12, termsY + 5);
+      doc.text('2. Customized orders are crafted specially as per your provided details.', 12, termsY + 9.5);
+      doc.text('3. For delivery support, contact WhatsApp: 0320-9306672.', 12, termsY + 14);
+
+      const totX = 126, totValX = W - 12;
+      doc.setTextColor(...slate); doc.setFontSize(8.5); doc.setFont('helvetica', 'normal');
+      doc.text('Subtotal', totX, midSecY + 4);
+      doc.setTextColor(...navy); doc.setFont('helvetica', 'bold');
+      doc.text(fmtRs(totalNum), totValX, midSecY + 4, { align: 'right' });
+
+      doc.setFillColor(...orange);
+      doc.rect(totX - 3, midSecY + 8, W - 12 - (totX - 3), 10.5, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(10.5);
+      doc.setFont('helvetica', 'bold');
+      doc.text('Grand total', totX, midSecY + 15);
+      doc.text(fmtRs(totalNum), totValX - 2, midSecY + 15, { align: 'right' });
+
+      doc.setTextColor(...slate); doc.setFontSize(8.5); doc.setFont('helvetica', 'normal');
+      doc.text('Paid', totX, midSecY + 25);
+      doc.setTextColor(185, 28, 28); doc.setFont('helvetica', 'bold');
+      doc.text(fmtRs(totalNum), totValX, midSecY + 25, { align: 'right' });
+
+      doc.setTextColor(...navy); doc.setFontSize(9.5); doc.setFont('helvetica', 'bold');
+      doc.text('Balance due', totX, midSecY + 32);
+      doc.text('Rs 0.00', totValX, midSecY + 32, { align: 'right' });
+
+      doc.setDrawColor(...borderCol);
+      doc.setLineWidth(0.3);
+      doc.line(totX - 3, midSecY + 36, W - 12, midSecY + 36);
+
+      // 5. OFFICIAL CIRCULAR STAMP + SIGNATURE
+      const stX = 143, stY = midSecY + 56;
+      doc.setDrawColor(...stampBlue);
+      doc.setLineWidth(0.7);
+      doc.circle(stX, stY, 14);
+      doc.setLineWidth(0.3);
+      doc.circle(stX, stY, 11.2);
+      doc.setTextColor(...stampBlue);
+      doc.setFontSize(6.2);
+      doc.setFont('helvetica', 'bold');
+      doc.text('HY STORE OFFICIAL', stX, stY - 7.5, { align: 'center' });
+      doc.setFontSize(7.5);
+      doc.text('PAID', stX, stY + 1, { align: 'center' });
+      doc.setFontSize(4.8);
+      doc.setFont('helvetica', 'normal');
+      doc.text('Mandi Bahauddin', stX, stY + 4.5, { align: 'center' });
+      doc.text('0320-9306672', stX, stY + 7.2, { align: 'center' });
+
+      doc.setDrawColor(...navy);
+      doc.setLineWidth(0.4);
+      doc.line(162, stY + 5, W - 12, stY + 5);
+      doc.setTextColor(...navy);
+      doc.setFontSize(9);
+      doc.setFont('times', 'italic');
+      doc.text('M Ibrahim', 180, stY + 2.5, { align: 'center' });
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.text('M Ibrahim Sajid', 180, stY + 9.5, { align: 'center' });
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(6.8);
+      doc.setTextColor(...slate);
+      doc.text('Authorized signature', 180, stY + 13.5, { align: 'center' });
+
+      // 6. FOOTER: Real "Verify this invoice" QR + Real scannable Order-Status Barcode
+      const footY = H - 30;
+      doc.setDrawColor(...navy);
+      doc.setLineWidth(0.8);
+      doc.line(12, footY, W - 12, footY);
+
+      doc.setDrawColor(...navy);
+      doc.setLineWidth(0.35);
+      doc.rect(12, footY + 4, 16, 16);
+      if (verifyQrDataUrl) {
+        doc.addImage(verifyQrDataUrl, 'PNG', 12.6, footY + 4.6, 14.8, 14.8);
+      }
+      doc.setTextColor(...navy);
+      doc.setFontSize(8.5);
+      doc.setFont('helvetica', 'bold');
+      doc.text('Verify this invoice', 31, footY + 10.5);
+      doc.setTextColor(...slate);
+      doc.setFontSize(7.2);
+      doc.setFont('helvetica', 'normal');
+      doc.text('Scan to view live invoice online', 31, footY + 15);
+
+      if (barcodeDataUrl) {
+        doc.addImage(barcodeDataUrl, 'PNG', W - 76, footY + 4, 64, 10.5);
+      }
+      doc.setTextColor(...slate);
+      doc.setFontSize(7.2);
+      doc.text('Scan barcode for live order status (' + o.orderId + ')', W - 12, footY + 18, { align: 'right' });
+
+      doc.save('Invoice-' + o.orderId + '.pdf');
+      showToast('Invoice PDF downloaded!');
+    }
+
+
+    function resetOwnerComplainForm() {
+      const form = document.getElementById('ownerComplainForm');
+      if (form) form.reset();
+      if (currentUser) {
+        const n = document.getElementById('cmpName');
+        const e = document.getElementById('cmpEmail');
+        if (n && !n.value) n.value = currentUser.name || '';
+        if (e && !e.value) e.value = currentUser.email || '';
+      }
+    }
+
+    function getOwnerComplainData() {
+      const name = (document.getElementById('cmpName')?.value || '').trim();
+      const email = (document.getElementById('cmpEmail')?.value || '').trim();
+      const reason = (document.getElementById('cmpReason')?.value || '').trim();
+      const message = (document.getElementById('cmpMessage')?.value || '').trim();
+      if (!name || !email || !reason || !message) {
+        showToast('Please fill Name, Email, Reason, and Message.');
+        return null;
+      }
+      return { name, email, reason, message };
+    }
+
+    function sendOwnerComplainWhatsApp() {
+      const d = getOwnerComplainData();
+      if (!d) return;
+      const text = [
+        '*HY STORE OFFICIAL - Complain Draft*',
+        `Name: ${d.name}`,
+        `Email: ${d.email}`,
+        `Reason: ${d.reason}`,
+        `Message: ${d.message}`
+      ].join('\n');
+      const waUrl = `https://wa.me/923209306672?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast('Opening WhatsApp draft...');
+    }
+
+    function submitOwnerComplainDraft(event) {
+      if (event && event.preventDefault) event.preventDefault();
+      const d = getOwnerComplainData();
+      if (!d) return;
+
+      const recipient = 'support@hystoreofficial.com';
+      const subject = `HY STORE OFFICIAL Complain - ${d.reason}`;
+      const body = [
+        'Assalam-o-Alaikum HY STORE OFFICIAL,',
+        '',
+        `Name: ${d.name}`,
+        `Email: ${d.email}`,
+        `Reason: ${d.reason}`,
+        '',
+        'Message:',
+        d.message
+      ].join('\n');
+
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+      const mailtoUrl = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const gmailDraftUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      if (isMobile) {
+        window.location.href = mailtoUrl;
+      } else {
+        const win = window.open(gmailDraftUrl, '_blank', 'noopener,noreferrer');
+        if (!win) window.location.href = mailtoUrl;
+      }
+      showToast('Opening email draft...');
+    }
+
   </script>
 </body>
 </html>
