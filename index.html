@@ -391,6 +391,161 @@
       background: #111827;
       flex-shrink: 0;
     }
+  
+    /* AI Auto-Pilot 4-Side Blue Glowing Border & Top Status Bar */
+    #hyAiAutopilotOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+      display: none;
+    }
+    #hyAiAutopilotOverlay.is-active {
+      display: block;
+    }
+    #hyAiAutopilotOverlay::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      border: 3px solid rgba(59, 130, 246, 0.58);
+      box-shadow:
+        inset 0 0 16px rgba(37, 99, 235, 0.42),
+        inset 0 0 34px rgba(96, 165, 250, 0.22);
+      animation: hyBlueEdgePulse 2.2s ease-in-out infinite;
+      border-radius: 2px;
+    }
+    @keyframes hyBlueEdgePulse {
+      0%, 100% {
+        border-color: rgba(59, 130, 246, 0.48);
+        box-shadow: inset 0 0 14px rgba(37, 99, 235, 0.35), inset 0 0 30px rgba(96, 165, 250, 0.18);
+      }
+      50% {
+        border-color: rgba(96, 165, 250, 0.72);
+        box-shadow: inset 0 0 22px rgba(29, 78, 216, 0.50), inset 0 0 42px rgba(59, 130, 246, 0.28);
+      }
+    }
+    #hyAiAutopilotBar {
+      position: fixed;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: 1.5px solid rgba(147, 197, 253, 0.75);
+      border-radius: 9999px;
+      padding: 9px 20px;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.55), 0 0 18px rgba(96, 165, 250, 0.45);
+      max-width: 92vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hy-ai-autopilot-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #60a5fa;
+      box-shadow: 0 0 12px #93c5fd;
+      animation: hyAiAutoDot 0.9s infinite alternate;
+      flex-shrink: 0;
+    }
+    @keyframes hyAiAutoDot {
+      from { transform: scale(0.8); opacity: 0.6; }
+      to { transform: scale(1.2); opacity: 1; }
+    }
+    .hy-ai-field-flash {
+      outline: 3px solid #3b82f6 !important;
+      box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.25) !important;
+      transition: all 0.25s ease !important;
+    }
+
+
+    /* AI Live Pointer Arrow (moves to active element & clicks) */
+    #hyAiPointer {
+      position: fixed;
+      z-index: 10002;
+      pointer-events: none;
+      width: 34px;
+      height: 34px;
+      display: none;
+      transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1), top 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+      filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.45));
+    }
+    #hyAiPointer.is-active { display: block; }
+    #hyAiPointer.is-clicking { transform: scale(0.78); }
+    #hyAiPointer .hy-ptr-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      border: 2px solid #3b82f6;
+      opacity: 0;
+    }
+    #hyAiPointer.is-clicking .hy-ptr-ring {
+      animation: hyPtrRipple 0.55s ease-out forwards;
+    }
+    #hyAiPointer.is-green .hy-ptr-ring { border-color: #10b981; }
+    @keyframes hyPtrRipple {
+      0% { transform: scale(0.4); opacity: 0.9; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    #hyAiAutopilotOverlay.is-green::before {
+      border-color: rgba(16, 185, 129, 0.72) !important;
+      box-shadow:
+        inset 0 0 18px rgba(16, 185, 129, 0.48),
+        inset 0 0 38px rgba(52, 211, 153, 0.28) !important;
+    }
+    #hyAiAutopilotOverlay.is-green #hyAiAutopilotBar {
+      background: linear-gradient(135deg, #064e3b 0%, #059669 100%) !important;
+      border-color: rgba(110, 231, 183, 0.85) !important;
+      box-shadow: 0 12px 32px rgba(5, 150, 105, 0.55), 0 0 18px rgba(52, 211, 153, 0.45) !important;
+    }
+
+
+    /* Goal Black Colour Error Pill inside AI & on-screen */
+    .hy-ai-error-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0a0a0a;
+      color: #ffffff;
+      border: 1.5px solid #262626;
+      border-radius: 9999px;
+      padding: 8px 16px;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      margin-top: 6px;
+    }
+    .hy-ai-error-pill i { color: #f87171; }
+    #hyAiOutsideBanner {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10001;
+      background: #0a0a0a;
+      color: #ffffff;
+      border: 1.5px solid #334155;
+      border-radius: 9999px;
+      padding: 10px 20px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      gap: 10px;
+      max-width: 92vw;
+      text-align: center;
+    }
+    #hyAiOutsideBanner.is-active { display: flex; }
+
   </style>
 </head>
 <body class="flex flex-col min-h-screen text-slate-800 antialiased overflow-x-hidden">
@@ -2242,7 +2397,7 @@
     function closeMobileAd() { document.getElementById('mobileTopAd').classList.add('hidden'); }
     function scheduleMobileAd() {}
 
-    let hyAiState = { expectingTrackId: false, expectingPaymentId: false, lang: 'en' };
+    let hyAiState = { expectingTrackId: false, expectingPaymentId: false, lang: 'en', lockedLang: null };
     let hyAiRecognition = null;
 
     // Shrink & tuck AI FAB on scroll down
@@ -2260,6 +2415,50 @@
       return 'en';
     }
 
+    
+    function setAiLockedLang(lang) {
+      hyAiState.lockedLang = lang;
+      hyAiState.lang = lang;
+      const msg = lang === 'ur'
+        ? 'جی، اب تمام سوال اور جواب صرف <strong>اردو</strong> میں ہوں گے۔ آپ کیا مدد چاہتے ہیں؟'
+        : 'Great! From now on, every question and reply will be strictly in <strong>English</strong>. How can I help you?';
+      appendAiBotMessage(`${msg}${getAiQuickOptionsHtml(lang)}`);
+    }
+
+    function promptAiLanguageChoice() {
+      appendAiBotMessage(`
+        <div class="space-y-2">
+          <p class="font-bold text-slate-900">Please choose your language / اپنی زبان منتخب کریں:</p>
+          <div class="flex gap-2">
+            <button type="button" onclick="setAiLockedLang('en')" class="hy-ai-chip flex-1 justify-center">English</button>
+            <button type="button" onclick="setAiLockedLang('ur')" class="hy-ai-chip flex-1 justify-center">اردو (Urdu)</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function aiSlowBotReply(htmlContent, delayMs = 950) {
+      const lang = hyAiState.lockedLang || hyAiState.lang || 'en';
+      const thinkId = appendAiThinking(lang);
+      setTimeout(() => {
+        document.getElementById(thinkId)?.remove();
+        appendAiBotMessage(htmlContent);
+      }, delayMs);
+    }
+
+    async function aiTypeIntoField(id, value, charDelay = 65) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      flashAiField(id);
+      el.value = '';
+      const str = String(value || '');
+      for (let i = 0; i < str.length; i++) {
+        el.value += str[i];
+        await aiSleep(charDelay);
+      }
+      await aiSleep(450);
+    }
+
     function hyAiScrollBottom() {
       const box = document.getElementById('hyAiMessages');
       if (box) box.scrollTop = box.scrollHeight;
@@ -2269,6 +2468,7 @@
     function getAiQuickOptionsHtml(lang) {
       const isUr = lang === 'ur';
       const items = [
+        { key: 'placeOrderAI', icon: 'fa-cart-plus', label: isUr ? 'آرڈر کریں (AI سے)' : 'Order (Place with AI)' },
         { key: 'products', icon: 'fa-box-open', label: isUr ? 'پروڈکٹس دیکھیں' : 'Products' },
         { key: 'track', icon: 'fa-truck-fast', label: isUr ? 'ٹریک آرڈر' : 'Track Order' },
         { key: 'myOrders', icon: 'fa-bag-shopping', label: isUr ? 'مائی آرڈر' : 'My Orders' },
@@ -2349,6 +2549,7 @@
       }
       const lang = hyAiState.lang || 'en';
       const labels = {
+        placeOrderAI: lang === 'ur' ? 'آرڈر کریں (AI سے)' : 'Order (Place with AI)',
         track: lang === 'ur' ? 'ٹریک آرڈر' : 'Track Order',
         myOrders: lang === 'ur' ? 'مائی آرڈر' : 'My Orders',
         paymentStatus: lang === 'ur' ? 'پیمنٹ سٹیٹس چیک کریں' : 'Check Payment Status',
@@ -2362,6 +2563,10 @@
       const thinkId = appendAiThinking(lang);
       setTimeout(() => {
         document.getElementById(thinkId)?.remove();
+        if (action === 'placeOrderAI') {
+          startAiOrderFlow();
+          return;
+        }
         if (action === 'track') {
           hyAiState.expectingTrackId = true;
           hyAiState.expectingPaymentId = false;
@@ -2510,6 +2715,7 @@
       trust: ['trust', 'trst', 'fake', 'fke', 'scam', 'real', 'review', 'reviw', 'aitbaar', 'aitbar', 'etbar', 'yaqeen', 'yakeen', 'jhooth', 'wapsi', 'return', 'retrn', 'refund', 'replace', 'اعتبار', 'یقین', 'فیک', 'ریویو', 'واپسی'],
       track: ['track', 'trck', 'trak', 'status', 'stts', 'stutas', 'where', 'kahan', 'kidhar', 'kidr', 'parcel', 'prcl', 'delivery', 'delivry', 'courier', 'ٹریک', 'سٹیٹس', 'کہاں', 'پارسل'],
       payment: ['payment', 'paymnt', 'pymnt', 'pay', 'paise', 'paisay', 'pese', 'cod', 'easypaisa', 'jazzcash', 'online', 'trx', 'receipt', 'رسید', 'پیمنٹ', 'پیسے'],
+      placeOrder: ['order karna', 'order kro', 'order krna', 'place order', 'order now', 'mujhe order', 'order dena', 'order place', 'book order', 'آرڈر کرنا', 'آرڈر کریں'],
       howToOrder: ['order kaise', 'how to order', 'tareeqa', 'tarika', 'trika', 'procedure', 'method', 'step', 'buy', 'kharidna', 'lene', 'آرڈر کیسے', 'طریقہ'],
       myOrders: ['my order', 'my orders', 'mere order', 'mre order', 'order history', 'مائی آرڈر', 'میرے آرڈر'],
       products: ['product', 'prodct', 'prdct', 'item', 'gift', 'gft', 'mug', 'price', 'pric', 'rate', 'qeemat', 'kimat', 'shop', 'catalog', 'website', 'cart', 'menu', 'option', 'پروڈکٹ', 'قیمت', 'گفٹ', 'مگ']
@@ -2549,7 +2755,13 @@
       if (!q) return;
       inp.value = '';
 
-      const lang = detectAiLang(q);
+      const detected = detectAiLang(q);
+      let lang = hyAiState.lockedLang;
+      if (!lang) {
+        if (detected === 'ur') { lang = 'ur'; hyAiState.lockedLang = 'ur'; }
+        else if (detected === 'en' && /[a-zA-Z]{2,}/.test(q)) { lang = 'en'; hyAiState.lockedLang = 'en'; }
+        else { lang = 'roman'; }
+      }
       hyAiState.lang = lang;
 
       const match = q.toUpperCase().match(/HY-[A-Z0-9-]+/);
@@ -2562,6 +2774,10 @@
       box.innerHTML += `<div class="bg-brand-600 text-white rounded-2xl px-3.5 py-2 max-w-[85%] ml-auto font-semibold shadow-sm">${escapeHtml(q)}</div>`;
       hyAiScrollBottom();
 
+      if (hyAiOrderFlow.active && hyAiOrderFlow.step) {
+        handleAiOrderTextInput(q);
+        return;
+      }
       if (hyAiState.expectingTrackId) { runAiAutoTrack(q.toUpperCase(), lang, false); return; }
       if (hyAiState.expectingPaymentId) { runAiAutoTrack(q.toUpperCase(), lang, true); return; }
 
@@ -2619,6 +2835,8 @@
           handleAiOption('track');
         } else if (intent === 'payment') {
           handleAiOption('paymentStatus');
+        } else if (intent === 'placeOrder') {
+          handleAiOption('placeOrderAI');
         } else if (intent === 'howToOrder') {
           handleAiOption('howToOrder');
         } else if (intent === 'myOrders') {
@@ -2637,7 +2855,8 @@
             : (lang === 'roman'
               ? 'Sorry, main is bare mein maloomat nahi de sakti. Agar aap website ke bare mein kuch poochna chahte hain to batayein.'
               : 'Sorry, I cannot provide information about that. If you would like to ask anything about the website, please let me know.');
-          appendAiBotMessage(`${sorry}${getAiQuickOptionsHtml(lang)}`);
+          if (!hyAiState.lockedLang) { promptAiLanguageChoice(); }
+          else { appendAiBotMessage(`${sorry}${getAiQuickOptionsHtml(lang)}`); }
         }
       }, 1300);
     }
@@ -3144,6 +3363,767 @@
       showToast('Opening email draft...');
     }
 
+  
+    /* =====================================================================
+       HY AI END-TO-END ORDER AGENT (Login -> Cart -> Details -> Auto-Pilot
+       Blue 4-Side Glowing Border -> Scanner Re-Open -> Payment Proof -> ID)
+       ===================================================================== */
+    let hyAiOrderFlow = {
+      active: false,
+      step: null, // 'loginEmail','loginPassword','pickProduct','qty','customName','customMsg','fullName','phone','province','city','address','promo','payMethod','payHolder','payTrx','payReceipt'
+      data: {
+        loginEmail: '',
+        loginPassword: '',
+        productIdx: -1,
+        product: null,
+        qty: 1,
+        customName: '',
+        customMsg: '',
+        fullName: '',
+        phone: '',
+        province: 'Punjab',
+        city: '',
+        address: '',
+        promoCode: '',
+        payMethod: 'COD',
+        payHolder: '',
+        payTrx: '',
+        payReceiptName: '',
+        orderId: ''
+      }
+    };
+
+
+    function hyIsUr() {
+      return (hyAiState.lockedLang || hyAiState.lang) === 'ur';
+    }
+    function hyT(enText, urText) {
+      return hyIsUr() ? urText : enText;
+    }
+    function hyBlackErrorHtml(msg) {
+      return `<div class="hy-ai-error-pill"><i class="fa-solid fa-circle-exclamation"></i><span>${msg}</span></div>`;
+    }
+    function showAiOutsideBanner(text) {
+      const b = document.getElementById('hyAiOutsideBanner');
+      const t = document.getElementById('hyAiOutsideBannerText');
+      if (t) t.innerText = text;
+      if (b) b.classList.add('is-active');
+    }
+    function hideAiOutsideBanner() {
+      const b = document.getElementById('hyAiOutsideBanner');
+      if (b) b.classList.remove('is-active');
+    }
+
+    function showAiAutopilot(statusText, isGreen = false) {
+      const ov = document.getElementById('hyAiAutopilotOverlay');
+      const st = document.getElementById('hyAiAutopilotStatus');
+      if (st && statusText) st.innerText = statusText;
+      if (ov) {
+        ov.classList.add('is-active');
+        ov.classList.toggle('is-green', !!isGreen);
+      }
+    }
+
+    function hideAiAutopilot() {
+      const ov = document.getElementById('hyAiAutopilotOverlay');
+      const ptr = document.getElementById('hyAiPointer');
+      if (ov) { ov.classList.remove('is-active', 'is-green'); }
+      if (ptr) { ptr.classList.remove('is-active', 'is-clicking', 'is-green'); }
+      hideAiOutsideBanner();
+      document.querySelectorAll('.hy-ai-field-flash').forEach(el => el.classList.remove('hy-ai-field-flash'));
+    }
+
+    async function aiMoveArrowTo(targetId, clickEffect = false, isGreen = false) {
+      const ptr = document.getElementById('hyAiPointer');
+      const path = document.getElementById('hyAiPointerPath');
+      const el = typeof targetId === 'string' ? document.getElementById(targetId) : targetId;
+      if (!ptr || !el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      await aiSleep(400);
+      const r = el.getBoundingClientRect();
+      const x = Math.min(window.innerWidth - 40, Math.max(12, r.left + Math.min(r.width * 0.65, 180)));
+      const y = Math.min(window.innerHeight - 40, Math.max(12, r.top + r.height * 0.5));
+      ptr.classList.add('is-active');
+      ptr.classList.toggle('is-green', !!isGreen);
+      if (path) path.setAttribute('fill', isGreen ? '#10b981' : '#2563eb');
+      ptr.style.left = x + 'px';
+      ptr.style.top = y + 'px';
+      await aiSleep(950);
+      if (clickEffect) {
+        ptr.classList.remove('is-clicking');
+        void ptr.offsetWidth;
+        ptr.classList.add('is-clicking');
+        await aiSleep(550);
+      }
+    }
+
+    function flashAiField(id) {
+      document.querySelectorAll('.hy-ai-field-flash').forEach(el => el.classList.remove('hy-ai-field-flash'));
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('hy-ai-field-flash');
+      }
+    }
+
+    function aiSleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    function cancelAiOrderFlow() {
+      hyAiOrderFlow.active = false;
+      hyAiOrderFlow.step = null;
+      hideAiAutopilot();
+      appendAiBotMessage('Order process cancelled. Jab bhi order karna ho dobara bata dein!');
+    }
+
+    function startAiOrderFlow() {
+      hyAiState.expectingTrackId = false;
+      hyAiState.expectingPaymentId = false;
+      hyAiOrderFlow.active = true;
+      hyAiOrderFlow.data = {
+        loginEmail: '',
+        loginPassword: '',
+        productIdx: -1,
+        product: null,
+        qty: 1,
+        customName: '',
+        customMsg: '',
+        fullName: '',
+        phone: '',
+        province: 'Punjab',
+        city: '',
+        address: '',
+        promoCode: '',
+        payMethod: 'COD',
+        payHolder: '',
+        payTrx: '',
+        payReceiptName: '',
+        orderId: ''
+      };
+
+      // Step 1: Check Login first inside chatbot!
+      if (!currentUser) {
+        hyAiOrderFlow.step = 'loginEmail';
+        appendAiBotMessage(`
+          <div class="space-y-1.5">
+            <p class="font-extrabold text-brand-700"><i class="fa-solid fa-lock mr-1"></i> Pehle Login Zaroori Hai!</p>
+            <p>Order place karne se pehle yahin chatbot mein login karein.</p>
+            <p>Apna <strong>Email Address</strong> likhein:</p>
+            <button type="button" onclick="cancelAiOrderFlow()" class="text-[10px] text-slate-400 underline mt-1">Cancel</button>
+          </div>
+        `);
+        return;
+      }
+
+      // Already logged in -> move straight to Product / Cart selection
+      promptAiProductOrCartStep();
+    }
+
+    function promptAiProductOrCartStep() {
+      // Pre-fill from logged-in user
+      hyAiOrderFlow.data.fullName = currentUser?.name || '';
+      hyAiOrderFlow.data.phone = currentUser?.phone || '';
+
+      if (!allProducts || !allProducts.length) {
+        hyAiOrderFlow.step = null;
+        appendAiBotMessage('Products load ho rahi hain, kuch seconds baad dobara try karein.');
+        return;
+      }
+
+      hyAiOrderFlow.step = 'pickProduct';
+      let cartBtnHtml = '';
+      if (cart && cart.length > 0) {
+        const useIdx = (selectedCartIndex !== null && cart[selectedCartIndex]) ? selectedCartIndex : 0;
+        const cItem = cart[useIdx];
+        cartBtnHtml = `
+          <button type="button" onclick="aiUseExistingCartItem(${useIdx})" class="hy-ai-option-row border-emerald-300 bg-emerald-50">
+            <span class="hy-ai-round-check border-emerald-600"><i class="fa-solid fa-check text-[9px] text-emerald-600"></i></span>
+            <i class="fa-solid fa-bag-shopping text-emerald-600 w-4 text-center"></i>
+            <span class="flex-1 truncate">Use Cart: ${escapeHtml(cItem.title)} (x${cItem.quantity})</span>
+          </button>`;
+      }
+
+      const prodBtns = allProducts.slice(0, 6).map((p, idx) => `
+        <button type="button" onclick="aiPickProduct(${idx})" class="hy-ai-option-row">
+          <img src="${escapeHtml(p.image)}" class="w-7 h-7 rounded-lg object-cover border shrink-0">
+          <span class="flex-1 truncate text-left">${escapeHtml(p.title)}</span>
+          <span class="text-[10px] font-extrabold text-brand-600 shrink-0">Rs ${Number(p.price).toLocaleString()}</span>
+        </button>
+      `).join('');
+
+      appendAiBotMessage(`
+        <div class="space-y-2">
+          <p class="font-extrabold text-slate-900">Step 1: Product Select Karein</p>
+          <p class="text-[11px] text-slate-600">Kaunsa product order karna chahte hain? Neeche se click karein:</p>
+          <div class="flex flex-col gap-1.5 mt-1">
+            ${cartBtnHtml}
+            ${prodBtns}
+          </div>
+          <button type="button" onclick="cancelAiOrderFlow()" class="text-[10px] text-slate-400 underline">Cancel Order</button>
+        </div>
+      `);
+    }
+
+    function aiUseExistingCartItem(idx) {
+      const cItem = cart[idx];
+      if (!cItem) return;
+      selectedCartIndex = idx;
+      saveCart();
+      hyAiOrderFlow.data.product = {
+        id: cItem.id,
+        title: cItem.title,
+        price: Number(cItem.price),
+        image: cItem.image,
+        scanner1: cItem.scanner1,
+        scanner2: cItem.scanner2,
+        scanner3: cItem.scanner3
+      };
+      hyAiOrderFlow.data.qty = Number(cItem.quantity || 1);
+      hyAiOrderFlow.data.customName = cItem.customName || '';
+      hyAiOrderFlow.data.customMsg = cItem.customMsg || '';
+      hyAiOrderFlow.data.useExistingCart = true;
+
+      appendAiBotMessage(`Great! Cart item selected: <strong>${escapeHtml(cItem.title)} (x${cItem.quantity})</strong>.<br><br>Ab apna <strong>Full Name</strong> likhein (e.g. ${escapeHtml(currentUser?.name || 'Ali Khan')}):`);
+      hyAiOrderFlow.step = 'fullName';
+    }
+
+    function aiPickProduct(idx) {
+      const p = allProducts[idx];
+      if (!p) return;
+      hyAiOrderFlow.data.productIdx = idx;
+      hyAiOrderFlow.data.product = p;
+      hyAiOrderFlow.data.useExistingCart = false;
+      hyAiOrderFlow.step = 'qty';
+
+      appendAiBotMessage(`
+        <div class="space-y-2">
+          <p><strong>${escapeHtml(p.title)}</strong> selected! (PKR ${Number(p.price).toLocaleString()})</p>
+          <p>Kitni <strong>Quantity</strong> chahiye? (Max 3)</p>
+          <div class="flex gap-2">
+            <button type="button" onclick="aiPickQty(1)" class="hy-ai-chip">1</button>
+            <button type="button" onclick="aiPickQty(2)" class="hy-ai-chip">2</button>
+            <button type="button" onclick="aiPickQty(3)" class="hy-ai-chip">3</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function aiPickQty(q) {
+      hyAiOrderFlow.data.qty = Math.min(3, Math.max(1, Number(q) || 1));
+      hyAiOrderFlow.step = 'customName';
+      appendAiBotMessage(`Quantity: <strong>${hyAiOrderFlow.data.qty}</strong><br><br>Gift par print karne ke liye <strong>Customization Name</strong> likhein:`);
+    }
+
+    function aiPickProvince(prov) {
+      hyAiOrderFlow.data.province = prov;
+      hyAiOrderFlow.step = 'city';
+      const del = prov === 'Punjab' ? 200 : 500;
+      appendAiBotMessage(`Province: <strong>${escapeHtml(prov)}</strong> (Delivery: Rs ${del})<br><br>Apna <strong>City Name</strong> likhein (e.g. Mandi Bahauddin, Lahore):`);
+    }
+
+    function aiPickPayMethod(method) {
+      const prod = hyAiOrderFlow.data.product || {};
+      const hasScanner = !!(prod.scanner1 || prod.scanner2 || prod.scanner3);
+      if (method === 'Online' && !hasScanner) {
+        appendAiBotMessage('Is product ke liye Online scanner available nahi hai. Barah-e-karam <strong>COD</strong> select karein.');
+        return;
+      }
+      if (method === 'COD' && hyAiOrderFlow.data.province !== 'Punjab') {
+        appendAiBotMessage('COD sirf <strong>Punjab</strong> ke liye available hai. Barah-e-karam <strong>Online Payment</strong> select karein.');
+        return;
+      }
+      hyAiOrderFlow.data.payMethod = method;
+      hyAiOrderFlow.step = null;
+
+      // All details collected! Start Auto-Pilot Mode (close chatbot + 4-side blue glow)
+      appendAiBotMessage(`Saari details mil gayi hain! Ab main khud aapka order place kar raha hoon...`);
+      setTimeout(() => runAiAutopilotOrderPlacement(), 900);
+    }
+
+    function handleAiOrderTextInput(q) {
+      const s = hyAiOrderFlow.step;
+      const d = hyAiOrderFlow.data;
+
+      if (s === 'loginEmail') {
+        if (!q.includes('@')) {
+          appendAiBotMessage('Please enter a valid <strong>Email Address</strong>.');
+          return;
+        }
+        d.loginEmail = q.trim();
+        hyAiOrderFlow.step = 'loginPassword';
+        appendAiBotMessage('Ab apna <strong>Password</strong> likhein:');
+        return;
+      }
+
+      if (s === 'loginPassword') {
+        d.loginPassword = q.trim();
+        const thinkId = appendAiThinking('roman');
+        fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'login', email: d.loginEmail, password: d.loginPassword }) })
+          .then(r => r.json())
+          .then(res => {
+            document.getElementById(thinkId)?.remove();
+            if (!res || !res.success) {
+              hyAiOrderFlow.step = 'loginEmail';
+              appendAiBotMessage(`Login failed: ${escapeHtml(res?.message || 'Invalid email or password')}.<br>Dobara apna <strong>Email Address</strong> likhein:`);
+              return;
+            }
+            currentUser = { name: res.name, email: res.email, phone: res.phone };
+            localStorage.setItem('hy_user', JSON.stringify(currentUser));
+            updateUserUI();
+            appendAiBotMessage(`<span class="text-emerald-700 font-extrabold"><i class="fa-solid fa-circle-check mr-1"></i> Login Successful! Welcome ${escapeHtml(res.name)}.</span>`);
+            promptAiProductOrCartStep();
+          })
+          .catch(() => {
+            document.getElementById(thinkId)?.remove();
+            hyAiOrderFlow.step = 'loginEmail';
+            appendAiBotMessage('Network error during login. Dobara apna <strong>Email</strong> likhein:');
+          });
+        return;
+      }
+
+      if (s === 'qty') {
+        const num = parseInt(q, 10);
+        if (isNaN(num) || num < 1 || num > 3) {
+          appendAiBotMessage('Please 1 se 3 ke darmiyan number likhein.');
+          return;
+        }
+        aiPickQty(num);
+        return;
+      }
+
+      if (s === 'customName') {
+        if (q.trim().length < 2) {
+          aiSlowBotReply('Please valid <strong>Customization Name</strong> likhein.', 1400);
+          return;
+        }
+        d.customName = q.trim();
+        hyAiOrderFlow.step = 'customMsg';
+        aiSlowBotReply('Gift par print karne ke liye <strong>Customization Message</strong> likhein:', 2200);
+        return;
+      }
+
+      if (s === 'customMsg') {
+        if (q.trim().length < 2) {
+          aiSlowBotReply('Please valid <strong>Customization Message</strong> likhein.', 1400);
+          return;
+        }
+        d.customMsg = q.trim();
+        hyAiOrderFlow.step = 'fullName';
+        aiSlowBotReply('Ab Order Delivery details dein.<br>Apna <strong>Full Name</strong> likhein:', 2400);
+        return;
+      }
+
+      if (s === 'fullName') {
+        if (!isValidFullName(q)) {
+          aiSlowBotReply('Please apna valid <strong>Full Name</strong> English mein likhein.', 1400);
+          return;
+        }
+        d.fullName = q.trim();
+        hyAiOrderFlow.step = 'phone';
+        aiSlowBotReply('Apna Pakistani <strong>Phone Number</strong> likhein (e.g. <code>03001234567</code>):', 2400);
+        return;
+      }
+
+      if (s === 'phone') {
+        if (!validPakPhone(q)) {
+          aiSlowBotReply('Valid Pakistani phone number likhein jo <code>03</code> ya <code>+92</code> se start ho.', 1400);
+          return;
+        }
+        d.phone = q.trim();
+        hyAiOrderFlow.step = 'province';
+        aiSlowBotReply(`
+          <div class="space-y-2">
+            <p>Apna <strong>Province</strong> select karein:</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${['Punjab','Sindh','KPK','Balochistan','Islamabad','AJK / GB'].map(pr =>
+                `<button type="button" onclick="aiPickProvince('${pr}')" class="hy-ai-chip">${pr}</button>`
+              ).join('')}
+            </div>
+          </div>
+        `, 2400);
+        return;
+      }
+
+      if (s === 'city') {
+        if (!isValidCity(q)) {
+          aiSlowBotReply('Please valid <strong>City Name</strong> English mein likhein.', 1400);
+          return;
+        }
+        d.city = q.trim();
+        hyAiOrderFlow.step = 'address';
+        aiSlowBotReply('Apna <strong>Complete Street Address</strong> likhein (House #, Street, Area, Landmark):', 2400);
+        return;
+      }
+
+      if (s === 'address') {
+        if (!isValidAddress(q)) {
+          aiSlowBotReply('Please complete street address likhein (minimum 12 characters, e.g. House 4, Street 2, Model Town).', 1400);
+          return;
+        }
+        d.address = q.trim();
+        hyAiOrderFlow.step = 'promo';
+        aiSlowBotReply('Koi <strong>Promo Code</strong> hai? Agar hai to likhein, warna <strong>skip</strong> likhein:', 2400);
+        return;
+      }
+
+      if (s === 'promo') {
+        d.promoCode = (/^(skip|no|nahi|none|-)$/i.test(q.trim())) ? '' : q.trim().toUpperCase();
+        hyAiOrderFlow.step = 'payMethod';
+        const isPunjab = d.province === 'Punjab';
+        const prod = d.product || {};
+        const hasScanner = !!(prod.scanner1 || prod.scanner2 || prod.scanner3);
+        appendAiBotMessage(`
+          <div class="space-y-2">
+            <p><strong>Payment Method</strong> select karein:</p>
+            <div class="flex flex-col gap-1.5">
+              ${isPunjab ? `<button type="button" onclick="aiPickPayMethod('COD')" class="hy-ai-option-row"><span class="hy-ai-round-check"></span><i class="fa-solid fa-money-bill-wave text-emerald-600 w-4 text-center"></i><span class="flex-1">Cash on Delivery (COD - Rs 200)</span></button>` : ''}
+              ${hasScanner ? `<button type="button" onclick="aiPickPayMethod('Online')" class="hy-ai-option-row"><span class="hy-ai-round-check"></span><i class="fa-solid fa-qrcode text-brand-600 w-4 text-center"></i><span class="flex-1">Online Payment (QR Scanner)</span></button>` : ''}
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      // Online Payment Proof Steps (after scanner modal opens & chatbot re-opens)
+      if (s === 'payHolder') {
+        if (!isValidFullName(q)) {
+          appendAiBotMessage('Please valid <strong>Account Holder Name</strong> likhein.');
+          return;
+        }
+        d.payHolder = q.trim();
+        const holderEl = document.getElementById('payHolderName');
+        if (holderEl) holderEl.value = d.payHolder;
+        hyAiOrderFlow.step = 'payTrx';
+        appendAiBotMessage('Ab <strong>Transaction ID (Trx ID)</strong> likhein:');
+        return;
+      }
+
+      if (s === 'payTrx') {
+        if (q.trim().length < 5) {
+          appendAiBotMessage('Please valid <strong>Transaction ID</strong> (minimum 5 characters) likhein.');
+          return;
+        }
+        d.payTrx = q.trim();
+        const trxEl = document.getElementById('payTrxId');
+        if (trxEl) trxEl.value = d.payTrx;
+        hyAiOrderFlow.step = 'payReceipt';
+        appendAiBotMessage(`
+          <div class="space-y-2">
+            <p>Aakhri step: <strong>Payment Receipt Screenshot</strong> upload karein:</p>
+            <input type="file" id="hyAiReceiptInput" accept="image/*" class="w-full text-[11px] p-1.5 border rounded-lg bg-slate-50">
+            <button type="button" onclick="aiSubmitOnlinePaymentProof()" class="w-full bg-brand-600 text-white font-extrabold py-2 rounded-xl text-xs">Submit Payment Proof & Get Order No</button>
+          </div>
+        `);
+        return;
+      }
+    }
+
+    function aiSubmitOnlinePaymentProof() {
+      const fileInp = document.getElementById('hyAiReceiptInput');
+      const file = fileInp?.files?.[0];
+      if (!file) {
+        showToast('Please select a payment receipt screenshot first.');
+        return;
+      }
+      const d = hyAiOrderFlow.data;
+      d.payReceiptName = file.name || 'Uploaded';
+      const thinkId = appendAiThinking('roman');
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'submitPaymentProof',
+          orderId: activePaymentOrderId || d.orderId,
+          accountHolder: d.payHolder,
+          trxId: d.payTrx,
+          receiptUrl: d.payReceiptName
+        })
+      })
+      .then(r => r.json())
+      .then(res => {
+        document.getElementById(thinkId)?.remove();
+        document.getElementById('scannerModal')?.classList.add('hidden');
+        hyAiOrderFlow.active = false;
+        hyAiOrderFlow.step = null;
+        appendAiBotMessage(`
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 space-y-1.5">
+            <p class="font-extrabold text-emerald-800 text-sm"><i class="fa-solid fa-circle-check mr-1"></i> Order & Payment Submitted!</p>
+            <p class="text-slate-700">${escapeHtml(res.message || 'Payment proof submitted successfully!')}</p>
+            <div class="bg-white border border-emerald-300 rounded-xl p-2 text-center">
+              <span class="text-[10px] uppercase font-bold text-slate-400 block">Your Order Number</span>
+              <strong class="font-mono text-lg text-brand-600">${escapeHtml(d.orderId || activePaymentOrderId)}</strong>
+            </div>
+            <button type="button" onclick="closeAiAssistant(); navigateTo('track', '${escapeHtml(d.orderId || activePaymentOrderId)}')" class="w-full mt-1 bg-slate-900 text-white py-2 rounded-xl text-xs font-bold">Track Order</button>
+          </div>
+        `);
+      })
+      .catch(() => {
+        document.getElementById(thinkId)?.remove();
+        appendAiBotMessage('Payment proof submit karne mein error aaya. Dobara try karein.');
+      });
+    }
+
+    async function runAiAutopilotOrderPlacement() {
+      const d = hyAiOrderFlow.data;
+      const prod = d.product;
+
+      // 1. Close chatbot and turn on Blue Glowing Border (~12s)
+      closeAiAssistant();
+      showAiAutopilot('AI: Preparing your order...', false);
+      await aiSleep(6000);
+
+      showAiAutopilot('AI: Adding product to cart...', false);
+      if (!d.useExistingCart) {
+        cart.push({
+          id: prod.id,
+          title: prod.title,
+          price: Number(prod.price),
+          quantity: d.qty,
+          image: prod.image,
+          customName: d.customName,
+          customMsg: d.customMsg,
+          scanner1: prod.scanner1,
+          scanner2: prod.scanner2,
+          scanner3: prod.scanner3
+        });
+        selectedCartIndex = cart.length - 1;
+        saveCart();
+        updateCartUI();
+      }
+      await aiSleep(6000);
+
+      // 2. Navigate to Checkout (new tab/view) + Arrow appears (~8s)
+      showAiAutopilot('AI: Opening checkout page...', false);
+      navigateTo('checkout');
+      await aiSleep(6000);
+
+      // 3. Full Name (~15s)
+      showAiAutopilot('AI: Thinking before typing Full Name...', false);
+      await aiMoveArrowTo('chkName', true, false);
+      await aiSleep(6000);
+      showAiAutopilot('AI: Typing Full Name...', false);
+      await aiTypeIntoField('chkName', d.fullName, 160);
+      await aiSleep(4000);
+
+      // 4. Phone (~15s)
+      showAiAutopilot('AI: Thinking before typing Phone Number...', false);
+      await aiMoveArrowTo('chkPhone', true, false);
+      await aiSleep(6000);
+      showAiAutopilot('AI: Typing Phone Number...', false);
+      await aiTypeIntoField('chkPhone', d.phone, 160);
+      await aiSleep(4000);
+
+      // 5. Province (~13s)
+      showAiAutopilot('AI: Thinking before selecting Province...', false);
+      await aiMoveArrowTo('chkProvince', true, false);
+      await aiSleep(6000);
+      showAiAutopilot('AI: Selecting Province (' + d.province + ')...', false);
+      flashAiField('chkProvince');
+      document.getElementById('chkProvince').value = d.province;
+      updateCodAvailability();
+      await aiSleep(5000);
+
+      // 6. City (~15s)
+      showAiAutopilot('AI: Thinking before typing City...', false);
+      await aiMoveArrowTo('chkCity', true, false);
+      await aiSleep(6000);
+      showAiAutopilot('AI: Typing City (' + d.city + ')...', false);
+      await aiTypeIntoField('chkCity', d.city, 160);
+      await aiSleep(4000);
+
+      // 7. Address (~17s)
+      showAiAutopilot('AI: Thinking before typing Delivery Address...', false);
+      await aiMoveArrowTo('chkAddress', true, false);
+      await aiSleep(6000);
+      showAiAutopilot('AI: Typing Delivery Address...', false);
+      await aiTypeIntoField('chkAddress', d.address, 120);
+      await aiSleep(4000);
+
+      // 8. Promo code (if any): Arrow types & clicks Apply, validates BEFORE placing order
+      if (d.promoCode) {
+        const msgPromo = hyT('AI: Typing Promo Code...', 'AI: پرومو کوڈ لکھا جا رہا ہے...');
+        showAiAutopilot(msgPromo, false);
+        showAiOutsideBanner(msgPromo);
+        await aiMoveArrowTo('chkPromo', true, false);
+        await aiSleep(3500);
+        await aiTypeIntoField('chkPromo', d.promoCode, 150);
+        await aiSleep(2000);
+
+        showAiAutopilot(hyT('AI: Clicking Apply Promo...', 'AI: پرومو کوڈ اپلائی کیا جا رہا ہے...'), false);
+        await aiMoveArrowTo('applyPromoBtn', true, false);
+        try {
+          const pResp = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'validatePromo', promoCode: d.promoCode }) });
+          const pRes = await pResp.json();
+          if (pRes && pRes.success) {
+            appliedPromo = d.promoCode;
+            discountPercent = pRes.discountPercent || 4;
+            const n = document.getElementById('chkPromoNote');
+            if (n) { n.innerText = '4% Promo Applied!'; n.classList.remove('hidden'); }
+            updateCheckoutTotal();
+            showAiOutsideBanner(hyT('Promo code applied successfully!', 'پرومو کوڈ کامیابی سے اپلائی ہو گیا!'));
+            await aiSleep(2500);
+          } else {
+            showAiOutsideBanner(hyT('Invalid promo code: ' + (pRes?.message || 'Not valid'), 'غلط پرومو کوڈ: ' + (pRes?.message || 'یہ کوڈ درست نہیں')));
+            hideAiAutopilot();
+            openAiAssistant();
+            appendAiBotMessage(hyBlackErrorHtml(hyT('Invalid Promo Code! Proceeding without discount.', 'غلط پرومو کوڈ! ڈسکاؤنٹ کے بغیر آگے بڑھ رہے ہیں؟')) + `<div class="mt-2"><button type="button" onclick="aiPickPayMethod('${d.payMethod}')" class="hy-ai-chip">${hyT('Continue Anyway', 'جی، آگے بڑھیں')}</button></div>`);
+            return;
+          }
+        } catch (e) {
+          showAiOutsideBanner(hyT('Could not verify promo code.', 'پرومو کوڈ چیک نہیں ہو سکا۔'));
+          await aiSleep(2000);
+        }
+      }
+
+      // 9. Payment Method (~12s)
+      showAiAutopilot('AI: Thinking before selecting Payment Method...', false);
+      const radioId = d.payMethod === 'Online' ? 'payOnline' : 'payCod';
+      await aiMoveArrowTo(radioId, true, false);
+      await aiSleep(5000);
+      showAiAutopilot('AI: Selecting Payment Method (' + d.payMethod + ')...', false);
+      flashAiField(radioId);
+      const rEl = document.getElementById(radioId);
+      if (rEl && !rEl.disabled) rEl.checked = true;
+      updateCheckoutTotal();
+      await aiSleep(5000);
+
+      // 10. Transition from BLUE -> GREEN + Arrow moves to Place Order button & clicks
+      const readyTxt = hyT('AI: Clicking Place Order...', 'AI: Place Order بٹن پر کلک کیا جا رہا ہے...');
+      showAiAutopilot(readyTxt, true);
+      showAiOutsideBanner(readyTxt);
+      await aiMoveArrowTo('placeOrderBtn', true, true);
+      const pBtn = document.getElementById('placeOrderBtn');
+      setButtonLoading(pBtn, true, hyT('Placing', 'پلیس ہو رہا ہے'), true);
+      await aiSleep(5000);
+
+      // 11. Place Order via Backend (~slow green processing)
+      showAiAutopilot(hyT('AI: Placing your order...', 'AI: آپ کا آرڈر پلیس ہو رہا ہے...'), true);
+      showAiOutsideBanner(hyT('Placing your order, please wait...', 'آرڈر پلیس ہو رہا ہے، براہِ کرم انتظار کریں...'));
+      await aiSleep(4000);
+      const item = cart[selectedCartIndex];
+      const sub = item.price * item.quantity;
+      const disc = Math.round(sub * (discountPercent / 100));
+      const delivery = getDeliveryCharge();
+      const total = sub - disc + delivery;
+      const itemsStr = `${item.title} x${item.quantity} [Name: ${item.customName}, Msg: ${item.customMsg}]`;
+
+      try {
+        const resp = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'placeOrder',
+            email: currentUser.email,
+            customerName: d.fullName,
+            phone: d.phone,
+            address: d.address,
+            city: d.city,
+            province: d.province,
+            items: itemsStr,
+            qty: item.quantity,
+            totalAmount: total,
+            paymentMethod: d.payMethod,
+            promoCode: d.promoCode || appliedPromo,
+            discountAmount: disc
+          })
+        });
+        const res = await resp.json();
+        setButtonLoading(document.getElementById('placeOrderBtn'), false);
+        if (!res || !res.success) {
+          hideAiAutopilot();
+          openAiAssistant();
+          appendAiBotMessage('Order fail ho gaya: ' + escapeHtml(res?.message || 'Unknown error'));
+          return;
+        }
+
+        playHySound('order');
+        d.orderId = res.orderId;
+        activePaymentOrderId = res.orderId;
+        cart.splice(selectedCartIndex, 1);
+        selectedCartIndex = null;
+        appliedPromo = ''; discountPercent = 0;
+        saveCart(); updateCartUI();
+
+        await aiSleep(500);
+        hideAiAutopilot();
+
+        if (d.payMethod === 'Online') {
+          // Open Scanner Modal behind & re-open Chatbot with QR + payment proof instructions!
+          const qr = item.quantity === 3 ? (item.scanner3 || item.scanner2 || item.scanner1)
+                   : item.quantity === 2 ? (item.scanner2 || item.scanner1) : item.scanner1;
+          document.getElementById('scannerOrderIdText').innerText = 'Order ID: ' + res.orderId;
+          const prodNameEl = document.getElementById('scannerProductNameText');
+          if (prodNameEl) prodNameEl.innerText = item.title || '';
+          const qrImgEl = document.getElementById('scannerQrImg');
+          const qrLoaderEl = document.getElementById('scannerQrLoader');
+          if (qrImgEl) { qrImgEl.src = qr || ''; qrImgEl.classList.remove('hidden'); }
+          if (qrLoaderEl) qrLoaderEl.classList.add('hidden');
+          document.getElementById('downloadQrBtn')?.classList.remove('hidden');
+          document.getElementById('scannerModal')?.classList.remove('hidden');
+
+          // Keep scanner OUTSIDE chatbot & show clear black pill message in user's selected language
+          showAiOutsideBanner(hyT(
+            'Order ' + res.orderId + ' created! Please scan the QR above, pay PKR ' + total.toLocaleString() + ', then upload your receipt & Trx ID.',
+            'آرڈر ' + res.orderId + ' بن گیا ہے! اوپر QR اسکین کر کے PKR ' + total.toLocaleString() + ' ادا کریں، پھر Trx ID اور رسید اپ لوڈ کریں۔'
+          ));
+          hyAiOrderFlow.step = 'payHolder';
+          appendAiBotMessage(`
+            <div class="space-y-2">
+              <p class="font-extrabold text-brand-700"><i class="fa-solid fa-qrcode mr-1"></i> Order Created: <span class="font-mono">${escapeHtml(res.orderId)}</span></p>
+              <p>Neeche diye gaye <strong>Scanner (QR)</strong> se <strong>PKR ${total.toLocaleString()}</strong> pay karein:</p>
+              ${qr ? `<div class="bg-slate-50 border rounded-xl p-2 text-center"><img src="${escapeHtml(qr)}" class="mx-auto max-h-44 rounded-lg object-contain"></div>` : ''}
+              <p class="text-[11px] font-bold text-slate-800">Pay karne ke baad payment proof details yahan enter karein:</p>
+              <p>Apna <strong>Account Holder Name</strong> likhein:</p>
+            </div>
+          `);
+        } else {
+          // COD Order Complete -> Re-open Chatbot and show Order No!
+          hyAiOrderFlow.active = false;
+          hyAiOrderFlow.step = null;
+          openAiAssistant();
+          appendAiBotMessage(`
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 space-y-2">
+              <p class="font-extrabold text-emerald-800 text-sm"><i class="fa-solid fa-circle-check mr-1"></i> Order Successfully Placed!</p>
+              <div class="bg-white border border-emerald-300 rounded-xl p-2.5 text-center">
+                <span class="text-[10px] uppercase font-bold text-slate-400 block">Your Order Number</span>
+                <strong class="font-mono text-xl text-brand-600">${escapeHtml(res.orderId)}</strong>
+              </div>
+              <p class="text-[11px] text-slate-600">Method: <strong>Cash on Delivery</strong> | Total: <strong>PKR ${total.toLocaleString()}</strong></p>
+              <button type="button" onclick="closeAiAssistant(); navigateTo('track', '${escapeHtml(res.orderId)}')" class="w-full bg-slate-900 text-white py-2 rounded-xl text-xs font-bold">Track My Order</button>
+            </div>
+          `);
+        }
+      } catch (err) {
+        hideAiAutopilot();
+        openAiAssistant();
+        appendAiBotMessage('Order place karne mein network error aaya. Please dobara try karein.');
+      }
+    }
+
   </script>
+
+  <!-- AI Outside Floating Black Pill Message -->
+  <div id="hyAiOutsideBanner" aria-live="polite">
+    <i class="fa-solid fa-robot text-emerald-400"></i>
+    <span id="hyAiOutsideBannerText"></span>
+  </div>
+
+  <!-- AI Live Pointer Arrow -->
+  <div id="hyAiPointer" aria-hidden="true">
+    <div class="hy-ptr-ring"></div>
+    <svg id="hyAiPointerSvg" viewBox="0 0 28 28" width="32" height="32" fill="none">
+      <path id="hyAiPointerPath" d="M4 3L23 13L14.5 15.5L11.5 24L4 3Z" fill="#2563eb" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- AI Auto-Pilot 4-Side Blue Glowing Border & Top Live Status Bar -->
+  <div id="hyAiAutopilotOverlay" aria-live="polite">
+    <div id="hyAiAutopilotBar">
+      <span class="hy-ai-autopilot-dot"></span>
+      <i class="fa-solid fa-robot text-blue-200"></i>
+      <span id="hyAiAutopilotStatus">AI Order Agent working...</span>
+    </div>
+  </div>
+
 </body>
 </html>
