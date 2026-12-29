@@ -1,51 +1,85 @@
-HY STORE OFFICIAL — PWA PHASE 1 (UPDATED HTML)
-===============================================
+HY STORE OFFICIAL — PWA PHASE 1
+================================
 
-SOURCE
-This package uses the newly supplied index-updated-ads.html as its index.html.
-Its existing HTML, styles, sections, inline scripts, external script references, product content,
-ads/banners, and existing links were retained. Only PWA metadata and service-worker registration
-were added. The previously supplied original logo PNG was used to generate the icons.
-
-CONTENTS
-- index.html
-- manifest.json
-- service-worker.js
-- offline.html
-- icons/icon-192.png
-- icons/icon-512.png
-- icons/icon-maskable-512.png
-- icons/apple-touch-icon.png
+Included
+--------
+- index.html: supplied original website HTML with PWA-only metadata and
+  browser/service-worker lifecycle integration.
+- manifest.json: HY STORE OFFICIAL app identity and icon declarations.
+- service-worker.js: network-first update strategy for page/static files,
+  cache cleanup, and offline fallback.
+- offline.html: basic offline page.
+- favicon.png and icons/: generated from the supplied original logo.png.
+- This README.
 
 DEPLOYMENT
-1. Back up the current live website.
-2. Upload the contents of this folder to the published root of the GitHub Pages repository.
-3. Keep existing repository files (including CNAME and assets) that are not replaced by this package.
-4. The custom domain should serve this site at https://hystoreofficial.com/ for the root paths used here.
-5. After deployment, verify /manifest.json, /service-worker.js and /icons/... over HTTPS.
-6. Open the site in Android Chrome and use Chrome's own menu / install option when Chrome considers it eligible.
-   Chrome controls native install UI; it is not guaranteed to appear on every visit.
+----------
+1. Keep the existing website's original supporting assets and backend files.
+2. Upload the contents of this folder to the ROOT of the website served at
+   https://hystoreofficial.com (the same root as index.html).
+3. Confirm the custom domain has valid HTTPS and GitHub Pages serves:
+   /manifest.json
+   /service-worker.js
+   /icons/icon-192.png
+   /icons/icon-512.png
+   /icons/icon-maskable-512.png
+   /icons/apple-touch-icon.png
+4. Open the site in Android Chrome. Chrome decides when its native Install
+   affordance is eligible/visible. There is deliberately no custom install
+   button or fake dialog.
+5. For updates, commit and deploy the changed files. The service worker checks
+   for updates on page load, focus, return to foreground, and network return.
+   HTML and same-origin static files are fetched from the network first and
+   fall back to cache when offline.
 
-UPDATES AND OFFLINE
-- The page registers the service worker and requests an update check on load.
-- Same-origin page navigation and static asset GET requests are network-first, so new online
-  GitHub Pages content is preferred; cached copies are fallback when offline.
-- A changed service-worker.js installs a new worker and removes older HY STORE PWA caches on activation.
-- Offline fallback is for basic connectivity messaging only. Checkout, payment, account, login,
-  order submission and live tracking still require a working internet connection and backend.
+INSTALLATION BEHAVIOUR / BROWSER LIMITS
+---------------------------------------
+- The site observes beforeinstallprompt where supported but does not call
+  prompt() or suppress Chrome's own behaviour. A website cannot force Chrome
+  to display its native install UI on every visit.
+- Chrome may expose installation through its browser menu or other native UI.
+  Eligibility and prompt timing are controlled by Chrome and may vary by
+  browser version, engagement heuristics, and device state.
+- Installed state is detected with display-mode: standalone and the
+  iOS navigator.standalone fallback. No dismissal flag is persisted.
+- The browser/OS creates the supported launch splash experience from the
+  manifest and icons; custom native splash-screen control is not guaranteed.
+- Launcher icon/manifest updates may be delayed by Android/Chrome caching.
+
+CACHE / SECURITY
+----------------
+- Only successful same-origin GET static assets and navigated HTML pages are
+  cached. POST requests and cross-origin requests are not cached.
+- Dynamic API endpoints, authentication, payment submission, and live order
+  data are not intentionally cached.
+- Checkout, payments, account actions, and live tracking require internet.
+- HTML and assets are network-first so deployed changes are requested online;
+  cached copies are used as an offline fallback.
+
+IMPORTANT EXISTING-ASSET NOTE
+-----------------------------
+The supplied HTML references these existing website assets:
+- gold.png
+- owner.png
+
+They were not among the two files supplied for Phase 1. They have not been
+recreated or substituted, because doing so could change the existing website
+images/advertisements. Keep the original copies in the same website root when
+deploying this package. Any other assets loaded dynamically by the existing
+site must also remain in the repository.
 
 PHASE 2
-The original separate JavaScript Script file has not been supplied yet. Existing scripts and
-references in the supplied HTML were left intact; no replacement script was invented.
-When the original Script is provided, integrate it into this same project and then re-check paths,
-API connections, AI voice, invoices, authentication, cart, checkout and tracking.
+-------
+The supplied HTML contains substantial inline JavaScript and does not contain
+a separate custom JavaScript file reference in its script src attributes.
+The external libraries already referenced by the HTML remain unchanged.
+When the original backend/Apps Script or any separate JavaScript file is
+provided, inspect it and integrate it into this same project without replacing
+the existing inline application logic.
 
-PATH ASSUMPTION
-The manifest and service worker use root-absolute paths for https://hystoreofficial.com/.
-If deployment is under a repository subdirectory rather than the custom-domain root, paths and
-service-worker scope must be adapted before deployment.
-
-VERIFICATION
-The package builder validates manifest JSON, icon dimensions, presence of PWA references,
-and ZIP integrity. A live Chrome install, deployed GitHub Pages site, backend/API operations,
-and end-to-end feature tests have not been performed here.
+TEST STATUS
+-----------
+Local structural checks are performed on the HTML, manifest, icon dimensions,
+service-worker syntax, and ZIP contents. Live Chrome installation, live
+GitHub Pages deployment, APIs, checkout, payments, and account flows cannot be
+certified from the supplied HTML and logo alone.

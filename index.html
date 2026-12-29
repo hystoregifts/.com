@@ -310,6 +310,8 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png">
+  <meta name="mobile-web-app-capable" content="yes">
 </head>
 <body class="flex flex-col min-h-screen text-slate-800 antialiased overflow-x-hidden">
 
@@ -4491,19 +4493,77 @@
   </div>
 
 
-  <!-- HY STORE OFFICIAL PWA service worker registration -->
+  <!-- HY STORE OFFICIAL PWA: browser-native install state and service-worker updates -->
   <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", function () {
-        navigator.serviceWorker.register("/service-worker.js", { updateViaCache: "none" })
-          .then(function (registration) {
-            registration.update().catch(function () {});
-          })
-          .catch(function (error) {
-            console.warn("HY STORE PWA service worker registration failed:", error);
-          });
+    (function () {
+      function hyIsPwaInstalled() {
+        var standalone = false;
+        try {
+          standalone = !!(window.matchMedia &&
+            window.matchMedia("(display-mode: standalone)").matches);
+        } catch (e) {}
+        return standalone || window.navigator.standalone === true;
+      }
+
+      // Expose state for diagnostics/integration without displaying a custom install UI.
+      window.__hyPwaIsInstalled = hyIsPwaInstalled();
+
+      // Observe Chrome's genuine install event without suppressing browser UI.
+      // Chrome controls whether/when its native installation affordance is shown.
+      window.addEventListener("beforeinstallprompt", function (event) {
+        window.__hyPwaNativeInstallAvailable = true;
+        window.__hyPwaNativeInstallEvent = event;
       });
-    }
+
+      window.addEventListener("appinstalled", function () {
+        window.__hyPwaIsInstalled = true;
+        window.__hyPwaNativeInstallAvailable = false;
+        window.__hyPwaNativeInstallEvent = null;
+      });
+
+      function hyCheckInstalledMode() {
+        window.__hyPwaIsInstalled = hyIsPwaInstalled();
+        if (window.__hyPwaIsInstalled) {
+          window.__hyPwaNativeInstallAvailable = false;
+          window.__hyPwaNativeInstallEvent = null;
+        }
+      }
+
+      if (window.matchMedia) {
+        try {
+          var hyStandaloneQuery = window.matchMedia("(display-mode: standalone)");
+          if (hyStandaloneQuery.addEventListener) {
+            hyStandaloneQuery.addEventListener("change", hyCheckInstalledMode);
+          } else if (hyStandaloneQuery.addListener) {
+            hyStandaloneQuery.addListener(hyCheckInstalledMode);
+          }
+        } catch (e) {}
+      }
+
+      hyCheckInstalledMode();
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/service-worker.js", { updateViaCache: "none" })
+            .then(function (registration) {
+              function checkForPwaUpdate() {
+                if (navigator.onLine !== false) {
+                  registration.update().catch(function () {});
+                }
+              }
+              checkForPwaUpdate();
+              window.addEventListener("focus", checkForPwaUpdate);
+              window.addEventListener("online", checkForPwaUpdate);
+              document.addEventListener("visibilitychange", function () {
+                if (document.visibilityState === "visible") checkForPwaUpdate();
+              });
+            })
+            .catch(function (error) {
+              console.warn("HY STORE PWA service worker registration failed:", error);
+            });
+        });
+      }
+    })();
   </script>
   <!-- First-Row Full-Screen Interstitial Ad (No auto-close, user must tap X to dismiss) -->
   <div id="hyFirstRowAdModal" aria-modal="true" role="dialog">
