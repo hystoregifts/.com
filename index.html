@@ -276,23 +276,15 @@
     .hy-owner-card { background: linear-gradient(135deg, rgba(10, 10, 10, 0.88) 0%, rgba(28, 25, 23, 0.94) 100%); border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14); backdrop-filter: blur(10px); }
     .hy-owner-avatar { width: 68px; height: 68px; border-radius: 18px; object-fit: cover; border: 2px solid #fbbf24; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45); background: #111827; flex-shrink: 0; }
 
-    #hyAiAutopilotOverlay { position: fixed; inset: 0; z-index: 9998; pointer-events: none; display: none; opacity: 0; transition: opacity 0.28s ease; }
-    #hyAiAutopilotOverlay.is-active { display: block; opacity: 1; }
-    #hyAiAutopilotOverlay::before { content: ''; position: fixed; inset: 0; pointer-events: none; border: 2.5px solid rgba(59, 130, 246, 0.48); box-shadow: inset 0 0 18px rgba(37, 99, 235, 0.28); animation: hyBlueEdgePulse 2.6s ease-in-out infinite; border-radius: 2px; transition: border-color 0.35s ease, box-shadow 0.35s ease; }
-    #hyAiAutopilotOverlay.is-green::before { border-color: rgba(16, 185, 129, 0.62); box-shadow: inset 0 0 20px rgba(16, 185, 129, 0.28); }
-    @keyframes hyBlueEdgePulse { 0%, 100% { border-color: rgba(59, 130, 246, 0.38); } 50% { border-color: rgba(96, 165, 250, 0.68); } }
-    #hyAiAutopilotBar { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 50%; transform: translateX(-50%); z-index: 9999; background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #ffffff; border: 1px solid rgba(96, 165, 250, 0.45); border-radius: 18px; padding: 10px 16px; display: flex; align-items: center; gap: 11px; width: min(94vw, 440px); box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28); transition: border-color 0.3s ease, background 0.3s ease; }
-    #hyAiAutopilotOverlay.is-green #hyAiAutopilotBar { border-color: rgba(52, 211, 153, 0.55); }
-    .hy-ai-autopilot-dot { width: 10px; height: 10px; border-radius: 9999px; background: #3b82f6; flex-shrink: 0; position: relative; box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); animation: hyDotPulseBlue 1.4s ease-in-out infinite; }
-    #hyAiAutopilotOverlay.is-green .hy-ai-autopilot-dot { background: #10b981; animation: hyDotPulseGreen 1.4s ease-in-out infinite; }
-    @keyframes hyDotPulseBlue { 0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.65); transform: scale(0.95); } 50% { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0); transform: scale(1.1); } }
-    @keyframes hyDotPulseGreen { 0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); transform: scale(0.95); } 50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); transform: scale(1.1); } }
-    .hy-ai-banner-title { font-size: 11.5px; font-weight: 800; color: #f8fafc; line-height: 1.25; letter-spacing: 0.01em; }
-    .hy-ai-banner-sub { font-size: 11px; font-weight: 600; color: #93c5fd; line-height: 1.3; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #hyAiAutopilotOverlay.is-green .hy-ai-banner-sub { color: #6ee7b7; }
-    .hy-ai-field-flash { outline: 2.5px solid #3b82f6 !important; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22) !important; transition: outline 0.2s ease, box-shadow 0.2s ease; }
+    #hyAiAutopilotOverlay { position: fixed; inset: 0; z-index: 9998; pointer-events: none; display: none; }
+    #hyAiAutopilotOverlay.is-active { display: block; }
+    #hyAiAutopilotOverlay::before { content: ''; position: fixed; inset: 0; pointer-events: none; border: 3px solid rgba(59, 130, 246, 0.58); box-shadow: inset 0 0 16px rgba(37, 99, 235, 0.42), inset 0 0 34px rgba(96, 165, 250, 0.22); animation: hyBlueEdgePulse 2.2s ease-in-out infinite; border-radius: 2px; }
+    @keyframes hyBlueEdgePulse { 0%, 100% { border-color: rgba(59, 130, 246, 0.48); } 50% { border-color: rgba(96, 165, 250, 0.72); } }
+    #hyAiAutopilotBar { position: fixed; top: 6px; left: 50%; transform: translateX(-50%); z-index: 9999; background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%); color: #ffffff; border: 1.5px solid rgba(147, 197, 253, 0.75); border-radius: 9999px; padding: 9px 20px; font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 10px; max-width: 92vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hy-ai-autopilot-dot { width: 10px; height: 10px; border-radius: 9999px; background: #60a5fa; flex-shrink: 0; }
+    .hy-ai-field-flash { outline: 3px solid #3b82f6 !important; box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.25) !important; }
 
-    #hyAiPointer { position: fixed; z-index: 10002; pointer-events: none; width: 34px; height: 34px; display: none; transition: left 0.72s cubic-bezier(0.22, 1, 0.36, 1), top 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.18s ease; border-radius: 50%; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.32)); }
+    #hyAiPointer { position: fixed; z-index: 10002; pointer-events: none; width: 34px; height: 34px; display: none; transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1), top 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease; border-radius: 50%; }
     #hyAiPointer.is-active { display: block; }
     #hyAiPointer.is-clicking { transform: scale(0.78); }
     #hyAiPointer .hy-ptr-ring { position: absolute; inset: -6px; border-radius: 9999px; border: 2px solid #ffffff; background: rgba(0, 0, 0, 0.12); opacity: 0; }
@@ -315,10 +307,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="HY STORE">
-  <link rel="manifest" href="/manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
   <meta name="mobile-web-app-capable" content="yes">
 </head>
 <body class="flex flex-col min-h-screen text-slate-800 antialiased overflow-x-hidden">
@@ -1123,7 +1115,7 @@
             <i class="fa-solid fa-shield-halved text-xl"></i>
           </div>
           <p class="text-[10px] font-extrabold uppercase tracking-[0.28em] text-brand-600">Secure Online Payment</p>
-          <h2 class="mt-1 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">HY STORE OFFICIAL</h2>
+          <h2 class="mt-1 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">HYS Official</h2>
           <p class="mt-1 text-xs font-medium text-slate-500">Scan the QR code to complete your payment</p>
           <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
             <span class="rounded-full bg-amber-50 px-3 py-1 text-[10px] font-bold text-amber-700">Payment Pending</span>
@@ -1152,7 +1144,7 @@
                 <div class="h-9 w-9 animate-spin rounded-full border-4 border-rose-200 border-t-brand-600"></div>
                 <p class="text-xs font-bold text-slate-600">Preparing secure QR code<span class="hy-dots"></span></p>
               </div>
-              <img id="scannerQrImg" src="" alt="HY STORE OFFICIAL payment QR code" class="hidden mx-auto max-h-56 max-w-full rounded-lg object-contain">
+              <img id="scannerQrImg" src="" alt="HYS Official payment QR code" class="hidden mx-auto max-h-56 max-w-full rounded-lg object-contain">
             </div>
             <button type="button" id="downloadQrBtn" onclick="downloadPaymentQr()" class="hidden mx-auto mt-3 inline-flex items-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-xs font-extrabold text-white shadow-md transition-colors hover:bg-brand-600">
               <i class="fa-solid fa-download"></i><span>Download QR Code</span>
@@ -1175,7 +1167,7 @@
           <p class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-rose-700">Total Amount to Pay</p>
           <p id="scannerAmountText" class="mt-1 text-3xl font-black tracking-tight text-slate-950">PKR 0</p>
           <div class="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-slate-600">
-            <span class="font-semibold">Account Title:</span><strong class="text-slate-900">HY STORE OFFICIAL</strong>
+            <span class="font-semibold">Account Title:</span><strong class="text-slate-900">HYS Official</strong>
           </div>
         </div>
 
@@ -1334,10 +1326,7 @@
           </div>
           <div><h3 class="font-extrabold text-sm">HY AI Assistant</h3><p class="text-[10px] text-rose-100">2D Smart Help & Voice</p></div>
         </div>
-        <div class="relative z-10 flex items-center gap-2">
-          <button type="button" id="hyVoiceToggleBtn" onclick="toggleHyVoice()" aria-label="Mute AI voice" title="Mute AI voice" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center"><i id="hyVoiceToggleIcon" class="fa-solid fa-volume-high"></i></button>
-          <button type="button" onclick="closeAiAssistant()" aria-label="Close AI" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-        </div>
+        <button type="button" onclick="closeAiAssistant()" aria-label="Close AI" class="relative z-10 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div id="hyAiMessages" class="hy-ai-2d-body flex-1 overflow-y-auto p-4 space-y-3 text-xs"></div>
       <form onsubmit="sendAiMessage(event)" class="p-3 bg-white/95 border-t border-rose-200/70 flex items-center gap-2">
@@ -1429,87 +1418,15 @@
       t.classList.add('-translate-y-28', 'opacity-0', 'pointer-events-none');
     }
 
-    let hyVoiceEnabled = true; // Voice is ON by default; customer can mute it with the speaker button.
-    function syncHyVoiceButton() {
-      const btn = document.getElementById('hyVoiceToggleBtn');
-      const icon = document.getElementById('hyVoiceToggleIcon');
-      if (icon) icon.className = hyVoiceEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
-      if (btn) { btn.title = hyVoiceEnabled ? 'Mute AI voice' : 'Enable AI voice'; btn.setAttribute('aria-label', btn.title); }
-    }
-    function toggleHyVoice() {
-      hyVoiceEnabled = !hyVoiceEnabled;
-      localStorage.setItem('hy_voice_enabled', hyVoiceEnabled ? '1' : '0');
-      if (!hyVoiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-      syncHyVoiceButton();
-    }
-    document.addEventListener('DOMContentLoaded', syncHyVoiceButton);
-
-    function hyToastUrduVoiceText(message) {
-      const raw = String(message || '').trim();
-      const lower = raw.toLowerCase();
-      const exact = {
-        'please login to add items to cart.': 'معزز صارف، کارٹ میں شامل کرنے کے لیے پہلے لاگ اِن کریں۔',
-        'please login first.': 'معزز صارف، پہلے لاگ اِن کریں۔',
-        'please login to submit a review.': 'معزز صارف، ریویو کے لیے پہلے لاگ اِن کریں۔',
-        'added to cart! check 1 product to checkout.': 'معزز صارف، پروڈکٹ کارٹ میں شامل ہو گئی ہے۔',
-        'please select a payment method.': 'معزز صارف، ادائیگی کا طریقہ منتخب کریں۔',
-        'order placed!': 'معزز صارف، آپ کا آرڈر درج ہو گیا ہے۔',
-        'account details updated!': 'معزز صارف، اکاؤنٹ اپ ڈیٹ ہو گیا ہے۔',
-        'please enter a valid email.': 'معزز صارف، درست ای میل درج کریں۔',
-        'qr code not ready yet.': 'معزز صارف، کیو آر کوڈ تیار نہیں۔ دوبارہ کوشش کریں۔'
-      };
-      if (exact[lower]) return exact[lower];
-      if (/^order placed! id:/i.test(raw)) return 'معزز صارف، آپ کا آرڈر کامیابی سے درج ہو گیا ہے۔ آپ کا آرڈر نمبر اسکرین پر دکھایا جا رہا ہے۔';
-      if (/please enter customization name\s*&\s*message/i.test(raw)) return 'معزز صارف، نام اور پیغام درج کریں۔';
-      if (/please login/i.test(raw)) return 'معزز صارف، پہلے لاگ اِن کریں۔';
-      if (/enter a valid email|invalid email|valid email/i.test(raw)) return 'معزز صارف، درست ای میل درج کریں۔';
-      if (/passwords do not match|password.*not match/i.test(raw)) return 'معزز صارف، دونوں پاس ورڈ ایک جیسے لکھیں۔';
-      if (/phone.*03|valid.*phone|phone number/i.test(raw)) return 'معزز صارف، درست موبائل نمبر درج کریں۔';
-      if (/select a payment method/i.test(raw)) return 'معزز صارف، ادائیگی کا طریقہ منتخب کریں۔';
-      if (/enter.*order id/i.test(raw)) return 'معزز صارف، آرڈر نمبر درج کریں۔';
-      if (/fill name and review message|name.*review message/i.test(raw)) return 'معزز صارف، نام اور ریویو لکھیں۔';
-      if (/fill email|enter email/i.test(raw)) return 'معزز صارف، ای میل درج کریں۔';
-      if (/enter valid otp|invalid otp/i.test(raw)) return 'معزز صارف، درست او ٹی پی درج کریں۔';
-      if (/please check.*cart|cart.*checkout/i.test(raw)) return 'معزز صارف، پہلے کارٹ میں پروڈکٹ شامل کریں۔';
-      if (/please enter|fill |required|missing|invalid|failed|error|unable|could not/i.test(raw)) return 'معزز صارف، درج کی گئی معلومات درست کریں۔';
-      if (/success|successfully|updated|submitted|added|downloaded/i.test(raw)) return 'معزز صارف، آپ کا کام کامیابی سے مکمل ہو گیا ہے۔';
-      return 'معزز صارف، معلومات چیک کرکے دوبارہ کوشش کریں۔';
-    }
-
     function showToast(msg, durationMs = 3600) {
       const t = document.getElementById('customToast');
       const msgEl = document.getElementById('customToastMsg');
       if (!t || !msgEl) return;
       if (hyToastHideTimer) clearTimeout(hyToastHideTimer);
-      msgEl.innerText = msg; // Keep every visible toast message in English.
-
-      // Start the Urdu announcement first, then reveal the English toast as soon as
-      // speech begins (with a short fallback so the notification is never delayed).
-      let toastShown = false;
-      const revealToast = () => {
-        if (toastShown) return;
-        toastShown = true;
-        t.classList.remove('-translate-y-28', 'opacity-0', 'pointer-events-none');
-        t.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
-        hyToastHideTimer = setTimeout(dismissToast, durationMs);
-      };
-      if (hyVoiceEnabled && 'speechSynthesis' in window && msg) {
-        try {
-          window.speechSynthesis.cancel();
-          const noticeUtterance = new SpeechSynthesisUtterance(hyToastUrduVoiceText(msg));
-          noticeUtterance.lang = 'ur-PK';
-          noticeUtterance.rate = 1.18;
-          noticeUtterance.pitch = 1.0;
-          const voices = window.speechSynthesis.getVoices();
-          const urVoice = voices.find(v => /^ur(-|_)/i.test(v.lang)) || voices.find(v => /^hi(-|_)/i.test(v.lang));
-          if (urVoice) noticeUtterance.voice = urVoice;
-          noticeUtterance.onstart = revealToast;
-          window.speechSynthesis.speak(noticeUtterance);
-          setTimeout(revealToast, 350);
-        } catch (e) { revealToast(); }
-      } else {
-        revealToast();
-      }
+      msgEl.innerText = msg;
+      t.classList.remove('-translate-y-28', 'opacity-0', 'pointer-events-none');
+      t.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+      hyToastHideTimer = setTimeout(dismissToast, durationMs);
     }
 
     /* Loading helper ONLY called explicitly by async network actions */
@@ -1759,7 +1676,7 @@
       g.innerHTML = list.map(p => {
         const idx = allProducts.indexOf(p);
         const stars = '★'.repeat(Math.round(Number(p.rating || 5))) + '☆'.repeat(5 - Math.round(Number(p.rating || 5)));
-        return `<div id="hyAiProductCard-${idx}" onclick="navigateTo('product', ${idx})" class="bg-white rounded-2xl border overflow-hidden shadow-sm cursor-pointer flex flex-col justify-between">
+        return `<div onclick="navigateTo('product', ${idx})" class="bg-white rounded-2xl border overflow-hidden shadow-sm cursor-pointer flex flex-col justify-between">
           <div><div class="aspect-square bg-slate-100"><img src="${p.image}" loading="lazy" class="w-full h-full object-cover"></div><div class="p-3"><h3 class="font-bold text-xs sm:text-sm line-clamp-2">${p.title}</h3></div></div>
           <div class="p-3 pt-0"><div class="text-amber-400 text-[11px] mb-1">${stars}</div><div class="text-brand-600 font-extrabold text-sm sm:text-base">PKR ${Number(p.price).toLocaleString()}</div></div>
         </div>`;
@@ -2820,7 +2737,7 @@
     }
 
     function hySpeakBotMessage(htmlContent) {
-      if (!hyVoiceEnabled || !('speechSynthesis' in window)) return;
+      if (!('speechSynthesis' in window)) return;
       try {
         const holder = document.createElement('div');
         holder.innerHTML = String(htmlContent || '');
@@ -2831,17 +2748,12 @@
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(spokenText);
         utterance.lang = urdu ? 'ur-PK' : 'en-US';
-        utterance.rate = 1.12;
-        utterance.pitch = 1;
-        const chooseVoice = () => {
-          const voices = window.speechSynthesis.getVoices() || [];
-          const preferred = voices.find(v => urdu
-            ? /^ur(-|_)/i.test(v.lang)
-            : /^en(-|_)/i.test(v.lang)) ||
-            (urdu ? voices.find(v => /^hi(-|_)/i.test(v.lang)) : null);
-          if (preferred) utterance.voice = preferred;
-        };
-        chooseVoice();
+        utterance.rate = 0.88;
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => urdu
+          ? /^ur(-|_)/i.test(v.lang)
+          : /^en(-|_)/i.test(v.lang));
+        if (preferred) utterance.voice = preferred;
         window.speechSynthesis.speak(utterance);
       } catch (err) { /* Voice is optional; text ordering must continue. */ }
     }
@@ -2856,7 +2768,6 @@
     // Starts COMPLETELY EMPTY — no welcome message
     function openAiAssistant(prefill) {
       const m = document.getElementById('hyAiModal');
-      syncHyVoiceButton();
       m.classList.remove('hidden'); m.classList.add('flex');
       const inp = document.getElementById('hyAiInput');
       if (prefill) inp.value = prefill;
@@ -3111,11 +3022,7 @@
       if (!lang) {
         if (detected === 'ur') { lang = 'ur'; hyAiState.lockedLang = 'ur'; }
         else if (detected === 'en' && /[a-zA-Z]{2,}/.test(q)) { lang = 'en'; hyAiState.lockedLang = 'en'; }
-        else {
-          const romanUrduHint = /\b(mera|meri|mujhe|apka|aap|karna|karo|chahiye|batao|order|krdo|hai|hain|mein|mian|yeh|ye|acha|theek|salam)\b/i.test(q);
-          lang = romanUrduHint ? 'ur' : 'roman';
-          if (romanUrduHint) hyAiState.lockedLang = 'ur';
-        }
+        else { lang = 'roman'; }
       }
       hyAiState.lang = lang;
 
@@ -3759,30 +3666,14 @@
       return `<div class="hy-ai-error-pill"><i class="fa-solid fa-circle-exclamation"></i><span>${msg}</span></div>`;
     }
     function hySpeakPlainStatus(text) {
-      if (!hyVoiceEnabled || !('speechSynthesis' in window) || !text) return;
+      if (!('speechSynthesis' in window) || !text) return;
       try {
-        const urdu = hyIsUr();
-        const spoken = hySpeechFriendlyText(String(text).replace(/^AI:\\s*/i, ''), urdu);
-        if (!spoken) return;
-        // Cancel only the previous announcement, then wait briefly for the voice list
-        // on mobile browsers that populate it asynchronously.
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(spoken);
-        u.lang = urdu ? 'ur-PK' : 'en-US';
-        u.rate = 1.12;
-        u.pitch = 1;
-        const chooseVoice = () => {
-          const voices = window.speechSynthesis.getVoices() || [];
-          const preferred = voices.find(v => urdu
-            ? /^ur(-|_)/i.test(v.lang)
-            : /^en(-|_)/i.test(v.lang)) ||
-            (urdu ? voices.find(v => /^hi(-|_)/i.test(v.lang)) : null);
-          if (preferred) u.voice = preferred;
-        };
-        chooseVoice();
-        if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
-          window.speechSynthesis.onvoiceschanged = chooseVoice;
-        }
+        const u = new SpeechSynthesisUtterance(hySpeechFriendlyText(text, hyIsUr()));
+        u.lang = hyIsUr() ? 'hi-IN' : 'en-US';
+        u.rate = 0.9;
+        const v = window.speechSynthesis.getVoices().find(x => hyIsUr() ? /^hi(-|_)/i.test(x.lang) : /^en(-|_)/i.test(x.lang));
+        if (v) u.voice = v;
         window.speechSynthesis.speak(u);
       } catch(e) {}
     }
@@ -3796,7 +3687,7 @@
         clearTimeout(hyAiBannerTimer);
         if (duration > 0) hyAiBannerTimer = setTimeout(() => b.classList.remove('is-active'), duration);
       }
-      // Visual-only banner: speech is handled once by the progress/status function.
+      if (text) hySpeakPlainStatus(text);
     }
     function hideAiOutsideBanner() {
       clearTimeout(hyAiBannerTimer);
@@ -3804,20 +3695,10 @@
       if (b) b.classList.remove('is-active');
     }
 
-    function showAiAutopilot(statusText, isGreen = false, speakText = '') {
+    function showAiAutopilot(statusText, isGreen = false) {
       const ov = document.getElementById('hyAiAutopilotOverlay');
-      const titleEl = document.getElementById('hyAiAutopilotTitle');
       const st = document.getElementById('hyAiAutopilotStatus');
-      if (titleEl) {
-        titleEl.innerText = hyT(
-          'AI is using the website to place your order',
-          'AI آپ کا آرڈر لگانے کے لیے ویب سائٹ استعمال کر رہا ہے'
-        );
-      }
       if (st && statusText) st.innerText = statusText;
-      if (speakText && hyAiOrderFlow && hyAiOrderFlow.active) {
-        hySpeakPlainStatus(speakText);
-      }
       if (ov) {
         ov.classList.add('is-active');
         ov.classList.toggle('is-green', !!isGreen);
@@ -3839,24 +3720,24 @@
       const el = typeof targetId === 'string' ? document.getElementById(targetId) : targetId;
       if (!ptr || !el) return;
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      await aiSleep(380);
+      await aiSleep(400);
       const r = el.getBoundingClientRect();
-      const x = Math.min(window.innerWidth - 40, Math.max(12, r.left + Math.min(r.width * 0.6, 160)));
+      const x = Math.min(window.innerWidth - 40, Math.max(12, r.left + Math.min(r.width * 0.65, 180)));
       const y = Math.min(window.innerHeight - 40, Math.max(12, r.top + r.height * 0.5));
       ptr.classList.add('is-active');
       ptr.classList.toggle('is-green', !!isGreen);
       if (path) {
-        path.setAttribute('fill', isGreen ? '#059669' : '#0f172a');
+        path.setAttribute('fill', '#000000');
         path.setAttribute('stroke', '#ffffff');
       }
       ptr.style.left = x + 'px';
       ptr.style.top = y + 'px';
-      await aiSleep(780);
+      await aiSleep(1100);
       if (clickEffect) {
         ptr.classList.remove('is-clicking');
         void ptr.offsetWidth;
         ptr.classList.add('is-clicking');
-        await aiSleep(420);
+        await aiSleep(650);
         el.classList.add('hy-ai-field-flash');
       }
     }
@@ -4427,149 +4308,89 @@
       const d = hyAiOrderFlow.data;
       const prod = d.product;
 
+      // 1. Close chatbot and turn on Blue Glowing Border (~12s)
       closeAiAssistant();
-      hideAiOutsideBanner();
-      showAiAutopilot(
-        hyT('Your product is being selected...', 'آپ کی پروڈکٹ منتخب کی جا رہی ہے...'),
-        false,
-        hyT('I am selecting your product now.', 'میں آپ کی پروڈکٹ منتخب کر رہی ہوں۔')
-      );
-      navigateTo('products');
-      await aiSleep(700);
+      showAiAutopilot('AI: Preparing your order...', false);
+      await aiSleep(6000);
 
+      showAiAutopilot('AI: Adding product to cart...', false);
       if (!d.useExistingCart) {
-        const productCard = document.getElementById('hyAiProductCard-' + d.productIdx);
-        if (!productCard) {
-          hideAiAutopilot();
-          openAiAssistant();
-          appendAiBotMessage(hyT('Product not found. Please select it again.', 'یہ پروڈکٹ نہیں ملی۔ براہِ کرم دوبارہ منتخب کریں۔'));
-          return;
-        }
-
-        // Scroll smoothly to product and open it
-        showAiAutopilot(hyT('Your product is being selected...', 'آپ کی پروڈکٹ تک جا رہے ہیں...'), false);
-        await aiMoveArrowTo(productCard, false, false);
-        await aiSleep(450);
-
-        showAiAutopilot(hyT('Opening product details...', 'پروڈکٹ کی تفصیلات کھولی جا رہی ہیں...'), false);
-        await aiMoveArrowTo(productCard, true, false);
-        productCard.click();
-        await aiSleep(750);
-
-        // Fill customization details
-        showAiAutopilot(hyT('AI is entering customization details...', 'AI کسٹمائزیشن تفصیلات درج کر رہا ہے...'), false);
-        await aiMoveArrowTo('pdpCustomName', true, false);
-        await aiTypeIntoField('pdpCustomName', d.customName, 60);
-        await aiSleep(350);
-
-        await aiMoveArrowTo('pdpCustomMsg', true, false);
-        await aiTypeIntoField('pdpCustomMsg', d.customMsg, 50);
-        await aiSleep(350);
-
-        // Change quantity by clicking real Plus / Minus buttons
-        const plusBtn = document.querySelector('#pageProduct button[onclick="changePdpQty(1)"]');
-        const minusBtn = document.querySelector('#pageProduct button[onclick="changePdpQty(-1)"]');
-        if (pdpQty !== d.qty) {
-          showAiAutopilot(hyT('Setting product quantity...', 'تعداد سیٹ کی جا رہی ہے...'), false);
-          while (pdpQty < d.qty && plusBtn) {
-            await aiMoveArrowTo(plusBtn, true, false);
-            plusBtn.click();
-            await aiSleep(450);
-          }
-          while (pdpQty > d.qty && minusBtn) {
-            await aiMoveArrowTo(minusBtn, true, false);
-            minusBtn.click();
-            await aiSleep(450);
-          }
-        }
-
-        // Click Add to Cart
-        const addBtn = document.querySelector('#pageProduct button[onclick="addCurrentProductToCart()"]');
-        if (!addBtn) {
-          hideAiAutopilot();
-          openAiAssistant();
-          appendAiBotMessage(hyT('Add to Cart button is unavailable. Please try again.', 'ایڈ ٹو کارٹ بٹن دستیاب نہیں۔ دوبارہ کوشش کریں۔'));
-          return;
-        }
-        showAiAutopilot(
-          hyT('Adding product to cart...', 'پروڈکٹ کارٹ میں شامل کی جا رہی ہے...'),
-          false,
-          hyT('Adding to cart.', 'پروڈکٹ کارٹ میں شامل ہو رہی ہے۔')
-        );
-        await aiMoveArrowTo(addBtn, true, false);
-        addBtn.click();
-        await aiSleep(850);
-
+        cart.push({
+          id: prod.id,
+          title: prod.title,
+          price: Number(prod.price),
+          quantity: d.qty,
+          image: prod.image,
+          customName: d.customName,
+          customMsg: d.customMsg,
+          scanner1: prod.scanner1,
+          scanner2: prod.scanner2,
+          scanner3: prod.scanner3
+        });
         selectedCartIndex = cart.length - 1;
-        if (selectedCartIndex < 0 || !cart[selectedCartIndex] || String(cart[selectedCartIndex].id) !== String(prod.id)) {
-          hideAiAutopilot();
-          openAiAssistant();
-          appendAiBotMessage(hyT('Could not add product to cart. Please check the details.', 'پروڈکٹ کارٹ میں شامل نہیں ہو سکی۔ براہِ کرم تفصیلات چیک کریں۔'));
-          return;
-        }
-      } else {
-        selectedCartIndex = (selectedCartIndex !== null && cart[selectedCartIndex]) ? selectedCartIndex : 0;
+        saveCart();
+        updateCartUI();
       }
+      await aiSleep(6000);
 
-      // Open Cart and check the product checkbox visibly
-      showAiAutopilot(hyT('Checking your cart...', 'کارٹ چیک کیا جا رہا ہے...'), false);
-      navigateTo('cart');
-      await aiSleep(700);
-      const cartCheckboxes = document.querySelectorAll('#cartItemsList .hy-cart-checkbox');
-      const targetCheckbox = cartCheckboxes[selectedCartIndex];
-      if (targetCheckbox) {
-        await aiMoveArrowTo(targetCheckbox, true, false);
-        if (!targetCheckbox.checked) {
-          targetCheckbox.checked = true;
-          toggleCartItemCheckbox(selectedCartIndex);
-        }
-        await aiSleep(550);
-      }
+      // 2. Navigate to Checkout (new tab/view) + Arrow appears (~8s)
+      showAiAutopilot('AI: Opening checkout page...', false);
+      navigateTo('checkout');
+      await aiSleep(6000);
 
-      const proceedBtn = document.getElementById('proceedCheckoutBtn');
-      if (proceedBtn && !proceedBtn.disabled) {
-        await aiMoveArrowTo(proceedBtn, true, false);
-        proceedBtn.click();
-      } else {
-        navigateTo('checkout');
-      }
-      await aiSleep(800);
-
-      // Fill delivery details calmly like a real user
-      showAiAutopilot(
-        hyT('AI is filling your delivery details...', 'AI ڈیلیوری کی تفصیلات درج کر رہا ہے...'),
-        false,
-        hyT('Filling your delivery details.', 'اب ڈیلیوری کی تفصیلات درج کی جا رہی ہیں۔')
-      );
-
+      // 3. Full Name (~15s)
+      showAiAutopilot('AI: Thinking before typing Full Name...', false);
       await aiMoveArrowTo('chkName', true, false);
-      await aiTypeIntoField('chkName', d.fullName, 55);
-      await aiSleep(400);
+      await aiSleep(6000);
+      showAiAutopilot('AI: Typing Full Name...', false);
+      await aiTypeIntoField('chkName', d.fullName, 160);
+      await aiSleep(4000);
 
+      // 4. Phone (~15s)
+      showAiAutopilot('AI: Thinking before typing Phone Number...', false);
       await aiMoveArrowTo('chkPhone', true, false);
-      await aiTypeIntoField('chkPhone', d.phone, 55);
-      await aiSleep(400);
+      await aiSleep(6000);
+      showAiAutopilot('AI: Typing Phone Number...', false);
+      await aiTypeIntoField('chkPhone', d.phone, 160);
+      await aiSleep(4000);
 
+      // 5. Province (~13s)
+      showAiAutopilot('AI: Thinking before selecting Province...', false);
       await aiMoveArrowTo('chkProvince', true, false);
+      await aiSleep(6000);
+      showAiAutopilot('AI: Selecting Province (' + d.province + ')...', false);
       flashAiField('chkProvince');
       document.getElementById('chkProvince').value = d.province;
       updateCodAvailability();
-      await aiSleep(500);
+      await aiSleep(5000);
 
+      // 6. City (~15s)
+      showAiAutopilot('AI: Thinking before typing City...', false);
       await aiMoveArrowTo('chkCity', true, false);
-      await aiTypeIntoField('chkCity', d.city, 55);
-      await aiSleep(400);
+      await aiSleep(6000);
+      showAiAutopilot('AI: Typing City (' + d.city + ')...', false);
+      await aiTypeIntoField('chkCity', d.city, 160);
+      await aiSleep(4000);
 
+      // 7. Address (~17s)
+      showAiAutopilot('AI: Thinking before typing Delivery Address...', false);
       await aiMoveArrowTo('chkAddress', true, false);
-      await aiTypeIntoField('chkAddress', d.address, 42);
-      await aiSleep(450);
+      await aiSleep(6000);
+      showAiAutopilot('AI: Typing Delivery Address...', false);
+      await aiTypeIntoField('chkAddress', d.address, 120);
+      await aiSleep(4000);
 
-      // Promo code (if provided)
+      // 8. Promo code (if any): Arrow types & clicks Apply, validates BEFORE placing order
       if (d.promoCode) {
-        showAiAutopilot(hyT('Applying promo code...', 'پرومو کوڈ لاگو کیا جا رہا ہے...'), false);
+        const msgPromo = hyT('AI: Typing Promo Code...', 'AI: پرومو کوڈ لکھا جا رہا ہے...');
+        showAiAutopilot(msgPromo, false);
+        showAiOutsideBanner(msgPromo);
         await aiMoveArrowTo('chkPromo', true, false);
-        await aiTypeIntoField('chkPromo', d.promoCode, 55);
-        await aiSleep(350);
+        await aiSleep(3500);
+        await aiTypeIntoField('chkPromo', d.promoCode, 150);
+        await aiSleep(2000);
+
+        showAiAutopilot(hyT('AI: Clicking Apply Promo...', 'AI: پرومو کوڈ اپلائی کیا جا رہا ہے...'), false);
         await aiMoveArrowTo('applyPromoBtn', true, false);
         try {
           const pResp = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'validatePromo', promoCode: d.promoCode }) });
@@ -4580,39 +4401,46 @@
             const n = document.getElementById('chkPromoNote');
             if (n) { n.innerText = '4% Promo Applied!'; n.classList.remove('hidden'); }
             updateCheckoutTotal();
-            await aiSleep(450);
+            showAiOutsideBanner(hyT('Promo code applied successfully!', 'پرومو کوڈ کامیابی سے اپلائی ہو گیا!'));
+            await aiSleep(2500);
           } else {
+            showAiOutsideBanner(hyT('Invalid promo code: ' + (pRes?.message || 'Not valid'), 'غلط پرومو کوڈ: ' + (pRes?.message || 'یہ کوڈ درست نہیں')));
             hideAiAutopilot();
             openAiAssistant();
-            appendAiBotMessage(hyBlackErrorHtml(hyT('Invalid promo code. Continue without discount?', 'پرومو کوڈ غلط ہے۔ ڈسکاؤنٹ کے بغیر جاری رکھیں؟')) + `<div class="mt-2"><button type="button" onclick="aiPickPayMethod('${d.payMethod}')" class="hy-ai-chip">${hyT('Continue Anyway', 'جی، آگے بڑھیں')}</button></div>`);
+            appendAiBotMessage(hyBlackErrorHtml(hyT('Invalid Promo Code! Proceeding without discount.', 'غلط پرومو کوڈ! ڈسکاؤنٹ کے بغیر آگے بڑھ رہے ہیں؟')) + `<div class="mt-2"><button type="button" onclick="aiPickPayMethod('${d.payMethod}')" class="hy-ai-chip">${hyT('Continue Anyway', 'جی، آگے بڑھیں')}</button></div>`);
             return;
           }
         } catch (e) {
-          await aiSleep(400);
+          showAiOutsideBanner(hyT('Could not verify promo code.', 'پرومو کوڈ چیک نہیں ہو سکا۔'));
+          await aiSleep(2000);
         }
       }
 
-      // Payment method selection
-      showAiAutopilot(hyT('Selecting payment method...', 'ادائیگی کا طریقہ منتخب کیا جا رہا ہے...'), false);
+      // 9. Payment Method (~12s)
+      showAiAutopilot('AI: Thinking before selecting Payment Method...', false);
       const radioId = d.payMethod === 'Online' ? 'payOnline' : 'payCod';
       await aiMoveArrowTo(radioId, true, false);
+      await aiSleep(5000);
+      showAiAutopilot('AI: Selecting Payment Method (' + d.payMethod + ')...', false);
       flashAiField(radioId);
       const rEl = document.getElementById(radioId);
       if (rEl && !rEl.disabled) rEl.checked = true;
       updateCheckoutTotal();
-      await aiSleep(550);
+      await aiSleep(5000);
 
-      // Final step: green indicator & Place Order
-      showAiAutopilot(
-        hyT('Preparing your order...', 'آپ کا آرڈر تیار کیا جا رہا ہے...'),
-        true,
-        hyT('Placing your order now.', 'آپ کا آرڈر پلیس کیا جا رہا ہے۔')
-      );
+      // 10. Transition from BLUE -> GREEN + Arrow moves to Place Order button & clicks
+      const readyTxt = hyT('AI: Clicking Place Order...', 'AI: Place Order بٹن پر کلک کیا جا رہا ہے...');
+      showAiAutopilot(readyTxt, true);
+      showAiOutsideBanner(readyTxt);
       await aiMoveArrowTo('placeOrderBtn', true, true);
       const pBtn = document.getElementById('placeOrderBtn');
       setButtonLoading(pBtn, true, hyT('Placing', 'پلیس ہو رہا ہے'), true);
-      await aiSleep(650);
+      await aiSleep(5000);
 
+      // 11. Place Order via Backend (~slow green processing)
+      showAiAutopilot(hyT('AI: Placing your order...', 'AI: آپ کا آرڈر پلیس ہو رہا ہے...'), true);
+      showAiOutsideBanner(hyT('Placing your order, please wait...', 'آرڈر پلیس ہو رہا ہے، براہِ کرم انتظار کریں...'));
+      await aiSleep(4000);
       const item = cart[selectedCartIndex];
       const sub = item.price * item.quantity;
       const disc = Math.round(sub * (discountPercent / 100));
@@ -4644,7 +4472,7 @@
         if (!res || !res.success) {
           hideAiAutopilot();
           openAiAssistant();
-          appendAiBotMessage(hyT('Order could not be placed: ', 'آرڈر نہیں لگ سکا: ') + escapeHtml(res?.message || 'Please try again.'));
+          appendAiBotMessage('Order fail ho gaya: ' + escapeHtml(res?.message || 'Unknown error'));
           return;
         }
 
@@ -4656,10 +4484,11 @@
         appliedPromo = ''; discountPercent = 0;
         saveCart(); updateCartUI();
 
-        await aiSleep(400);
+        await aiSleep(500);
         hideAiAutopilot();
 
         if (d.payMethod === 'Online') {
+          // Open Scanner Modal behind & re-open Chatbot with QR + payment proof instructions!
           const qr = item.quantity === 3 ? (item.scanner3 || item.scanner2 || item.scanner1)
                    : item.quantity === 2 ? (item.scanner2 || item.scanner1) : item.scanner1;
           document.getElementById('scannerOrderIdText').innerText = 'Order ID: ' + res.orderId;
@@ -4672,19 +4501,22 @@
           if (qrImgEl) { qrImgEl.src = qr || ''; qrImgEl.classList.remove('hidden'); }
           if (qrLoaderEl) qrLoaderEl.classList.add('hidden');
           document.getElementById('downloadQrBtn')?.classList.remove('hidden');
-          document.getElementById('scannerModal')?.classList.add('hidden');
+          document.getElementById('scannerModal')?.classList.remove('hidden');
 
+          // Keep scanner OUTSIDE chatbot & show clear black pill message in user's selected language
+          showAiOutsideBanner(hyT(
+            'Order ' + res.orderId + ' created! Please scan the QR above, pay PKR ' + total.toLocaleString('en-PK') + ', then upload your receipt & Trx ID.',
+            'آرڈر ' + res.orderId + ' بن گیا ہے! اوپر QR اسکین کر کے PKR ' + total.toLocaleString('en-PK') + ' ادا کریں، پھر Trx ID اور رسید اپ لوڈ کریں۔'
+          ));
           hyAiOrderFlow.active = true;
           hyAiOrderFlow.step = 'payHolder';
-          openAiAssistant();
           showAiOutsideBanner(hyT(
-            'Order ' + res.orderId + ' created! Scan the QR and submit payment proof in chat.',
-            'آرڈر ' + res.orderId + ' بن گیا ہے! QR اسکین کریں اور ادائیگی کی تفصیلات چیٹ میں دیں۔'
-          ), 7000);
-          hySpeakPlainStatus(hyT('Order created. Please complete payment in chat.', 'آرڈر بن گیا ہے۔ ادائیگی چیٹ میں مکمل کریں۔'));
+            'Order created. Complete the payment steps here; I will guide you until your receipt is submitted.',
+            'آرڈر بن گیا ہے۔ ادائیگی کے مراحل یہاں مکمل کریں؛ رسید جمع ہونے تک میں آپ کی رہنمائی کرتی رہوں گی۔'
+          ), 8000);
           appendAiBotMessage(`
             <div class="space-y-2">
-              <p class="font-extrabold text-brand-700"><i class="fa-solid fa-qrcode mr-1"></i> ${hyT('Order Created:', 'آرڈر بن گیا:')} <span class="font-mono">${escapeHtml(res.orderId)}</span></p>
+              <p class="font-extrabold text-brand-700"><i class="fa-solid fa-qrcode mr-1"></i> Order Created: <span class="font-mono">${escapeHtml(res.orderId)}</span></p>
               <p>${hyT(`Please pay <strong>${hyFormatPKR(total)}</strong> using the QR scanner below:`, `براہِ کرم نیچے دیے گئے QR اسکینر سے <strong>${hyFormatPKR(total)}</strong> ادا کریں:`)}</p>
               ${qr ? `<div class="bg-slate-50 border rounded-xl p-2 text-center"><img src="${escapeHtml(qr)}" class="mx-auto max-h-44 rounded-lg object-contain"></div>` : ''}
               <p class="text-[11px] font-bold text-slate-800">${hyT('After payment, enter your payment proof details here:', 'ادائیگی کے بعد اپنی ادائیگی کی تفصیلات یہاں درج کریں:')}</p>
@@ -4692,6 +4524,7 @@
             </div>
           `);
         } else {
+          // COD Order Complete -> Re-open Chatbot and show Order No!
           hyAiOrderFlow.active = false;
           hyAiOrderFlow.step = null;
           openAiAssistant();
@@ -4708,10 +4541,9 @@
           `);
         }
       } catch (err) {
-        setButtonLoading(document.getElementById('placeOrderBtn'), false);
         hideAiAutopilot();
         openAiAssistant();
-        appendAiBotMessage(hyT('Network error. Please try placing the order again.', 'نیٹ ورک کا مسئلہ آیا۔ براہِ کرم دوبارہ کوشش کریں۔'));
+        appendAiBotMessage('Order place karne mein network error aaya. Please dobara try karein.');
       }
     }
 
@@ -4735,25 +4567,11 @@
   <div id="hyAiAutopilotOverlay" aria-live="polite">
     <div id="hyAiAutopilotBar">
       <span class="hy-ai-autopilot-dot"></span>
-      <div class="min-w-0 flex-1">
-        <div id="hyAiAutopilotTitle" class="hy-ai-banner-title">AI is using the website to place your order</div>
-        <div id="hyAiAutopilotStatus" class="hy-ai-banner-sub">Preparing...</div>
-      </div>
-      <span class="hy-btn-spinner shrink-0" style="margin-right:0; border-color:rgba(147,197,253,0.3); border-top-color:#60a5fa;"></span>
+      <i class="fa-solid fa-robot text-blue-200"></i>
+      <span id="hyAiAutopilotStatus">AI Order Agent working...</span>
     </div>
   </div>
 
-
-  <script>
-    // Safety guard: guided-order UI is idle on page load and only appears after
-    // the customer explicitly starts an AI order.
-    document.addEventListener('DOMContentLoaded', function () {
-      ['hyAiAutopilotOverlay', 'hyAiOutsideBanner', 'hyAiPointer'].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) el.classList.remove('is-active', 'is-clicking', 'is-green');
-      });
-    });
-  </script>
 
   <!-- HY STORE OFFICIAL PWA: browser-native install state and service-worker updates -->
   <script>
@@ -4806,7 +4624,7 @@
 
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/service-worker.js", { updateViaCache: "none" })
+          navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" })
             .then(function (registration) {
               function checkForPwaUpdate() {
                 if (navigator.onLine !== false) {
@@ -4845,6 +4663,12 @@
       </button>
     </div>
   </div>
+
+
+  <!-- HY STORE PWA install guide -->
+  <a href="./install.html" id="hyPwaInstallGuideLink"
+     style="position:fixed;right:12px;bottom:88px;z-index:40;background:#d9232d;color:#fff;padding:9px 13px;border-radius:999px;font:600 12px Inter,Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);text-decoration:none"
+     aria-label="Open HY STORE app installation guide">Install App</a>
 
 </body>
 </html>

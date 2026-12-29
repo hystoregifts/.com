@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="HY STORE">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <title>Install HY STORE</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#080808;color:#fff;font-family:Arial,sans-serif;display:grid;place-items:center;padding:22px}
+    main{width:min(100%,440px);background:#151515;border:1px solid #333;border-radius:24px;padding:28px;text-align:center;box-shadow:0 18px 55px #0008}
+    .logo{width:82px;height:82px;object-fit:contain;border-radius:20px;margin:0 auto 18px}
+    h1{font-size:25px;margin:0 0 8px}p{color:#c9c9c9;line-height:1.55;font-size:14px}
+    button,.back{display:block;width:100%;border:0;border-radius:12px;padding:14px 16px;background:#d9232d;color:#fff;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;margin-top:18px}
+    button:disabled{opacity:.55;cursor:default}.note{font-size:12px;color:#999;margin-top:18px}
+    .steps{margin-top:22px;text-align:left;background:#202020;border-radius:14px;padding:15px}
+    .steps h2{font-size:14px;margin:0 0 10px}.steps p{margin:7px 0;font-size:13px}
+    #status{min-height:22px;color:#fff;font-weight:600}
+  </style>
+</head>
+<body>
+<main>
+  <img class="logo" src="./icons/icon-192.png" alt="HY STORE app icon" onerror="this.style.display='none'">
+  <h1>HY STORE OFFICIAL</h1>
+  <p>Install the HY STORE app for a convenient, app-like shopping experience.</p>
+  <button id="installButton" type="button">Install HY STORE</button>
+  <p id="status" role="status" aria-live="polite">Checking installation options…</p>
+  <section class="steps" id="manualSteps" hidden>
+    <h2>Install using your browser</h2>
+    <p><strong>Android / Chrome:</strong> Open the browser menu (⋮), then choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+    <p><strong>iPhone / iPad:</strong> Open this page in Safari, tap <strong>Share</strong>, then choose <strong>Add to Home Screen</strong>.</p>
+  </section>
+  <a class="back" href="./">Back to HY STORE</a>
+  <p class="note">Installation availability depends on your browser and device. This page does not install anything without your confirmation.</p>
+</main>
+<script>
+(function(){
+  const button=document.getElementById('installButton');
+  const status=document.getElementById('status');
+  const manual=document.getElementById('manualSteps');
+  let installPrompt=null;
+
+  function isInstalled(){
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone===true;
+  }
+  function showManual(message){
+    status.textContent=message;
+    manual.hidden=false;
+    button.hidden=true;
+  }
+  if(isInstalled()){
+    status.textContent='HY STORE is already installed on this device.';
+    button.hidden=true;
+    manual.hidden=true;
+  } else {
+    status.textContent='If your browser supports native installation, the install button will appear here.';
+    manual.hidden=false;
+  }
+
+  window.addEventListener('beforeinstallprompt',function(event){
+    event.preventDefault();
+    installPrompt=event;
+    button.hidden=false;
+    button.disabled=false;
+    status.textContent='Your browser is ready to install HY STORE.';
+    manual.hidden=true;
+  });
+
+  button.addEventListener('click',async function(){
+    if(!installPrompt){
+      showManual('Your browser has not provided a native install prompt. Use the browser steps below.');
+      return;
+    }
+    button.disabled=true;
+    try{
+      installPrompt.prompt();
+      const choice=await installPrompt.userChoice;
+      if(choice && choice.outcome==='accepted'){
+        status.textContent='Installation accepted. Follow your browser prompts to finish.';
+      }else{
+        status.textContent='Installation was cancelled. You can install later from your browser menu.';
+        manual.hidden=false;
+      }
+    }catch(error){
+      showManual('Native installation is unavailable right now. Use the browser steps below.');
+    }finally{
+      installPrompt=null;
+      button.disabled=false;
+    }
+  });
+
+  window.addEventListener('appinstalled',function(){
+    status.textContent='HY STORE was installed successfully.';
+    button.hidden=true;
+    manual.hidden=true;
+  });
+
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+        .catch(function(error){console.warn('HY STORE service worker registration failed:',error);});
+    });
+  }
+})();
+</script>
+</body>
+</html>
