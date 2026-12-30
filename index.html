@@ -1804,6 +1804,7 @@ footer > div { max-width:1140px; margin-left:auto; margin-right:auto; }
             allProducts = d;
             localStorage.setItem('hy_products_backup_v1', JSON.stringify(allProducts));
             populateCategoryFilter(); displayProducts(allProducts);
+            if (window.location.hash.startsWith('#/products')) renderCatalogProductsPage();
           }
         }).catch(() => {});
 
@@ -1859,24 +1860,11 @@ footer > div { max-width:1140px; margin-left:auto; margin-right:auto; }
     function handleCategoryClick(encodedCategory) {
       let c = {};
       try { c = JSON.parse(decodeURIComponent(encodedCategory)); } catch (e) {}
-      const rawKey = String(c.filterKey || c.link || c.url || '').trim();
-      if (/^(https?:\/\/|\/\/|#|\.\/|\.\.\/)/i.test(rawKey) || rawKey.includes('.html') || rawKey.startsWith('#/')) {
-        if (rawKey.startsWith('#/')) {
-          window.location.hash = rawKey;
-          handleRoute();
-        } else {
-          window.open(rawKey, '_blank', 'noopener,noreferrer');
-        }
-        return;
-      }
-      const key = rawKey || String(c.name || '');
-      const sel = document.getElementById('filterCategory');
-      if (sel) {
-        const matched = Array.from(sel.options).find(o => o.value.toLowerCase() === key.toLowerCase());
-        sel.value = matched ? matched.value : key;
-      }
-      filterProducts();
-      scrollToProducts();
+      const key = String(c.name || c.filterKey || '').trim();
+      ['desktopSearchInput', 'catalogSearchInput'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      const h = '#/products?cat=' + encodeURIComponent(key);
+      if (window.location.hash !== h) window.location.hash = h;
+      else handleRoute();
     }
     function buildCategoryCard(c) {
       const payload = encodeURIComponent(JSON.stringify({
@@ -1884,7 +1872,7 @@ footer > div { max-width:1140px; margin-left:auto; margin-right:auto; }
         filterKey: c.filterKey || '',
         link: c.link || '',
         url: c.url || ''
-      }));
+      })).replace(/'/g, '%27');
       return `<div onclick="handleCategoryClick('${payload}')" class="bg-white border rounded-2xl p-2 text-center cursor-pointer hover:border-brand-500 shadow-sm"><img src="${escapeHtml(c.imageUrl)}" loading="lazy" class="w-full aspect-square object-cover rounded-xl mb-1.5"><p class="text-[11px] font-bold truncate">${escapeHtml(c.name)}</p></div>`;
     }
     function renderCategories() {
@@ -1905,12 +1893,43 @@ footer > div { max-width:1140px; margin-left:auto; margin-right:auto; }
       document.getElementById('catalogFilterCategory').innerHTML = opts;
     }
     function openProductsPage() { navigateTo('products'); }
-    function renderCatalogProductsPage() { populateCategoryFilter(); filterCatalogProducts(); }
+    function renderCatalogProductsPage() {
+      populateCategoryFilter();
+      const key = new URLSearchParams(window.location.hash.split('?')[1] || '').get('cat');
+      if (key) {
+        const sel = document.getElementById('catalogFilterCategory');
+        const low = key.trim().toLowerCase();
+        let opt = Array.from(sel.options).find(o => o.value.trim().toLowerCase() === low);
+        if (!opt) {
+          opt = new Option(key, low.length > 3 ? low.replace(/s$/, '') : low);
+          sel.add(opt);
+        }
+        sel.value = opt.value;
+      }
+      filterCatalogProducts();
+    }
+    function hyMatchesName(p, name) {
+      const clean = v => String(v || '').toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean).map(w => w.length > 3 ? w.replace(/s$/, '') : w).join(' ');
+      const key = clean(name), cat = clean(p.category), title = clean(p.title);
+      if (!key) return false;
+      const generic = ['gift', 'custom', 'customized', 'photo', 'print', 'printed', 'and', 'for', 'the', 'item', 'product', 'set'];
+      const all = key.split(' ');
+      const main = all.filter(w => !generic.includes(w));
+      const words = (main.length ? main : all).filter(w => w.length > 2);
+      const text = cat + ' ' + title;
+      const joined = text.replace(/ /g, '');
+      return joined.includes(key.replace(/ /g, '')) || words.some(w => joined.includes(w));
+    }
     function filterCatalogProducts() {
       const q = ((document.getElementById('catalogSearchInput')?.value || document.getElementById('desktopSearchInput')?.value) || '').toLowerCase();
       const cat = document.getElementById('catalogFilterCategory').value;
       const sort = document.getElementById('catalogSortPrice').value;
-      let list = allProducts.filter(p => (!q || String(p.title).toLowerCase().includes(q)) && (cat === 'All' || String(p.category).toLowerCase().includes(cat.toLowerCase())));
+      let list = allProducts.filter(p => (!q || String(p.title).toLowerCase().includes(q)) && (cat === 'All' || hyMatchesName(p, cat)));
+      if (cat !== 'All') {
+        const norm = v => String(v || '').toLowerCase().replace(/s\b/g, '').replace(/\s+/g, '');
+        const rank = x => norm(x.category) === norm(cat) ? 0 : 1;
+        list.sort((a,b) => rank(a) - rank(b));
+      }
       if (sort === 'low') list.sort((a,b) => Number(a.price) - Number(b.price));
       if (sort === 'high') list.sort((a,b) => Number(b.price) - Number(a.price));
       renderProductCards('catalogProductsGrid', list);
