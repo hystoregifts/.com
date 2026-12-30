@@ -312,6 +312,256 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
   <meta name="mobile-web-app-capable" content="yes">
+  <!-- UI polish: styling only -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body, button, input, select, textarea, body .font-serif-title { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important; }
+    body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; background-color: #f6f7f9; }
+    main h1, main h2, main h3 { letter-spacing: -0.02em; line-height: 1.25; }
+    button, a { transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, filter .15s, transform .2s; }
+    main button:active, #mobileBottomNav button:active { filter: brightness(.92); }
+    button:focus-visible, a:focus-visible { outline: 2px solid #d9232d; outline-offset: 2px; }
+    main input:not([type=checkbox]):not([type=radio]), main select, main textarea { border-radius: 12px; }
+    main .page-view section.rounded-2xl.bg-white, main .page-view section.rounded-3xl.bg-white { border-color: #e9ebef; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.12); }
+    @keyframes hyPageIn { from { opacity: 0; } }
+    .page-view.active-view { animation: hyPageIn .25s ease; }
+
+    /* Phone: feels like an app */
+    @media (max-width: 767px) {
+      header > div > div.h-20 { height: 60px; }
+      header img[alt="Logo"] { max-height: 48px; }
+      .hy-subnav-bar { border-top: 0; }
+      .hy-subnav-list { gap: 6px; padding: 4px 10px 8px; }
+      .hy-subnav-btn { border-radius: 12px; font-size: 11px; font-weight: 700; }
+      .hy-subnav-btn.is-active { background: #fdf2f2; }
+      main input:not([type=checkbox]):not([type=radio]), main select, main textarea { font-size: 16px; min-height: 46px; }
+      main section.rounded-3xl, main section.rounded-2xl { border-radius: 20px; }
+      #mobileBottomNav { border-radius: 22px 22px 0 0; box-shadow: 0 -8px 24px -12px rgba(15,23,42,.25); padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+      #mobileBottomNav .mobile-nav-btn { font-size: 11px; }
+      #mobileBottomNav .mobile-nav-btn i { font-size: 18px; margin-bottom: 3px; }
+    }
+
+    /* Desktop: feels like a website */
+    @media (min-width: 768px) {
+      header { box-shadow: 0 6px 20px -14px rgba(15,23,42,.3); }
+      .hy-subnav-list { display: flex; justify-content: center; gap: 8px; max-width: none; padding: 0 16px; }
+      .hy-subnav-bar .hy-subnav-btn { flex-direction: row; gap: 8px; padding: 14px 22px; font-size: 14px; font-weight: 700; border-radius: 0; background: none; box-shadow: inset 0 -3px 0 transparent; }
+      .hy-subnav-bar .hy-subnav-btn:hover { color: #d9232d; background: #fdf2f2; }
+      .hy-subnav-bar .hy-subnav-btn.is-active { box-shadow: inset 0 -3px 0 #d9232d; }
+      main { padding-top: 32px; padding-bottom: 48px; }
+      main button:hover { filter: brightness(.97); }
+    }
+    /* Banner */
+    #pageHome > section:first-child { border-radius: 22px; box-shadow: 0 18px 40px -20px rgba(15,23,42,.45); }
+    #bannerSlides { transition: transform .6s cubic-bezier(.22,1,.36,1); }
+    #bannerSlides img { opacity: 1; }
+    #bannerSlides h2 { max-width: 16em; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+    #bannerSlides p { max-width: 34em; }
+    #bannerSlides a { padding: 10px 20px; box-shadow: 0 8px 18px -6px rgba(0,0,0,.45); }
+
+    /* Section headings */
+    #pageHome h2.font-serif-title:not(#bannerSlides h2) { display: flex; align-items: center; gap: 10px; }
+    #pageHome > section:not(:first-child):not(:last-child) h2.font-serif-title::before { content: ''; width: 4px; height: 1em; border-radius: 4px; background: #d9232d; }
+
+    /* Categories and product cards */
+    #categoriesGrid > div, #allCategoriesGrid > div { border-color: #eceef2; border-radius: 18px; padding: 7px 7px 9px; transition: transform .25s, box-shadow .25s, border-color .25s; }
+    #categoriesGrid img, #allCategoriesGrid img { border-radius: 13px; }
+    #productsGrid > div, #catalogProductsGrid > div { border-color: #eceef2; border-radius: 18px; transition: transform .25s, box-shadow .25s; }
+    #productsGrid img, #catalogProductsGrid img { transition: transform .45s ease; }
+    #productsGrid h3, #catalogProductsGrid h3 { line-height: 1.4; min-height: 2.8em; }
+    @media (hover: hover) {
+      #categoriesGrid > div:hover, #allCategoriesGrid > div:hover, #productsGrid > div:hover, #catalogProductsGrid > div:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -16px rgba(15,23,42,.35); }
+      #productsGrid > div:hover img, #catalogProductsGrid > div:hover img { transform: scale(1.05); }
+    }
+
+    /* Track page */
+    #pageTrack > section { position: relative; border-radius: 26px; }
+    #pageTrack > section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: #d9232d; }
+    #pageTrack .w-16.h-16 { border-radius: 999px; box-shadow: 0 0 0 8px rgba(217,35,45,.06); }
+    #orderIdInput { min-height: 50px; }
+    #trackOrderBtn { min-height: 50px; justify-content: center; border-radius: 12px; box-shadow: 0 10px 20px -10px rgba(217,35,45,.7); }
+    #trackResult:not(.hidden) { background: #fff; box-shadow: 0 10px 28px -18px rgba(15,23,42,.35); }
+
+    /* Icons */
+    #mobileDrawer button i, #mobileDrawer a i { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 10px; background: #fdf2f2; color: #d9232d; font-size: 14px; }
+    #mobileBottomNav .mobile-nav-btn.is-active:not(#mnav-track) i { transform: translateY(-2px); }
+    #mobileBottomNav i { transition: transform .2s; }
+    #hyTrackBubble { border: 4px solid #fff; width: 54px; height: 54px; box-shadow: 0 10px 20px -8px rgba(217,35,45,.7); }
+
+    /* Website header menu (desktop) and single app bar (phone) */
+    @media (max-width: 767px) { header .hy-subnav-bar { display: none; } }
+    @media (min-width: 768px) {
+      header .hy-subnav-bar { background: #111114; border: 0; }
+      header .hy-subnav-list { justify-content: flex-start; gap: 34px; padding: 0; }
+      header .hy-subnav-bar .hy-subnav-btn { padding: 14px 2px 11px; color: #d7d8de; font-size: 13.5px; font-weight: 600; border-bottom: 3px solid transparent; box-shadow: none; }
+      header .hy-subnav-bar .hy-subnav-btn i { display: none; }
+      header .hy-subnav-bar .hy-subnav-btn:hover { background: none; color: #fff; }
+      header .hy-subnav-bar .hy-subnav-btn.is-active { color: #fff; border-bottom-color: #d9232d; box-shadow: none; }
+    }
+
+    /* Track page redesign */
+    #pageTrack > section { padding: 0 0 24px; border: 0; }
+    #pageTrack > section::before { display: none; }
+    #pageTrack > section > div:first-child { background: linear-gradient(135deg, #16161a, #3a0d11 65%, #d9232d); padding: 34px 20px 62px; }
+    #pageTrack > section > div:first-child h2 { color: #fff; }
+    #pageTrack > section > div:first-child p, #pageTrack > section > div:first-child p strong { color: #f1dfe0; }
+    #pageTrack > section > div:first-child .w-16 { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); box-shadow: none; }
+    #pageTrack > section > div:first-child .w-16 i { color: #fff; }
+    #pageTrack > section > div:nth-child(2) { position: relative; width: calc(100% - 28px); margin-top: -34px; background: #fff; padding: 12px; border-radius: 18px; box-shadow: 0 18px 36px -18px rgba(15,23,42,.4); }
+    #trackResult:not(.hidden) { margin-left: 14px; margin-right: 14px; padding: 18px; border-radius: 18px; }
+    #trackResult strong.font-mono { font-size: 20px; }
+    #trackResult .hy-portrait-timeline { padding: 6px 0; }
+    #trackResult .hy-pt-step > div:last-child { background: #f7f8fa; border: 1px solid #eceef2; border-radius: 14px; padding: 10px 12px; }
+    #trackResult .hy-pt-step.is-current > div:last-child { background: #ecfdf5; border-color: #a7f3d0; }
+
+    /* Categories: clean white cards, full photo, bold name */
+    #categoriesGrid, #allCategoriesGrid { gap: 10px; }
+    #categoriesGrid > div, #allCategoriesGrid > div { padding: 6px 6px 0; background: #fff; border: 1px solid #e4e6eb; border-radius: 16px; box-shadow: 0 6px 16px -12px rgba(15,23,42,.35); }
+    #categoriesGrid img, #allCategoriesGrid img { aspect-ratio: 1; margin: 0; border-radius: 11px; background: #f3f4f6; }
+    #categoriesGrid p, #allCategoriesGrid p { font-size: 12px; font-weight: 800; color: #111114; padding: 9px 2px 10px; }
+    #categoriesGrid > div:hover, #allCategoriesGrid > div:hover { border-color: #111114; }
+
+    /* Product cards */
+    #productsGrid, #catalogProductsGrid { gap: 12px; }
+    #productsGrid > div, #catalogProductsGrid > div { background: #fff; border: 1px solid #e4e6eb; border-radius: 16px; box-shadow: 0 8px 20px -14px rgba(15,23,42,.35); }
+    #productsGrid h3, #catalogProductsGrid h3 { font-size: 14px; font-weight: 700; color: #111114; }
+    #productsGrid .text-brand-600, #catalogProductsGrid .text-brand-600 { color: #111114; font-size: 17px; font-weight: 800; }
+    #productsGrid > div::after, #catalogProductsGrid > div::after { content: 'View product'; display: block; margin: 0 10px 10px; padding: 10px; border-radius: 10px; background: #111114; color: #fff; text-align: center; font-size: 12.5px; font-weight: 700; }
+
+    /* Section titles */
+    main h2.font-serif-title { font-weight: 800; }
+
+    /* Top ad: floating white card */
+    #mobileTopAd { margin: 8px auto 0; left: 8px; right: 8px; max-width: 760px; border: 1px solid #e4e6eb; border-radius: 18px; box-shadow: 0 18px 40px -16px rgba(15,23,42,.45); }
+    #mobileTopAd > div:first-child { height: 3px; }
+    #mobileAdTimerBar { background: #111114; }
+    #mobileTopAd > div:last-child { align-items: center; padding: 10px 0 10px 10px; }
+    #mobileAdImg { width: 58px; height: 58px; border-radius: 12px; }
+    #mobileAdTitle { white-space: normal; line-height: 1.35; font-weight: 800; }
+    #mobileAdBtn { background: #111114; color: #fff; border-radius: 10px; padding: 9px 16px; }
+    #mobileTopAd button { background: #f1f2f4; color: #111114; width: 32px; height: 32px; }
+
+    /* Pop-up ad */
+    .hy-first-ad-card { border: 0; border-radius: 22px; }
+    .hy-first-ad-shape { background: #fff; clip-path: none; padding: 12px 12px 4px; }
+    .hy-first-ad-img { border-radius: 14px; box-shadow: none; }
+    .hy-first-ad-btn { background: #111114; color: #fff; border-color: #111114; border-radius: 12px; width: calc(100% - 24px); margin-bottom: 12px; }
+
+    /* Install App buttons */
+    header a[href="https://hystoreofficial.com/install.html"], #mobileDrawer a[href="https://hystoreofficial.com/install.html"] { background: linear-gradient(135deg, #4b4d55, #222328); color: #fff; border-radius: 12px; box-shadow: 0 10px 20px -12px rgba(15,23,42,.8); }
+    header a[href="https://hystoreofficial.com/install.html"] i, #mobileDrawer a[href="https://hystoreofficial.com/install.html"] i { color: #fff; }
+    #mobileDrawer a[href="https://hystoreofficial.com/install.html"] { justify-content: center; padding: 13px; margin-top: 10px; }
+    #mobileDrawer a[href="https://hystoreofficial.com/install.html"] i { background: rgba(255,255,255,.14); }
+    header a[href="https://hystoreofficial.com/install.html"]:hover, #mobileDrawer a[href="https://hystoreofficial.com/install.html"]:hover { background: #222328; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .page-view.active-view { animation: none; } }
+  </style>
+<style>
+@media (min-width: 768px) {
+.hy-ai-bar { max-width: 620px; margin-left: auto; margin-right: auto; padding: 4px 8px !important; }
+.hy-ai-bar svg { width: 32px; height: 32px; }
+.hy-ai-bar .hy-ai-pill-btn { padding: 8px 16px; font-size: 12px; }
+#hyAiModal { justify-content: flex-end !important; align-items: flex-end !important; background: transparent !important; pointer-events: none; padding: 20px !important; }
+#hyAiModal .hy-ai-2d-shell { pointer-events: auto; width: 400px; max-width: 100%; height: min(640px, calc(100vh - 40px)); border-radius: 20px; box-shadow: 0 24px 60px -12px rgba(15,23,42,.45) !important; }
+#bannerSlides a { padding: 12px 30px; transition: transform .2s; }
+#bannerSlides a:hover, .hy-ai-pill-btn:hover { transform: translateY(-2px); }
+}
+</style>
+<style>
+@media (min-width: 768px) {
+#productsGrid, #catalogProductsGrid { gap: 22px; }
+#productsGrid > div, #catalogProductsGrid > div { padding: 10px; border-radius: 20px; border: 1px solid #e8eaef; box-shadow: 0 1px 2px rgba(15,23,42,.05), 0 10px 26px -18px rgba(15,23,42,.3); }
+#productsGrid > div:hover, #catalogProductsGrid > div:hover { transform: translateY(-6px); border-color: #d6d9e0; box-shadow: 0 26px 44px -22px rgba(15,23,42,.4); }
+#productsGrid > div > div:first-child > div:first-child, #catalogProductsGrid > div > div:first-child > div:first-child { border-radius: 14px; overflow: hidden; background: #f4f5f7; }
+#productsGrid > div .p-3, #catalogProductsGrid > div .p-3 { padding-left: 6px; padding-right: 6px; }
+#productsGrid h3, #catalogProductsGrid h3 { font-size: 15px; font-weight: 600; color: #1b1d22; }
+#productsGrid .text-amber-400, #catalogProductsGrid .text-amber-400 { font-size: 13px; letter-spacing: 2px; color: #f5a623; margin-bottom: 6px; }
+#productsGrid .text-brand-600, #catalogProductsGrid .text-brand-600 { font-size: 19px; letter-spacing: -.01em; }
+#productsGrid > div::after, #catalogProductsGrid > div::after { margin: 0; padding: 12px; border-radius: 12px; font-size: 13px; transition: background .25s; }
+#productsGrid > div:hover::after, #catalogProductsGrid > div:hover::after { background: #d9232d; }
+}
+</style>
+<style>
+:is(#productsGrid,#catalogProductsGrid) > div.hy-pc { display:flex; flex-direction:column; overflow:hidden; cursor:pointer; background:#fff; border:0; border-radius:22px; padding:0; box-shadow:0 0 0 1px rgba(15,23,42,.07), 0 14px 30px -16px rgba(15,23,42,.35); }
+:is(#productsGrid,#catalogProductsGrid) > div.hy-pc::after { content:none; }
+.hy-pc-media { position:relative; aspect-ratio:4/5; overflow:hidden; background:#f1f2f4; }
+.hy-pc-media img { width:100%; height:100%; object-fit:cover; }
+.hy-pc-tag { position:absolute; top:10px; left:10px; max-width:calc(100% - 20px); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; background:rgba(255,255,255,.94); color:#111114; font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:5px 10px; border-radius:99px; }
+.hy-pc-body { flex:1; display:flex; flex-direction:column; gap:6px; padding:12px; }
+:is(#productsGrid,#catalogProductsGrid) .hy-pc h3 { font-size:14px; font-weight:700; line-height:1.35; min-height:2.7em; color:#16181d; }
+.hy-pc-stars { color:#f5a623; font-size:12px; letter-spacing:2px; }
+.hy-pc-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:10px; border-top:1px solid #eef0f3; }
+.hy-pc-price { font-size:17px; font-weight:800; color:#111114; }
+.hy-pc-price small { font-size:10px; color:#8a8f99; margin-right:3px; }
+.hy-pc-go { width:36px; height:36px; flex:none; border-radius:50%; background:#111114; color:#fff; display:flex; align-items:center; justify-content:center; transition:background .25s, transform .25s; }
+.hy-pc:hover .hy-pc-go { background:#d9232d; transform:rotate(-45deg); }
+</style>
+<style>
+.hy-pc-media { aspect-ratio:1/1; }
+.hy-pc-body { gap:3px; padding:9px 11px 10px; }
+.hy-pc-foot { margin-top:0; padding-top:0; border-top:0; }
+.hy-pc-go { width:32px; height:32px; }
+:is(#categoriesGrid,#allCategoriesGrid) > div { padding:0 !important; overflow:hidden; border:0 !important; border-radius:20px !important; background:#fff; box-shadow:0 0 0 1px rgba(15,23,42,.07), 0 12px 24px -16px rgba(15,23,42,.4) !important; }
+:is(#categoriesGrid,#allCategoriesGrid) img { border-radius:0 !important; width:100%; object-fit:cover; }
+:is(#categoriesGrid,#allCategoriesGrid) p { padding:9px 4px !important; font-size:12px; font-weight:800; letter-spacing:.02em; border-top:3px solid #d9232d; }
+:is(#categoriesGrid,#allCategoriesGrid) > div:hover p { background:#111114; color:#fff !important; }
+</style>
+<style>
+/* Mobile: chat opens as a small side panel above the AI logo */
+@media (max-width:767px) {
+#hyAiModal { background:transparent !important; pointer-events:none; align-items:flex-end !important; justify-content:flex-end !important; padding:0 10px calc(150px + env(safe-area-inset-bottom)) !important; }
+#hyAiModal .hy-ai-2d-shell { pointer-events:auto; width:min(320px,86vw); height:min(460px,calc(100vh - 175px)); height:min(460px,calc(100dvh - 175px)); border-radius:20px; box-shadow:0 20px 50px -8px rgba(15,23,42,.5) !important; }
+#hyAiModal .hy-ai-2d-header { padding:9px 11px; }
+#hyAiModal form { padding:8px; gap:6px; }
+#hyAiModal input#hyAiInput { min-width:0; font-size:16px; }
+#hyAiModal:has(input:focus) { padding-bottom:8px !important; }
+#hyAiModal:has(input:focus) .hy-ai-2d-shell { height:min(460px,calc(100dvh - 16px)); }
+}
+</style>
+<style>
+/* AI bar: clean white, thin moving red/black edge */
+@property --hyAngle { syntax:'<angle>'; inherits:false; initial-value:0deg; }
+section.hy-ai-bar { margin:4px 2px 8px; padding:7px 9px !important; border:2px solid transparent !important; border-radius:9999px; background:linear-gradient(#fff,#fff) padding-box, conic-gradient(from var(--hyAngle),#d9232d,#111114,#d9232d,#111114,#d9232d) border-box !important; box-shadow:0 12px 26px -12px rgba(15,23,42,.4), 0 2px 6px rgba(15,23,42,.08) !important; animation:hyRingSpin 7s linear infinite; }
+@keyframes hyRingSpin { to { --hyAngle:360deg; } }
+section.hy-ai-bar p { font-size:13.5px; font-weight:700; color:#1b1d22; }
+section.hy-ai-bar .hy-ai-pill-btn { background:linear-gradient(180deg,#e5323c,#c51a24) !important; padding:10px 17px; box-shadow:0 8px 16px -6px rgba(217,35,45,.6) !important; }
+@media (min-width:768px) { section.hy-ai-bar { margin:4px auto 8px; } }
+@media (prefers-reduced-motion:reduce) { section.hy-ai-bar { animation:none; } }
+
+/* Chat open: hide the floating AI icon, clear close button */
+body:has(#hyAiModal:not(.hidden)) #hyAiFab { display:none !important; }
+#hyAiModal button[aria-label="Close AI"] { background:#fff; color:#d9232d; flex:none; box-shadow:0 3px 8px rgba(0,0,0,.25); }
+@media (max-width:767px) {
+#hyAiModal { padding-bottom:calc(86px + env(safe-area-inset-bottom)) !important; }
+#hyAiModal .hy-ai-2d-shell { height:min(460px,calc(100vh - 110px)); height:min(460px,calc(100dvh - 110px)); }
+#hyAiModal .hy-ai-2d-header { flex:none; }
+#hyAiModal:has(input:focus) { padding-bottom:8px !important; }
+}
+</style>
+<style>
+main { overflow-x:clip; }
+</style>
+<style>
+@media (min-width: 768px) {
+header .hy-subnav-bar .hy-subnav-list { justify-content:center !important; gap:56px; max-width:none; margin:0 auto; }
+}
+</style>
+<style>
+/* Desktop: one centred, boxed layout */
+@media (min-width: 768px) {
+body { background:#f3f4f7 !important; }
+main, header .max-w-7xl { max-width:1140px !important; margin-left:auto !important; margin-right:auto !important; }
+main { width:100%; padding:24px 24px 56px !important; }
+#pageHome > section:not(:first-child):not(.hy-ai-bar) { background:#fff; border:1px solid #e6e8ee; border-radius:22px; padding:28px; box-shadow:0 14px 34px -26px rgba(15,23,42,.35); }
+#pageHome > section h2.font-serif-title { font-size:1.45rem; }
+#pageHome > section:first-child .h-52 { height:380px; }
+#bannerSlides > div > div { padding-left:64px; }
+#categoriesGrid { gap:18px; }
+#productsGrid, #catalogProductsGrid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+footer > div { max-width:1140px; margin-left:auto; margin-right:auto; }
+}
+</style>
 </head>
 <body class="flex flex-col min-h-screen text-slate-800 antialiased overflow-x-hidden">
 
@@ -353,6 +603,7 @@
           </button>
         </div>
         <div class="flex items-center gap-3">
+          <a href="https://hystoreofficial.com/install.html" id="hyPwaInstallGuideLink" title="Install App" aria-label="Open HY STORE app installation guide" class="flex items-center gap-2 px-3 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100 rounded-xl"><i class="fa-solid fa-download text-lg text-brand-600"></i><span class="hidden lg:inline">Install App</span></a>
           <button onclick="handleAccountClick()" class="flex items-center gap-2 px-3 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100 rounded-xl">
             <i class="fa-solid fa-circle-user text-xl text-brand-600"></i>
             <span id="userNameDisplay">Sign In</span>
@@ -395,6 +646,7 @@
       <button onclick="handleAccountClick(); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-brand-50 flex items-center gap-2.5"><i class="fa-solid fa-circle-user text-brand-600 w-5"></i> Account / Sign In</button>
       <button onclick="navigateTo('privacy'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-brand-50 flex items-center gap-2.5"><i class="fa-solid fa-shield-halved text-brand-600 w-5"></i> Privacy & Policy</button>
       <button onclick="navigateTo('owner'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white flex items-center gap-2.5 border border-brand-200 transition-colors"><i class="fa-solid fa-award w-5"></i> Founder & Owner</button>
+      <a href="https://hystoreofficial.com/install.html" onclick="closeMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-brand-50 flex items-center gap-2.5"><i class="fa-solid fa-download text-brand-600"></i><span>Install App</span></a>
     </div>
   </aside>
 
@@ -1225,12 +1477,12 @@
     <div class="max-w-md mx-auto grid grid-cols-5 items-center gap-1">
       <button id="mnav-home" onclick="navigateTo('home')" class="mobile-nav-btn is-active flex flex-col items-center py-1.5 text-slate-700 font-bold text-[10px]"><i class="fa-solid fa-house text-[17px] mb-0.5"></i><span>Home</span></button>
       <button id="mnav-products" onclick="openProductsPage()" class="mobile-nav-btn flex flex-col items-center py-1.5 text-slate-700 font-bold text-[10px]"><i class="fa-solid fa-box-open text-[17px] mb-0.5"></i><span>Products</span></button>
-      <button id="mnav-center-cart" onclick="navigateTo('cart')" aria-label="Open Cart" class="mobile-nav-btn flex flex-col items-center -mt-4 text-slate-700 font-extrabold text-[10px]">
-        <span id="hyCenterCartBubble" class="w-12 h-12 rounded-full bg-brand-600 text-white flex items-center justify-center text-lg shadow-md"><i class="fa-solid fa-bag-shopping"></i></span>
-        <span id="hyCenterCartLabel" class="mt-0.5">Cart</span>
+      <button id="mnav-track" onclick="navigateTo('track')" aria-label="Track Order" class="mobile-nav-btn flex flex-col items-center -mt-4 text-slate-700 font-extrabold text-[10px]">
+        <span id="hyTrackBubble" class="rounded-full bg-brand-600 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-truck-fast"></i></span>
+        <span class="mt-0.5">Track Order</span>
       </button>
+      <button id="mnav-cart" onclick="navigateTo('cart')" aria-label="Open Cart" class="mobile-nav-btn flex flex-col items-center py-1.5 text-slate-700 font-bold text-[10px]"><i class="fa-solid fa-bag-shopping text-[17px] mb-0.5"></i><span id="hyCenterCartLabel">Cart</span></button>
       <button id="mnav-orders" onclick="openMyOrdersPage()" class="mobile-nav-btn flex flex-col items-center py-1.5 text-slate-700 font-bold text-[10px]"><i class="fa-solid fa-receipt text-[17px] mb-0.5"></i><span>My Order</span></button>
-      <button id="mnav-account" onclick="handleAccountClick()" class="mobile-nav-btn flex flex-col items-center py-1.5 text-slate-700 font-bold text-[10px]"><i class="fa-solid fa-circle-user text-[17px] mb-0.5"></i><span>Account</span></button>
     </div>
   </nav>
 
@@ -1302,7 +1554,8 @@
     <span class="hy-orb-api-dot"></span>
   </button>
 
-  <div id="hyAiModal" class="fixed inset-0 z-[9996] bg-slate-950/50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+  <button type="button" id="hyAiFloatStop" onclick="hyAiStop()" aria-label="Stop AI" class="hidden fixed right-4 bottom-24 w-14 h-14 rounded-2xl bg-black flex items-center justify-center shadow-2xl" style="z-index:2147483000"><span class="block w-5 h-5 bg-white rounded"></span></button>
+<div id="hyAiModal" class="fixed inset-0 z-[9996] bg-slate-950/50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="hy-ai-2d-shell w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl flex flex-col h-[85vh]">
       <div class="hy-ai-2d-header text-white px-4 py-3.5 flex items-center justify-between">
         <div class="flex items-center gap-3 relative z-10">
@@ -1326,13 +1579,15 @@
           </div>
           <div><h3 class="font-extrabold text-sm">HY AI Assistant</h3><p class="text-[10px] text-rose-100">2D Smart Help & Voice</p></div>
         </div>
-        <button type="button" onclick="closeAiAssistant()" aria-label="Close AI" class="relative z-10 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        <div class="flex items-center gap-2 relative z-10"><button type="button" id="hyAiMuteBtn" onclick="hyToggleVoice()" aria-label="Mute AI voice" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center"><i class="fa-solid fa-volume-high"></i></button>
+<button type="button" onclick="closeAiAssistant()" aria-label="Close AI" class="relative z-10 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div>
       </div>
       <div id="hyAiMessages" class="hy-ai-2d-body flex-1 overflow-y-auto p-4 space-y-3 text-xs"></div>
       <form onsubmit="sendAiMessage(event)" class="p-3 bg-white/95 border-t border-rose-200/70 flex items-center gap-2">
         <input type="text" id="hyAiInput" placeholder="Apna sawal ya Order ID likhein..." class="flex-1 px-3.5 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-xs outline-none focus:border-brand-600">
         <button type="button" id="hyAiVoiceBtn" onclick="startAiVoiceInput()" aria-label="Voice Search" title="Speak" class="hy-ai-voice-btn w-10 h-10 rounded-xl bg-rose-50 text-brand-600 border border-rose-200 flex items-center justify-center shrink-0"><i class="fa-solid fa-microphone"></i></button>
         <button type="submit" class="bg-brand-600 hover:bg-slate-950 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold shadow-md"><i class="fa-solid fa-paper-plane"></i></button>
+<button type="button" id="hyAiStopBtn" onclick="hyAiStop()" aria-label="Stop AI" title="Stop" class="hidden w-10 h-10 rounded-xl bg-black text-white flex items-center justify-center shadow-md"><span class="block w-3.5 h-3.5 bg-white rounded-sm"></span></button>
       </form>
     </div>
   </div>
@@ -1676,9 +1931,13 @@
       g.innerHTML = list.map(p => {
         const idx = allProducts.indexOf(p);
         const stars = '★'.repeat(Math.round(Number(p.rating || 5))) + '☆'.repeat(5 - Math.round(Number(p.rating || 5)));
-        return `<div onclick="navigateTo('product', ${idx})" class="bg-white rounded-2xl border overflow-hidden shadow-sm cursor-pointer flex flex-col justify-between">
-          <div><div class="aspect-square bg-slate-100"><img src="${p.image}" loading="lazy" class="w-full h-full object-cover"></div><div class="p-3"><h3 class="font-bold text-xs sm:text-sm line-clamp-2">${p.title}</h3></div></div>
-          <div class="p-3 pt-0"><div class="text-amber-400 text-[11px] mb-1">${stars}</div><div class="text-brand-600 font-extrabold text-sm sm:text-base">PKR ${Number(p.price).toLocaleString()}</div></div>
+        return `<div onclick="navigateTo('product', ${idx})" class="hy-pc">
+          <div class="hy-pc-media"><img src="${p.image}" alt="" loading="lazy">${p.category ? `<span class="hy-pc-tag">${p.category}</span>` : ''}</div>
+          <div class="hy-pc-body">
+            <h3 class="line-clamp-2">${p.title}</h3>
+            <div class="hy-pc-stars">${stars}</div>
+            <div class="hy-pc-foot"><div class="hy-pc-price"><small>PKR</small>${Number(p.price).toLocaleString()}</div><span class="hy-pc-go"><i class="fa-solid fa-arrow-right"></i></span></div>
+          </div>
         </div>`;
       }).join('');
     }
@@ -2374,6 +2633,7 @@
     mobileDrawerBackdrop.onclick = closeMobileMenu;
 
     let mobileAdTimer = null;
+let mobileAdShownDuration = 0;
     let mobileAdNextTimer = null;
     let mobileAdProgressInterval = null;
     let mobileAdCloseUnlockTimer = null;
@@ -2423,7 +2683,7 @@
       return null;
     }
 
-    function scheduleNextRowAd() {
+    function scheduleNextRowAd(waitMs) {
       if (mobileAdNextTimer) clearTimeout(mobileAdNextTimer);
       const nextEntry = getNextPendingAd();
       if (!nextEntry) {
@@ -2433,7 +2693,7 @@
       mobileAdNextTimer = setTimeout(() => {
         mobileAdNextTimer = null;
         showNextRowAd();
-      }, getAdDelayMs(nextEntry.ad));
+      }, waitMs || getAdDelayMs(nextEntry.ad));
     }
 
     function openFirstRowAd(ad) {
@@ -2461,7 +2721,8 @@
       scheduleMobileAd();
     }
 
-    function closeMobileAd() {
+    function closeMobileAd(closedByUser) {
+const waitMs = closedByUser === true ? mobileAdShownDuration : null;
       const adEl = document.getElementById('mobileTopAd');
       if (adEl) adEl.classList.add('hidden');
       if (mobileAdTimer) { clearTimeout(mobileAdTimer); mobileAdTimer = null; }
@@ -2469,7 +2730,7 @@
       if (mobileAdProgressInterval) { clearInterval(mobileAdProgressInterval); mobileAdProgressInterval = null; }
       currentActiveAdKey = null;
       // Respect the next Ads-sheet row's delaySeconds after this ad closes.
-      scheduleNextRowAd();
+      scheduleNextRowAd(waitMs);
     }
 
     function showNextRowAd() {
@@ -2514,6 +2775,7 @@
       if (closeBtn) { closeBtn.style.opacity = '0'; closeBtn.style.pointerEvents = 'none'; }
 
       const durationMs = getAdDurationMs(ad);
+mobileAdShownDuration = durationMs;
       const startedAt = Date.now();
       if (mobileAdProgressInterval) clearInterval(mobileAdProgressInterval);
       if (barEl) barEl.style.width = '100%';
@@ -2599,7 +2861,8 @@
       const lang = hyAiState.lockedLang || hyAiState.lang || 'en';
       const thinkId = appendAiThinking(lang);
       setTimeout(() => {
-        document.getElementById(thinkId)?.remove();
+        if (!document.getElementById(thinkId)) return;
+document.getElementById(thinkId).remove();
         appendAiBotMessage(htmlContent);
       }, delayMs);
     }
@@ -2736,7 +2999,25 @@
         'Pakistani rupees ' + Number(amount.replace(/,/g, '')).toLocaleString('en-US'));
     }
 
-    function hySpeakBotMessage(htmlContent) {
+    let hyVoiceMuted = false;
+try { hyVoiceMuted = localStorage.getItem('hyVoiceMuted') === '1'; } catch (e) {}
+function hyPaintMute() {
+const b = document.getElementById('hyAiMuteBtn');
+if (!b) return;
+b.innerHTML = '<i class="fa-solid ' + (hyVoiceMuted ? 'fa-volume-xmark' : 'fa-volume-high') + '"></i>';
+b.title = hyVoiceMuted ? 'Voice off' : 'Voice on';
+b.setAttribute('aria-pressed', String(hyVoiceMuted));
+}
+function hyToggleVoice() {
+hyVoiceMuted = !hyVoiceMuted;
+if (hyVoiceMuted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+try { localStorage.setItem('hyVoiceMuted', hyVoiceMuted ? '1' : '0'); } catch (e) {}
+hyPaintMute();
+}
+hyPaintMute();
+
+function hySpeakBotMessage(htmlContent) {
+if (hyVoiceMuted) return;
       if (!('speechSynthesis' in window)) return;
       try {
         const holder = document.createElement('div');
@@ -2771,7 +3052,7 @@
       m.classList.remove('hidden'); m.classList.add('flex');
       const inp = document.getElementById('hyAiInput');
       if (prefill) inp.value = prefill;
-      inp.focus();
+      if (window.innerWidth >= 768) inp.focus(); // mobile: keyboard opens only on tap
     }
 
     function closeAiAssistant() {
@@ -2824,7 +3105,8 @@
 
       const thinkId = appendAiThinking(lang);
       setTimeout(() => {
-        document.getElementById(thinkId)?.remove();
+        if (!document.getElementById(thinkId)) return;
+document.getElementById(thinkId).remove();
         if (action === 'placeOrderAI') {
           startAiOrderFlow();
           return;
@@ -2905,7 +3187,8 @@
       fetch(SCRIPT_URL + '?action=trackOrder&orderId=' + encodeURIComponent(orderId) + '&_t=' + Date.now(), { cache: 'no-store' })
         .then(r => r.json())
         .then(res => {
-          document.getElementById(thinkId)?.remove();
+          if (!document.getElementById(thinkId)) return;
+document.getElementById(thinkId).remove();
           if (!res?.success || !res.order) {
             appendAiBotMessage(lang === 'ur'
               ? `معذرت، آرڈر آئی ڈی <strong>${escapeHtml(orderId)}</strong> نہیں ملی۔`
@@ -2938,7 +3221,8 @@
           `);
         })
         .catch(() => {
-          document.getElementById(thinkId)?.remove();
+          if (!document.getElementById(thinkId)) return;
+document.getElementById(thinkId).remove();
           appendAiBotMessage(lang === 'ur' ? 'بیک اینڈ سے سٹیٹس حاصل کرنے میں مسئلہ آیا۔' : 'Could not fetch status from backend right now.');
         });
     }
@@ -3045,7 +3329,8 @@
 
       const thinkId = appendAiThinking(lang);
       setTimeout(() => {
-        document.getElementById(thinkId)?.remove();
+        if (!document.getElementById(thinkId)) return;
+document.getElementById(thinkId).remove();
         const intent = detectHyIntent(q);
 
         // 1. Greeting (Salam)
@@ -3666,6 +3951,7 @@
       return `<div class="hy-ai-error-pill"><i class="fa-solid fa-circle-exclamation"></i><span>${msg}</span></div>`;
     }
     function hySpeakPlainStatus(text) {
+if (hyVoiceMuted) return;
       if (!('speechSynthesis' in window) || !text) return;
       try {
         window.speechSynthesis.cancel();
@@ -3751,8 +4037,46 @@
       }
     }
 
+    let hyAiRun = 0, hyAiSleeping = 0, hyAiLocked = false;
+    function hyAiStop() {
+      if (hyAiLocked) return;
+      const working = hyAiSleeping > 0;
+      hyAiRun++;
+      hyAiSleeping = 0;
+      document.querySelectorAll('[id^="hy-ai-think-"]').forEach(el => el.remove());
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (working) {
+        hideAiAutopilot();
+        setButtonLoading(document.getElementById('placeOrderBtn'), false);
+        if (String(hyAiOrderFlow.step || '').startsWith('pay')) {
+          hyAiProofSubmitting = false;
+          const b = document.getElementById('hyAiSubmitProofBtn');
+          if (b) { b.disabled = false; b.textContent = 'Submit Payment Proof'; }
+        } else {
+          hyAiOrderFlow.active = false;
+          hyAiOrderFlow.step = null;
+          openAiAssistant();
+        }
+      }
+    }
+    setInterval(() => {
+      const send = document.querySelector('#hyAiModal form button[type="submit"]');
+      const stop = document.getElementById('hyAiStopBtn');
+      const float = document.getElementById('hyAiFloatStop');
+      const modal = document.getElementById('hyAiModal');
+      if (!send || !stop || !float || !modal) return;
+      const speaking = 'speechSynthesis' in window && window.speechSynthesis.speaking;
+      const busy = !hyAiLocked && (hyAiSleeping > 0 || speaking || !!document.querySelector('[id^="hy-ai-think-"]'));
+      send.classList.toggle('hidden', busy);
+      stop.classList.toggle('hidden', !busy);
+      float.classList.toggle('hidden', !(busy && hyAiSleeping > 0 && modal.classList.contains('hidden')));
+    }, 200);
+
     function aiSleep(ms) {
-      return new Promise(resolve => setTimeout(resolve, ms));
+      const run = hyAiRun;
+      hyAiSleeping++;
+      // a stopped run never resumes
+      return new Promise(resolve => setTimeout(() => { if (run !== hyAiRun) return; hyAiSleeping--; resolve(); }, ms));
     }
 
     function cancelAiOrderFlow() {
@@ -4018,7 +4342,8 @@
         fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'login', email: d.loginEmail, password: d.loginPassword }) })
           .then(r => r.json())
           .then(res => {
-            document.getElementById(thinkId)?.remove();
+            if (!document.getElementById(thinkId)) return;
+document.getElementById(thinkId).remove();
             if (!res || !res.success) {
               hyAiOrderFlow.step = 'loginEmail';
               appendAiBotMessage(hyT(`Login failed: ${escapeHtml(res?.message || 'Invalid email or password')}.<br>Enter your <strong>Email Address</strong> again:`, `لاگ اِن نہیں ہو سکا: ${escapeHtml(res?.message || 'ای میل یا پاس ورڈ درست نہیں')}۔<br>دوبارہ اپنا <strong>ای میل ایڈریس</strong> درج کریں:`));
@@ -4031,7 +4356,8 @@
             promptAiProductOrCartStep();
           })
           .catch(() => {
-            document.getElementById(thinkId)?.remove();
+            if (!document.getElementById(thinkId)) return;
+document.getElementById(thinkId).remove();
             hyAiOrderFlow.step = 'loginEmail';
             appendAiBotMessage(hyT('Network error during login. Enter your <strong>Email Address</strong> again:', 'لاگ اِن کے دوران نیٹ ورک کا مسئلہ ہوا۔ دوبارہ اپنا <strong>ای میل ایڈریس</strong> درج کریں:'));
           });
@@ -4248,6 +4574,8 @@
       if (submitBtn) await aiMoveArrowTo(submitBtn, true, true);
 
       const thinkId = appendAiThinking(hyIsUr() ? 'ur' : 'roman');
+      hyAiLocked = true;
+      setTimeout(() => { hyAiLocked = false; }, 20000);
       try {
         const response = await fetch(SCRIPT_URL, {
           method: 'POST',
@@ -4260,7 +4588,8 @@
           })
         });
         const res = await response.json();
-        document.getElementById(thinkId)?.remove();
+        if (!document.getElementById(thinkId)) return;
+document.getElementById(thinkId).remove();
 
         if (!res || !res.success) {
           showAiOutsideBanner(hyT('Payment details were not accepted. Please correct them and submit again.', 'ادائیگی کی تفصیلات قبول نہیں ہوئیں۔ درست کرکے دوبارہ جمع کریں۔'));
@@ -4292,7 +4621,8 @@
           </div>
         `);
       } catch (err) {
-        document.getElementById(thinkId)?.remove();
+        if (!document.getElementById(thinkId)) return;
+document.getElementById(thinkId).remove();
         showAiOutsideBanner(hyT('Network error. Your payment details were not confirmed; please retry.', 'نیٹ ورک کا مسئلہ ہوا۔ ادائیگی کی تفصیلات کی تصدیق نہیں ہوئی؛ دوبارہ کوشش کریں۔'));
         appendAiBotMessage(hyT('I could not receive server confirmation. Your payment step is still open; please try submitting again.', 'مجھے سرور کی تصدیق موصول نہیں ہوئی۔ ادائیگی کا مرحلہ ابھی کھلا ہے؛ براہِ کرم دوبارہ جمع کریں۔'));
       } finally {
@@ -4305,6 +4635,8 @@
     }
 
     async function runAiAutopilotOrderPlacement() {
+      if (!hyAiOrderFlow.active) return;
+      hyAiLocked = false;
       const d = hyAiOrderFlow.data;
       const prod = d.product;
 
@@ -4441,6 +4773,8 @@
       showAiAutopilot(hyT('AI: Placing your order...', 'AI: آپ کا آرڈر پلیس ہو رہا ہے...'), true);
       showAiOutsideBanner(hyT('Placing your order, please wait...', 'آرڈر پلیس ہو رہا ہے، براہِ کرم انتظار کریں...'));
       await aiSleep(4000);
+      hyAiLocked = true; // order is being sent: cannot be stopped
+      setTimeout(() => { hyAiLocked = false; }, 20000);
       const item = cart[selectedCartIndex];
       const sub = item.price * item.quantity;
       const disc = Math.round(sub * (discountPercent / 100));
@@ -4664,11 +4998,46 @@
     </div>
   </div>
 
+<script>
+/* Scroll reveal and typing text */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  const seen = new Set();   // grids re-render often: animate each position once
+  const grids = '#categoriesGrid,#allCategoriesGrid,#productsGrid,#catalogProductsGrid';
+  const io = new IntersectionObserver(list => list.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; io.unobserve(el); seen.add(el.dataset.hyKey); el.style.opacity = '';
+    el.animate([{ opacity: 0, transform: 'translateX(' + el.dataset.hyFrom + 'px) translateY(18px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 750, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }), { threshold: .12 });
+  function scan() {
+    document.querySelectorAll(grids).forEach(g => Array.from(g.children).forEach((el, i) => {
+      if (el.dataset.hyKey || el.querySelector('.hy-skeleton')) return;
+      el.dataset.hyKey = g.id + i;
+      if (seen.has(el.dataset.hyKey)) return;
+      el.dataset.hyFrom = i % 2 ? 70 : -70;   // one from the left, one from the right
+      el.style.opacity = '0'; io.observe(el);
+    }));
+  }
+  document.querySelectorAll(grids).forEach(g => new MutationObserver(scan).observe(g, { childList: true }));
+  scan();
 
-  <!-- HY STORE PWA install guide -->
-  <a href="./install.html" id="hyPwaInstallGuideLink"
-     style="position:fixed;right:12px;bottom:88px;z-index:40;background:#d9232d;color:#fff;padding:9px 13px;border-radius:999px;font:600 12px Inter,Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);text-decoration:none"
-     aria-label="Open HY STORE app installation guide">Install App</a>
-
+  function typer(el, words) {
+    if (!el) return;
+        let w = 0, n = 0, del = false;
+    (function step() {
+      n += del ? -1 : 1;
+      el.textContent = words[w].slice(0, n) || '\u00a0';
+      let wait = del ? 80 : 150;
+      if (!del && n === words[w].length) { del = true; wait = 5500; }
+      else if (del && n <= 0) { del = false; w = (w + 1) % words.length; wait = 700; }
+      setTimeout(step, wait);
+    })();
+  }
+  const cat = document.getElementById('categoriesGrid');
+  typer(cat && cat.closest('section').querySelector('h2'), ['Shop by Category', 'Find the Perfect Gift', 'Made with Love']);
+  typer(document.querySelector('section.hy-ai-bar p'), ['Ask any question', 'Need a gift idea?', 'Track your order']);
+})();
+</script>
 </body>
 </html>
