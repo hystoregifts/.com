@@ -562,6 +562,7 @@ main { width:100%; padding:24px 24px 56px !important; }
 footer > div { max-width:1140px; margin-left:auto; margin-right:auto; }
 }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 </head>
 <body class="flex flex-col min-h-screen text-slate-800 antialiased overflow-x-hidden">
 
@@ -592,9 +593,9 @@ footer > div { max-width:1140px; margin-left:auto; margin-right:auto; }
       </div>
 
       <div class="hidden md:flex items-center justify-between h-20 gap-4">
-        <a href="#/home" onclick="navigateTo('home'); return false;" class="flex items-center shrink-0">
+        <div class="flex items-center gap-3"><button type="button" aria-label="Menu" class="p-2 text-slate-900" onclick="document.getElementById('mobileMenuBtn').click()"><i class="fa-solid fa-bars text-2xl"></i></button><a href="#/home" onclick="navigateTo('home'); return false;" class="flex items-center shrink-0">
           <img src="gold.png" alt="Logo" class="h-14 w-auto object-contain" loading="lazy" decoding="async">
-        </a>
+        </a></div>
         <div class="flex-1 max-w-md mx-4 relative">
           <input type="text" id="desktopSearchInput" placeholder="Search gifts..." oninput="filterProducts()"
                  class="w-full pl-4 pr-10 py-2.5 bg-slate-100 border border-slate-200 rounded-full text-sm outline-none focus:ring-2 focus:ring-brand-500">
@@ -1873,7 +1874,10 @@ footer > div { max-width:1140px; margin-left:auto; margin-right:auto; }
         link: c.link || '',
         url: c.url || ''
       })).replace(/'/g, '%27');
-      return `<div onclick="handleCategoryClick('${payload}')" class="bg-white border rounded-2xl p-2 text-center cursor-pointer hover:border-brand-500 shadow-sm"><img src="${escapeHtml(c.imageUrl)}" loading="lazy" class="w-full aspect-square object-cover rounded-xl mb-1.5"><p class="text-[11px] font-bold truncate">${escapeHtml(c.name)}</p></div>`;
+      const n = String(c.name || '').toLowerCase();
+      const tag = c.tagline || (/frame/.test(n) ? 'Capture Memories' : /mug|cup/.test(n) ? 'Sip Happiness' : /key/.test(n) ? 'Small Gift, Big Smile' : /box/.test(n) ? 'Perfect for Every Occasion' : /\bpens?\b/.test(n) ? 'Write in Style' : /clock|watch/.test(n) ? 'Timeless Gifts' : '');
+      const wave = '<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path fill="#d60d17" d="M0 2C12 8 20 22 40 22H62C80 20 88 6 100 0V30H0Z"/><path fill="#fff" d="M0 20C16 30 30 12 50 12S82 30 100 18V30H0Z"/></svg>';
+      return `<div onclick="handleCategoryClick('${payload}')" class="hy-cc cursor-pointer"><div class="hy-cc-pic"><img src="${escapeHtml(c.imageUrl)}" alt="" loading="lazy">${wave}</div><p class="hy-cc-name">${escapeHtml(c.name)}</p><span class="hy-cc-tag">${escapeHtml(tag)}</span><span class="hy-cc-btn">Shop Now <span>&rarr;</span></span></div>`;
     }
     function renderCategories() {
       const g = document.getElementById('categoriesGrid');
@@ -1954,15 +1958,29 @@ footer > div { max-width:1140px; margin-left:auto; margin-right:auto; }
       return n > Number(p.price) ? '<del style="display:block;font-size:11px;font-weight:600;color:#94a3b8">PKR ' + n.toLocaleString() + '</del>' : '';
     }
     function hyNoCite(v) { return String(v ?? '').replace(/\s*\[\s*cite[^\]]*\]/gi, '').replace(/\s*\bcite\s*:\s*\d+(\s*,\s*\d+)*/gi, '').trim(); }
+    function hyIsPaid(o) { const v = String(o.paymentState || o.paymentStatus || '').toLowerCase(); return /paid|verified|approve/.test(v) && !/unpaid|not |un-?verified|pending|disapprove/.test(v); }
+    async function hySignature(name) {
+      try { await document.fonts.load('96px "Great Vibes"'); } catch (e) {}
+      const c = document.createElement('canvas'); c.width = 620; c.height = 240;
+      const x = c.getContext('2d');
+      x.translate(310,135); x.rotate(-0.14);
+      x.font = '108px "Great Vibes", "Brush Script MT", cursive'; x.textAlign = 'center';
+      x.shadowColor = 'rgba(29,78,216,.7)'; x.shadowBlur = 3; x.fillStyle = 'rgba(29,62,170,.9)';
+      x.fillText(name,0,0);
+      return c.toDataURL('image/png');
+    }
     function hyTrackDetails(o) {
       const raw = hyNoCite(o.items);
       const m = raw.replace(/\s*\[[^\]]*\]/g, '').trim().match(/^(.*?)\s+x\s*(\d+)$/i);
       const name = m ? m[1] : raw.replace(/\s*\[[^\]]*\]/g, '').trim();
       const qty = hyNoCite(o.qty || o.quantity || (m ? m[2] : ''));
-      const pr = allProducts.find(x => String(x.title).trim().toLowerCase() === name.toLowerCase());
-      const row = (label, val) => val ? '<p><strong>' + label + ':</strong> ' + escapeHtml(val) + '</p>' : '';
-      const card = pr ? '<div class="flex items-center gap-3 pt-2 border-t border-slate-100"><img src="' + escapeHtml(pr.image) + '" alt="" class="w-16 h-16 object-cover rounded-lg border"><div><strong>' + escapeHtml(pr.title) + '</strong><div class="font-extrabold text-brand-600">PKR ' + Number(pr.price).toLocaleString() + '</div>' + hyOldPrice(pr) + '</div></div>' : '';
-      return row('Name', hyNoCite(o.customerName)) + row('Item Name', name) + row('Qty', qty) + row('City', hyNoCite(o.city)) + card;
+      const pr = allProducts.filter(x => x && x.title && raw.toLowerCase().includes(String(x.title).trim().toLowerCase())).sort((a, b) => b.title.length - a.title.length)[0];
+      const cell = (label, val) => val ? '<div style="min-width:0;background:#f8fafc;border-left:3px solid #b91c2d;border-radius:8px;padding:8px 10px"><div style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;font-weight:700">' + label + '</div><div style="font-size:13px;font-weight:700;color:#0f172a;overflow-wrap:anywhere">' + escapeHtml(val) + '</div></div>' : '';
+      const img = pr && pr.image ? '<img src="' + escapeHtml(pr.image) + '" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:12px;border:1px solid #e5e7eb;flex:none">' : '<div style="width:72px;height:72px;border-radius:12px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;color:#94a3b8;flex:none"><i class="fa-solid fa-gift text-2xl"></i></div>';
+      const card = name ? '<div style="display:flex;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid #eef0f3">' + img + '<div style="min-width:0"><div style="font-weight:800;color:#0f172a">' + escapeHtml(pr ? pr.title : name) + '</div>' + (pr ? '<div style="font-weight:800">PKR ' + Number(pr.price).toLocaleString() + '</div>' + hyOldPrice(pr) : '') + '</div></div>' : '';
+      const sent = /dispatch|deliver|complete/i.test(String(o.status || ''));
+      const btn = sent ? '<button type="button" onclick="downloadOrderInvoicePdf(\'' + encodeURIComponent(JSON.stringify(o)).replace(/'/g, '%27') + '\')" style="margin-left:auto;background:#b91c2d;color:#fff;border-radius:10px;padding:8px 14px;font-size:12px;font-weight:800"><i class="fa-solid fa-file-invoice"></i> Invoice</button>' : '';
+      return '<div style="border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;background:#fff;margin:8px 0"><div style="display:flex;align-items:center;gap:8px;padding:12px 14px;background:#111827;color:#fff;border-bottom:3px solid #b91c2d"><img src="gold.png" alt="" style="height:30px;width:30px;object-fit:contain;background:#fff;border-radius:8px;padding:2px" onerror="this.remove()"><div><strong style="font-size:14px">Order Details</strong><div style="font-size:11px;color:#cbd5e1">' + escapeHtml(o.orderId) + ' · ' + escapeHtml(o.status || '') + '</div></div>' + btn + '</div><div style="display:grid;grid-template-columns:1fr;gap:8px;padding:12px">' + cell('Name', hyNoCite(o.customerName)) + cell('City', hyNoCite(o.city)) + cell('Item Name', name) + cell('Qty', qty) + '</div>' + card + '</div>';
     }
     function renderProductCards(targetId, list) {
       const g = document.getElementById(targetId);
@@ -2609,6 +2627,11 @@ footer > div { max-width:1140px; margin-left:auto; margin-right:auto; }
           if (!res?.success || !res.order) { box.innerHTML = '<p class="text-brand-600 font-bold text-xs">Order not found.</p>'; return; }
           playHySound('track');
           const o = res.order;
+          if (/[?&]invoice=1/.test(location.hash)) {
+            history.replaceState(null, '', location.hash.replace(/&invoice=1/, ''));
+            const open = (n) => { if (window.jspdf && window.QRCode) downloadOrderInvoicePdf(encodeURIComponent(JSON.stringify(o))); else if (n < 20) setTimeout(() => open(n + 1), 500); };
+            open(0);
+          }
           const stepDefs = [
             { label: 'Order Placed', icon: 'fa-receipt', desc: 'Your order has been received successfully.' },
             { label: 'Confirmed', icon: 'fa-circle-check', desc: 'Order verified and confirmed by HY Store.' },
@@ -3597,282 +3620,80 @@ document.getElementById(thinkId).remove();
       };
 
       const doc = new jsPDFCtor('p', 'mm', 'a4');
-      const W = 210, H = 297;
-      const navy = [10, 10, 10];        // Deep Black
-      const orange = [217, 35, 45];      // HY Store Red (#d9232d)
-      const slate = [64, 64, 64];        // Dark neutral slate
-      const lightBg = [254, 242, 242];   // Subtle red-tinted row bg
-      const borderCol = [226, 232, 240];
-      const stampBlue = [185, 28, 28];   // Crimson official stamp
+      const ink=[17,24,39], grey=[107,114,128], line=[229,231,235], soft=[248,249,251], red=[185,28,45];
+      const hasTotal = o.totalAmount !== undefined && o.totalAmount !== '';
+      const totalNum = Number(o.totalAmount || 0), qtyNum = Number(o.qty || o.quantity || (String(o.items||'').replace(/\s*\[[^\]]*\]/g,'').match(/\sx\s*(\d+)\s*$/i)||[])[1] || 1);
+      const paid = hyIsPaid(o);
+      const money = n => hasTotal ? 'Rs ' + Number(n||0).toLocaleString('en-PK',{minimumFractionDigits:2,maximumFractionDigits:2}) : '-';
+      const invNo = 'INV-' + String(o.orderId).replace(/^HY-/, '');
+      const invDate = o.date || new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+      const base = /^https?:/.test(location.protocol) ? location.origin + location.pathname : 'https://hystoreofficial.com/';
+      const trackUrl = base + '#/track?id=' + encodeURIComponent(o.orderId);
+      const itemText = hyNoCite(o.items) || 'Custom Gift Order';
+      const prod = (allProducts || []).find(x => x && x.title && itemText.toLowerCase().includes(String(x.title).toLowerCase()));
+      const scanUrl = o.paymentScanner || o.scannerUrl || (prod ? (qtyNum===3 ? (prod.scanner3||prod.scanner2||prod.scanner1) : qtyNum===2 ? (prod.scanner2||prod.scanner1) : (prod.scanner1||prod.scanner2||prod.scanner3)) : '');
+      const [logo, scan, qr, sign, siteQr] = await Promise.all([loadImgDataUrl('gold.png').then(v => v || loadImgDataUrl('favicon.png')), loadImgDataUrl(scanUrl), makeQrDataUrl(trackUrl + '&invoice=1', 240), hySignature('M Ibrahim'), makeQrDataUrl(base, 240)]);
+      const bar = makeBarcodeDataUrl(trackUrl);
+      const t = (v,x,y,size,color,bold,align) => { doc.setFont('helvetica', bold?'bold':'normal'); doc.setFontSize(size); doc.setTextColor(...color); doc.text(v,x,y,{align:align||'left'}); };
+      const rule = (x1,y,x2,c,w) => { doc.setDrawColor(...(c||line)); doc.setLineWidth(w||0.25); doc.line(x1,y,x2,y); };
+      const box = (x,y,w,h,c) => { doc.setFillColor(...c); doc.roundedRect(x,y,w,h,2,2,'F'); };
 
-      const totalNum = Number(o.totalAmount || 0);
-      const qtyNum = Number(o.qty || 1);
-      const rateNum = qtyNum > 0 ? Math.round(totalNum / qtyNum) : totalNum;
-      const fmtRs = (n) => 'Rs ' + Number(n || 0).toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const fmtNum = (n) => Number(n || 0).toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const invDate = o.date || new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-      const invNo = 'INV-' + String(o.orderId || '0001').replace(/^HY-/, '');
+      doc.setFillColor(...ink); doc.triangle(108,0,210,0,210,42,'F'); doc.rect(132,0,78,42,'F'); doc.triangle(108,0,132,0,132,42,'F');
+      doc.setFillColor(...red); doc.triangle(101,0,108,0,132,42,'F'); doc.triangle(101,0,132,42,125,42,'F'); doc.rect(0,42,210,1.6,'F');
+      if (logo) { const ip = doc.getImageProperties(logo), k = Math.min(22/ip.width, 22/ip.height); doc.addImage(logo,'PNG',14+(22-ip.width*k)/2,11+(22-ip.height*k)/2,ip.width*k,ip.height*k); }
+      t('HY STORE',41,19,20,ink,true);
+      t('Personalized Gifts & Custom Drinkware',41,25,8.5,red,true);
+      t('Mandi Bahauddin, Punjab, Pakistan',41,30,7.5,grey);
+      t('0320-9306672  |  hystoreofficial.com',41,34.5,7.5,grey);
+      t('INVOICE',194,23,27,[255,255,255],true,'right');
+      t(invNo,194,31,10,[255,255,255],false,'right');
+      box(14,48,74,31,soft); doc.setFillColor(...red); doc.rect(14,48,1.5,31,'F');
+      t('BILL TO',20,54,7.5,grey,true);
+      t(hyNoCite(o.customerName || (currentUser ? currentUser.name : 'Customer')),20,61,12,ink,true);
+      t(doc.splitTextToSize(String([o.city,o.province].filter(Boolean).join(', ') || o.address || 'Pakistan'),64).slice(0,2),20,67,9,grey);
+      t(String(o.phone || '-'),20,76,9,grey);
+      [['Date',invDate],['Order',o.orderId],['Status',paid?'Paid':'Payment pending']].forEach((r,i)=>{ t(r[0],96,59+i*7,8.5,grey); t(String(r[1]),142,59+i*7,8.5,ink,true,'right'); });
+      box(150,48,44,31,ink); doc.setFillColor(...red); doc.rect(150,76,44,3,'F');
+      t('BALANCE DUE',190,58,7.5,[255,255,255],true,'right');
+      t(paid ? 'Rs 0.00' : money(totalNum),190,69,13,[255,255,255],true,'right');
 
-      // Base URL of the storefront for live tracking & invoice verification
-      const baseOrigin = (window.location.origin && window.location.origin !== 'null')
-        ? (window.location.origin + window.location.pathname)
-        : 'https://hystoreofficial.com/';
-      const trackUrl = baseOrigin + '#/track?id=' + encodeURIComponent(o.orderId);
-      const verifyInvoiceUrl = baseOrigin + '#/track?id=' + encodeURIComponent(o.orderId) + '&invoice=1';
+      box(16,86,178,10,ink);
+      const w=[255,255,255];
+      t('NO.',20,92.4,8,w,true); t('DESCRIPTION',33,92.4,8,w,true); t('QTY',130,92.4,8,w,true,'right'); t('RATE',160,92.4,8,w,true,'right'); t('AMOUNT',190,92.4,8,w,true,'right');
+      const extra = (itemText.match(/\[([^\]]*)\]/) || [])[1] || '';
+      const itemName = itemText.replace(/\s*\[[^\]]*\]/g,'').replace(/\s+x\s*\d+\s*$/i,'').trim();
+      doc.setFontSize(10); const desc = doc.splitTextToSize(itemName, 82);
+      doc.setFontSize(8); const sub = extra ? doc.splitTextToSize(extra, 82) : [];
+      const rh = desc.length*4.6 + sub.length*3.8 + 9;
+      doc.setFillColor(...soft); doc.rect(16,97,178,rh,'F');
+      t('1',20,104,9,grey); t(desc,33,104,10,ink,true); if (sub.length) t(sub,33,104+desc.length*4.6,8,grey);
+      t(String(qtyNum),130,104,9,ink,false,'right'); t(money(qtyNum>0?Math.round(totalNum/qtyNum):totalNum),160,104,9,ink,false,'right'); t(money(totalNum),190,104,9,ink,true,'right');
+      let y = 97 + rh; rule(16,y,194,red,0.6);
+      y += 10;
 
-      // Match product to get the exact payment scanner used for this order/qty
-      let paymentScannerUrl = o.paymentScanner || o.scannerUrl || '';
-      if (!paymentScannerUrl && Array.isArray(allProducts) && allProducts.length) {
-        const itemStr = String(o.items || '').toLowerCase();
-        const prod = allProducts.find(p => p && p.title && itemStr.includes(String(p.title).toLowerCase()));
-        if (prod) {
-          paymentScannerUrl = qtyNum === 3 ? (prod.scanner3 || prod.scanner2 || prod.scanner1)
-                            : qtyNum === 2 ? (prod.scanner2 || prod.scanner1)
-                            : (prod.scanner1 || prod.scanner2 || prod.scanner3);
-        }
-      }
+      const img = qr;
+      if (img) { doc.setDrawColor(...line); doc.roundedRect(16,y,32,32,2,2); doc.addImage(img,'PNG',18,y+2,28,28); }
+      t('Scan for PDF invoice',53,y+13,10,ink,true); t('HY STORE',53,y+19,8,grey); t(invNo+': '+money(totalNum),53,y+24,8,grey);
+      t('Subtotal',120,y+5,9,grey); t(money(totalNum),190,y+5,9,ink,true,'right'); rule(120,y+9,194);
+      box(116,y+12,78,12,ink); t('Grand total',120,y+19.8,10.5,w,true); t(money(totalNum),190,y+19.8,10.5,w,true,'right');
+      t('Paid',120,y+31,9,grey); t(paid?money(totalNum):'Rs 0.00',190,y+31,9,ink,true,'right');
+      t('Balance due',120,y+38,10,ink,true); t(paid?'Rs 0.00':money(totalNum),190,y+38,10,red,true,'right');
 
-      // Load real assets concurrently
-      const [logoDataUrl, payScannerDataUrl, verifyQrDataUrl] = await Promise.all([
-        loadImgDataUrl('favicon.png'),
-        loadImgDataUrl(paymentScannerUrl),
-        makeQrDataUrl(verifyInvoiceUrl, 240)
-      ]);
-      const barcodeDataUrl = makeBarcodeDataUrl(trackUrl);
+      y += 48;
+      t('TERMS AND CONDITIONS',16,y,7.5,grey,true);
+      [paid?'1. This official invoice confirms your payment has been verified.':'1. Payment for this order has not been confirmed yet.','2. Customized orders are crafted specially as per your provided details.','3. For delivery support, contact WhatsApp: 0320-9306672.'].forEach((v,i)=>t(v,16,y+7+i*5.5,8,grey));
 
-      // 1. HEADER (Dark Navy + Accent Bar)
-      doc.setFillColor(...navy);
-      doc.rect(10, 10, W - 20, 34, 'F');
-      doc.setFillColor(...orange);
-      doc.rect(10, 44, W - 20, 1.8, 'F');
+      y += 34;
+      if (sign) doc.addImage(sign,'PNG',132,y-2,62,24);
+      rule(134,y+20,194,ink,0.35);
+      t('M Ibrahim Sajid',164,y+26,9,ink,true,'center'); t('Authorized signature',164,y+31,7.5,grey,false,'center');
 
-      // Left Logo box: real favicon.png from folder
-      doc.setFillColor(255, 255, 255);
-      doc.roundedRect(17, 17, 18, 18, 3, 3, 'F');
-      if (logoDataUrl) {
-        doc.addImage(logoDataUrl, 'PNG', 18.2, 18.2, 15.6, 15.6);
-      } else {
-        doc.setTextColor(...orange);
-        doc.setFontSize(13);
-        doc.setFont('helvetica', 'bold');
-        doc.text('HY', 26, 28.5, { align: 'center' });
-      }
-
-      // Store title & details
-      doc.setTextColor(255, 255, 255);
-      doc.setFontSize(17);
-      doc.setFont('helvetica', 'bold');
-      doc.text('HY STORE OFFICIAL', 40, 23.5);
-      doc.setFontSize(8.5);
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(203, 213, 225);
-      doc.text('Personalized Gifts & Custom Drinkware', 40, 29);
-      doc.setFontSize(7.5);
-      doc.text('Mandi Bahauddin, Punjab, Pakistan', 40, 34);
-      doc.text('0320-9306672  ·  hystoreofficial.com', 40, 38.5);
-
-      // Right "Invoice" heading
-      doc.setTextColor(255, 255, 255);
-      doc.setFontSize(22);
-      doc.setFont('helvetica', 'bold');
-      doc.text('Invoice', W - 18, 26, { align: 'right' });
-      doc.setFontSize(9);
-      doc.text(invNo, W - 18, 33, { align: 'right' });
-
-      // 2. BILL TO / METADATA / BALANCE DUE
-      const metaY = 55;
-      doc.setTextColor(...slate);
-      doc.setFontSize(8);
-      doc.setFont('helvetica', 'normal');
-      doc.text('Bill to', 12, metaY);
-
-      doc.setTextColor(...navy);
-      doc.setFontSize(11);
-      doc.setFont('helvetica', 'bold');
-      doc.text(String(o.customerName || (currentUser ? currentUser.name : 'Customer')), 12, metaY + 6);
-      doc.setFontSize(8.5);
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(...slate);
-      const addrLine = [o.city, o.province].filter(Boolean).join(', ') || o.address || 'Pakistan';
-      doc.text(String(addrLine).slice(0, 40), 12, metaY + 11.5);
-      doc.text(String(o.phone || '-'), 12, metaY + 16.5);
-
-      const midX = 88, midValX = 138;
-      const metaRow = (lbl, val, yy) => {
-        doc.setTextColor(...slate); doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
-        doc.text(lbl, midX, yy);
-        doc.setTextColor(...navy); doc.setFont('helvetica', 'bold');
-        doc.text(String(val), midValX, yy, { align: 'right' });
-      };
-      metaRow('Date', invDate, metaY + 1);
-      metaRow('Order', o.orderId, metaY + 6.5);
-      metaRow('Status', 'Paid', metaY + 12);
-
-      doc.setTextColor(...slate);
-      doc.setFontSize(8);
-      doc.setFont('helvetica', 'normal');
-      doc.text('Balance due', W - 12, metaY, { align: 'right' });
-      doc.setTextColor(...navy);
-      doc.setFontSize(16);
-      doc.setFont('helvetica', 'bold');
-      doc.text('Rs 0.00', W - 12, metaY + 9, { align: 'right' });
-
-      // 3. ITEMS TABLE
-      const tblY = 82;
-      doc.setTextColor(...navy);
-      doc.setFontSize(8.5);
-      doc.setFont('helvetica', 'bold');
-      doc.text('No.', 14, tblY);
-      doc.text('Description', 26, tblY);
-      doc.text('Qty', 142, tblY, { align: 'right' });
-      doc.text('Rate (Rs)', 168, tblY, { align: 'right' });
-      doc.text('Amount (Rs)', W - 14, tblY, { align: 'right' });
-
-      doc.setDrawColor(...navy);
-      doc.setLineWidth(0.7);
-      doc.line(12, tblY + 2.5, W - 12, tblY + 2.5);
-
-      const descLines = doc.splitTextToSize(String(o.items || 'Custom Gift Order'), 104);
-      const rowH = Math.max(9, descLines.length * 4.5 + 4);
-      doc.setFillColor(...lightBg);
-      doc.rect(12, tblY + 3.5, W - 24, rowH, 'F');
-      doc.setDrawColor(...borderCol);
-      doc.setLineWidth(0.2);
-      doc.line(12, tblY + 3.5 + rowH, W - 12, tblY + 3.5 + rowH);
-
-      doc.setTextColor(...slate);
-      doc.setFont('helvetica', 'normal');
-      doc.text('1', 14, tblY + 9);
-      doc.setTextColor(...navy);
-      doc.setFont('helvetica', 'bold');
-      doc.text(descLines, 26, tblY + 9);
-      doc.setFont('helvetica', 'normal');
-      doc.text(String(qtyNum), 142, tblY + 9, { align: 'right' });
-      doc.text(fmtNum(rateNum), 168, tblY + 9, { align: 'right' });
-      doc.setFont('helvetica', 'bold');
-      doc.text(fmtNum(totalNum), W - 14, tblY + 9, { align: 'right' });
-
-      // 4. LEFT: PAYMENT SCANNER (Scan to verify) + TERMS  |  RIGHT: TOTALS + STAMP + SIGNATURE
-      const midSecY = tblY + rowH + 14;
-
-      // Yellow-bordered frame showing the exact payment scanner used for this order
-      doc.setDrawColor(234, 179, 8);
-      doc.setLineWidth(0.8);
-      doc.rect(12, midSecY, 26, 26);
-      if (payScannerDataUrl) {
-        doc.addImage(payScannerDataUrl, 'PNG', 13, midSecY + 1, 24, 24);
-      } else if (verifyQrDataUrl) {
-        doc.addImage(verifyQrDataUrl, 'PNG', 13, midSecY + 1, 24, 24);
-      }
-      doc.setTextColor(...navy);
-      doc.setFontSize(10);
-      doc.setFont('helvetica', 'bold');
-      doc.text('Scan to verify', 43, midSecY + 9);
-      doc.setFontSize(7.5);
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(...slate);
-      doc.text('HY STORE OFFICIAL', 43, midSecY + 14);
-      doc.text(invNo + ': ' + fmtRs(totalNum), 43, midSecY + 18.5);
-
-      const termsY = midSecY + 36;
-      doc.setTextColor(...navy);
-      doc.setFontSize(8.5);
-      doc.setFont('helvetica', 'bold');
-      doc.text('Terms and conditions', 12, termsY);
-      doc.setTextColor(...slate);
-      doc.setFontSize(7.2);
-      doc.setFont('helvetica', 'normal');
-      doc.text('1. This official invoice confirms your payment has been verified.', 12, termsY + 5);
-      doc.text('2. Customized orders are crafted specially as per your provided details.', 12, termsY + 9.5);
-      doc.text('3. For delivery support, contact WhatsApp: 0320-9306672.', 12, termsY + 14);
-
-      const totX = 126, totValX = W - 12;
-      doc.setTextColor(...slate); doc.setFontSize(8.5); doc.setFont('helvetica', 'normal');
-      doc.text('Subtotal', totX, midSecY + 4);
-      doc.setTextColor(...navy); doc.setFont('helvetica', 'bold');
-      doc.text(fmtRs(totalNum), totValX, midSecY + 4, { align: 'right' });
-
-      doc.setFillColor(...orange);
-      doc.rect(totX - 3, midSecY + 8, W - 12 - (totX - 3), 10.5, 'F');
-      doc.setTextColor(255, 255, 255);
-      doc.setFontSize(10.5);
-      doc.setFont('helvetica', 'bold');
-      doc.text('Grand total', totX, midSecY + 15);
-      doc.text(fmtRs(totalNum), totValX - 2, midSecY + 15, { align: 'right' });
-
-      doc.setTextColor(...slate); doc.setFontSize(8.5); doc.setFont('helvetica', 'normal');
-      doc.text('Paid', totX, midSecY + 25);
-      doc.setTextColor(185, 28, 28); doc.setFont('helvetica', 'bold');
-      doc.text(fmtRs(totalNum), totValX, midSecY + 25, { align: 'right' });
-
-      doc.setTextColor(...navy); doc.setFontSize(9.5); doc.setFont('helvetica', 'bold');
-      doc.text('Balance due', totX, midSecY + 32);
-      doc.text('Rs 0.00', totValX, midSecY + 32, { align: 'right' });
-
-      doc.setDrawColor(...borderCol);
-      doc.setLineWidth(0.3);
-      doc.line(totX - 3, midSecY + 36, W - 12, midSecY + 36);
-
-      // 5. OFFICIAL CIRCULAR STAMP + SIGNATURE
-      const stX = 143, stY = midSecY + 56;
-      doc.setDrawColor(...stampBlue);
-      doc.setLineWidth(0.7);
-      doc.circle(stX, stY, 14);
-      doc.setLineWidth(0.3);
-      doc.circle(stX, stY, 11.2);
-      doc.setTextColor(...stampBlue);
-      doc.setFontSize(6.2);
-      doc.setFont('helvetica', 'bold');
-      doc.text('HY STORE OFFICIAL', stX, stY - 7.5, { align: 'center' });
-      doc.setFontSize(7.5);
-      doc.text('PAID', stX, stY + 1, { align: 'center' });
-      doc.setFontSize(4.8);
-      doc.setFont('helvetica', 'normal');
-      doc.text('Mandi Bahauddin', stX, stY + 4.5, { align: 'center' });
-      doc.text('0320-9306672', stX, stY + 7.2, { align: 'center' });
-
-      doc.setDrawColor(...navy);
-      doc.setLineWidth(0.4);
-      doc.line(162, stY + 5, W - 12, stY + 5);
-      doc.setTextColor(...navy);
-      doc.setFontSize(9);
-      doc.setFont('times', 'italic');
-      doc.text('M Ibrahim', 180, stY + 2.5, { align: 'center' });
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8);
-      doc.text('M Ibrahim Sajid', 180, stY + 9.5, { align: 'center' });
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(6.8);
-      doc.setTextColor(...slate);
-      doc.text('Authorized signature', 180, stY + 13.5, { align: 'center' });
-
-      // 6. FOOTER: Real "Verify this invoice" QR + Real scannable Order-Status Barcode
-      const footY = H - 30;
-      doc.setDrawColor(...navy);
-      doc.setLineWidth(0.8);
-      doc.line(12, footY, W - 12, footY);
-
-      doc.setDrawColor(...navy);
-      doc.setLineWidth(0.35);
-      doc.rect(12, footY + 4, 16, 16);
-      if (verifyQrDataUrl) {
-        doc.addImage(verifyQrDataUrl, 'PNG', 12.6, footY + 4.6, 14.8, 14.8);
-      }
-      doc.setTextColor(...navy);
-      doc.setFontSize(8.5);
-      doc.setFont('helvetica', 'bold');
-      doc.text('Verify this invoice', 31, footY + 10.5);
-      doc.setTextColor(...slate);
-      doc.setFontSize(7.2);
-      doc.setFont('helvetica', 'normal');
-      doc.text('Scan to view live invoice online', 31, footY + 15);
-
-      if (barcodeDataUrl) {
-        doc.addImage(barcodeDataUrl, 'PNG', W - 76, footY + 4, 64, 10.5);
-      }
-      doc.setTextColor(...slate);
-      doc.setFontSize(7.2);
-      doc.text('Scan barcode for live order status (' + o.orderId + ')', W - 12, footY + 18, { align: 'right' });
+      doc.setFillColor(254,242,242); doc.rect(0,264,210,33,'F'); doc.setFillColor(...red); doc.rect(0,264,210,1,'F'); doc.setFillColor(...ink); doc.rect(0,291,210,6,'F');
+      t('Thank you for shopping with HY STORE',105,295,7.5,[255,255,255],true,'center');
+      if (siteQr) doc.addImage(siteQr,'PNG',16,269,18,18);
+      t('Visit our website',37,277,9,ink,true); t('Scan to open HY STORE',37,282,7.5,grey);
+      if (bar) doc.addImage(bar,'PNG',80,268,114,13);
+      t('Scan barcode to track order '+o.orderId,194,286,7,grey,false,'right');
 
       doc.save('Invoice-' + o.orderId + '.pdf');
       showToast('Invoice PDF downloaded!');
@@ -5073,8 +4894,61 @@ document.getElementById(thinkId).remove();
     })();
   }
   const cat = document.getElementById('categoriesGrid');
-  typer(cat && cat.closest('section').querySelector('h2'), ['Shop by Category', 'Find the Perfect Gift', 'Made with Love']);
+  typer(cat && cat.closest('section').querySelector('h2'), ['Shop by Category', 'Find the Perfect Gift']);
   typer(document.querySelector('section.hy-ai-bar p'), ['Ask any question', 'Need a gift idea?', 'Track your order']);
+})();
+</script>
+<style>
+@media (min-width:768px){
+  header div.hidden.h-20{display:grid;grid-template-columns:1fr minmax(0,28rem) 1fr;}
+  header div.hidden.h-20>a{justify-self:start;}
+  header div.hidden.h-20>div.flex-1{width:100%;margin:0;}
+  header div.hidden.h-20>div:last-child{justify-self:end;}
+  header .hy-subnav-list{justify-content:center;}
+}
+@media (min-width:1024px){ a[href$="/install.html"]{display:none!important;} }
+a[href$="/install.html"]{display:none!important;}
+#trackResult{margin-top:16px;padding:0 4px 20px;}
+#hyInstallPop{position:fixed;inset:0;z-index:10000;background:#fff;display:flex;flex-direction:column;}
+#hyInstallPop button{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;box-shadow:0 4px 14px rgba(0,0,0,.3);width:40px;height:40px;border-radius:50%;background:#111827;color:#fff;font-size:22px;line-height:1;}
+#hyInstallPop iframe{flex:1;width:100%;border:0;}
+#categoriesGrid,#allCategoriesGrid{gap:10px!important;padding:2px 0!important;}
+:is(#categoriesGrid,#allCategoriesGrid)>div.hy-cc{display:flex;flex-direction:column;padding:0!important;overflow:hidden;height:auto!important;background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:0 0 0 1px #eef0f3,0 8px 18px -10px rgba(15,23,42,.3)!important;transform:none;transition:transform .2s;}
+:is(#categoriesGrid,#allCategoriesGrid)>div.hy-cc:hover{transform:translateY(-3px);}
+:is(#categoriesGrid,#allCategoriesGrid) .hy-cc .hy-cc-pic{position:relative;}
+:is(#categoriesGrid,#allCategoriesGrid) .hy-cc img{display:block;width:100%;aspect-ratio:1/.95!important;object-fit:cover;margin:0!important;border-radius:0!important;background:#f3f4f6;}
+:is(#categoriesGrid,#allCategoriesGrid) .hy-cc svg{position:absolute;left:0;bottom:-1px;width:100%;height:30%;pointer-events:none;}
+:is(#categoriesGrid,#allCategoriesGrid) .hy-cc p.hy-cc-name{margin:0!important;padding:4px 4px 0!important;min-height:0!important;display:block;text-align:center;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere;background:#fff!important;color:#0b0b0d!important;border:0!important;font-size:13px!important;font-weight:800;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;}
+:is(#categoriesGrid,#allCategoriesGrid) .hy-cc .hy-cc-tag{display:block;text-align:center;font-size:10px;font-weight:600;color:#4b5563;line-height:1.25;padding:2px 4px 6px;}
+:is(#categoriesGrid,#allCategoriesGrid) .hy-cc .hy-cc-btn{display:flex;align-items:center;justify-content:center;gap:5px;margin:auto 8px 9px;padding:6px 2px;border-radius:999px;background:#d60d17;color:#fff;font-size:10.5px;font-weight:800;white-space:nowrap;}
+@media (min-width:768px){:is(#categoriesGrid,#allCategoriesGrid) .hy-cc p.hy-cc-name{font-size:15px!important;}:is(#categoriesGrid,#allCategoriesGrid) .hy-cc .hy-cc-tag{font-size:11.5px;}:is(#categoriesGrid,#allCategoriesGrid) .hy-cc .hy-cc-btn{font-size:12px;margin:auto 14px 12px;}}
+</style>
+<script>
+(function(){
+  var URL_ = 'https://hystoreofficial.com/install.html';
+  function show(){
+    if (window.matchMedia('(min-width:1024px)').matches) return;
+    if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+    if (document.getElementById('hyInstallPop')) return;
+    hyInstalled().then(function(yes){
+      if (yes) { showToast('HY STORE app is already installed.'); return; }
+    var box = document.createElement('div');
+    box.id = 'hyInstallPop';
+    box.innerHTML = '<iframe src="' + URL_ + '" title="Install App"></iframe><button type="button" aria-label="Close">&times;</button>';
+    box.querySelector('button').onclick = function(){ box.remove(); setTimeout(show, 210000); };
+    document.body.appendChild(box);
+    });
+  }
+  function hyInstalled(){
+    var saved = false; try { saved = localStorage.getItem('hyAppInstalled') === '1'; } catch(e) {}
+    if (saved) return Promise.resolve(true);
+    if (!navigator.getInstalledRelatedApps) return Promise.resolve(false);
+    return navigator.getInstalledRelatedApps().then(function(a){ return a.length > 0; }).catch(function(){ return false; });
+  }
+  function hyMark(){ try { localStorage.setItem('hyAppInstalled','1'); } catch(e) {} }
+  window.addEventListener('appinstalled', hyMark);
+  if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) hyMark();
+  setTimeout(show, 60000);
 })();
 </script>
 </body>
