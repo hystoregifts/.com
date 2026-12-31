@@ -1944,6 +1944,26 @@ footer > div { max-width:1140px; margin-left:auto; margin-right:auto; }
       displayProducts(list);
     }
     function displayProducts(list) { renderProductCards('productsGrid', list); }
+    function hyOldPrice(p) {
+      // price ke ilawa koi bhi price/old/mrp wala column jis ki raqam price se ziada ho
+      const amounts = Object.keys(p)
+        .filter(k => k !== 'price' && /price|old|mrp|cut|compare|original|regular|previous|actual|qeemat|qimat/i.test(k))
+        .map(k => Number(String(p[k]).replace(/rs\.?|pkr|[,\s\/-]/gi, '')))
+        .filter(x => Number.isFinite(x) && x > Number(p.price));
+      const n = amounts.length ? Math.max(...amounts) : 0;
+      return n > Number(p.price) ? '<del style="display:block;font-size:11px;font-weight:600;color:#94a3b8">PKR ' + n.toLocaleString() + '</del>' : '';
+    }
+    function hyNoCite(v) { return String(v ?? '').replace(/\s*\[\s*cite[^\]]*\]/gi, '').replace(/\s*\bcite\s*:\s*\d+(\s*,\s*\d+)*/gi, '').trim(); }
+    function hyTrackDetails(o) {
+      const raw = hyNoCite(o.items);
+      const m = raw.replace(/\s*\[[^\]]*\]/g, '').trim().match(/^(.*?)\s+x\s*(\d+)$/i);
+      const name = m ? m[1] : raw.replace(/\s*\[[^\]]*\]/g, '').trim();
+      const qty = hyNoCite(o.qty || o.quantity || (m ? m[2] : ''));
+      const pr = allProducts.find(x => String(x.title).trim().toLowerCase() === name.toLowerCase());
+      const row = (label, val) => val ? '<p><strong>' + label + ':</strong> ' + escapeHtml(val) + '</p>' : '';
+      const card = pr ? '<div class="flex items-center gap-3 pt-2 border-t border-slate-100"><img src="' + escapeHtml(pr.image) + '" alt="" class="w-16 h-16 object-cover rounded-lg border"><div><strong>' + escapeHtml(pr.title) + '</strong><div class="font-extrabold text-brand-600">PKR ' + Number(pr.price).toLocaleString() + '</div>' + hyOldPrice(pr) + '</div></div>' : '';
+      return row('Name', hyNoCite(o.customerName)) + row('Item Name', name) + row('Qty', qty) + row('City', hyNoCite(o.city)) + card;
+    }
     function renderProductCards(targetId, list) {
       const g = document.getElementById(targetId);
       if (!list.length) { g.innerHTML = '<p class="col-span-full text-center text-slate-400 py-8">No products found.</p>'; return; }
@@ -1955,7 +1975,7 @@ footer > div { max-width:1140px; margin-left:auto; margin-right:auto; }
           <div class="hy-pc-body">
             <h3 class="line-clamp-2">${p.title}</h3>
             <div class="hy-pc-stars">${stars}</div>
-            <div class="hy-pc-foot"><div class="hy-pc-price"><small>PKR</small>${Number(p.price).toLocaleString()}</div><span class="hy-pc-go"><i class="fa-solid fa-arrow-right"></i></span></div>
+            <div class="hy-pc-foot"><div><div class="hy-pc-price"><small>PKR</small>${Number(p.price).toLocaleString()}</div>${hyOldPrice(p)}</div><span class="hy-pc-go"><i class="fa-solid fa-arrow-right"></i></span></div>
           </div>
         </div>`;
       }).join('');
@@ -1971,8 +1991,9 @@ footer > div { max-width:1140px; margin-left:auto; margin-right:auto; }
       document.getElementById('pdpImg').src = p.image;
       document.getElementById('pdpTitle').innerText = p.title;
       document.getElementById('pdpCategoryBadge').innerText = p.category || 'Gift';
-      document.getElementById('pdpDesc').innerText = p.description || '';
+      document.getElementById('pdpDesc').innerText = hyNoCite(p.description);
       document.getElementById('pdpPrice').innerText = 'PKR ' + Number(p.price).toLocaleString();
+      document.getElementById('pdpPrice').insertAdjacentHTML('beforeend', hyOldPrice(p));
       document.getElementById('pdpStars').innerText = '★'.repeat(Math.round(Number(p.rating || 5)));
       const imgs = [p.image, p.image2, p.image3].filter(Boolean);
       document.getElementById('pdpThumbs').innerHTML = imgs.map(im => `<img onclick="document.getElementById('pdpImg').src='${im}'" src="${im}" class="aspect-square object-cover rounded-xl border cursor-pointer">`).join('');
@@ -2633,9 +2654,7 @@ footer > div { max-width:1140px; margin-left:auto; margin-right:auto; }
             </div>
 
             <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5">
-              <p><strong>Customer:</strong> ${escapeHtml(o.customerName)}</p>
-              <p><strong>Item:</strong> ${escapeHtml(o.items)}</p>
-              <p><strong>City / Address:</strong> ${escapeHtml(o.city || o.address)}</p>
+              ${hyTrackDetails(o)}
               ${o.trackingId ? `<p class="text-emerald-700 font-extrabold pt-1 border-t border-slate-100"><i class="fa-solid fa-truck-fast mr-1"></i> Courier: ${escapeHtml(o.courierName)} | ${escapeHtml(o.trackingId)}</p>` : ''}
             </div>
           </div>`;
