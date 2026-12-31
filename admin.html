@@ -1875,7 +1875,7 @@ footer > div { max-width:1140px; margin-left:auto; margin-right:auto; }
         url: c.url || ''
       })).replace(/'/g, '%27');
       const n = String(c.name || '').toLowerCase();
-      const tag = c.tagline || (/frame/.test(n) ? 'Capture Memories' : /mug|cup/.test(n) ? 'Sip Happiness' : /key/.test(n) ? 'Small Gift, Big Smile' : /box/.test(n) ? 'Perfect for Every Occasion' : /\bpens?\b/.test(n) ? 'Write in Style' : /clock|watch/.test(n) ? 'Timeless Gifts' : '');
+      const tag = c.tagline || (/frame/.test(n) ? 'Capture Memories' : /mug|cup/.test(n) ? '' : /key/.test(n) ? 'Small Gift, Big Smile' : /box/.test(n) ? 'Perfect for Every Occasion' : /\bpens?\b/.test(n) ? 'Write in Style' : /clock|watch/.test(n) ? 'Timeless Gifts' : '');
       const wave = '<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path fill="#d60d17" d="M0 2C12 8 20 22 40 22H62C80 20 88 6 100 0V30H0Z"/><path fill="#fff" d="M0 20C16 30 30 12 50 12S82 30 100 18V30H0Z"/></svg>';
       return `<div onclick="handleCategoryClick('${payload}')" class="hy-cc cursor-pointer"><div class="hy-cc-pic"><img src="${escapeHtml(c.imageUrl)}" alt="" loading="lazy">${wave}</div><p class="hy-cc-name">${escapeHtml(c.name)}</p><span class="hy-cc-tag">${escapeHtml(tag)}</span><span class="hy-cc-btn">Shop Now <span>&rarr;</span></span></div>`;
     }
