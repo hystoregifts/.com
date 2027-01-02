@@ -825,8 +825,8 @@ footer i,main h2 i{animation:hyHop 2.2s ease-in-out infinite;display:inline-bloc
 // Subscribers sheet mein jitne log hain, woh asal ginti null ki jagah likhein
 window.HY_SUBSCRIBERS = null;
 </script>
-<div id="hyShow" aria-hidden="true" style="position:fixed;inset:0;z-index:2147483500;background:#fff;display:grid;place-items:center;overflow:hidden"><canvas style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
-<script>if(!/^(#\/?(home)?)?$/.test(location.hash)||matchMedia('(prefers-reduced-motion:reduce)').matches)document.getElementById('hyShow').remove();</script>
+<div id="hyShow" aria-hidden="true" style="position:fixed;inset:0;z-index:2147483500;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden"><canvas style="position:absolute;inset:0;width:100%;height:100%"></canvas><div class="hy-wel"><p>Welcome to</p><h1 aria-label="HY STORE"><i style="--n:0">H</i><i style="--n:1">Y</i><b></b><i style="--n:3">S</i><i style="--n:4">T</i><i style="--n:5">O</i><i style="--n:6">R</i><i style="--n:7">E</i></h1></div><div class="hy-load"><span></span></div></div>
+<script>if(!/^(#\/?(home)?)?$/.test(location.hash)||matchMedia('(prefers-reduced-motion:reduce)').matches||sessionStorage.getItem('hy_intro'))document.getElementById('hyShow').remove();else sessionStorage.setItem('hy_intro','1');</script>
 
   <!-- Top Ad -->
   <div id="mobileTopAd" class="hidden fixed top-0 left-0 right-0 z-[9995] bg-white text-black shadow-2xl border-b border-slate-200 overflow-hidden">
@@ -6078,7 +6078,7 @@ html body .hy-oc .hy-oc-meta{background:#fff;border:0}
     if(!on)return;var k=Math.min((now-last)/16.7,3);last=now;
     x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,'+Math.min(.22*k,1)+')';x.fillRect(0,0,W,H);
     x.globalCompositeOperation='source-over';x.lineCap='round';
-    if(now>next&&now-t0<2900){next=now+260;var ty=H*(.12+Math.random()*.3);
+    if(now>next&&now-t0<8500){next=now+260;var ty=H*(.12+Math.random()*.3);
       rk.push({x:W*(.15+Math.random()*.7),y:H,u:(Math.random()-.5)*1.4,w:-Math.sqrt(.24*(H-ty)),h:col[Math.random()*col.length|0]})}
     rk=rk.filter(function(r){var px=r.x,py=r.y;r.x+=r.u*k;r.y+=r.w*k;r.w+=.12*k;line(px,py,r.x,r.y,2.4,'hsl('+r.h+',90%,52%)');if(r.w>-1){boom(r);return false}return true});
     sp=sp.filter(function(p){
@@ -6090,7 +6090,7 @@ html body .hy-oc .hy-oc-meta{background:#fff;border:0}
     requestAnimationFrame(draw)}
   requestAnimationFrame(draw);
   function end(){o.style.opacity=0;o.style.pointerEvents='none';setTimeout(function(){on=false;o.remove()},600)}
-  o.onclick=function(){if(!(window.hyIntroSound&&hyIntroSound()))end()};setTimeout(end,4200);
+  setTimeout(end,10000);
 })();
 </script>
 <style id="hy-v2027i">
@@ -6279,13 +6279,22 @@ html body .hy-stats span{font-family:'Oswald',sans-serif!important;font-weight:5
 </style>
 <script>
 (function(){
-  var ac,played=false;
+  var ac;
   function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
   /* [frequency, start, length] */
   var tones={cart:[[740,0,.12],[1175,.09,.22]],order:[[523,0,.16],[659,.11,.16],[784,.22,.16],[1047,.33,.5]],
     track:[[880,0,.1],[880,.14,.1],[1319,.28,.32]],error:[[220,0,.18],[175,.22,.3]],
     intro:[[392,0,.5],[523,.18,.5],[659,.36,.5],[784,.54,.6],[1047,.78,1.1]]};
+  /* rocket "shhh": filtered noise rising, then a soft burst */
+  function whoosh(a,t,dur,from,to,vol){
+    var n=Math.ceil(a.sampleRate*dur),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
+    for(var i=0;i<n;i++)d[i]=Math.random()*2-1;
+    var src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();src.buffer=buf;f.type='bandpass';f.Q.value=.9;
+    f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+dur);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+dur*.35);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    src.connect(f);f.connect(g);g.connect(a.destination);src.start(t)}
   window.playHySound=function(kind){
+    if(kind==='intro'){try{var c=ctx();[0,.9,1.8].forEach(function(s){var t=c.currentTime+s;whoosh(c,t,.75,700,5200,.16);whoosh(c,t+.72,.5,2400,300,.2)})}catch(e){}return}
     try{var a=ctx();(tones[kind]||tones.cart).forEach(function(n){[[1,.14,'triangle'],[2,.04,'sine']].forEach(function(h){
       var o=a.createOscillator(),g=a.createGain(),t=a.currentTime+n[1];o.type=h[2];o.frequency.value=n[0]*h[0];
       g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(h[1]*(kind==='intro'?.5:1),t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+n[2]);
@@ -6293,14 +6302,6 @@ html body .hy-stats span{font-family:'Oswald',sans-serif!important;font-weight:5
   window.hyBuzz=function(){playHySound('track');if(navigator.vibrate)navigator.vibrate([60,50,60,50,140])};
 
   var show=document.getElementById('hyShow');
-  /* entry chime: automatic, once per app opening, only while the intro is on screen, no button */
-  function intro(){
-    if(played||!show||!show.isConnected||show.style.opacity==='0')return false;
-    try{if(sessionStorage.getItem('hy_snd'))return false;sessionStorage.setItem('hy_snd','1')}catch(e){}
-    played=true;playHySound('intro');return true}
-  window.hyIntroSound=intro;
-  if(show){try{var a=ctx();if(a.state==='running')intro();else a.resume().then(intro).catch(function(){})}catch(e){}}
-
   var track0=window.runAiAutoTrack;
   if(track0)window.runAiAutoTrack=function(){playHySound('track');return track0.apply(this,arguments)};
 
@@ -6321,5 +6322,19 @@ html body .hy-stats span{font-family:'Oswald',sans-serif!important;font-weight:5
   };
 })();
 </script>
+<style id="hy-welcome">
+#hyShow{animation:hyGone 0s 15s forwards!important}
+html body #hyShow .hy-yr{animation:hyArrive 1.9s cubic-bezier(.3,.7,.3,1) .5s both!important;flex:none}
+@keyframes hyArrive{0%{opacity:0;transform:perspective(900px) scale(.4) rotateY(-360deg)}75%{opacity:1;transform:perspective(900px) scale(1.12) rotateY(0deg)}100%{opacity:1;transform:perspective(900px) scale(1)}}
+.hy-wel{position:relative;z-index:2;text-align:center;margin-top:24px}
+.hy-wel p{font:800 clamp(15px,4.6vw,24px)/1 'Archivo',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#111;margin:0 0 6px;animation:hyUp2 .7s .2s backwards}
+html body .hy-wel h1{display:flex;justify-content:center;margin:0;font:900 clamp(48px,15vw,104px)/1 'Archivo','Arial Black',sans-serif!important;letter-spacing:0}
+.hy-wel i{position:relative;font-style:normal;color:#d5121f;margin-right:-.07em;-webkit-text-stroke:.09em #fff;paint-order:stroke fill;filter:drop-shadow(0 5px 6px #0003);animation:hyLetter .9s cubic-bezier(.2,1.3,.4,1) calc(var(--n)*.14s + .5s) backwards}
+.hy-wel b{width:.24em}
+@keyframes hyLetter{from{opacity:0;transform:translateY(-.7em) rotate(-25deg) scale(1.6)}}
+.hy-load{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(44px + env(safe-area-inset-bottom,0px));width:160px;height:5px;border-radius:9px;background:#eceef3;overflow:hidden}
+.hy-load span{display:block;height:100%;background:#d5121f;transform-origin:left;animation:hyFill2 10s linear both}
+@keyframes hyFill2{from{transform:scaleX(0)}}
+</style>
 </body>
 </html>
