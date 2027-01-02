@@ -819,13 +819,158 @@ footer i,main h2 i{animation:hyHop 2.2s ease-in-out infinite;display:inline-bloc
 :is(#categoriesGrid,#allCategoriesGrid) .hy-cc p.hy-cc-name{padding:9px 2px 4px!important;font-size:12.5px!important;font-weight:700!important;color:#1f2937!important;line-height:1.3}
 .hy-cc:active{scale:.95}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;900&family=Montserrat:wght@600;900&display=block" rel="stylesheet">
+<style id="hy-welcome">
+html body #hyShow{justify-content:flex-start!important;gap:0!important;padding:calc(9vh + env(safe-area-inset-top,0px)) 12px 0;animation:hyGone 0s 16s forwards!important}
+@keyframes hyGone{to{visibility:hidden}}
+.hy-wel{position:relative;z-index:2;text-align:center;width:100%}
+.hy-wel p{display:flex;align-items:center;justify-content:center;gap:12px;font:600 clamp(13px,3.8vw,20px)/1 'Montserrat',sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#8b919c;margin:0 0 18px}
+.hy-wel p::before,.hy-wel p::after{content:'';width:34px;height:1px;background:#c9cdd4}
+html body #hyShow h1{display:flex;justify-content:center;gap:.09em;margin:0;font:900 clamp(40px,12.5vw,96px)/1 'acumin-variable','Acumin Variable Concept','Archivo',sans-serif!important;letter-spacing:0}
+.hy-wel i{font-style:normal;color:#4b5260;text-shadow:0 2px 0 #c9cdd4,0 10px 16px #0f172a38}
+.hy-wel b{width:.34em}
+html body #hyShow .hy-yr{margin:auto 0!important;top:3vh;flex:none;opacity:0}
+.hy-wel p,.hy-wel i{opacity:0}
+html body #hyShow.go .hy-wel p{animation:hyDown .8s .15s both}
+html body #hyShow.go .hy-wel i{animation:hyFallIn 1.4s cubic-bezier(.25,1,.4,1) calc(var(--n)*.34s + .5s) both}
+html body #hyShow.go .hy-yr{animation:hyArrive 2.2s cubic-bezier(.3,.7,.3,1) 3.6s both!important}
+@keyframes hyDown{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+@keyframes hySpinL{from{opacity:0;transform:perspective(600px) translateY(-60px) rotateY(-360deg) scale(.3)}to{opacity:1;transform:perspective(600px) rotateY(0) scale(1)}}
+@keyframes hyFallIn{0%{opacity:0;transform:translateY(-45vh) rotate(-14deg) scale(1.35)}72%{opacity:1;transform:translateY(8px) rotate(2deg) scale(1)}86%{transform:translateY(-4px)}100%{opacity:1;transform:none}}
+@keyframes hyArrive{0%{opacity:0;transform:perspective(900px) scale(.4) rotateY(-360deg)}75%{opacity:1;transform:perspective(900px) scale(1.12) rotateY(0deg)}100%{opacity:1;transform:perspective(900px) scale(1)}}
+.hy-load{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(8vh + env(safe-area-inset-bottom,0px));width:min(220px,60vw);height:6px;border-radius:9px;background:#eceef2;overflow:hidden}
+.hy-load span{display:block;height:100%;border-radius:9px;background:#6b7280;transform-origin:left;transform:scaleX(0)}
+#hyShow.go .hy-load span{animation:hyFill2 10s linear both}
+@keyframes hyFill2{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+<style id="hy-welcome2">
+html body #hyShow{padding-top:calc(15vh + env(safe-area-inset-top,0px))!important}
+html body #hyShow h1{gap:clamp(3px,1.2vw,10px)}
+.hy-wel i img{display:block;height:clamp(54px,16vw,128px);width:auto;max-width:none}
+.hy-wel i{text-shadow:none;filter:drop-shadow(0 8px 10px #0f172a33)}
+.hy-wel b{width:clamp(12px,4vw,34px)}
+html body #hyShow .hy-yr{top:6vh;opacity:1}
+html body #hyShow:not(.go) .hy-yr{opacity:0}
+html body #hyShow.go .hy-yr{animation:none!important}
+html body #hyShow .hy-num img{animation:none}
+html body #hyShow.go .hy-num img{animation:1.25s cubic-bezier(.25,1,.4,1) both}
+html body #hyShow.go .hy-num .d1{animation-name:hyS1;animation-delay:3.2s}
+html body #hyShow.go .hy-num .d2{animation-name:hyS2;animation-delay:3.55s}
+html body #hyShow.go .hy-num .d3{animation-name:hyS3;animation-delay:3.9s}
+html body #hyShow.go .hy-num .d4{animation-name:hyS4;animation-delay:4.25s}
+html body #hyShow .hy-hny{opacity:0}
+html body #hyShow.go .hy-hny{animation:hyFadeIn .8s 5.3s both}
+@keyframes hyFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes hyS1{from{opacity:0;transform:translate(-80vw,30px) rotate(-540deg)}15%{opacity:1}to{opacity:1;transform:none}}
+@keyframes hyS2{from{opacity:0;transform:translate(0,-160px) rotate(360deg)}15%{opacity:1}to{opacity:1;transform:none}}
+@keyframes hyS3{from{opacity:0;transform:translate(80vw,-40px) rotate(540deg)}15%{opacity:1}to{opacity:1;transform:none}}
+@keyframes hyS4{from{opacity:0;transform:translate(60vw,90px) rotate(-360deg)}15%{opacity:1}to{opacity:1;transform:none}}
+.hy-load{width:46px;height:46px;margin-left:-23px;transform:none;background:none;border:5px solid #e5e7eb;border-top-color:#6b7280;border-radius:50%;animation:hySpinLoad .9s linear infinite}
+@keyframes hySpinLoad{to{transform:rotate(360deg)}}
+</style>
+<style id="hy-welcome3">
+.hy-wel i{filter:drop-shadow(1.5px 0 0 #111) drop-shadow(-1.5px 0 0 #111) drop-shadow(0 1.5px 0 #111) drop-shadow(0 -1.5px 0 #111) drop-shadow(0 4px 0 #6b7280) drop-shadow(0 10px 10px #0006)!important}
+html body #hyShow{transition:opacity 1s ease,transform 1s ease!important}
+html body #hyShow.out{transform:scale(1.08)}
+html.hy-enter main{animation:hyHomeIn 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hyHomeIn{from{opacity:0;transform:translateY(36px) scale(.97)}to{opacity:1;transform:none}}
+#hyShow.go .hy-load{animation:hySpinLoad .9s linear infinite}
+</style>
+<style id="hy-welcome4">
+/* white outline, soft fading shadow */
+html body #hyShow .hy-wel i{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 2px #6b728066) drop-shadow(0 12px 18px #0f172a40)!important}
+/* spin in from the sides */
+html body #hyShow.go .hy-wel i{animation:hySideL 1.3s cubic-bezier(.22,1,.36,1) calc(var(--n)*.16s + .3s) both}
+html body #hyShow.go .hy-wel i:nth-of-type(n+3){animation-name:hySideR}
+@keyframes hySideL{from{opacity:0;transform:translateX(-90vw) rotate(-540deg)}15%{opacity:1}to{opacity:1;transform:none}}
+@keyframes hySideR{from{opacity:0;transform:translateX(90vw) rotate(540deg)}15%{opacity:1}to{opacity:1;transform:none}}
+</style>
+<style id="hy-welcome5">
+html body #hyShow .hy-wel i{filter:none!important;text-shadow:none!important}
+.hy-wel i img{height:clamp(34px,10vw,88px)}
+html body #hyShow h1{gap:clamp(2px,.6vw,7px);align-items:flex-end}
+.hy-wel b{width:clamp(10px,3vw,28px)}
+html body #hyShow.go .hy-wel i:nth-of-type(n){animation:hyFallIn .9s cubic-bezier(.25,1,.4,1) calc(var(--n)*.25s + .3s) both}
+/* once complete: shrink, grow once, then hold */
+html body #hyShow.go h1{animation:hyPulseOnce 1.6s ease-in-out 3.1s both}
+@keyframes hyPulseOnce{0%{transform:scale(1)}40%{transform:scale(.55)}80%{transform:scale(1.1)}100%{transform:scale(1)}}
+</style>
+<style id="hy-welcome6">
+html body #hyShow.go .hy-wel i[style="--n:0"]:nth-of-type(n){animation:hyS1 1.25s cubic-bezier(.25,1,.4,1) 0.3s both}
+html body #hyShow.go .hy-wel i[style="--n:1"]:nth-of-type(n){animation:hyS2 1.25s cubic-bezier(.25,1,.4,1) 0.55s both}
+html body #hyShow.go .hy-wel i[style="--n:3"]:nth-of-type(n){animation:hyS1 1.25s cubic-bezier(.25,1,.4,1) 1.4s both}
+html body #hyShow.go .hy-wel i[style="--n:4"]:nth-of-type(n){animation:hyS2 1.25s cubic-bezier(.25,1,.4,1) 1.6s both}
+html body #hyShow.go .hy-wel i[style="--n:5"]:nth-of-type(n){animation:hyS2 1.25s cubic-bezier(.25,1,.4,1) 1.8s both}
+html body #hyShow.go .hy-wel i[style="--n:6"]:nth-of-type(n){animation:hyS3 1.25s cubic-bezier(.25,1,.4,1) 2.0s both}
+html body #hyShow.go .hy-wel i[style="--n:7"]:nth-of-type(n){animation:hyS4 1.25s cubic-bezier(.25,1,.4,1) 2.2s both}
+html body #hyShow.go h1{animation-delay:3.55s;animation-duration:1.3s}
+html body #hyShow.go .hy-num .d1{animation-delay:4.2s}
+html body #hyShow.go .hy-num .d2{animation-delay:4.5s}
+html body #hyShow.go .hy-num .d3{animation-delay:4.8s}
+html body #hyShow.go .hy-num .d4{animation-delay:5.1s}
+html body #hyShow.go .hy-hny{animation-delay:6.1s}
+</style>
+<style id="hy-welcome7">
+html body #hyShow h1{font:900 clamp(44px,13vw,112px)/1 'Montserrat',sans-serif!important;font-style:normal!important;gap:.02em;align-items:center}
+html body #hyShow .hy-wel i{display:block;font-style:normal;color:#d5121f;margin:0}
+.hy-wel b{width:.3em}
+</style>
+<style id="hy-logo">
+html body #hyShow{justify-content:center!important;padding:0 16px 6vh!important}
+.hy-wel p{margin-bottom:28px!important}
+.hy-brand{display:flex;flex-direction:column;align-items:center}
+.hy-mark{width:min(64vw,300px);height:auto;overflow:visible}
+.hy-mark .p{opacity:0;transform-box:fill-box;transform-origin:center}
+.hy-wipe{transform:scaleX(0);transform-box:fill-box;transform-origin:left}
+#hyShow.go .p1{animation:hyP1 .9s cubic-bezier(.2,1.3,.4,1) .4s both}
+#hyShow.go .hy-wipe{animation:hyWipeIn 1s cubic-bezier(.65,0,.25,1) 1.1s both}
+#hyShow.go .p3{animation:hyP3 .8s cubic-bezier(.2,1.3,.4,1) 1.9s both}
+#hyShow.go .p4{animation:hyP4 .8s cubic-bezier(.2,1.3,.4,1) 2.2s both}
+#hyShow.go .p5{animation:hyP5 .9s cubic-bezier(.2,1.3,.4,1) 2.8s both}
+.hy-word{display:flex;gap:.3em;margin-top:18px;font:900 clamp(30px,9vw,46px)/1 'Montserrat',sans-serif;color:#15151d}
+.hy-word i{font-style:normal;opacity:0}
+#hyShow.go .hy-word i{animation:hyLetterUp .7s cubic-bezier(.2,1.4,.4,1) calc(var(--n)*.13s + 3.6s) both}
+.hy-off{margin-top:12px;font:600 clamp(12px,3.6vw,16px)/1 'Montserrat',sans-serif;letter-spacing:.7em;padding-left:.7em;color:#d5121f;opacity:0}
+#hyShow.go .hy-off{animation:hyTrack 1s ease 4.4s both}
+#hyShow.go .hy-brand{animation:hyBrandPop 1s ease-in-out 5.3s both}
+@keyframes hyP1{from{opacity:0;transform:translate(-500px,-300px) rotate(-220deg)}to{opacity:1;transform:none}}
+@keyframes hyWipeIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes hyP3{from{opacity:0;transform:translateY(-600px) scale(1.6)}to{opacity:1;transform:none}}
+@keyframes hyP4{from{opacity:0;transform:translateY(500px) scale(1.6)}to{opacity:1;transform:none}}
+@keyframes hyP5{from{opacity:0;transform:translate(600px,-200px) rotate(220deg)}to{opacity:1;transform:none}}
+@keyframes hyLetterUp{from{opacity:0;transform:translateY(36px) rotate(25deg)}to{opacity:1;transform:none}}
+@keyframes hyTrack{from{opacity:0;letter-spacing:1.6em}to{opacity:1;letter-spacing:.7em}}
+@keyframes hyBrandPop{50%{transform:scale(1.1)}}
+</style>
+<style id="hy-2027back">
+html body #hyShow{padding-bottom:12vh!important}
+.hy-wel p{margin-bottom:16px!important}
+html body #hyShow .hy-mark{width:min(48vw,230px,30vh)}
+.hy-word{margin-top:12px}
+html body #hyShow .hy-yr{position:relative;z-index:2;top:0;margin:16px auto 0!important;width:min(72vw,340px,42vh);filter:drop-shadow(0 6px 8px #0f172a40)}
+html body #hyShow.go .hy-num .d1{animation-delay:4.6s}
+html body #hyShow.go .hy-num .d2{animation-delay:4.85s}
+html body #hyShow.go .hy-num .d3{animation-delay:5.1s}
+html body #hyShow.go .hy-num .d4{animation-delay:5.35s}
+html body #hyShow.go .hy-hny{animation-delay:6.4s}
+/* logo pieces travel a shorter, cleaner path */
+@keyframes hyP1{from{opacity:0;transform:translate(-220px,-80px) rotate(-60deg)}to{opacity:1;transform:none}}
+@keyframes hyP3{from{opacity:0;transform:translateY(-220px)}to{opacity:1;transform:none}}
+@keyframes hyP4{from{opacity:0;transform:translateY(220px)}to{opacity:1;transform:none}}
+@keyframes hyP5{from{opacity:0;transform:translate(220px,-80px) rotate(60deg)}to{opacity:1;transform:none}}
+</style>
+<style id="hy-place">
+html body #hyShow{justify-content:flex-start!important;padding:calc(6vh + env(safe-area-inset-top,0px)) 16px calc(13vh + env(safe-area-inset-bottom,0px))!important}
+html body #hyShow .hy-yr{margin:auto auto 0!important}
+html body #hyShow .hy-load{bottom:calc(3vh + env(safe-area-inset-bottom,0px))}
+</style>
 </head>
 <body class="flex flex-col min-h-screen text-slate-800 antialiased overflow-x-hidden">
 <script>
 // Subscribers sheet mein jitne log hain, woh asal ginti null ki jagah likhein
 window.HY_SUBSCRIBERS = null;
 </script>
-<div id="hyShow" aria-hidden="true" style="position:fixed;inset:0;z-index:2147483500;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden"><canvas style="position:absolute;inset:0;width:100%;height:100%"></canvas><div class="hy-wel"><p>Welcome to</p><h1 aria-label="HY STORE"><i style="--n:0">H</i><i style="--n:1">Y</i><b></b><i style="--n:3">S</i><i style="--n:4">T</i><i style="--n:5">O</i><i style="--n:6">R</i><i style="--n:7">E</i></h1></div><div class="hy-load"><span></span></div></div>
+<div id="hyShow" aria-hidden="true" style="position:fixed;inset:0;z-index:2147483500;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden"><canvas style="position:absolute;inset:0;width:100%;height:100%"></canvas><div class="hy-wel"><p>Welcome to</p><div class="hy-brand" role="img" aria-label="HY Store Official"><svg class="hy-mark" viewBox="90 1010 1020 865" aria-hidden="true"><clipPath id="hyWipe"><rect class="hy-wipe" x="110" y="1080" width="1000" height="800"/></clipPath><path class="p p1" fill="#15151d" d="M104 1372L242 1262L258 1537L121 1645Z"/><g clip-path="url(#hyWipe)"><path fill="#d5121f" d="M125 1703C290 1545 490 1420 695 1358L605 1101L727 1096L806 1328C900 1310 1000 1306 1095 1307C990 1325 905 1346 822 1379C560 1475 320 1655 135 1860Z"/></g><path class="p p3" fill="#15151d" d="M474 1138L610 1027L621 1353L486 1404Z"/><path class="p p4" fill="#15151d" d="M494 1547L625 1470L636 1742L505 1830Z"/><path class="p p5" fill="#15151d" d="M923 1083L1046 1080L830 1732L768 1561Z"/></svg><div class="hy-word"><i style="--n:0">S</i><i style="--n:1">T</i><i style="--n:2">O</i><i style="--n:3">R</i><i style="--n:4">E</i></div><div class="hy-off">OFFICIAL</div></div></div><div class="hy-load" role="status" aria-label="Loading"></div></div>
 <script>if(!/^(#\/?(home)?)?$/.test(location.hash)||matchMedia('(prefers-reduced-motion:reduce)').matches||sessionStorage.getItem('hy_intro'))document.getElementById('hyShow').remove();else sessionStorage.setItem('hy_intro','1');</script>
 
   <!-- Top Ad -->
@@ -6065,8 +6210,7 @@ html body .hy-oc .hy-oc-meta{background:#fff;border:0}
 <script>
 (function(){
   var o=document.getElementById('hyShow'),y=document.querySelector('.hy-yr');
-  if(!o)return; if(!y){o.remove();return}
-  o.appendChild(y.cloneNode(true));
+  if(!o)return;   if(y)o.insertBefore(y.cloneNode(true),o.querySelector('.hy-load'));
   var c=o.querySelector('canvas'),x=c.getContext('2d'),d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;
   c.width=W*d;c.height=H*d;x.scale(d,d);
   var col=[45,350,200,275,150,20],rk=[],sp=[],on=true,last=performance.now(),next=0,t0=last;
@@ -6089,8 +6233,11 @@ html body .hy-oc .hy-oc-meta{background:#fff;border:0}
       return true});
     requestAnimationFrame(draw)}
   requestAnimationFrame(draw);
-  function end(){o.style.opacity=0;o.style.pointerEvents='none';setTimeout(function(){on=false;o.remove()},600)}
-  setTimeout(end,10000);
+  function end(){o.classList.add('out');o.style.opacity=0;o.style.pointerEvents='none';document.documentElement.classList.add('hy-enter');setTimeout(function(){on=false;o.remove();document.documentElement.classList.remove('hy-enter')},1300)}
+  var begun=false;
+  function go(){if(begun)return;begun=true;requestAnimationFrame(function(){o.classList.add('go')});setTimeout(end,8200)}
+  if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("900 60px Archivo"),document.fonts.load("600 16px Montserrat"),document.fonts.load("900 60px Montserrat")]).then(go,go);else go();
+  setTimeout(go,1200);
 })();
 </script>
 <style id="hy-v2027i">
@@ -6322,19 +6469,6 @@ html body .hy-stats span{font-family:'Oswald',sans-serif!important;font-weight:5
   };
 })();
 </script>
-<style id="hy-welcome">
-#hyShow{animation:hyGone 0s 15s forwards!important}
-html body #hyShow .hy-yr{animation:hyArrive 1.9s cubic-bezier(.3,.7,.3,1) .5s both!important;flex:none}
-@keyframes hyArrive{0%{opacity:0;transform:perspective(900px) scale(.4) rotateY(-360deg)}75%{opacity:1;transform:perspective(900px) scale(1.12) rotateY(0deg)}100%{opacity:1;transform:perspective(900px) scale(1)}}
-.hy-wel{position:relative;z-index:2;text-align:center;margin-top:24px}
-.hy-wel p{font:800 clamp(15px,4.6vw,24px)/1 'Archivo',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#111;margin:0 0 6px;animation:hyUp2 .7s .2s backwards}
-html body .hy-wel h1{display:flex;justify-content:center;margin:0;font:900 clamp(48px,15vw,104px)/1 'Archivo','Arial Black',sans-serif!important;letter-spacing:0}
-.hy-wel i{position:relative;font-style:normal;color:#d5121f;margin-right:-.07em;-webkit-text-stroke:.09em #fff;paint-order:stroke fill;filter:drop-shadow(0 5px 6px #0003);animation:hyLetter .9s cubic-bezier(.2,1.3,.4,1) calc(var(--n)*.14s + .5s) backwards}
-.hy-wel b{width:.24em}
-@keyframes hyLetter{from{opacity:0;transform:translateY(-.7em) rotate(-25deg) scale(1.6)}}
-.hy-load{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(44px + env(safe-area-inset-bottom,0px));width:160px;height:5px;border-radius:9px;background:#eceef3;overflow:hidden}
-.hy-load span{display:block;height:100%;background:#d5121f;transform-origin:left;animation:hyFill2 10s linear both}
-@keyframes hyFill2{from{transform:scaleX(0)}}
-</style>
+
 </body>
 </html>
