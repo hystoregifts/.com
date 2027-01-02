@@ -6090,7 +6090,7 @@ html body .hy-oc .hy-oc-meta{background:#fff;border:0}
     requestAnimationFrame(draw)}
   requestAnimationFrame(draw);
   function end(){o.style.opacity=0;o.style.pointerEvents='none';setTimeout(function(){on=false;o.remove()},600)}
-  o.onclick=end;setTimeout(end,4200);
+  o.onclick=function(){if(!(window.hyIntroSound&&hyIntroSound()))end()};setTimeout(end,4200);
 })();
 </script>
 <style id="hy-v2027i">
@@ -6219,7 +6219,7 @@ html body :is(.text-white,.hy-agency,#bannerSlides) :is(h1,h2,h3){color:#fff}
 #pageHome h2.font-serif-title::before{content:'';width:5px;height:1em;border-radius:9px;flex:none}
 
 html body #pageHome #bannerSlides{border-radius:20px}
-html body #pageHome>section:first-child,html body .page-view .hy-ny{box-shadow:var(--sh2)!important;border-radius:22px}
+html body #pageHome>section:first-child{box-shadow:var(--sh2)!important;border-radius:22px}
 
 html body :is(#productsGrid,#catalogProductsGrid)>div.hy-pc{border:1px solid #eceef3!important;border-radius:20px!important;overflow:hidden;box-shadow:var(--sh)!important}
 html body :is(#categoriesGrid,#allCategoriesGrid)>div.hy-k{border-radius:18px!important;box-shadow:var(--sh)!important;transition:transform .3s,box-shadow .3s}
@@ -6267,6 +6267,58 @@ html body :is(#productsGrid,#catalogProductsGrid)>div.hy-pc:hover,html body :is(
         cycle()},700)};
     },60000)}
   cycle();
+})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style id="hy-polish3">
+html body .hy-stats div{border:1px solid #eceef3!important;border-radius:18px;background:#fff}
+html body .hy-stats b,html body .hy-stats b[data-n]{font-family:'Oswald',sans-serif!important;font-weight:600!important;letter-spacing:.02em;color:#111827}
+html body .hy-stats span{font-family:'Oswald',sans-serif!important;font-weight:500!important;letter-spacing:.02em}
+#hyAiModal [id="hyAiMessages"]>*{animation:hyUp2 .3s ease backwards;line-height:1.7;box-shadow:0 8px 18px -14px #0f172a80}
+@keyframes hyUp2{from{opacity:0;transform:translateY(10px)}}
+</style>
+<script>
+(function(){
+  var ac,played=false;
+  function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+  /* [frequency, start, length] */
+  var tones={cart:[[740,0,.12],[1175,.09,.22]],order:[[523,0,.16],[659,.11,.16],[784,.22,.16],[1047,.33,.5]],
+    track:[[880,0,.1],[880,.14,.1],[1319,.28,.32]],error:[[220,0,.18],[175,.22,.3]],
+    intro:[[392,0,.5],[523,.18,.5],[659,.36,.5],[784,.54,.6],[1047,.78,1.1]]};
+  window.playHySound=function(kind){
+    try{var a=ctx();(tones[kind]||tones.cart).forEach(function(n){[[1,.14,'triangle'],[2,.04,'sine']].forEach(function(h){
+      var o=a.createOscillator(),g=a.createGain(),t=a.currentTime+n[1];o.type=h[2];o.frequency.value=n[0]*h[0];
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(h[1]*(kind==='intro'?.5:1),t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+n[2]);
+      o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+n[2]+.05)})})}catch(e){}};
+  window.hyBuzz=function(){playHySound('track');if(navigator.vibrate)navigator.vibrate([60,50,60,50,140])};
+
+  var show=document.getElementById('hyShow');
+  /* entry chime: automatic, once per app opening, only while the intro is on screen, no button */
+  function intro(){
+    if(played||!show||!show.isConnected||show.style.opacity==='0')return false;
+    try{if(sessionStorage.getItem('hy_snd'))return false;sessionStorage.setItem('hy_snd','1')}catch(e){}
+    played=true;playHySound('intro');return true}
+  window.hyIntroSound=intro;
+  if(show){try{var a=ctx();if(a.state==='running')intro();else a.resume().then(intro).catch(function(){})}catch(e){}}
+
+  var track0=window.runAiAutoTrack;
+  if(track0)window.runAiAutoTrack=function(){playHySound('track');return track0.apply(this,arguments)};
+
+  /* extra AI answers: contact and thanks */
+  var send0=window.sendAiMessage;
+  if(send0)window.sendAiMessage=function(e){
+    var i=document.getElementById('hyAiInput'),q=i.value.trim(),
+      contact=/(contact|whats ?app|phone number|rabta|رابطہ|واٹس ?ایپ|فون نمبر)/i.test(q),
+      thanks=/^(thanks?( you)?|shukri?ya|jazak ?allah|شکریہ|جزاک ?اللہ)[\s!.۔]*$/i.test(q);
+    if(!(contact||thanks)||/HY-/i.test(q)||hyAiOrderFlow.active||hyAiState.expectingTrackId||hyAiState.expectingPaymentId)return send0(e);
+    e.preventDefault();i.value='';
+    var l=hyAiState.lockedLang||(detectAiLang(q)==='ur'?'ur':'roman');
+    var m=contact?{ur:'ہم سے رابطے کے لیے اس واٹس ایپ نمبر پر پیغام بھیجیں: <strong dir="ltr">0320-9306672</strong>',roman:'Hum se rabte ke liye is WhatsApp number par message karein: <strong>0320-9306672</strong>',en:'You can reach us on WhatsApp: <strong>0320-9306672</strong>'}
+      :{ur:'آپ کا بہت شکریہ! کوئی اور خدمت ہو تو ضرور بتائیے۔',roman:'Aap ka bohat shukriya! Koi aur madad chahiye to zaroor batayein.',en:'You are most welcome! Let me know if you need anything else.'};
+    var box=document.getElementById('hyAiMessages');
+    box.innerHTML+='<div class="bg-brand-600 text-white rounded-2xl px-3.5 py-2 max-w-[85%] ml-auto font-semibold">'+escapeHtml(q)+'</div>';
+    appendAiBotMessage(m[l]);hyAiScrollBottom();
+  };
 })();
 </script>
 </body>
