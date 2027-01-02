@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>HY STORE OFFICIAL</title>
-  <link rel="icon" type="image/png" href="gold.png">
+  <link rel="icon" type="image/png" href="favicon.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script>
@@ -821,13 +821,18 @@ footer i,main h2 i{animation:hyHop 2.2s ease-in-out infinite;display:inline-bloc
 </style>
 </head>
 <body class="flex flex-col min-h-screen text-slate-800 antialiased overflow-x-hidden">
+<script>
+// Subscribers sheet mein jitne log hain, woh asal ginti null ki jagah likhein
+window.HY_SUBSCRIBERS = null;
+</script>
+<div id="hySplash" aria-hidden="true"><img src="favicon.png" alt=""></div>
 
   <!-- Top Ad -->
   <div id="mobileTopAd" class="hidden fixed top-0 left-0 right-0 z-[9995] bg-white text-black shadow-2xl border-b border-slate-200 overflow-hidden">
     <div class="w-full h-1.5 bg-slate-200"><div id="mobileAdTimerBar" class="h-full bg-amber-400" style="width:100%;"></div></div>
     <div class="flex items-stretch justify-between gap-3">
       <div class="flex items-center gap-3 flex-1 min-w-0">
-        <img id="mobileAdImg" src="gold.png" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0" alt="Ad" loading="lazy">
+        <img id="mobileAdImg" src="favicon.png" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0" alt="Ad" loading="lazy">
         <p id="mobileAdTitle" class="flex-1 min-w-0 text-[13px] sm:text-sm font-extrabold text-black truncate py-2">Special Offer!</p>
       </div>
       <div class="flex items-center gap-2 shrink-0 pr-3">
@@ -853,7 +858,7 @@ footer i,main h2 i{animation:hyHop 2.2s ease-in-out infinite;display:inline-bloc
 
       <div class="hidden md:flex items-center justify-between h-20 gap-4">
         <div class="flex items-center gap-3"><button type="button" aria-label="Menu" class="p-2 text-slate-900" onclick="document.getElementById('mobileMenuBtn').click()"><i class="fa-solid fa-bars text-2xl"></i></button><a href="#/home" onclick="navigateTo('home'); return false;" class="flex items-center shrink-0">
-          <img src="gold.png" alt="Logo" class="h-14 w-auto object-contain" loading="lazy" decoding="async">
+          <img src="favicon.png" alt="Logo" class="h-14 w-auto object-contain" loading="lazy" decoding="async">
         </a></div>
         <div class="flex-1 max-w-md mx-4 relative">
           <input type="text" id="desktopSearchInput" placeholder="Search gifts..." oninput="filterProducts()"
@@ -892,9 +897,9 @@ footer i,main h2 i{animation:hyHop 2.2s ease-in-out infinite;display:inline-bloc
     <div class="hy-inst">
       <button type="button" class="hy-inst-back" onclick="hyGoBack()" aria-label="Back"><i class="fa-solid fa-arrow-left"></i></button>
       <div class="hy-inst-head"><h1>Get the HY Store app</h1><p>Install it on your phone in one tap</p></div>
-      <div class="hy-inst-mid"><div class="hy-inst-art"><img src="gold.png" alt="HY Store"></div></div>
+      <div class="hy-inst-mid"><div class="hy-inst-art"><img src="favicon.png" alt="HY Store"></div></div>
       <div class="hy-inst-sheet">
-        <div class="hy-inst-icon"><img src="gold.png" alt=""></div>
+        <div class="hy-inst-icon"><img src="favicon.png" alt=""></div>
         <h2>HY Store</h2>
         <p>Gift store</p>
         <button type="button" id="hyInstallBtn" onclick="hyInstallApp()">Install</button>
@@ -1199,7 +1204,7 @@ footer i,main h2 i{animation:hyHop 2.2s ease-in-out infinite;display:inline-bloc
         <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-600 via-rose-500 to-slate-950"></div>
         <div id="authMainView" class="space-y-6">
           <div class="text-center space-y-2">
-            <img src="gold.png" class="h-14 mx-auto mb-3 object-contain" alt="Logo" loading="lazy">
+            <img src="favicon.png" class="h-14 mx-auto mb-3 object-contain" alt="Logo" loading="lazy">
             <h2 id="authTitle" class="font-serif-title font-bold text-2xl">Login</h2>
           </div>
           <div id="hy-google-btn" class="flex justify-center min-h-[40px]"></div>
@@ -1757,7 +1762,7 @@ footer i,main h2 i{animation:hyHop 2.2s ease-in-out infinite;display:inline-bloc
     <div class="max-w-7xl mx-auto px-6">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-6 pb-8 border-b border-white/25">
         <div class="space-y-3">
-          <img src="gold.png" alt="HY Store Official" class="h-12 object-contain" loading="lazy">
+          <img src="favicon.png" alt="HY Store Official" class="h-12 object-contain" loading="lazy">
           <p class="leading-relaxed">Customized gifts crafted with love.</p>
         </div>
         <div class="space-y-2">
@@ -2178,6 +2183,9 @@ footer i,main h2 i{animation:hyHop 2.2s ease-in-out infinite;display:inline-bloc
       const wrap = document.getElementById('bannerSlides');
       const dots = document.getElementById('bannerDots');
       if (!banners.length) return;
+      const sig = JSON.stringify(banners);
+      if (wrap.dataset.sig === sig) return;
+      wrap.dataset.sig = sig;
       wrap.innerHTML = banners.map(b => `
         <div class="w-full shrink-0 relative h-52 sm:h-72 md:h-80">
           <img src="${escapeHtml(b.imageUrl)}" loading="eager" decoding="async" class="w-full h-full object-cover opacity-85">
@@ -2326,7 +2334,7 @@ footer i,main h2 i{animation:hyHop 2.2s ease-in-out infinite;display:inline-bloc
       const card = name ? '<div style="display:flex;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid #eef0f3">' + img + '<div style="min-width:0"><div style="font-weight:800;color:#0f172a">' + escapeHtml(pr ? pr.title : name) + '</div>' + (pr ? '<div style="font-weight:800">PKR ' + Number(pr.price).toLocaleString() + '</div>' + hyOldPrice(pr) : '') + '</div></div>' : '';
       const sent = /dispatch|deliver|complete/i.test(String(o.status || ''));
       const btn = sent ? '<button type="button" onclick="downloadOrderInvoicePdf(\'' + encodeURIComponent(JSON.stringify(o)).replace(/'/g, '%27') + '\')" style="margin-left:auto;background:#4c525c;color:#fff;border-radius:10px;padding:8px 14px;font-size:12px;font-weight:800"><i class="fa-solid fa-file-invoice"></i> Invoice</button>' : '';
-      return '<div style="border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;background:#fff;margin:8px 0"><div style="display:flex;align-items:center;gap:8px;padding:12px 14px;background:#111827;color:#fff;border-bottom:3px solid #4c525c"><img src="gold.png" alt="" style="height:30px;width:30px;object-fit:contain;background:#fff;border-radius:8px;padding:2px" onerror="this.remove()"><div><strong style="font-size:14px">Order Details</strong><div style="font-size:11px;color:#cbd5e1">' + escapeHtml(o.orderId) + ' · ' + escapeHtml(o.status || '') + '</div></div>' + btn + '</div><div style="display:grid;grid-template-columns:1fr;gap:8px;padding:12px">' + cell('Name', hyNoCite(o.customerName)) + cell('City', hyNoCite(o.city)) + cell('Item Name', name) + cell('Qty', qty) + '</div>' + card + '</div>';
+      return '<div style="border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;background:#fff;margin:8px 0"><div style="display:flex;align-items:center;gap:8px;padding:12px 14px;background:#111827;color:#fff;border-bottom:3px solid #4c525c"><img src="favicon.png" alt="" style="height:30px;width:30px;object-fit:contain;background:#fff;border-radius:8px;padding:2px" onerror="this.remove()"><div><strong style="font-size:14px">Order Details</strong><div style="font-size:11px;color:#cbd5e1">' + escapeHtml(o.orderId) + ' · ' + escapeHtml(o.status || '') + '</div></div>' + btn + '</div><div style="display:grid;grid-template-columns:1fr;gap:8px;padding:12px">' + cell('Name', hyNoCite(o.customerName)) + cell('City', hyNoCite(o.city)) + cell('Item Name', name) + cell('Qty', qty) + '</div>' + card + '</div>';
     }
     function renderProductCards(targetId, list) {
       const g = document.getElementById(targetId);
@@ -2792,7 +2800,7 @@ footer i,main h2 i{animation:hyHop 2.2s ease-in-out infinite;display:inline-bloc
       setButtonLoading(btn, true, 'Subscribing', true);
       fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'subscribe', email }) })
         .then(r => r.json()).then(res => { showToast(res.message); document.getElementById('subscriberEmail').value = '';
-          if (res.success !== false) { try { localStorage.setItem('hy_subscribed', JSON.stringify(used.concat(key))); } catch (e) {} } })
+          if (res.success !== false) { setTimeout(window.hySubs, 500); try { localStorage.setItem('hy_subscribed', JSON.stringify(used.concat(key))); } catch (e) {} } })
         .finally(() => setButtonLoading(btn, false));
     }
 
@@ -2905,7 +2913,7 @@ footer i,main h2 i{animation:hyHop 2.2s ease-in-out infinite;display:inline-bloc
         const cp = document.getElementById('standaloneConfirmPwd').value.trim();
         if (!np || np !== cp) { setButtonLoading(btn, false); showToast('Passwords do not match.'); return; }
         fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'resetPassword', email: pendingSignup.email, otp, newPassword: np }) })
-          .then(r => r.json()).then(res => { showToast(res.message); if (res.success) navigateTo('login'); else if (/otp|code/i.test(res.message || '')) hyOtpStep(1); })
+          .then(r => r.json()).then(res => { showToast(res.message); if (res.success) navigateTo('login'); })
           .finally(() => setButtonLoading(btn, false));
       }
     }
@@ -3050,6 +3058,7 @@ footer i,main h2 i{animation:hyHop 2.2s ease-in-out infinite;display:inline-bloc
           if (!res?.success || !res.order) { if (silent) return; box.innerHTML = '<p class="text-brand-600 font-bold text-xs">Order not found.</p>'; return; }
           if (!silent) playHySound('track');
           const o = res.order;
+          box.dataset.stage = hyStage(o.status);
           hyLive = { id: id };
           hySeen(o, silent);
           if (/[?&]invoice=1/.test(location.hash)) {
@@ -3184,8 +3193,8 @@ let mobileAdShownDuration = 0;
       const title = document.getElementById('hyFirstRowAdTitle');
       const sub = document.getElementById('hyFirstRowAdSub');
       const btn = document.getElementById('hyFirstRowAdBtn');
-      const src = ad.imageUrl || ad.image || 'gold.png';
-      if (img) { img.src = src; img.onerror = function() { this.src = 'gold.png'; }; }
+      const src = ad.imageUrl || ad.image || 'favicon.png';
+      if (img) { img.src = src; img.onerror = function() { this.src = 'favicon.png'; }; }
       if (title) title.innerText = ad.title || 'HY STORE OFFICIAL';
       if (sub) sub.innerText = ad.subtitle || ad.message || ad.text || 'Custom gifts & keepsakes crafted with care.';
       if (btn) {
@@ -3241,9 +3250,9 @@ const waitMs = closedByUser === true ? mobileAdShownDuration : null;
       if (!adEl || !titleEl) return;
 
       if (imgEl) {
-        const imgUrl = ad.imageUrl || ad.image || 'gold.png';
+        const imgUrl = ad.imageUrl || ad.image || 'favicon.png';
         imgEl.src = imgUrl;
-        imgEl.onerror = function() { this.src = 'gold.png'; };
+        imgEl.onerror = function() { this.src = 'favicon.png'; };
       }
       titleEl.innerText = ad.title || ad.text || ad.message || 'Special Offer!';
       if (btnEl) {
@@ -3943,7 +3952,7 @@ document.getElementById(thinkId).remove();
     }
 
 
-    // Download Paid Order Invoice as PDF (Real gold.png, payment scanner QR, verify QR & order-status barcode)
+    // Download Paid Order Invoice as PDF (Real favicon.png, payment scanner QR, verify QR & order-status barcode)
     async function downloadOrderInvoicePdf(encodedOrder) {
       let o = {};
       try { o = JSON.parse(decodeURIComponent(encodedOrder)); } catch (e) {}
@@ -4024,7 +4033,7 @@ document.getElementById(thinkId).remove();
       const itemText = hyNoCite(o.items) || 'Custom Gift Order';
       const prod = (allProducts || []).find(x => x && x.title && itemText.toLowerCase().includes(String(x.title).toLowerCase()));
       const scanUrl = o.paymentScanner || o.scannerUrl || (prod ? (qtyNum===3 ? (prod.scanner3||prod.scanner2||prod.scanner1) : qtyNum===2 ? (prod.scanner2||prod.scanner1) : (prod.scanner1||prod.scanner2||prod.scanner3)) : '');
-      const [logo, scan, qr, sign, siteQr] = await Promise.all([loadImgDataUrl('gold.png').then(v => v || loadImgDataUrl('gold.png')), loadImgDataUrl(scanUrl), makeQrDataUrl(trackUrl + '&invoice=1', 240), hySignature('M Ibrahim'), makeQrDataUrl(base, 240)]);
+      const [logo, scan, qr, sign, siteQr] = await Promise.all([loadImgDataUrl('favicon.png').then(v => v || loadImgDataUrl('favicon.png')), loadImgDataUrl(scanUrl), makeQrDataUrl(trackUrl + '&invoice=1', 240), hySignature('M Ibrahim'), makeQrDataUrl(base, 240)]);
       const bar = makeBarcodeDataUrl(trackUrl);
       const t = (v,x,y,size,color,bold,align) => { doc.setFont('helvetica', bold?'bold':'normal'); doc.setFontSize(size); doc.setTextColor(...color); doc.text(v,x,y,{align:align||'left'}); };
       const rule = (x1,y,x2,c,w) => { doc.setDrawColor(...(c||line)); doc.setLineWidth(w||0.25); doc.line(x1,y,x2,y); };
@@ -5228,7 +5237,7 @@ document.getElementById(thinkId).remove();
     <div class="flex flex-col items-center w-full max-w-md">
       <div class="hy-first-ad-card">
         <div class="hy-first-ad-shape">
-          <img id="hyFirstRowAdImg" src="gold.png" alt="Featured Offer" class="hy-first-ad-img">
+          <img id="hyFirstRowAdImg" src="favicon.png" alt="Featured Offer" class="hy-first-ad-img">
         </div>
         <div class="p-5 space-y-3 bg-white">
           <h3 id="hyFirstRowAdTitle" class="font-serif-title text-xl font-extrabold text-slate-950">Special Offer</h3>
@@ -5523,7 +5532,7 @@ header.hy-nh .hm-badge{background:var(--red)!important;color:#fff!important}
 .hy-submit{background:var(--red);color:#fff;font-weight:800;padding:14px;border-radius:14px;margin-top:6px}
 @keyframes hyUp{from{transform:translateY(100%)}}
 @media(min-width:768px){#hyCustom{align-items:center}.hy-sheet{border-radius:24px}}
-#hySplash{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#hySplash{display:none!important;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 </style>
 <script>
 const hyCustom = document.getElementById('hyCustom');
@@ -5572,7 +5581,7 @@ function hyOpenCustom() {
     slot.hidden = !list.length;
     if (!list.length) return;
     const ad = list[adAt % list.length];
-    slot.innerHTML = `<img src="${escapeHtml(ad.imageUrl || ad.image || 'gold.png')}" alt=""><div><b>${escapeHtml(ad.title || ad.text || ad.message || 'Special offer')}</b><a href="${escapeHtml(ad.link || ad.url || '#/products')}">${escapeHtml(ad.buttonText || ad.btnText || 'Shop Now')}</a></div>`;
+    slot.innerHTML = `<img src="${escapeHtml(ad.imageUrl || ad.image || 'favicon.png')}" alt=""><div><b>${escapeHtml(ad.title || ad.text || ad.message || 'Special offer')}</b><a href="${escapeHtml(ad.link || ad.url || '#/products')}">${escapeHtml(ad.buttonText || ad.btnText || 'Shop Now')}</a></div>`;
   }
   function placeAd() {
     const grid = document.getElementById('productsGrid');
@@ -5956,16 +5965,17 @@ html body #hyAiFab.hy-ai-orb-fab{width:58px;height:58px;border:0!important;paddi
   bell.onclick=function(){list.hidden=!list.hidden;dot.hidden=true;draw();if(window.Notification&&Notification.permission==='default')Notification.requestPermission()};
 
   var target=null,seen=false,box=document.getElementById('hyStats');
-  function run(){if(!target||!seen)return;box.querySelectorAll('b').forEach(function(b){var end=+b.dataset.n,t0;requestAnimationFrame(function f(t){t0=t0||t;var p=Math.min((t-t0)/1800,1);b.textContent=Math.round(end*p);if(p<1)requestAnimationFrame(f)})})}
+  function run(){if(!target||!seen)return;box.querySelectorAll('b[data-n]').forEach(function(b){var end=+b.dataset.n,t0;requestAnimationFrame(function f(t){t0=t0||t;var p=Math.min((t-t0)/250,1);b.textContent=Math.round(end*p);if(p<1)requestAnimationFrame(f)})})}
   window.hyStats=function(d){
-    var r=Number(d.reviewCount!=null?d.reviewCount:(d.reviews||[]).length), sub=d.subscriberCount;
+    var r=Number(d.reviewCount!=null?d.reviewCount:(d.reviews||[]).length), sub=d.subscriberCount!=null?d.subscriberCount:window.HY_SUBSCRIBERS;
     var key=r+'|'+sub;if(key===target)return;target=key;
-    function c(n,l,w){return '<div class="'+(w||'')+'"><b data-n="'+n+'">0</b><span>'+l+'</span></div>'}
-    box.innerHTML=sub==null?c(r,'Reviews','w'):c(+sub,'Subscribers')+c(r,'Reviews')+c(+sub+r,'Happy Customers','w');run()};
+    function c(n,l,w){return '<div>'+(n==null?'<b>—</b>':'<b data-n="'+n+'">0</b>')+'<span>'+l+'</span></div>'}
+    var has=sub!=null;
+    box.innerHTML=c(r,'Reviews')+c(has?+sub+r:null,'Happy Customers')+c(has?+sub:null,'Subscribers');run()};
   new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!seen){seen=true;run()}else seen=v}).observe(box);
+  try{var old=JSON.parse(localStorage.getItem('hy_home_backup_v1'));if(old)window.hyStats(old)}catch(e){}
 
-  var y=document.querySelector('.hy-yr');
-  if(y&&/^(#\/?(home)?)?$/.test(location.hash))setTimeout(function(){var r=y.getBoundingClientRect();y.style.setProperty('--dy',(innerHeight/2-r.top-r.height/2)+'px');y.classList.add('hy-intro');Array.from(document.getElementById('pageHome').children).filter(function(c){return !c.contains(y)}).forEach(function(c,i){c.style.animationDelay=(2+i*.18)+'s';c.classList.add('hy-after')})},300);
+
 
   var pull=el('<div id="hyPull" aria-hidden="true"><i class="fa-solid fa-rotate-right"></i></div>'),sy=null,dy=0;
   addEventListener('touchstart',function(e){sy=scrollY<=0&&!e.target.closest('aside,#hyList,#hyCustom,[class*=modal],[id*=Modal],[id*=hyAi]')?e.touches[0].clientY:null;dy=0},{passive:true});
@@ -5973,6 +5983,27 @@ html body #hyAiFab.hy-ai-orb-fab{width:58px;height:58px;border:0!important;paddi
   addEventListener('touchend',function(){if(sy!==null&&dy>160){pull.style.top='50px';pull.firstChild.classList.add('fa-spin');location.reload()}else pull.style.top='-50px';sy=null});
 })();
 </script>
+<style id="hy-v2027f">
+html body .hy-oc.hy-oc-pending,html body #trackResult[data-stage=pending]{--c:#d97706;--bg:#fffbeb;background:#fffbeb!important;border:0!important;border-left:5px solid #d97706!important}
+#trackResult[data-stage=pending] .hy-status-pill-green{background:#d97706!important;color:#fff!important}#trackResult[data-stage=pending] .hy-status-pill-green i{color:#fff!important}
+html body .hy-oc.hy-oc-confirmed,html body #trackResult[data-stage=confirmed]{--c:#2563eb;--bg:#eff6ff;background:#eff6ff!important;border:0!important;border-left:5px solid #2563eb!important}
+#trackResult[data-stage=confirmed] .hy-status-pill-green{background:#2563eb!important;color:#fff!important}#trackResult[data-stage=confirmed] .hy-status-pill-green i{color:#fff!important}
+html body .hy-oc.hy-oc-packing,html body #trackResult[data-stage=packing]{--c:#7c3aed;--bg:#f5f3ff;background:#f5f3ff!important;border:0!important;border-left:5px solid #7c3aed!important}
+#trackResult[data-stage=packing] .hy-status-pill-green{background:#7c3aed!important;color:#fff!important}#trackResult[data-stage=packing] .hy-status-pill-green i{color:#fff!important}
+html body .hy-oc.hy-oc-dispatched,html body #trackResult[data-stage=dispatched]{--c:#ea580c;--bg:#fff7ed;background:#fff7ed!important;border:0!important;border-left:5px solid #ea580c!important}
+#trackResult[data-stage=dispatched] .hy-status-pill-green{background:#ea580c!important;color:#fff!important}#trackResult[data-stage=dispatched] .hy-status-pill-green i{color:#fff!important}
+html body .hy-oc.hy-oc-delivered,html body #trackResult[data-stage=delivered]{--c:#059669;--bg:#ecfdf5;background:#ecfdf5!important;border:0!important;border-left:5px solid #059669!important}
+#trackResult[data-stage=delivered] .hy-status-pill-green{background:#059669!important;color:#fff!important}#trackResult[data-stage=delivered] .hy-status-pill-green i{color:#fff!important}
+html body .hy-oc.hy-oc-cancelled,html body #trackResult[data-stage=cancelled]{--c:#dc2626;--bg:#fef2f2;background:#fef2f2!important;border:0!important;border-left:5px solid #dc2626!important}
+#trackResult[data-stage=cancelled] .hy-status-pill-green{background:#dc2626!important;color:#fff!important}#trackResult[data-stage=cancelled] .hy-status-pill-green i{color:#fff!important}
+#trackResult[data-stage]{border-radius:18px;padding:16px}
+html body .hy-oc .hy-oc-meta{background:#fff;border:0}
+.hy-yr.hy-intro{animation-delay:.9s}
+#hySplash{position:fixed;inset:0;z-index:2147483600;background:#fff;display:grid;place-items:center;animation:hyOut .35s 1s forwards}
+#hySplash img{width:104px;height:104px;object-fit:contain;animation:hyPop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes hyPop{from{opacity:0;transform:scale(.6)}}
+@keyframes hyOut{to{opacity:0;visibility:hidden}}
+</style>
 <script>
 (function(){
   document.querySelectorAll('input[type=password]').forEach(function(i){
@@ -5984,24 +6015,57 @@ html body #hyAiFab.hy-ai-orb-fab{width:58px;height:58px;border:0!important;paddi
     b.innerHTML='<i class="fa-regular fa-eye"></i>';
     b.onclick=function(){var show=i.type==='password';i.type=show?'text':'password';b.firstChild.className='fa-regular fa-eye'+(show?'-slash':'');b.setAttribute('aria-label',show?'Hide password':'Show password')};
     w.appendChild(b)});
-  var step=1,$=function(id){return document.getElementById(id)};
-  window.hyOtpStep=function(n){
-    step=n;
-    $('standaloneOtpInput').classList.toggle('hidden',n===2);
-    $('standaloneOtpEmail').parentNode.classList.toggle('hidden',n===2);
-    $('standaloneResetFields').classList.toggle('hidden',n!==2);
-    $('standaloneOtpTitle').textContent=n===2?'New password':'Enter OTP';
-    $('verifyStandaloneOtpBtn').textContent=n===2?'Save password':'Next'};
-  var open0=window.openStandaloneOtpScreen,verify0=window.verifyStandaloneOtp;
-  window.openStandaloneOtpScreen=function(email,purpose){
-    open0(email,purpose);
-    if(purpose==='reset'){$('standaloneNewPwd').value=$('standaloneConfirmPwd').value='';hyOtpStep(1)}
-    else{step=1;$('standaloneOtpInput').classList.remove('hidden');$('standaloneOtpEmail').parentNode.classList.remove('hidden');$('verifyStandaloneOtpBtn').textContent='Verify OTP'}};
-  window.verifyStandaloneOtp=function(){
-    if(otpPurpose==='reset'&&step===1){
-      if($('standaloneOtpInput').value.trim().length<4){showToast('Enter valid OTP.');return}
-      return hyOtpStep(2)}
-    return verify0()};
+})();
+</script>
+<style id="hy-v2027g">.hy-stats{grid-template-columns:1fr!important;max-width:320px;margin-left:auto;margin-right:auto}</style>
+<script>
+(function(){
+  var ac;
+  var tones={cart:[[660,0],[990,.08]],order:[[523,0],[659,.1],[784,.2],[1047,.3]],track:[[740,0],[1109,.12]],error:[[330,0],[247,.14]]};
+  window.playHySound=function(kind){
+    try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+      (tones[kind]||tones.cart).forEach(function(n){var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+n[1];
+        o.type='sine';o.frequency.value=n[0];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.35);
+        o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.4)})}catch(e){}};
+  window.hyBuzz=function(){if(navigator.vibrate)navigator.vibrate([40,60,40])};
+})();
+</script>
+<style id="hy-v2027h">
+.hy-stats b{font-size:46px!important;font-weight:900!important;line-height:1.15}
+.hy-stats span{font-size:14px!important;font-weight:800;color:#111!important}
+#hyShow{position:fixed;inset:0;z-index:2147483500;background:#fff;display:grid;place-items:center;overflow:hidden;transition:opacity .45s}
+#hyShow canvas{position:absolute;inset:0;width:100%;height:100%}
+#hyShow .hy-yr{position:relative;width:88%;max-width:460px;animation:hySpin 3s cubic-bezier(.3,.7,.3,1) both}
+@keyframes hySpin{0%{opacity:0;transform:rotateY(0) scale(.5)}45%,75%{opacity:1;transform:rotateY(720deg) scale(1.1)}100%{opacity:0;transform:rotateY(1080deg) translateY(-40vh) scale(.35)}}
+</style>
+<script>
+(function(){
+  var home=null;
+  try{home=JSON.parse(localStorage.getItem('hy_home_backup_v1'))}catch(e){}
+  window.hySubs=function(){
+    fetch(SCRIPT_URL+'?action=subscriberCount&_t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+      if(typeof d.count!=='number')return;
+      window.HY_SUBSCRIBERS=d.count;
+      try{home=JSON.parse(localStorage.getItem('hy_home_backup_v1'))||home}catch(e){}
+      window.hyStats({reviews:typeof allReviews!=='undefined'&&allReviews.length?allReviews:(home&&home.reviews)||[]});
+    }).catch(function(){})};
+  window.hySubs();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)window.hySubs()});
+})();
+</script>
+<script>
+(function(){
+  var y=document.querySelector('.hy-yr');
+  if(!y||!/^(#\/?(home)?)?$/.test(location.hash)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var o=document.createElement('div');o.id='hyShow';o.innerHTML='<canvas></canvas>';
+  o.appendChild(y.cloneNode(true));document.body.appendChild(o);
+  var c=o.firstChild,x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,bits=[],col=['#e11d48','#f59e0b','#2563eb','#7c3aed','#059669'];
+  function burst(){var cx=W*(.15+Math.random()*.7),cy=H*(.12+Math.random()*.55),k=col[Math.random()*col.length|0];
+    for(var i=0;i<42;i++){var a=i/42*6.283,v=2+Math.random()*3;bits.push({x:cx,y:cy,u:Math.cos(a)*v,w:Math.sin(a)*v,l:55,k:k})}}
+  var t=setInterval(burst,320),on=true;burst();
+  (function draw(){if(!on)return;x.clearRect(0,0,W,H);bits=bits.filter(function(b){return b.l-->0});
+    bits.forEach(function(b){b.x+=b.u;b.y+=b.w;b.w+=.07;b.u*=.97;x.globalAlpha=b.l/55;x.fillStyle=b.k;x.beginPath();x.arc(b.x,b.y,3,0,7);x.fill()});requestAnimationFrame(draw)})();
+  setTimeout(function(){o.style.opacity=0;o.style.pointerEvents='none';setTimeout(function(){on=false;clearInterval(t);o.remove()},500)},3000);
 })();
 </script>
 </body>
